@@ -491,6 +491,8 @@
         <li class="md-nav__item"><a href="#讨论" class="md-nav__link">讨论</a>
         </li>
         <li class="md-nav__item"><a href="#测验" class="md-nav__link">测验</a>
+        </li>
+        <li class="md-nav__item"><a href="#补充部分" class="md-nav__link">补充部分</a>
         </li></ul>
             </nav>
         </li>
@@ -797,8 +799,12 @@
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-2025-11-19 09:03:30.888717: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1793626661.897126  264294 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+I0000 00:00:1793626661.932825  264294 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
 To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1793626662.989698  264294 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
 </pre></div></div>
 </div>
 <div class="nbinput nblast docutils container">
@@ -845,18 +851,18 @@ To enable the following instructions: AVX2 FMA, in other operations, rebuild Ten
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 Shape of dataframe :  (3906, 5)
-&lt;class 'pandas.core.frame.DataFrame'&gt;
+&lt;class 'pandas.DataFrame'&gt;
 RangeIndex: 3906 entries, 0 to 3905
 Data columns (total 5 columns):
  #   Column            Non-Null Count  Dtype
 ---  ------            --------------  -----
- 0   chembl_id         3906 non-null   object
+ 0   chembl_id         3906 non-null   str
  1   IC50              3906 non-null   float64
- 2   units             3906 non-null   object
- 3   canonical_smiles  3906 non-null   object
+ 2   units             3906 non-null   str
+ 3   canonical_smiles  3906 non-null   str
  4   pIC50             3906 non-null   float64
-dtypes: float64(2), object(3)
-memory usage: 152.7+ KB
+dtypes: float64(2), str(3)
+memory usage: 152.7 KB
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
@@ -1012,10 +1018,78 @@ memory usage: 152.7+ KB
 </table>
 </div></div>
 </div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 使用均值对重复测量值进行去重</span>
+<span class="n">chembl_df</span> <span class="o">=</span> <span class="n">chembl_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"canonical_smiles"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="s2">"mean"</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+<span class="n">chembl_df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+<span class="c1"># NBVAL_CHECK_OUTPUT</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>canonical_smiles</th>
+<th>pIC50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>BrC1=CC(=CNN=C2SCC(=O)N2)C(=O)C=C1</td>
+<td>7.045757</td>
+</tr>
+<tr>
+<th>1</th>
+<td>BrC1=CC(=CNc2ccc(S(=O)(=O)N3CCCCC3)cc2)C(=O)C=C1</td>
+<td>5.013228</td>
+</tr>
+<tr>
+<th>2</th>
+<td>BrC1Cc2c([nH]c(/C=C/3\C(=O)Nc4c\3cccc4)c2)CC1</td>
+<td>4.876148</td>
+</tr>
+<tr>
+<th>3</th>
+<td>BrC=1C(=CNc2cc3NC(=O)Nc3cc2)C(=O)C(OC)=CC=1Br</td>
+<td>4.052223</td>
+</tr>
+<tr>
+<th>4</th>
+<td>BrC=1C(=CNc2cc3NC(=O)Nc3cc2)C(=O)C(OCC)=CC=1Br</td>
+<td>4.115205</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
 <p><strong>分子编码</strong></p>
 <p>我们将 SMILES 字符串转换为数值数据以应用神经网络。我们使用 <strong>教程 T007</strong> 中已定义的 <code class="docutils literal notranslate"><span class="pre">smiles_to_fp</span></code> 函数，该函数从 SMILES 生成指纹。 默认编码是 MACCS keys，具有 166 位（有关分子编码的更多信息，请参见 <strong>教程 T007</strong>）。</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">smiles_to_fp</span><span class="p">(</span><span class="n">smiles</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"maccs"</span><span class="p">,</span> <span class="n">n_bits</span><span class="o">=</span><span class="mi">2048</span><span class="p">):</span>
@@ -1058,7 +1132,7 @@ memory usage: 152.7+ KB
 </div>
 <p>将所有 SMILES 字符串转换为 MACCS 指纹。</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">chembl_df</span><span class="p">[</span><span class="s2">"fingerprints_df"</span><span class="p">]</span> <span class="o">=</span> <span class="n">chembl_df</span><span class="p">[</span><span class="s2">"canonical_smiles"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">smiles_to_fp</span><span class="p">)</span>
@@ -1075,11 +1149,11 @@ memory usage: 152.7+ KB
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Shape of dataframe: (3906, 3)
+Shape of dataframe: (3884, 3)
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
 <div class="output_area rendered_html docutils container">
@@ -1109,20 +1183,20 @@ Shape of dataframe: (3906, 3)
 <tbody>
 <tr>
 <th>0</th>
-<td>Clc1c(OCc2cc(F)ccc2)ccc(Nc2c(C#Cc3ncccn3)cncn2)c1</td>
-<td>7.113509</td>
+<td>BrC1=CC(=CNN=C2SCC(=O)N2)C(=O)C=C1</td>
+<td>7.045757</td>
 <td>[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...</td>
 </tr>
 <tr>
 <th>1</th>
-<td>ClCC(=O)OCCN1C(=O)Oc2c1cc1c(Nc3cc(Cl)c(F)cc3)n...</td>
-<td>6.481486</td>
+<td>BrC1=CC(=CNc2ccc(S(=O)(=O)N3CCCCC3)cc2)C(=O)C=C1</td>
+<td>5.013228</td>
 <td>[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...</td>
 </tr>
 <tr>
 <th>2</th>
-<td>FC(F)(F)c1cc(Nc2n(C(C)C)c3nc(Nc4ccc(N5CC[NH+](...</td>
-<td>9.000000</td>
+<td>BrC1Cc2c([nH]c(/C=C/3\C(=O)Nc4c\3cccc4)c2)CC1</td>
+<td>4.876148</td>
 <td>[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...</td>
 </tr>
 </tbody>
@@ -1132,7 +1206,7 @@ Shape of dataframe: (3906, 3)
 <p>接下来，我们定义 <span class="math notranslate nohighlight">\(x\)</span>，即 <strong>特征</strong>，以及 <span class="math notranslate nohighlight">\(y\)</span>，即 <strong>目标数据</strong>，这些将用于训练模型。在我们的例子中，特征是位向量，目标值是分子的 pIC50 值。</p>
 <p>我们使用 <em>scikit-learn</em> 库中的 <code class="docutils literal notranslate"><span class="pre">train_test_split</span></code> 将数据分为 70% 训练数据和 30% 测试数据。</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 将数据分为训练集和测试集</span>
@@ -1152,8 +1226,8 @@ Shape of dataframe: (3906, 3)
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Shape of training data: (2734,)
-Shape of test data: (1172,)
+Shape of training data: (2718,)
+Shape of test data: (1166,)
 </pre></div></div>
 </div>
 </section>
@@ -1161,7 +1235,7 @@ Shape of test data: (1172,)
 <h3 id="定义神经网络">定义神经网络<a class="headerlink" href="#定义神经网络" title="链接到此标题。">¶</a></h3>
 <p>通过指定隐藏层中的神经元数量和激活函数作为参数来定义 keras 模型。为了我们的目的，我们定义一个带有 <em>两个隐藏层</em> 的模型。我们在隐藏层中使用 ReLU，在输出层使用线性函数，因为目标是预测 pIC50 值。 最后，我们使用 <em>均方误差</em> 作为损失参数，使用 <em>adam</em> 作为优化器来编译模型。</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">neural_network_model</span><span class="p">(</span><span class="n">hidden1</span><span class="p">,</span> <span class="n">hidden2</span><span class="p">):</span>
@@ -1203,7 +1277,7 @@ Shape of test data: (1172,)
 <h3 id="训练模型">训练模型<a class="headerlink" href="#训练模型" title="链接到此标题。">¶</a></h3>
 <p>我们尝试不同的 mini-batch 大小并绘制相应的损失。</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 神经网络参数</span>
@@ -1215,7 +1289,7 @@ Shape of test data: (1172,)
 </div>
 </div>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 绘图</span>
@@ -1247,18 +1321,26 @@ Shape of test data: (1172,)
 </pre></div>
 </div>
 </div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+E0000 00:00:1793626667.319518  264294 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+</pre></div></div>
+</div>
 <div class="nboutput nblast docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../_images/talktorials_T022_ligand_based_screening_neural_network_45_0.png" src="../_images/talktorials_T022_ligand_based_screening_neural_network_45_0.png"/>
+<img alt="../_images/talktorials_T022_ligand_based_screening_neural_network_46_1.png" src="../_images/talktorials_T022_ligand_based_screening_neural_network_46_1.png"/>
 </div>
 </div>
 <p>从上面的损失图中可以看出，batch size 为 16 似乎能给出最佳性能。</p>
 <p><a class="reference external" href="https://keras.io/api/callbacks/">ModelCheckpoint callback</a> 用于以一定间隔将最佳模型/权重保存（在 checkpoint 文件中），以便模型/权重可以原样保存，或稍后加载以从保存的状态继续训练。</p>
 <p>现在，我们使用 batch size 为 16 训练模型（因为从上图可以看出，它具有最低的测试损失），并将提供最佳性能的权重保存到文件 <code class="docutils literal notranslate"><span class="pre">best_weights.hdf5</span></code> 中。</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 保存训练好的模型</span>
@@ -1286,12 +1368,12 @@ Shape of test data: (1172,)
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-&lt;keras.src.callbacks.history.History at 0x1331921e0&gt;
+&lt;keras.src.callbacks.history.History at 0x7f6f597619a0&gt;
 </pre></div></div>
 </div>
 </section>
@@ -1299,7 +1381,7 @@ Shape of test data: (1172,)
 <h3 id="评估与在测试集上的预测">评估与在测试集上的预测<a class="headerlink" href="#评估与在测试集上的预测" title="链接到此标题。">¶</a></h3>
 <p><a class="reference external" href="https://keras.io/api/models/model_training_apis/#evaluate-method">evaluate()</a> 方法用于检查模型的性能。它报告 <strong>损失</strong>（在我们的例子中是 MSE）以及评估指标（<strong>mse</strong> 和 <strong>mae</strong>）。</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 评估模型</span>
@@ -1317,15 +1399,15 @@ Shape of test data: (1172,)
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 Evaluate the model on the test data
- loss: 1.23
- mse (same as loss): 1.23
+ loss: 1.25
+ mse (same as loss): 1.25
  mae: 0.84
 </pre></div></div>
 </div>
 <p>测试集上的平均绝对误差低于 <span class="math notranslate nohighlight">\(1.0\)</span>，考虑到 pIC50 值的范围，这相当低。</p>
 <p>我们现在预测测试数据上的 pIC50 值。</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 预测 x_test 数据上的 pIC50 值</span>
@@ -1341,19 +1423,19 @@ Evaluate the model on the test data
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-<span class="ansi-bold">37/37</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">0s</span> 3ms/step
-4.90
-7.97
-6.96
-8.04
-8.75
+<span class="ansi-bold">37/37</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">0s</span> 1ms/step
+5.81
+5.20
+3.20
+7.83
+2.90
 </pre></div></div>
 </div>
 <section id="散点图">
 <h4 id="散点图">散点图<a class="headerlink" href="#散点图" title="链接到此标题。">¶</a></h4>
 <p>为了可视化预测结果，我们绘制测试集上预测值与真实 pIC50 值的散点图。</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 散点图</span>
@@ -1376,7 +1458,7 @@ Evaluate the model on the test data
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../_images/talktorials_T022_ligand_based_screening_neural_network_55_0.png" src="../_images/talktorials_T022_ligand_based_screening_neural_network_55_0.png"/>
+<img alt="../_images/talktorials_T022_ligand_based_screening_neural_network_56_0.png" src="../_images/talktorials_T022_ligand_based_screening_neural_network_56_0.png"/>
 </div>
 </div>
 <p>正如我们所见，预测值与真实值之间存在正线性关系，但拟合远非完美。</p>
@@ -1386,7 +1468,7 @@ Evaluate the model on the test data
 <h3 id="在外部/未标注数据上的预测">在外部/未标注数据上的预测<a class="headerlink" href="#在外部/未标注数据上的预测" title="链接到此标题。">¶</a></h3>
 <p>我们使用训练好的神经网络来预测 <code class="docutils literal notranslate"><span class="pre">test.csv</span></code> 文件中未标注化合物的 pIC50 值。</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 加载外部/未标注数据集</span>
@@ -1398,7 +1480,7 @@ Evaluate the model on the test data
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
 </div>
 <div class="output_area rendered_html docutils container">
@@ -1450,14 +1532,14 @@ Evaluate the model on the test data
 </div>
 <p>我们使用相同的 <code class="docutils literal notranslate"><span class="pre">smiles_to_fp</span></code> 函数，将 SMILES 字符串转换为 MACCS 指纹。</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 将 SMILES 字符串转换为 MACCS 指纹</span>
 <span class="n">external_data</span><span class="p">[</span><span class="s2">"fingerprints_df"</span><span class="p">]</span> <span class="o">=</span> <span class="n">external_data</span><span class="p">[</span><span class="s2">"canonical_smiles"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">smiles_to_fp</span><span class="p">)</span>
 
 <span class="c1"># 查看前几行</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"数据框的形状 : "</span><span class="p">,</span> <span class="n">external_data</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"数据框的形状 : "</span><span class="p">,</span> <span class="n">external_data</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 <span class="n">external_data</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 <span class="c1"># NBVAL_CHECK_OUTPUT</span>
 </pre></div>
@@ -1472,7 +1554,7 @@ Shape of dataframe :  (60, 2)
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
 </div>
 <div class="output_area rendered_html docutils container">
@@ -1520,7 +1602,7 @@ Shape of dataframe :  (60, 2)
 </div>
 <p><strong>注意</strong>：为了结果的可重复性，我们在 <code class="docutils literal notranslate"><span class="pre">ANN_model.hdf5</span></code> 下保存了一个模型，其架构与上面相同。尽管模型相同，但由于 <em>随机</em> 梯度算法中的随机性，每次运行保存的权重可能会有所差异。我们使用 <a class="reference external" href="https://keras.io/api/models/model_saving_apis/#loadmodel-function">load_model()</a> 函数加载 ANN 模型权重。</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 加载模型</span>
@@ -1529,7 +1611,7 @@ Shape of dataframe :  (60, 2)
 </div>
 </div>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 在外部/未标注数据上的预测</span>
@@ -1549,11 +1631,11 @@ Shape of dataframe :  (60, 2)
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-<span class="ansi-bold">2/2</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">0s</span> 67ms/step
+<span class="ansi-bold">2/2</span> <span class="ansi-green-fg">━━━━━━━━━━━━━━━━━━━━</span> <span class="ansi-bold">0s</span> 29ms/step
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
 </pre></div>
 </div>
 <div class="output_area rendered_html docutils container">
@@ -1604,7 +1686,7 @@ Shape of dataframe :  (60, 2)
 </div></div>
 </div>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 将预测值保存为 data 文件夹中的 csv 文件</span>
@@ -1616,7 +1698,7 @@ Shape of dataframe :  (60, 2)
 <h4 id="选出前-3-个化合物">选出前 3 个化合物<a class="headerlink" href="#选出前-3-个化合物" title="链接到此标题。">¶</a></h4>
 <p>我们选出预测 pIC50 值最高的 3 个化合物，它们可以作为潜在的 EGFR 抑制剂进一步研究。</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 选出前 3 个化合物</span>
@@ -1627,7 +1709,7 @@ Shape of dataframe :  (60, 2)
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
 </pre></div>
 </div>
 <div class="output_area rendered_html docutils container">
@@ -1678,7 +1760,7 @@ Shape of dataframe :  (60, 2)
 </div></div>
 </div>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 绘制化合物分子</span>
@@ -1693,11 +1775,11 @@ Shape of dataframe :  (60, 2)
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
-<img alt="../_images/talktorials_T022_ligand_based_screening_neural_network_69_0.png" src="../_images/talktorials_T022_ligand_based_screening_neural_network_69_0.png"/>
+<img alt="../_images/talktorials_T022_ligand_based_screening_neural_network_70_0.png" src="../_images/talktorials_T022_ligand_based_screening_neural_network_70_0.png"/>
 </div>
 </div>
 </section>
@@ -1705,9 +1787,6 @@ Shape of dataframe :  (60, 2)
 </section>
 <section id="讨论">
 <h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
-<p>从上面我们可以看到这三个分子之间存在一些相似性。例如，它们都含有苯胺和嘧啶基团，以及多个芳香碳环。</p>
-<p><img alt="化合物相似性" src="../_images/drugs_similarity.png"/></p>
-<p><em>图 5：</em> 表示选出的前三个化合物分子之间的相似性。</p>
 <p>从上面我们可以看到这三个分子之间存在一些相似性。例如，它们都含有苯胺和嘧啶基团，以及多个芳香碳环。</p>
 <p><img alt="化合物相似性" src="../_images/drugs_similarity.png"/></p>
 <p><em>图 5：</em> 表示选出的前三个化合物分子之间的相似性。</p>
@@ -1722,66 +1801,57 @@ Shape of dataframe :  (60, 2)
 <li><p>在定义模型时可以使用哪些其他激活函数和指标？</p></li>
 <li><p>你能想到其他可视化方法来绘制预测值和观测值吗？</p></li>
 </ul>
-<div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">-------</span>
-<span class="c1">## 补充部分</span>
-
-<span class="o">&lt;</span><span class="n">details</span><span class="o">&gt;</span>
-
-<span class="o">&lt;</span><span class="n">summary</span><span class="o">&gt;</span> <span class="n">如果你对更多细节感兴趣</span><span class="err">，</span><span class="n">请继续阅读此部分</span><span class="err">。</span><span class="n">我们定义其他激活函数和前向传播函数</span><span class="err">，</span><span class="n">以更好地理解底层概念</span><span class="err">。</span> <span class="o">&lt;/</span><span class="n">summary</span><span class="o">&gt;</span>
-
-<span class="o">**</span><span class="n">激活函数</span><span class="o">**</span>
-
-<span class="n">让我们讨论一些其他激活函数</span><span class="err">，</span><span class="n">并使用</span> <span class="n">Python</span> <span class="n">来定义它们</span><span class="err">。</span>
-
-<span class="mi">1</span><span class="p">)</span> <span class="o">**</span><span class="n">Sigmoid</span> <span class="n">函数</span> <span class="err">$</span>\<span class="n">sigma</span><span class="err">$</span><span class="o">**</span><span class="err">：</span><span class="n">其形式为</span><span class="err">：$$</span>\<span class="n">boxed</span><span class="p">{</span>\<span class="n">sigma</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">=</span>\<span class="n">frac</span><span class="p">{</span><span class="mi">1</span><span class="p">}{</span><span class="mi">1</span><span class="o">+</span><span class="n">e</span><span class="o">^</span><span class="p">{</span><span class="err">−</span><span class="n">x</span><span class="p">}}}</span><span class="o">.</span><span class="err">$$</span>
-
-   <span class="o">-</span>  <span class="n">Sigmoid</span> <span class="n">曲线看起来像下图所示的</span> <span class="o">*</span><span class="n">S</span><span class="o">*</span> <span class="n">形曲线</span><span class="err">。</span>
-   <span class="o">-</span> <span class="n">它具有</span><span class="s2">"平滑梯度"</span><span class="err">，</span><span class="n">可以防止输出值跳跃</span><span class="err">，</span><span class="n">并将输出值限制在</span> <span class="mi">0</span> <span class="n">和</span> <span class="mi">1</span> <span class="n">之间</span><span class="err">。</span>
-   <span class="o">-</span> <span class="n">建议仅在输出层上使用</span><span class="err">，</span><span class="n">以便输出可以解释为概率</span><span class="err">。</span>
-   <span class="o">-</span> <span class="n">如果你注意下图</span><span class="err">，</span><span class="n">对于</span> <span class="o">-</span><span class="mf">2.5</span> <span class="n">到</span> <span class="mf">2.5</span> <span class="n">之间的</span> <span class="err">$</span><span class="n">x</span><span class="err">$</span> <span class="n">值</span><span class="err">，$</span><span class="n">y</span><span class="err">$</span> <span class="n">值非常陡峭</span><span class="err">，</span><span class="n">因此该区域中</span> <span class="err">$</span><span class="n">x</span><span class="err">$</span> <span class="n">值的任何小变化都会导致</span> <span class="err">$</span><span class="n">y</span><span class="err">$</span> <span class="n">值显著变化</span><span class="err">。</span><span class="n">它倾向于将激活值带到曲线的两侧</span><span class="err">。</span>
-   <span class="o">-</span> <span class="n">然而</span><span class="err">，</span><span class="n">对于</span> <span class="err">$</span><span class="n">x</span><span class="err">$</span> <span class="n">非常大或非常小的值</span><span class="err">，$</span><span class="n">y</span><span class="err">$</span> <span class="n">值几乎没有变化</span><span class="err">，</span><span class="n">导致</span><span class="p">[</span><span class="o">**</span><span class="n">梯度消失</span><span class="o">**</span><span class="p">](</span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">towardsdatascience</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">the</span><span class="o">-</span><span class="n">vanishing</span><span class="o">-</span><span class="n">exploding</span><span class="o">-</span><span class="n">gradient</span><span class="o">-</span><span class="n">problem</span><span class="o">-</span><span class="ow">in</span><span class="o">-</span><span class="n">deep</span><span class="o">-</span><span class="n">neural</span><span class="o">-</span><span class="n">networks</span><span class="o">-</span><span class="mi">191358470</span><span class="n">c11</span><span class="p">)</span><span class="n">问题</span><span class="err">。</span><span class="n">这可能导致网络学习缓慢甚至拒绝进一步学习</span><span class="err">。</span>
-
-<span class="o">![</span>sigmoid<span class="o">](</span>images/sigmoid.png<span class="o">)</span>
-
-<span class="o">*</span><span class="n">图</span> <span class="mi">6</span><span class="err">：</span><span class="o">*</span> <span class="n">Sigmoid</span> <span class="n">函数的图示</span><span class="err">。</span><span class="n">图由</span> <span class="n">Sakshi</span> <span class="n">Misra</span> <span class="n">绘制</span><span class="err">。</span>
-
-
-
-
-<span class="mi">2</span><span class="p">)</span> <span class="o">**</span><span class="n">双曲正切函数或</span> <span class="n">tanh</span><span class="o">**</span><span class="err">：</span><span class="n">其形式为</span><span class="err">：$$</span>\<span class="n">boxed</span><span class="p">{</span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">=</span> <span class="n">tanh</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">=</span> \<span class="n">frac</span><span class="p">{</span><span class="n">e</span><span class="o">^</span><span class="n">x</span> <span class="o">-</span>  <span class="n">e</span><span class="o">^</span><span class="p">{</span><span class="o">-</span><span class="n">x</span><span class="p">}}{</span><span class="n">e</span><span class="o">^</span><span class="n">x</span> <span class="o">+</span> <span class="n">e</span><span class="o">^</span><span class="p">{</span><span class="o">-</span><span class="n">x</span><span class="p">}}}</span><span class="o">.</span><span class="err">$$</span>
-
-   <span class="o">-</span> <span class="n">它与</span> <span class="n">sigmoid</span> <span class="n">函数一样是非线性的</span><span class="err">，</span><span class="n">输出限制在</span> <span class="o">-</span><span class="mi">1</span> <span class="n">和</span> <span class="mi">1</span> <span class="n">之间</span><span class="err">。</span><span class="n">在</span> <span class="n">sigmoid</span> <span class="n">和</span> <span class="n">tanh</span> <span class="n">之间做出决定取决于当前的问题</span><span class="err">。</span>
-   <span class="o">-</span> <span class="n">与</span> <span class="n">sigmoid</span> <span class="n">类似</span><span class="err">，</span><span class="n">它也可能面临梯度消失问题</span><span class="err">。</span>
-
-<span class="o">![</span>tanh<span class="o">](</span>images/tanh.png<span class="o">)</span>
-
-<span class="o">*</span><span class="n">图</span> <span class="mi">7</span><span class="err">：</span><span class="o">*</span> <span class="n">双曲正切</span> <span class="n">_tanh_</span> <span class="n">函数的图示</span><span class="err">。</span><span class="n">图由</span> <span class="n">Sakshi</span> <span class="n">Misra</span> <span class="n">绘制</span><span class="err">。</span>
-
-
-<span class="mi">3</span><span class="p">)</span> <span class="o">**</span><span class="n">Leaky</span> <span class="n">Rectified</span> <span class="n">Linear</span> <span class="n">Unit</span><span class="o">**</span><span class="err">：</span><span class="n">其形式为</span><span class="err">：$$</span>\<span class="n">boxed</span><span class="p">{</span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">=</span> \<span class="nb">max</span>\<span class="p">{</span> <span class="n">α</span> <span class="err">∗</span> <span class="n">x</span><span class="p">,</span><span class="n">x</span>\<span class="p">}}</span><span class="o">.</span><span class="err">$$</span>
-
-   <span class="o">-</span> <span class="n">这是</span> <span class="n">ReLU</span> <span class="n">的一个变体</span><span class="err">，</span><span class="n">在负区域有一个小的正斜率</span><span class="err">。</span>
-   <span class="o">-</span> <span class="n">Leaky</span> <span class="n">ReLU</span> <span class="n">的范围是</span> <span class="err">$</span><span class="p">(</span><span class="o">-</span>\<span class="n">infty</span><span class="p">,</span> \<span class="n">infty</span><span class="p">)</span><span class="err">$。</span>
-   <span class="o">-</span> <span class="n">它克服了</span> <span class="n">ReLU</span> <span class="n">的零梯度问题</span><span class="err">，</span><span class="n">并为</span> <span class="err">$</span><span class="n">x</span><span class="err">≤</span><span class="mi">0</span><span class="err">$</span> <span class="n">分配一个很小的</span> <span class="err">$</span>\<span class="n">alpha</span><span class="err">$</span> <span class="n">值</span><span class="err">。</span>
-
-<span class="o">![</span>leaky<span class="o">](</span>images/leaky.png<span class="o">)</span>
-
-<span class="o">*</span><span class="n">图</span> <span class="mi">8</span><span class="err">：</span><span class="o">*</span> <span class="s2">"Leaky ReLU"</span> <span class="n">函数的图示</span><span class="err">。</span><span class="n">图由</span> <span class="n">Sakshi</span> <span class="n">Misra</span> <span class="n">绘制</span><span class="err">。</span>
-
-<span class="n">我们应该选择哪种激活函数</span><span class="err">？</span>
-
-<span class="n">这主要取决于你试图解决的问题类型和计算成本</span><span class="err">。</span><span class="n">有很多激活函数</span><span class="err">，</span><span class="n">但总体思路保持不变</span><span class="err">。</span><span class="n">更多细节请参考</span> <span class="n">H</span><span class="o">.</span> <span class="n">N</span><span class="o">.</span> <span class="n">Mhaskar</span> <span class="n">的论文</span><span class="err">：</span><span class="p">[</span><span class="n">How</span> <span class="n">to</span> <span class="n">Choose</span> <span class="n">an</span> <span class="n">Activation</span> <span class="n">Function</span><span class="p">](</span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">papers</span><span class="o">.</span><span class="n">nips</span><span class="o">.</span><span class="n">cc</span><span class="o">/</span><span class="n">paper</span><span class="o">/</span><span class="mi">1993</span><span class="o">/</span><span class="n">file</span><span class="o">/</span><span class="mi">51</span><span class="n">ef186e18dc00c2d31982567235c559</span><span class="o">-</span><span class="n">Paper</span><span class="o">.</span><span class="n">pdf</span><span class="p">)</span><span class="err">。</span>
-
-<span class="n">现在我们在</span> <span class="n">Python</span> <span class="n">中定义上面讨论的激活函数并绘制它们</span><span class="err">。</span>
-
-
-
-<span class="err">```</span><span class="n">python</span>
-<span class="c1"># 定义可用于前向传播的激活函数</span>
+</section>
+<hr class="docutils"/>
+<section id="补充部分">
+<h2 id="补充部分">补充部分<a class="headerlink" href="#补充部分" title="链接到此标题。">¶</a></h2>
+<details><summary><p>如果你对更多细节感兴趣，请继续阅读此部分。我们定义其他激活函数和前向传播函数，以更好地理解底层概念。</p>
+</summary><p><strong>激活函数</strong></p>
+<p>让我们讨论一些其他激活函数，并使用 Python 来定义它们。</p>
+<ol class="arabic">
+<li><p><strong>Sigmoid 函数 :math:`sigma`</strong>：其形式为：</p>
+<div class="math notranslate nohighlight">
+\[\boxed{\sigma(x)=\frac{1}{1+e^{−x}}}.\]</div>
+<ul class="simple">
+<li><p>Sigmoid 曲线看起来像下图所示的 <em>S</em> 形曲线。</p></li>
+<li><p>它具有”平滑梯度”，可以防止输出值跳跃，并将输出值限制在 0 和 1 之间。</p></li>
+<li><p>建议仅在输出层上使用，以便输出可以解释为概率。</p></li>
+<li><p>如果你注意下图，对于 -2.5 到 2.5 之间的 <span class="math notranslate nohighlight">\(x\)</span> 值，<span class="math notranslate nohighlight">\(y\)</span> 值非常陡峭，因此该区域中 <span class="math notranslate nohighlight">\(x\)</span> 值的任何小变化都会导致 <span class="math notranslate nohighlight">\(y\)</span> 值显著变化。它倾向于将激活值带到曲线的两侧。</p></li>
+<li><p>然而，对于 <span class="math notranslate nohighlight">\(x\)</span> 非常大或非常小的值，<span class="math notranslate nohighlight">\(y\)</span> 值几乎没有变化，导致<a class="reference external" href="https://towardsdatascience.com/the-vanishing-exploding-gradient-problem-in-deep-neural-networks-191358470c11">梯度消失</a>问题。这可能导致网络学习缓慢甚至拒绝进一步学习。</p></li>
+</ul>
+</li>
+</ol>
+<p><img alt="sigmoid" src="../_images/sigmoid.png"/></p>
+<p><em>图 6：</em> Sigmoid 函数的图示。图由 Sakshi Misra 绘制。</p>
+<ol class="arabic" start="2">
+<li><p><strong>双曲正切函数或 tanh</strong>：其形式为：</p>
+<div class="math notranslate nohighlight">
+\[\boxed{f(x)= tanh(x) = \frac{e^x -  e^{-x}}{e^x + e^{-x}}}.\]</div>
+<ul class="simple">
+<li><p>它与 sigmoid 函数一样是非线性的，输出限制在 -1 和 1 之间。在 sigmoid 和 tanh 之间做出决定取决于当前的问题。</p></li>
+<li><p>与 sigmoid 类似，它也可能面临梯度消失问题。</p></li>
+</ul>
+</li>
+</ol>
+<p><img alt="tanh" src="../_images/tanh.png"/></p>
+<p><em>图 7：</em> 双曲正切 <em>tanh</em> 函数的图示。图由 Sakshi Misra 绘制。</p>
+<ol class="arabic" start="3">
+<li><p><strong>Leaky Rectified Linear Unit</strong>：其形式为：</p>
+<div class="math notranslate nohighlight">
+\[\boxed{f(x)= \max\{ α ∗ x,x\}}.\]</div>
+<ul class="simple">
+<li><p>这是 ReLU 的一个变体，在负区域有一个小的正斜率。</p></li>
+<li><p>Leaky ReLU 的范围是 <span class="math notranslate nohighlight">\((-\infty, \infty)\)</span>。</p></li>
+<li><p>它克服了 ReLU 的零梯度问题，并为 <span class="math notranslate nohighlight">\(x≤0\)</span> 分配一个很小的 <span class="math notranslate nohighlight">\(\alpha\)</span> 值。</p></li>
+</ul>
+</li>
+</ol>
+<p><img alt="leaky" src="../_images/leaky.png"/></p>
+<p><em>图 8：</em> “Leaky ReLU” 函数的图示。图由 Sakshi Misra 绘制。</p>
+<p>我们应该选择哪种激活函数？</p>
+<p>这主要取决于你试图解决的问题类型和计算成本。有很多激活函数，但总体思路保持不变。更多细节请参考 H. N. Mhaskar 的论文：<a class="reference external" href="https://papers.nips.cc/paper/1993/file/51ef186e18dc00c2d31982567235c559-Paper.pdf">How to Choose an Activation Function</a>。</p>
+<p>现在我们在 Python 中定义上面讨论的激活函数并绘制它们。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># 定义可用于前向传播的激活函数</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">sigmoid</span><span class="p">(</span><span class="n">input_array</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    逐元素计算输入的 sigmoid 值。</span>
@@ -1863,17 +1933,10 @@ Shape of dataframe :  (60, 2)
     <span class="n">activation_function</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="mf">0.1</span> <span class="o">*</span> <span class="n">input_array</span><span class="p">,</span> <span class="n">input_array</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">activation_function</span><span class="p">,</span> <span class="n">input_array</span>
-
-<span class="err">```</span>
-
-
-
-<span class="n">我们也可以使用</span> <span class="err">`</span><span class="n">matplotlib</span><span class="err">`</span> <span class="n">库绘制所有激活函数</span><span class="err">，</span><span class="n">如下所示</span><span class="err">。</span>
-
-
-
-<span class="err">```</span><span class="n">python</span>
-<span class="c1"># 绘制四种激活函数</span>
+</pre></div>
+</div>
+<p>我们也可以使用 <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> 库绘制所有激活函数，如下所示。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># 绘制四种激活函数</span>
 <span class="n">input_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 
 <span class="c1"># 计算激活后的输出</span>
@@ -1919,27 +1982,14 @@ Shape of dataframe :  (60, 2)
 <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$max\{0.1x, x\}$"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Leaky ReLU 函数"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
-<span class="err">```</span>
-
-<span class="o">&lt;</span><span class="n">br</span> <span class="o">/&gt;</span>
-
-<span class="o">**</span><span class="n">前向传播</span><span class="o">**</span>
-
-
-
-<span class="n">现在</span><span class="err">，</span><span class="n">我们将使用类来定义前向传播函数</span><span class="err">，</span><span class="n">以更好地理解前向传播概念</span><span class="err">。</span>
-
-<span class="n">首先</span><span class="err">，</span><span class="n">我们定义一个名为</span> <span class="err">`</span><span class="n">Layer_Dense</span><span class="err">`</span> <span class="n">的类</span><span class="err">。</span><span class="n">它有两个属性</span><span class="err">：``</span><span class="n">weights</span><span class="err">``</span> <span class="n">和</span> <span class="err">``</span><span class="n">biases</span><span class="err">``。</span><span class="n">我们随机分配它们的值</span><span class="err">，</span><span class="n">并定义一个名为</span> <span class="err">`</span><span class="n">forward_pass</span><span class="err">`</span> <span class="n">的函数</span><span class="err">，</span><span class="n">该函数计算输入值和权重的</span> <span class="o">*</span><span class="n">点积</span><span class="o">*</span> <span class="n">并将其与偏置值相加</span><span class="err">。</span>
-<span class="n">由于我们知道激活函数应用于每个神经元</span><span class="err">，</span><span class="n">我们以</span> <span class="err">`</span><span class="n">ReLU</span><span class="err">`</span> <span class="n">为例创建另一个名为</span> <span class="err">`</span><span class="n">Activation_Function</span><span class="err">`</span> <span class="n">的类</span><span class="err">。</span>
-
-<span class="n">在定义类和它们的属性之后</span><span class="err">，</span><span class="n">我们从两个类创建对象并在我们的数据集上调用函数</span><span class="err">。</span><span class="n">然后我们可以打印输出值</span><span class="err">，</span><span class="n">即预测的</span> <span class="n">pIC50</span> <span class="n">值</span><span class="err">。</span>
-
-<span class="o">**</span><span class="n">注意</span><span class="err">：</span><span class="o">**</span> <span class="n">由于权重是随机分配的</span><span class="err">，</span><span class="n">每次运行预测值都会不同</span><span class="err">。</span>
-
-
-
-<span class="err">```</span><span class="n">python</span>
-<span class="c1"># 创建一个带有单个隐藏层的前向传播函数</span>
+</pre></div>
+</div>
+<p><strong>前向传播</strong></p>
+<p>现在，我们将使用类来定义前向传播函数，以更好地理解前向传播概念。</p>
+<p>首先，我们定义一个名为 <code class="docutils literal notranslate"><span class="pre">Layer_Dense</span></code> 的类。它有两个属性：<code class="docutils literal notranslate"><span class="pre">weights</span></code> 和 <code class="docutils literal notranslate"><span class="pre">biases</span></code>。我们随机分配它们的值，并定义一个名为 <code class="docutils literal notranslate"><span class="pre">forward_pass</span></code> 的函数，该函数计算输入值和权重的 <em>点积</em> 并将其与偏置值相加。 由于我们知道激活函数应用于每个神经元，我们以 <code class="docutils literal notranslate"><span class="pre">ReLU</span></code> 为例创建另一个名为 <code class="docutils literal notranslate"><span class="pre">Activation_Function</span></code> 的类。</p>
+<p>在定义类和它们的属性之后，我们从两个类创建对象并在我们的数据集上调用函数。然后我们可以打印输出值，即预测的 pIC50 值。</p>
+<p><strong>注意：</strong> 由于权重是随机分配的，每次运行预测值都会不同。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># 创建一个带有单个隐藏层的前向传播函数</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Layer_Dense</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    一个表示神经网络的类</span>
@@ -2029,22 +2079,9 @@ Shape of dataframe :  (60, 2)
 <span class="n">activation2</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(</span><span class="n">layer2</span><span class="o">.</span><span class="n">output</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">activation2</span><span class="o">.</span><span class="n">output</span><span class="p">)</span>
-<span class="err">```</span>
-
-
-<span class="o">&lt;/</span><span class="n">details</span><span class="o">&gt;</span>
 </pre></div>
 </div>
-</div>
-<div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>
-</pre></div>
-</div>
-</div>
-</section>
+</details></section>
 </section>
 
 

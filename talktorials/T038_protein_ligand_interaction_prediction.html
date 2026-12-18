@@ -444,6 +444,8 @@
         </li>
         <li class="md-nav__item"><a href="#生物学背景——蛋白质作为图" class="md-nav__link">生物学背景——蛋白质作为图</a>
         </li>
+        <li class="md-nav__item"><a href="#数据拆分" class="md-nav__link">数据拆分</a>
+        </li>
         <li class="md-nav__item"><a href="#技术背景" class="md-nav__link">技术背景</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#图同构网络" class="md-nav__link">图同构网络</a>
@@ -574,7 +576,7 @@
 </li>
 </ul>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -599,7 +601,7 @@
 </section>
 <section id="模型架构">
 <h3 id="模型架构">模型架构<a class="headerlink" href="#模型架构" title="链接到此标题。">¶</a></h3>
-<p>我们训练的输入是一个数据集，包含一组蛋白质和一组配体，以及一个包含每对蛋白质和配体结合信息的表格。我们将进行监督学习（如 <strong>教程 T022</strong> 所述），因此，我们将相互作用列表分为训练集、验证集和测试集。如上所述，我们将进行相互作用的二元分类，即一对蛋白质和分子是否相互作用？</p>
+<p>我们训练的输入是一个数据集，包含一组蛋白质和一组配体，以及一个包含每对蛋白质和配体结合信息的表格。我们将进行监督学习（如 <strong>教程 T022</strong> 所述）。如上所述，我们将进行相互作用的二元分类，即一对蛋白质和分子是否相互作用？</p>
 <p>我们网络架构的最后一个组件是一个简单的多层感知器（MLP），如 <strong>教程 T022</strong> 所述。另外两个组件是图神经网络（GNN），用于从数据集中每对蛋白质和配体中提取特征。如 <strong>教程 T035</strong> 所述，GNN 用于计算保持结构信息的图结构数据的表示。这些表示被拼接成一个向量，作为最终 MLP 的输入。</p>
 <p><img alt="基本结构" src="../_images/basic_structure_nn.png"/></p>
 <p><em>图 1：</em> 本 notebook 中模型的可视化。所示示例结构取自 PDB 条目 ID <a class="reference external" href="https://www.rcsb.org/structure/4O75">4O75</a>（PDB 的介绍见 <strong>教程 T008</strong>）。</p>
@@ -613,6 +615,18 @@
 <p><em>图 2：</em> 将蛋白质结构作为图的过程和思想的可视化。在本例中，我们只考虑半胱氨酸的 <span class="math notranslate nohighlight">\(C_\alpha\)</span> 原子在 7 Å 的距离阈值内。由于两个半胱氨酸在空间上很接近，它们的硫产生了一个二硫桥，稳定了蛋白质的三维结构，这正是我们希望在图中表示的那种相互作用。</p>
 <p><img alt="Calpha" src="../_images/calphas.jpg"/></p>
 <p><em>图 3：</em> 三种示例氨基酸中碳原子的可视化。还显示了氨基酸中原子的其他编号，但对我们来说，只有 <span class="math notranslate nohighlight">\(C_\alpha\)</span> 原子是感兴趣的（<a class="reference external" href="https://chemistry.stackexchange.com/questions/134409/what-exactly-makes-a-carbon-atom-%CE%B1-in-a-protein-residue">来源</a>）。</p>
+</section>
+<section id="数据拆分">
+<h3 id="数据拆分">数据拆分<a class="headerlink" href="#数据拆分" title="链接到此标题。">¶</a></h3>
+<p>数据拆分是确保模型分别在数据的不同子集上进行训练、验证和测试的重要步骤。这有助于更准确地评估模型性能并防止过拟合。</p>
+<p>拆分数据的方法有多种，例如随机拆分、分层拆分，或根据样本间相似性等特定标准进行拆分。在蛋白质-配体相互作用预测中，这可以基于分子相似性（参见 <strong>教程 T005</strong>）、蛋白质序列相似性或类似的准则（参见 <strong>教程 T028 - T028</strong>）。关于生物机器学习中数据泄漏的前沿讨论，请参见 <a class="reference external" href="https://doi.org/10.1038/s41592-024-02362-y">Bernett at al., 2024</a> 和 <a class="reference external" href="https://doi.org/10.1038/s41467-025-58606-8">Joeres et al., 2025</a>。</p>
+<p>在 <strong>教程 T007</strong> 中，我们已经使用 K 折交叉验证将数据拆分为训练集和验证集。这里，我们将采用类似的方法，但不做分折。我们将把 70% 的相互作用用于训练、20% 用于验证、10% 用于测试，即所谓的<em>随机拆分</em>。在蛋白质-配体相互作用预测中，信息泄漏可能以两种方式发生：</p>
+<ul class="simple">
+<li><p>如果同一蛋白质同时出现在训练集和测试集中，模型可能会记住蛋白质特有的特征，而不是学习可泛化的相互作用模式。</p></li>
+<li><p>如果同一配体同时出现在训练集和测试集中，模型可能会记住配体特有的特征，而不是学习可泛化的相互作用模式。</p></li>
+<li><p>因此，谨慎的数据拆分对于确保模型性能能够反映其泛化到未见过的蛋白质-配体对的能力至关重要。</p></li>
+</ul>
+<p>在本教程中，为简单起见，我们将实现随机拆分，因为数据拆分或分布外泛化并非本教程的重点。然而在实践中，考虑更复杂的拆分策略通常是有益的：这些策略会将蛋白质和配体的相似性纳入考量，以避免信息泄漏，并对模型的泛化性能做出更符合实际的评估。</p>
 </section>
 <section id="技术背景">
 <h3 id="技术背景">技术背景<a class="headerlink" href="#技术背景" title="链接到此标题。">¶</a></h3>
@@ -633,7 +647,7 @@
 <div class="math notranslate nohighlight">
 \[-\left[ y\cdot\log(x)+(1-y)\cdot\log (1-x)\right],\]</div>
 <p>其中 <span class="math notranslate nohighlight">\(x\)</span> 是一个样本的模型输出，<span class="math notranslate nohighlight">\(y\)</span> 是该样本的标签。</p>
-<p>其思想是，<span class="math notranslate nohighlight">\(y\)</span> 和 <span class="math notranslate nohighlight">\(1-y\)</span> 中恰好有一个等于 1，因此公式对于正样本简化为 <span class="math notranslate nohighlight">\(\log x\)</span>，对于负样本简化为 <span class="math notranslate nohighlight">\(\log (1-x)\)</span>。通过这种设置，BCE 公式确保我们希望将预测值 <span class="math notranslate nohighlight">\(x\)</span> 推向负样本（<span class="math notranslate nohighlight">\(y=0\)</span>）的 0 和正样本（<span class="math notranslate nohighlight">\(y=1\)</span>）的 1。</p>
+<p>其思想是，<span class="math notranslate nohighlight">\(y\)</span> 和 <span class="math notranslate nohighlight">\(1-y\)</span> 中恰好有一个等于 <span class="math notranslate nohighlight">\(1\)</span>，因此公式对于正样本简化为 <span class="math notranslate nohighlight">\(\log x\)</span>，对于负样本简化为 <span class="math notranslate nohighlight">\(\log (1-x)\)</span>。通过这种设置，BCE 公式确保我们希望将预测值 <span class="math notranslate nohighlight">\(x\)</span> 推向负样本（<span class="math notranslate nohighlight">\(y=0\)</span>）的 0 和正样本（<span class="math notranslate nohighlight">\(y=1\)</span>）的 <span class="math notranslate nohighlight">\(1\)</span>。</p>
 <p>对于我们的例子，正样本（<span class="math notranslate nohighlight">\(y=1\)</span>）是结合的激酶和配体对，那么 <span class="math notranslate nohighlight">\(x\)</span> 应接近 1。相应地，我们例子中的负样本（<span class="math notranslate nohighlight">\(y=0\)</span>）是不结合的激酶和配体对。注意公式开头的”-”，这将其余部分从最大化问题转化为最小化问题。</p>
 </section>
 </section>
@@ -641,7 +655,7 @@
 <section id="实践">
 <h2 id="实践">实践<a class="headerlink" href="#实践" title="链接到此标题。">¶</a></h2>
 <p>在本实践部分，我们将讨论实现上述蛋白质-配体相互作用预测解决方案的每一步。我们将从所有需要的导入和一些路径定义开始。</p>
-<div class="nbinput nblast docutils container">
+<div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
@@ -655,41 +669,58 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch.optim</span><span class="w"> </span><span class="kn">import</span> <span class="n">Adam</span>
-</pre></div>
-</div>
-</div>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_geometric.nn</span><span class="w"> </span><span class="kn">import</span> <span class="n">global_mean_pool</span><span class="p">,</span> <span class="n">GINConv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_geometric.nn</span><span class="w"> </span><span class="kn">import</span> <span class="n">global_mean_pool</span><span class="p">,</span> <span class="n">GINConv</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch_geometric.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">Data</span><span class="p">,</span> <span class="n">InMemoryDataset</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch_geometric.loader</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataLoader</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
+<span class="c1"># 可复现性</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="c1"># 如果可用，则使用 CUDA</span>
+<span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Using"</span><span class="p">,</span> <span class="n">device</span><span class="p">)</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">kiba_preprocessing</span>
 </pre></div>
 </div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/tqdm/auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html
+  from .autonotebook import tqdm as notebook_tqdm
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Using cuda
+</pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-/home/michael/.teachopencadd_envs/teachopencadd_T038_py312/lib/python3.12/site-packages/chembl_webresource_client/__init__.py:4: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools&lt;81.
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/chembl_webresource_client/__init__.py:4: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
   __version__ = __import__('pkg_resources').get_distribution('chembl_webresource_client').version
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"./"</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
 <span class="n">DATA</span> <span class="o">=</span> <span class="n">HERE</span> <span class="o">/</span> <span class="s2">"data"</span>
 <span class="n">IMGS</span> <span class="o">=</span> <span class="n">HERE</span> <span class="o">/</span> <span class="s2">"images"</span>
 
-<span class="c1"># This method calls a data-preprocessing pipeline that is very technical and not of bigger interest for this talktorial.</span>
-<span class="c1"># The method basically converts the KiBA dataset from an excel table to a dataset of structures in the format that we need.</span>
+<span class="c1"># 该方法会调用一个技术性很强、但本教程并不太关注的数据预处理流程。</span>
+<span class="c1"># 该方法基本上是将 KiBA 数据集从 Excel 表格转换为所需格式的结构数据集。</span>
 <span class="n">kiba_preprocessing</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">"KIBA.csv"</span><span class="p">,</span> <span class="n">DATA</span> <span class="o">/</span> <span class="s2">"resources"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -720,7 +751,7 @@ Preprocessing interactions finished
 <p>首先，我们将实现配体到图的转换。为便于理解，假设配体有 <span class="math notranslate nohighlight">\(N\)</span> 个原子。为了编码一个图，我们必须计算一个节点特征矩阵（一个 <span class="math notranslate nohighlight">\(N \times F\)</span> 矩阵，其中 <span class="math notranslate nohighlight">\(F\)</span> 是每个节点的特征数量）和一个由参与节点的 ID 对给出的边矩阵。</p>
 <p>由于一些与 PyTorch Geometric 相关的实现细节，边矩阵必须具有 <span class="math notranslate nohighlight">\(2 \times N\)</span> 的格式。</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 对于我们考虑的每种原子类型，将符号映射为用于独热编码的数值。</span>
@@ -731,24 +762,24 @@ Preprocessing interactions finished
 
 <span class="k">def</span><span class="w"> </span><span class="nf">atom_to_onehot</span><span class="p">(</span><span class="n">atom</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Return the one-hot encoding for an atom given its index in the atoms_to_num dict.</span>
+<span class="sd">    给定原子，返回其在 atoms_to_num 字典中索引对应的独热编码。</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    atom: str</span>
-<span class="sd">        Atomic symbol of the atom to represent</span>
+<span class="sd">        要表示的原子符号</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    torch.Tensor</span>
-<span class="sd">        A one-hot tensor encoding the atoms features.</span>
+<span class="sd">        编码原子特征的独热张量。</span>
 <span class="sd">    """</span>
-    <span class="c1"># initialize a 0-vector ...</span>
+    <span class="c1"># 初始化一个零向量……</span>
     <span class="n">one_hot</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">atoms_to_num</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float</span><span class="p">)</span>
-    <span class="c1"># ... and set the according field to one, ...</span>
+    <span class="c1"># ……并将对应的位置设为 1……</span>
     <span class="k">if</span> <span class="n">atom</span> <span class="ow">in</span> <span class="n">atoms_to_num</span><span class="p">:</span>
         <span class="n">one_hot</span><span class="p">[</span><span class="n">atoms_to_num</span><span class="p">[</span><span class="n">atom</span><span class="p">]]</span> <span class="o">=</span> <span class="mf">1.0</span>
-    <span class="c1"># ... the last field is used to represent atom types that do not have their own field in the one-hot vector</span>
+    <span class="c1"># ……最后一个位置用于表示在独热向量中没有专属位置的原子类型</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">one_hot</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">atoms_to_num</span><span class="p">)]</span> <span class="o">=</span> <span class="mf">1.0</span>
     <span class="k">return</span> <span class="n">one_hot</span>
@@ -756,32 +787,32 @@ Preprocessing interactions finished
 
 <span class="k">def</span><span class="w"> </span><span class="nf">smiles_to_graph</span><span class="p">(</span><span class="n">smiles</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Convert a molecule given as SDF file into a graph.</span>
+<span class="sd">    将给定为 SDF 文件的分子转换为图。</span>
 
 <span class="sd">    Arguments</span>
 <span class="sd">    ---------</span>
 <span class="sd">    smiles: str</span>
-<span class="sd">        Path to the file storing the structural information of the ligand</span>
+<span class="sd">        存储配体结构信息的文件路径</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    Tuple[torch.Tensor, torch.Tensor]</span>
-<span class="sd">        A pair of node features and edges in the PyTorch Geometric format</span>
+<span class="sd">        PyTorch Geometric 格式的节点特征与边组成的二元组</span>
 <span class="sd">    """</span>
-    <span class="c1"># read in the molecule from an SDF file</span>
+    <span class="c1"># 从 SDF 文件读取分子</span>
     <span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmiles</span><span class="p">(</span><span class="n">smiles</span><span class="p">)</span>
     <span class="n">atoms</span><span class="p">,</span> <span class="n">bonds</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
-    <span class="c1"># check if the molecule is valid</span>
+    <span class="c1"># 检查分子是否有效</span>
     <span class="k">if</span> <span class="n">mol</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">smiles</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
 
-    <span class="c1"># iterate over all atom, compute the feature vector and store them in a torch.Tensor object</span>
+    <span class="c1"># 遍历所有原子，计算特征向量并将其存入 torch.Tensor 对象</span>
     <span class="k">for</span> <span class="n">atom</span> <span class="ow">in</span> <span class="n">mol</span><span class="o">.</span><span class="n">GetAtoms</span><span class="p">():</span>
         <span class="n">atoms</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">atom_to_onehot</span><span class="p">(</span><span class="n">atom</span><span class="o">.</span><span class="n">GetSymbol</span><span class="p">()))</span>
     <span class="n">atoms</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">atoms</span><span class="p">)</span>
 
-    <span class="c1"># iterate over all bonds in the molecule and store them in the PyTorch Geometric specific format in a torch.Tensor,</span>
+    <span class="c1"># 遍历分子中的所有化学键，并以 PyTorch Geometric 的特定格式将它们存入 torch.Tensor，</span>
     <span class="k">for</span> <span class="n">bond</span> <span class="ow">in</span> <span class="n">mol</span><span class="o">.</span><span class="n">GetBonds</span><span class="p">():</span>
         <span class="n">bonds</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">bond</span><span class="o">.</span><span class="n">GetBeginAtomIdx</span><span class="p">(),</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetEndAtomIdx</span><span class="p">()))</span>
         <span class="n">bonds</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">bond</span><span class="o">.</span><span class="n">GetEndAtomIdx</span><span class="p">(),</span> <span class="n">bond</span><span class="o">.</span><span class="n">GetBeginAtomIdx</span><span class="p">()))</span>
@@ -796,7 +827,7 @@ Preprocessing interactions finished
 <h4 id="蛋白质到图">蛋白质到图<a class="headerlink" href="#蛋白质到图" title="链接到此标题。">¶</a></h4>
 <p>类似于我们将配体转换为图的方式，我们将蛋白质转换为图。输出将是相同的：一对节点特征和边。要获得更多关于 PDB 格式的信息，请阅读<a class="reference external" href="https://www.cgl.ucsf.edu/chimera/docs/UsersGuide/tutorials/pdbintro.html">这篇文章</a>。</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 生成氨基酸到数字的映射，用于独热编码</span>
@@ -832,17 +863,17 @@ Preprocessing interactions finished
 
 <span class="k">def</span><span class="w"> </span><span class="nf">aa_to_onehot</span><span class="p">(</span><span class="n">aa</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Compute the one-hot vector for an amino acid representing node.</span>
+<span class="sd">    计算表示节点的氨基酸的独热向量。</span>
 
 <span class="sd">    Arguments</span>
 <span class="sd">    ---------</span>
 <span class="sd">    aa: str</span>
-<span class="sd">        The three-letter code of the amino acid to be represented</span>
+<span class="sd">        要表示的氨基酸的三字母代码</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    torch.Tensor</span>
-<span class="sd">        A one-hot tensor encoding the atoms features.</span>
+<span class="sd">        编码原子特征的独热张量。</span>
 <span class="sd">    """</span>
     <span class="n">one_hot</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">aa_to_num</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float</span><span class="p">)</span>
     <span class="n">one_hot</span><span class="p">[</span><span class="n">aa_to_num</span><span class="p">[</span><span class="n">aa</span><span class="p">]]</span> <span class="o">=</span> <span class="mf">1.0</span>
@@ -851,21 +882,21 @@ Preprocessing interactions finished
 
 <span class="k">def</span><span class="w"> </span><span class="nf">pdb_to_graph</span><span class="p">(</span><span class="n">pdb_file_path</span><span class="p">,</span> <span class="n">max_dist</span><span class="o">=</span><span class="mf">7.0</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Extract a graph representation of a protein from the PDB file.</span>
+<span class="sd">    从 PDB 文件中提取蛋白质的图表示。</span>
 
 <span class="sd">    Arguments</span>
 <span class="sd">    ---------</span>
 <span class="sd">    pdb_file_path: str</span>
-<span class="sd">        Filepath of the PDB file containing structural information on the protein</span>
+<span class="sd">        包含蛋白质结构信息的 PDB 文件路径</span>
 <span class="sd">    max_dist: float</span>
-<span class="sd">        Distance threshold to apply when computing edges between amino acids</span>
+<span class="sd">        计算氨基酸之间的边时使用的距离阈值</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    Tuple[torch.Tensor, torch.Tensor]</span>
-<span class="sd">        A pair of node features and edges in the PyTorch Geometric format</span>
+<span class="sd">        PyTorch Geometric 格式的节点特征与边组成的二元组</span>
 <span class="sd">    """</span>
-    <span class="c1"># read in the PDB file by looking for the Calpha atoms and extract their amino acid and coordinates based on the positioning in the PDB file</span>
+    <span class="c1"># 读取 PDB 文件，查找 Cα 原子，并根据其在 PDB 文件中的位置提取氨基酸和坐标</span>
     <span class="n">residues</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">pdb_file_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">protein</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">protein</span><span class="p">:</span>
@@ -878,10 +909,10 @@ Preprocessing interactions finished
                         <span class="nb">float</span><span class="p">(</span><span class="n">line</span><span class="p">[</span><span class="mi">46</span><span class="p">:</span><span class="mi">54</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()),</span>
                     <span class="p">)</span>
                 <span class="p">)</span>
-    <span class="c1"># Finally compute the node features based on the amino acids in the protein</span>
+    <span class="c1"># 最后根据蛋白质中的氨基酸计算节点特征</span>
     <span class="n">node_feat</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">aa_to_onehot</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">for</span> <span class="n">res</span> <span class="ow">in</span> <span class="n">residues</span><span class="p">])</span>
 
-    <span class="c1"># compute the edges of the protein by iterating over all pairs of amino acids and computing their distance</span>
+    <span class="c1"># 遍历所有氨基酸对并计算其距离，从而计算蛋白质的边</span>
     <span class="n">edges</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">residues</span><span class="p">)):</span>
         <span class="n">res</span> <span class="o">=</span> <span class="n">residues</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
@@ -891,7 +922,7 @@ Preprocessing interactions finished
                 <span class="n">edges</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">))</span>
                 <span class="n">edges</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">))</span>
 
-    <span class="c1"># store the edges in the PyTorch Geometric format</span>
+    <span class="c1"># 以 PyTorch Geometric 格式存储边</span>
     <span class="n">edges</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">long</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
 
     <span class="k">return</span> <span class="n">node_feat</span><span class="p">,</span> <span class="n">edges</span>
@@ -905,9 +936,9 @@ Preprocessing interactions finished
 <p>在蛋白质-配体相互作用预测中，为我们的神经网络存储和表示输入数据与其他神经网络有些不同。因此，我们必须定义自己的类来表示数据。与 <strong>教程 T008</strong> 中训练 MLP 的主要区别在于，除了输入是图之外，我们还有两个数据点作为输入：蛋白质的图和配体的图。因此，我们需要实现自己的数据基础设施。</p>
 <section id="数据点">
 <h4 id="数据点">数据点<a class="headerlink" href="#数据点" title="链接到此标题。">¶</a></h4>
-<p>通常，<a class="reference external" href="https://pytorch-geometric.readthedocs.io/en/latest/">PyTorch Geometric</a> 内置的 <a class="reference external" href="https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.data.Data.html">Data</a> 类只用于表示一个图。对于我们的任务，数据包含两个图，因此我们需要调整计算一个数据点中节点和边数量的功能。</p>
+<p>通常，<a class="reference external" href="https://pytorch-geometric.readthedocs.io/en/latest/">PyTorch Geometric</a> 内置的 <a class="reference external" href="https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.data.Data.html#torch_geometric.data.Data">Data</a> 类只用于表示一个图。对于我们的任务，数据包含两个图，因此我们需要调整计算一个数据点中节点和边数量的功能。</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">DTIDataPair</span><span class="p">(</span><span class="n">Data</span><span class="p">):</span>
@@ -924,26 +955,25 @@ Preprocessing interactions finished
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__inc__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Method that is necessary to overwrite for successful batching of DTIDataPair object.</span>
-<span class="sd">        In case of interest, one can look at this explanation:</span>
+<span class="sd">        为了成功地对 DTIDataPair 对象进行批处理，必须重写此方法。</span>
+<span class="sd">        如有兴趣，可以参考以下说明：</span>
 <span class="sd">        https://pytorch-geometric.readthedocs.io/en/latest/notes/batching.html</span>
 
-<span class="sd">        When multiple samples are sent through a network at once, they are aggregated into batches.</span>
-<span class="sd">        In PyTorch Geometric this is done by copying all n graphs for one batch into one graph with</span>
-<span class="sd">        n connected components. Because of this, the node ids in the edge_index objects have to be</span>
-<span class="sd">        changed. As they have to be increased by a fixed offset based on the number of nodes in the</span>
-<span class="sd">        batch so far, this method computes this offset in case the edge_indices of either the</span>
-<span class="sd">        proteins or ligands.</span>
+<span class="sd">        当同时将多个样本送入网络时，它们会被聚合为批次。</span>
+<span class="sd">        在 PyTorch Geometric 中，这是通过将一个批次中的所有 n 个图复制成一个具有</span>
+<span class="sd">        n 个连通分量的图来实现的。因此，必须修改 edge_index 对象中的节点 ID。</span>
+<span class="sd">        由于这些 ID 需要根据当前批次中已有的节点数量增加一个固定偏移量，因此当蛋白质</span>
+<span class="sd">        或配体的 edge_index 需要处理时，该方法会计算这个偏移量。</span>
 
 <span class="sd">        Arguments</span>
 <span class="sd">        ---------</span>
 <span class="sd">        key: str</span>
-<span class="sd">            String name of the field of this class to increment while batching</span>
+<span class="sd">            批处理时需要递增的该类字段的字符串名称</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        torch.Tensor</span>
-<span class="sd">            A one-element tensor describing how to modify the values when batching.</span>
+<span class="sd">            描述批处理时如何修改数值的单元素张量。</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">key</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"edge_index"</span><span class="p">):</span>
             <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__inc__</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
@@ -958,7 +988,7 @@ Preprocessing interactions finished
 <h4 id="数据集">数据集<a class="headerlink" href="#数据集" title="链接到此标题。">¶</a></h4>
 <p>这是真正数据魔力的所在。在数据集中，我们读取数据点并将其处理成我们想要的图表示。</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">DTIDataset</span><span class="p">(</span><span class="n">InMemoryDataset</span><span class="p">):</span>
@@ -970,27 +1000,27 @@ Preprocessing interactions finished
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">processed_file_names</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Just store the names of the files where the training split, validation split, and test split are stored.</span>
+<span class="sd">        仅存储训练集、验证集和测试集划分所对应文件的名称。</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        List[str]</span>
-<span class="sd">            A list of filenames where the preprocessed data is stored to not recompute the preprocessing every time.</span>
+<span class="sd">            存储预处理数据的文件名列表，从而不必每次都重新计算预处理。</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="p">[</span><span class="s2">"train.pt"</span><span class="p">,</span> <span class="s2">"val.pt"</span><span class="p">,</span> <span class="s2">"test.pt"</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">process</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        This function is called internally in the preprocessing routine of PyTorch Geometric and defined how the dataset of PDB files, ligands, and an interaction table is converted into a dataset of graphs, ready for deep learning.</span>
+<span class="sd">        该函数在 PyTorch Geometric 的预处理流程内部被调用，用于定义如何将 PDB 文件、配体和相互作用表组成的数据集转换为可供深度学习使用的图数据集。</span>
 <span class="sd">        """</span>
-        <span class="c1"># compute all ligand graphs and store them as a dictionary with their names as key and the graphs as values</span>
+        <span class="c1"># 计算所有配体的图，并将其存储为以名称为键、图为值的字典</span>
         <span class="n">ligand_graphs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
         <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">folder_name</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"tables"</span> <span class="o">/</span> <span class="s2">"ligands.tsv"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">data</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">readlines</span><span class="p">()[</span><span class="mi">1</span><span class="p">:]:</span>
                 <span class="n">chembl_id</span><span class="p">,</span> <span class="n">smiles</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)[:</span><span class="mi">2</span><span class="p">]</span>
                 <span class="n">ligand_graphs</span><span class="p">[</span><span class="n">chembl_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">smiles_to_graph</span><span class="p">(</span><span class="n">smiles</span><span class="p">)</span>
 
-        <span class="c1"># compute all protein graphs and store them as a dictionary with their names as key and the graphs as values</span>
+        <span class="c1"># 计算所有蛋白质的图，并将其存储为以名称为键、图为值的字典</span>
         <span class="n">protein_graphs</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
             <span class="p">[</span>
                 <span class="p">(</span><span class="n">filename</span><span class="p">[:</span><span class="o">-</span><span class="mi">4</span><span class="p">],</span> <span class="n">pdb_to_graph</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">folder_name</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"proteins"</span> <span class="o">/</span> <span class="n">filename</span><span class="p">))</span>
@@ -1001,17 +1031,17 @@ Preprocessing interactions finished
         <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">folder_name</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"tables"</span> <span class="o">/</span> <span class="s2">"inter.tsv"</span><span class="p">)</span> <span class="k">as</span> <span class="n">inter</span><span class="p">:</span>
             <span class="n">data_list</span> <span class="o">=</span> <span class="p">[]</span>
             <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">inter</span><span class="o">.</span><span class="n">readlines</span><span class="p">()[</span><span class="mi">1</span><span class="p">:]:</span>
-                <span class="c1"># read a line with one interaction sample. Extract ligand and protein ID and get their graphs from the dictionaries above</span>
+                <span class="c1"># 读取一行相互作用样本。提取配体和蛋白质 ID，并从上面的字典中获取它们的图</span>
                 <span class="n">protein</span><span class="p">,</span> <span class="n">ligand</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
                 <span class="n">lig_node_feat</span><span class="p">,</span> <span class="n">lig_edge_index</span> <span class="o">=</span> <span class="n">ligand_graphs</span><span class="p">[</span><span class="n">ligand</span><span class="p">]</span>
                 <span class="n">prot_node_feat</span><span class="p">,</span> <span class="n">prot_edge_index</span> <span class="o">=</span> <span class="n">protein_graphs</span><span class="p">[</span><span class="n">protein</span><span class="p">]</span>
 
-                <span class="c1"># if either ligand or protein are invalid graphs, skip this sample ...</span>
+                <span class="c1"># 如果配体或蛋白质中任一方的图无效，则跳过该样本……</span>
                 <span class="k">if</span> <span class="n">lig_node_feat</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">prot_node_feat</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                     <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
                     <span class="k">continue</span>
 
-                <span class="c1"># ... otherwise, create a datapoint using the class from above</span>
+                <span class="c1"># ……否则，使用上面的类创建数据点</span>
                 <span class="n">data_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                     <span class="n">DTIDataPair</span><span class="p">(</span>
                         <span class="n">lig_x</span><span class="o">=</span><span class="n">lig_node_feat</span><span class="p">,</span>
@@ -1022,12 +1052,12 @@ Preprocessing interactions finished
                     <span class="p">)</span>
                 <span class="p">)</span>
 
-            <span class="c1"># shuffle the data, and compute how many samples go into which split</span>
+            <span class="c1"># 打乱数据，并计算每个数据划分中应包含多少个样本</span>
             <span class="n">random</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">data_list</span><span class="p">)</span>
             <span class="n">train_frac</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data_list</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.7</span><span class="p">)</span>
             <span class="n">test_frac</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data_list</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.1</span><span class="p">)</span>
 
-            <span class="c1"># then split the data and store them for later reuse without running the preprocessing pipeline</span>
+            <span class="c1"># 然后拆分数据并保存，以便之后复用而无需重新运行预处理流程</span>
             <span class="n">train_data</span><span class="p">,</span> <span class="n">train_slices</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">collate</span><span class="p">(</span><span class="n">data_list</span><span class="p">[:</span><span class="n">train_frac</span><span class="p">])</span>
             <span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">((</span><span class="n">train_data</span><span class="p">,</span> <span class="n">train_slices</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">processed_paths</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
             <span class="n">val_data</span><span class="p">,</span> <span class="n">val_slices</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">collate</span><span class="p">(</span><span class="n">data_list</span><span class="p">[</span><span class="n">train_frac</span><span class="p">:</span><span class="o">-</span><span class="n">test_frac</span><span class="p">])</span>
@@ -1042,7 +1072,7 @@ Preprocessing interactions finished
 <h4 id="数据模块">数据模块<a class="headerlink" href="#数据模块" title="链接到此标题。">¶</a></h4>
 <p>这只是一个方便的类，包含数据集的所有三个拆分，并为训练、验证和测试集提供数据加载器。</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">DTIDataModule</span><span class="p">:</span>
@@ -1053,12 +1083,12 @@ Preprocessing interactions finished
 
     <span class="k">def</span><span class="w"> </span><span class="nf">train_dataloader</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Create and return a dataloader for the training dataset.</span>
+<span class="sd">        创建并返回训练数据集的 DataLoader。</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        torch_geometric.loaders.DataLoader</span>
-<span class="sd">            Dataloader on the training dataset</span>
+<span class="sd">            训练数据集上的 DataLoader</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">DataLoader</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">train</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">follow_batch</span><span class="o">=</span><span class="p">[</span><span class="s2">"prot_x"</span><span class="p">,</span> <span class="s2">"lig_x"</span><span class="p">]</span>
@@ -1066,23 +1096,23 @@ Preprocessing interactions finished
 
     <span class="k">def</span><span class="w"> </span><span class="nf">val_dataloader</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Create and return a dataloader for the validation dataset.</span>
+<span class="sd">        创建并返回验证数据集的 DataLoader。</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        torch_geometric.loaders.DataLoader</span>
-<span class="sd">            Dataloader on the validation dataset</span>
+<span class="sd">            验证数据集上的 DataLoader</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">DataLoader</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">val</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">follow_batch</span><span class="o">=</span><span class="p">[</span><span class="s2">"prot_x"</span><span class="p">,</span> <span class="s2">"lig_x"</span><span class="p">])</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">test_dataloader</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Create and return a dataloader for the test dataset.</span>
+<span class="sd">        创建并返回测试数据集的 DataLoader。</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        torch_geometric.loaders.DataLoader</span>
-<span class="sd">            Dataloader on the test dataset</span>
+<span class="sd">            测试数据集上的 DataLoader</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">DataLoader</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">test</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">follow_batch</span><span class="o">=</span><span class="p">[</span><span class="s2">"prot_x"</span><span class="p">,</span> <span class="s2">"lig_x"</span><span class="p">])</span>
 </pre></div>
@@ -1097,29 +1127,29 @@ Preprocessing interactions finished
 <h4 id="GNN-编码器">GNN 编码器<a class="headerlink" href="#GNN-编码器" title="链接到此标题。">¶</a></h4>
 <p>首先，GNN 编码器，我们将用于嵌入蛋白质和配体。</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Encoding</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">GINEncoding</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_dim</span><span class="p">,</span> <span class="n">hidden_dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">output_dim</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">num_layers</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        使用一层 GINConv 层进行编码以嵌入结构数据。</span>
+<span class="sd">        使用 GINConv 层堆栈对结构数据进行编码。</span>
 
 <span class="sd">        Arguments</span>
 <span class="sd">        ---------</span>
 <span class="sd">        input_dim: int</span>
-<span class="sd">            Size of the feature vector of the data</span>
+<span class="sd">            数据特征向量的维度</span>
 <span class="sd">        hidden_dim: int</span>
-<span class="sd">            Number of hidden neurons to use when computing the embeddings</span>
+<span class="sd">            计算嵌入时使用的隐藏神经元数量</span>
 <span class="sd">        output_dim: int</span>
-<span class="sd">            Size of the output vector of the final graph embedding after a final mean pooling</span>
+<span class="sd">            经过最终均值池化后得到的最终图嵌入的输出向量维度</span>
 <span class="sd">        num_layers: int</span>
-<span class="sd">            Number of layers to use when computing embedding. This includes input and output layers, so values below 3 are meaningless.</span>
+<span class="sd">            计算嵌入时使用的层数。这包括输入层和输出层，因此小于 3 的取值没有意义。</span>
 <span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">layers</span> <span class="o">=</span> <span class="p">(</span>
             <span class="p">[</span>
-                <span class="c1"># define the input layer</span>
+                <span class="c1"># 定义输入层</span>
                 <span class="n">GINConv</span><span class="p">(</span>
                     <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
                         <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">input_dim</span><span class="p">,</span> <span class="n">hidden_dim</span><span class="p">),</span>
@@ -1130,7 +1160,7 @@ Preprocessing interactions finished
                 <span class="p">)</span>
             <span class="p">]</span>
             <span class="o">+</span> <span class="p">[</span>
-                <span class="c1"># define a number of hidden layers</span>
+                <span class="c1"># 定义若干隐藏层</span>
                 <span class="n">GINConv</span><span class="p">(</span>
                     <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
                         <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">hidden_dim</span><span class="p">,</span> <span class="n">hidden_dim</span><span class="p">),</span>
@@ -1142,7 +1172,7 @@ Preprocessing interactions finished
                 <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_layers</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span>
             <span class="p">]</span>
             <span class="o">+</span> <span class="p">[</span>
-                <span class="c1"># define the output layer</span>
+                <span class="c1"># 定义输出层</span>
                 <span class="n">GINConv</span><span class="p">(</span>
                     <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
                         <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">hidden_dim</span><span class="p">,</span> <span class="n">hidden_dim</span><span class="p">),</span>
@@ -1154,18 +1184,31 @@ Preprocessing interactions finished
             <span class="p">]</span>
         <span class="p">)</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">to</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">device</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        将网络及其所有层移动到指定的设备。</span>
+
+<span class="sd">        Arguments</span>
+<span class="sd">        ---------</span>
+<span class="sd">        device: torch.device</span>
+<span class="sd">            要将网络移动到的设备</span>
+<span class="sd">        """</span>
+        <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">layers</span><span class="p">:</span>
+            <span class="n">layer</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">edge_index</span><span class="p">,</span> <span class="n">batch</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Forward a batch of samples through this network to compute the forward pass.</span>
+<span class="sd">        对一批样本执行该网络的前向传播。</span>
 
 <span class="sd">        Arguments</span>
 <span class="sd">        ---------</span>
 <span class="sd">        x: torch.Tensor</span>
-<span class="sd">            feature matrices of the graphs forwarded through the network</span>
+<span class="sd">            输入网络的图的特征矩阵</span>
 <span class="sd">        edge_index: torch.Tensor</span>
-<span class="sd">            edge indices of the graphs forwarded through the network</span>
+<span class="sd">            输入网络的图的边索引</span>
 <span class="sd">        batch: torch.Tensor</span>
-<span class="sd">            Some internally used information, not relevant for the topic of this talktorial</span>
+<span class="sd">            一些内部使用的信息，与本教程主题无关</span>
 <span class="sd">        """</span>
         <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">layers</span><span class="p">:</span>
             <span class="n">x</span> <span class="o">=</span> <span class="n">layer</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">edge_index</span><span class="o">=</span><span class="n">edge_index</span><span class="p">)</span>
@@ -1179,7 +1222,7 @@ Preprocessing interactions finished
 <h4 id="完整模型">完整模型<a class="headerlink" href="#完整模型" title="链接到此标题。">¶</a></h4>
 <p>根据理论部分提出的工作流程定义完整模型。</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">DTINetwork</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
@@ -1187,8 +1230,8 @@ Preprocessing interactions finished
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
         <span class="c1"># 为蛋白质和配体创建编码器</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">prot_encoder</span> <span class="o">=</span> <span class="n">Encoding</span><span class="p">(</span><span class="mi">21</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">lig_encoder</span> <span class="o">=</span> <span class="n">Encoding</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">prot_encoder</span> <span class="o">=</span> <span class="n">GINEncoding</span><span class="p">(</span><span class="mi">21</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lig_encoder</span> <span class="o">=</span> <span class="n">GINEncoding</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
 
         <span class="c1"># 定义一个简单的前馈神经网络来计算最终预测（结合或不结合）</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">combine</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
@@ -1202,34 +1245,48 @@ Preprocessing interactions finished
             <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Sigmoid</span><span class="p">(),</span>
         <span class="p">)</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">to</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">device</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        将网络及其所有组件移动到指定的设备。</span>
+
+<span class="sd">        Arguments</span>
+<span class="sd">        ---------</span>
+<span class="sd">        device: torch.device</span>
+<span class="sd">            要将网络移动到的设备</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">prot_encoder</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lig_encoder</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">combine</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Define the standard forward process of this network.</span>
+<span class="sd">        定义该网络的标准前向传播过程。</span>
 
 <span class="sd">        Arguments</span>
 <span class="sd">        ---------</span>
 <span class="sd">        data: DTIDataPairBatch</span>
-<span class="sd">            A batch of DTIDataPair samples to be predicted to train on them</span>
+<span class="sd">            一批待预测的 DTIDataPair 样本，用于在其上进行训练</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        Prediction values for all pairs in the input batch</span>
+<span class="sd">        输入批次中所有样本对的预测值</span>
 <span class="sd">        """</span>
-        <span class="c1"># compute the protein embeddings using the protein embedder on the protein data of the batch</span>
+        <span class="c1"># 使用蛋白质编码器对批次中的蛋白质数据计算蛋白质嵌入</span>
         <span class="n">prot_embed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">prot_encoder</span><span class="p">(</span>
             <span class="n">x</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">prot_x</span><span class="p">,</span>
             <span class="n">edge_index</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">prot_edge_index</span><span class="p">,</span>
             <span class="n">batch</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">prot_x_batch</span><span class="p">,</span>
         <span class="p">)</span>
 
-        <span class="c1"># compute the ligand embeddings using the ligand embedder on the ligand data of the batch</span>
+        <span class="c1"># 使用配体编码器对批次中的配体数据计算配体嵌入</span>
         <span class="n">lig_embed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">lig_encoder</span><span class="p">(</span>
             <span class="n">x</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">lig_x</span><span class="p">,</span>
             <span class="n">edge_index</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">lig_edge_index</span><span class="p">,</span>
             <span class="n">batch</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">lig_x_batch</span><span class="p">,</span>
         <span class="p">)</span>
 
-        <span class="c1"># concatenate both embeddings and return the output of the FNN</span>
+        <span class="c1"># 拼接两个嵌入，并返回 FNN 的输出</span>
         <span class="n">combined</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">((</span><span class="n">prot_embed</span><span class="p">,</span> <span class="n">lig_embed</span><span class="p">),</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">combine</span><span class="p">(</span><span class="n">combined</span><span class="p">)</span>
 </pre></div>
@@ -1239,9 +1296,9 @@ Preprocessing interactions finished
 </section>
 <section id="训练流程">
 <h3 id="训练流程">训练流程<a class="headerlink" href="#训练流程" title="链接到此标题。">¶</a></h3>
-<p>在训练中，我们将使用 <a class="reference external" href="https://pytorch.org/docs/stable/generated/torch.optim.Adam.html">Adam 优化器</a>（这是一个标准选择）。如上所述，我们使用 BCE 损失函数来计算模型预测的偏差。该设置的一个特殊之处在于我们只训练一个 epoch。这是因为只有在第一个 epoch 中模型才显示出改进。之后，模型已经学习了数据集，不会有太大改进。但你可以自由地测试更多的 epoch。平均而言，一个 epoch 大约需要 10 分钟才能完成。</p>
-<div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+<p>在训练中，我们将使用 <a class="reference external" href="https://pytorch.org/docs/stable/generated/torch.optim.Adam.html#torch.optim.Adam">Adam 优化器</a>（这是一个标准选择）。如上所述，我们使用 BCE 损失函数来计算模型预测的偏差。该设置的一个特殊之处在于我们只训练一个 epoch。这是因为只有在第一个 epoch 中模型才显示出改进。之后，模型已经学习了数据集，不会有太大改进。但你可以自由地测试更多的 epoch。平均而言，一个 epoch 大约需要 10 分钟才能完成。</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="n">num_epochs</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
@@ -1255,30 +1312,34 @@ Preprocessing interactions finished
 <span class="sd">    """</span>
     <span class="c1"># 加载数据、模型，并定义损失函数</span>
     <span class="n">dataset</span> <span class="o">=</span> <span class="n">DTIDataModule</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">"resources"</span><span class="p">)</span>
-    <span class="n">model</span> <span class="o">=</span> <span class="n">DTINetwork</span><span class="p">()</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">DTINetwork</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
     <span class="n">loss_fn</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">BCELoss</span><span class="p">()</span>
     <span class="n">optimizer</span> <span class="o">=</span> <span class="n">Adam</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.0001</span><span class="p">)</span>
     <span class="n">epoch_train_acc</span><span class="p">,</span> <span class="n">epoch_train_loss</span><span class="p">,</span> <span class="n">epoch_val_acc</span><span class="p">,</span> <span class="n">epoch_val_loss</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
 
-    <span class="c1"># train for num_epochs</span>
+    <span class="c1"># 训练 num_epochs 个 epoch</span>
     <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_epochs</span><span class="p">):</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Epoch </span><span class="si">{</span><span class="n">e</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">num_epochs</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-        <span class="c1"># perform the actual training</span>
+        <span class="c1"># 将模型设置为训练模式</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+
+        <span class="c1"># 执行实际训练</span>
         <span class="n">train_loader</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">train_dataloader</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">b</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">train_loader</span><span class="p">):</span>
-            <span class="c1"># compute the models predictions and the loss</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+            <span class="c1"># 计算模型的预测值和损失</span>
             <span class="n">pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">squeeze</span><span class="p">()</span>
             <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">squeeze</span><span class="p">())</span>
 
-            <span class="c1"># perform one step of backpropagation</span>
+            <span class="c1"># 执行一步反向传播</span>
             <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
             <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
             <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
 
-            <span class="c1"># report some statistics on the training batch</span>
+            <span class="c1"># 汇报训练批次的一些统计信息</span>
             <span class="n">pred</span> <span class="o">=</span> <span class="n">pred</span> <span class="o">&gt;</span> <span class="mf">0.5</span>
-            <span class="n">epoch_train_acc</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">pred</span> <span class="o">==</span> <span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">pred</span><span class="p">))</span>
+            <span class="n">epoch_train_acc</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">pred</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span> <span class="o">==</span> <span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">cpu</span><span class="p">())</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="p">))</span>
             <span class="n">epoch_train_loss</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
             <span class="nb">print</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"</span><span class="se">\r</span><span class="s2">Training step </span><span class="si">{</span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">train_loader</span><span class="p">)</span><span class="si">}</span><span class="s2">: Loss: </span><span class="si">{</span><span class="n">epoch_train_loss</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="se">\t</span><span class="s2">Acc: </span><span class="si">{</span><span class="n">epoch_train_acc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
@@ -1287,34 +1348,43 @@ Preprocessing interactions finished
 
         <span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">(),</span> <span class="n">DATA</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"model_</span><span class="si">{</span><span class="n">e</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">.pth"</span><span class="p">)</span>
 
-        <span class="c1"># perform validation of the last training epoch</span>
+        <span class="c1"># 对最后一个训练 epoch 进行验证</span>
         <span class="n">val_loader</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">val_dataloader</span><span class="p">()</span>
-        <span class="k">for</span> <span class="n">b</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">val_loader</span><span class="p">):</span>
-            <span class="c1"># compute the models predictions and the loss</span>
+
+        <span class="c1"># 将模型设置为评估模式并禁用梯度计算</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">b</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">val_loader</span><span class="p">):</span>
+                <span class="c1"># 计算模型的预测值和损失</span>
+                <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+                <span class="n">pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">squeeze</span><span class="p">()</span>
+                <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">squeeze</span><span class="p">())</span>
+
+                <span class="c1"># 汇报验证批次的一些统计信息</span>
+                <span class="n">pred</span> <span class="o">=</span> <span class="n">pred</span> <span class="o">&gt;</span> <span class="mf">0.5</span>
+                <span class="n">epoch_val_acc</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">pred</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span> <span class="o">==</span> <span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">cpu</span><span class="p">())</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="p">))</span>
+                <span class="n">epoch_val_loss</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="se">\r</span><span class="s2">Validation step </span><span class="si">{</span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">val_loader</span><span class="p">)</span><span class="si">}</span><span class="s2">: Loss: </span><span class="si">{</span><span class="n">epoch_val_loss</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="se">\t</span><span class="s2">Acc: </span><span class="si">{</span><span class="n">epoch_val_acc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+                <span class="p">)</span>
+
+    <span class="c1"># 测试最终模型</span>
+    <span class="nb">print</span><span class="p">()</span>
+    <span class="n">test_loss</span><span class="p">,</span> <span class="n">test_acc</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+
+    <span class="c1"># 将模型设置为评估模式并禁用梯度计算，以便进行测试</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">b</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">test_dataloader</span><span class="p">()):</span>
+            <span class="c1"># 计算模型的预测值和损失</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
             <span class="n">pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">squeeze</span><span class="p">()</span>
             <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">squeeze</span><span class="p">())</span>
 
-            <span class="c1"># report some statistics on the validation batch</span>
-            <span class="n">pred</span> <span class="o">=</span> <span class="n">pred</span> <span class="o">&gt;</span> <span class="mf">0.5</span>
-            <span class="n">epoch_val_acc</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">pred</span> <span class="o">==</span> <span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">pred</span><span class="p">))</span>
-            <span class="n">epoch_val_loss</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
-            <span class="nb">print</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="se">\r</span><span class="s2">Validation step </span><span class="si">{</span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">val_loader</span><span class="p">)</span><span class="si">}</span><span class="s2">: Loss: </span><span class="si">{</span><span class="n">epoch_val_loss</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="se">\t</span><span class="s2">Acc: </span><span class="si">{</span><span class="n">epoch_val_acc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-                <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
-            <span class="p">)</span>
-
-    <span class="c1"># test the final model</span>
-    <span class="nb">print</span><span class="p">()</span>
-    <span class="n">test_loss</span><span class="p">,</span> <span class="n">test_acc</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
-    <span class="n">test_loader</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">test_dataloader</span><span class="p">()</span>
-    <span class="k">for</span> <span class="n">b</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">test_loader</span><span class="p">):</span>
-        <span class="c1"># compute the models predictions and the loss</span>
-        <span class="n">pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">squeeze</span><span class="p">()</span>
-        <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">squeeze</span><span class="p">())</span>
-
-        <span class="c1"># report some statistics on the validation batch</span>
+        <span class="c1"># 汇报验证批次的一些统计信息</span>
         <span class="n">pred</span> <span class="o">=</span> <span class="n">pred</span> <span class="o">&gt;</span> <span class="mf">0.5</span>
-        <span class="n">test_acc</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">pred</span> <span class="o">==</span> <span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">pred</span><span class="p">))</span>
+        <span class="n">test_acc</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">pred</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span> <span class="o">==</span> <span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="o">.</span><span class="n">cpu</span><span class="p">())</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="p">))</span>
         <span class="n">test_loss</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\r</span><span class="s2">Testing Loss: </span><span class="si">{</span><span class="n">test_loss</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="se">\t</span><span class="s2">Acc: </span><span class="si">{</span><span class="n">test_acc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span>
@@ -1330,25 +1400,175 @@ Preprocessing interactions finished
     <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
     <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"Batches"</span><span class="p">)</span>
     <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Loss"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
 
     <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">epoch_train_acc</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">"b"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Train"</span><span class="p">)</span>
     <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-        <span class="nb">len</span><span class="p">(</span><span class="n">epoch_train_loss</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">epoch_val_loss</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">epoch_val_loss</span><span class="p">),</span> <span class="s2">"rx"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Val"</span>
+        <span class="nb">len</span><span class="p">(</span><span class="n">epoch_train_acc</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">epoch_val_acc</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">epoch_val_acc</span><span class="p">),</span> <span class="s2">"rx"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Val"</span>
     <span class="p">)</span>
     <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
     <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"Batches"</span><span class="p">)</span>
     <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Accuracy"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
 
     <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">IMGS</span> <span class="o">/</span> <span class="s2">"train_perf.png"</span><span class="p">)</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">clf</span><span class="p">()</span>
 
-    <span class="k">return</span> <span class="n">model</span>
+
+<span class="n">train</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/site-packages/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+  return typing._eval_type(value, _globals, None)  # type: ignore
+</pre></div></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Epoch 1/1
+Validation step 64/64: Loss: 0.58500    Acc: 0.71875
+Testing: Loss: 0.60836  Acc: 0.69841
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;Figure size 800x400 with 0 Axes&gt;
+</pre></div></div>
+</div>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">!</span>ls<span class="w"> </span>data/resources/processed
@@ -1358,18 +1578,18 @@ Preprocessing interactions finished
 <div class="nboutput docutils container">
 <div class="prompt empty docutils container">
 </div>
-<div class="output_area docutils container">
+<div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-pre_filter.pt  pre_transform.pt  test.pt  train.pt  val.pt
+/home/rjo21/miniconda3/envs/trash/lib/python3.13/pty.py:95: DeprecationWarning: This process (pid=2404662) is multi-threaded, use of forkpty() may lead to deadlocks in the child.
+  pid, fd = os.forkpty()
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
 <div class="prompt empty docutils container">
 </div>
-<div class="output_area stderr docutils container">
+<div class="output_area docutils container">
 <div class="highlight"><pre>
-/home/michael/.local/share/uv/python/cpython-3.12.8-linux-x86_64-gnu/lib/python3.12/pty.py:95: DeprecationWarning: This process (pid=33633) is multi-threaded, use of forkpty() may lead to deadlocks in the child.
-  pid, fd = os.forkpty()
+pre_filter.pt  pre_transform.pt  test.pt  train.pt  val.pt
 </pre></div></div>
 </div>
 <p><img alt="训练图" src="../_images/train_perf.png"/></p>

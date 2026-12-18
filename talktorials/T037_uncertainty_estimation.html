@@ -101,7 +101,7 @@
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="T038 · 蛋白质-配体相互作用预测" href="T038_protein_ligand_interaction_prediction.html" />
-    <link rel="prev" title="T036 · E(3)-等变图神经网络入门" href="T036_e3_equivariant_gnn.html" />
+    <link rel="prev" title="T036 · E(3)-不变图神经网络入门" href="T036_e3_equivariant_gnn.html" />
   
     <link rel="apple-touch-icon" href="../_static/images/apple-icon-152x152.png"/>
   
@@ -449,6 +449,8 @@
         <li class="md-nav__item"><a href="#集成方法" class="md-nav__link">集成方法</a>
         </li>
         <li class="md-nav__item"><a href="#测试时数据增强" class="md-nav__link">测试时数据增强</a>
+        </li>
+        <li class="md-nav__item"><a href="#数据拆分" class="md-nav__link">数据拆分</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -470,7 +472,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#置信区间的覆盖" class="md-nav__link">置信区间的覆盖</a>
         </li>
-        <li class="md-nav__item"><a href="#id19" class="md-nav__link">校准</a>
+        <li class="md-nav__item"><a href="#id20" class="md-nav__link">校准</a>
         </li>
         <li class="md-nav__item"><a href="#基于排序的评估" class="md-nav__link">基于排序的评估</a>
         </li></ul>
@@ -482,11 +484,11 @@
         </li>
         <li class="md-nav__item"><a href="#改变模型参数" class="md-nav__link">改变模型参数</a>
         </li>
-        <li class="md-nav__item"><a href="#id24" class="md-nav__link">基于排序的评估</a>
+        <li class="md-nav__item"><a href="#id25" class="md-nav__link">基于排序的评估</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id25" class="md-nav__link">测试时数据增强</a>
+        <li class="md-nav__item"><a href="#id26" class="md-nav__link">测试时数据增强</a>
         </li></ul>
             </nav>
         </li>
@@ -564,7 +566,7 @@
 <h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p><a class="reference external" href="https://arxiv.org/abs/2107.03342">Gawlikowski, Jakob, et al. “A survey of uncertainty in deep neural networks.” arXiv preprint (2021), arXiv:2107.03342</a></p></li>
-<li><p><a class="reference external" href="https://wires.onlinelibrary.wiley.com/doi/abs/10.1002/widm.1249">Sagi, O. and Rokach, L. “Ensemble learning: A survey”. Wiley Interdisciplinary Reviews: Data Mining and Knowledge Discovery, 8(4), (2018) p.e1249.</a></p></li>
+<li><p><a class="reference external" href="https://wires.onlinelibrary.wiley.com/doi/abs/10.1002/widm.1249?casa_token=1RRjvfS1_k4AAAAA%3AdR5WbRw9n8cp8wuVWx4j1ygfElNKbIJ9wXSmIeBd3C61pD1TEqX0bqswzRhNl8vY1rLDEhl29dseag">Sagi, O. and Rokach, L. “Ensemble learning: A survey”. Wiley Interdisciplinary Reviews: Data Mining and Knowledge Discovery, 8(4), (2018) p.e1249.</a></p></li>
 <li><p><a class="reference external" href="https://pubs.acs.org/doi/pdf/10.1021/acs.jcim.9b00975">Scalia, Gabriele, et al. “Evaluating scalable uncertainty estimation methods for deep learning-based molecular property prediction.” Journal of chemical information and Modeling 60.6 (2020): 2697-2717</a></p></li>
 <li><p><strong>教程 T022</strong></p></li>
 </ul>
@@ -600,7 +602,7 @@
 </section>
 <section id="校准">
 <h3 id="校准">校准<a class="headerlink" href="#校准" title="链接到此标题。">¶</a></h3>
-<p>假设我们有一个包含不确定性的机器学习模型。我们如何评估和改进预测的不确定性？ 这就是校准的用武之地。 校准处理的是不确定性估计给出的置信度的准确性。例如，一个良好校准的估计应该得到 30% 的置信区间，该区间在极限情况下应以 0.3 的概率覆盖真实值。通常，神经网络模型倾向于过度自信。</p>
+<p>假设我们有一个包含不确定性的机器学习模型。我们如何评估和改进预测的不确定性？ 这就是校准的用武之地。 校准处理的是不确定性估计给出的置信度的准确性。例如，一个良好校准的估计应该得到 30% 的置信区间，该区间在极限情况下应以 <span class="math notranslate nohighlight">\(0.3\)</span> 的概率覆盖真实值。通常，神经网络模型倾向于过度自信。</p>
 <p>有许多方法可以处理估计器的_校准_。其中最直接的方法之一是在训练后调整预测的不确定性。为此，我们可以使用一个留出的_校准集_。这个集目的是_调整_预测的不确定性。例如，在过度自信的模型中，它应该导致预测不确定性的增加。 在实践部分，我们演示了使用校准集进行简单的缩放。</p>
 </section>
 <section id="方法论概览">
@@ -629,6 +631,12 @@
 <section id="测试时数据增强">
 <h4 id="测试时数据增强">测试时数据增强<a class="headerlink" href="#测试时数据增强" title="链接到此标题。">¶</a></h4>
 <p>另一种不确定性估计的方法是使用测试时数据增强。对于每个查询点，我们使用一些随机噪声创建一个增强的点集。在本 notebook 的实践示例中，我们处理的是指纹数据。 在这种二值数据中引入噪声的一种自然方式是以很小的概率翻转位。这样，我们为每个实际的查询点获得一组数据点。这反过来又为我们提供了对应于每个查询点的一组预测，希望这能代表该查询点的预测不确定性。</p>
+</section>
+<section id="数据拆分">
+<h4 id="数据拆分">数据拆分<a class="headerlink" href="#数据拆分" title="链接到此标题。">¶</a></h4>
+<p>数据拆分是确保模型在数据的独立子集上分别进行训练、验证和测试的重要步骤。这有助于更准确地评估模型性能，并防止过拟合。</p>
+<p>拆分数据有多种方式，例如随机拆分、分层拆分，或基于样本间相似性等特定标准进行拆分。在分子性质预测中，此类标准可以包括分子相似性，可用于降低子集之间的结构相似性（关于分子相似性和聚类的介绍，参见 <strong>教程 T005</strong>）。关于生物机器学习中数据泄漏的前沿讨论，参见 <a class="reference external" href="https://doi.org/10.1038/s41592-024-02362-y">Bernett et al., 2024</a> 和 <a class="reference external" href="https://doi.org/10.1038/s41467-025-58606-8">Joeres et al., 2025</a>。</p>
+<p>在本教程中，为了简单起见，我们将实现随机拆分，因为数据拆分或分布外泛化并非本教程的重点。然而在实践中，考虑更复杂的拆分策略往往是有益的，可以避免信息泄漏，并对模型的泛化性能获得更贴近实际的评估。</p>
 </section>
 </section>
 </section>
@@ -660,8 +668,11 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataLoader</span><span class="p">,</span> <span class="n">TensorDataset</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span><span class="p">,</span> <span class="n">Markdown</span>
 
-<span class="c1"># reproducibility</span>
+<span class="c1"># 可复现性</span>
 <span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="c1"># 如果可用则使用 cuda</span>
+<span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
 
 <span class="o">%</span><span class="k">matplotlib</span> inline
 </pre></div>
@@ -679,22 +690,22 @@
 <p>我们复用 <strong>教程 T022</strong> 的预测设置。它涉及根据 pIC50 值预测化合物对 EGFR 的活性。对于预测，我们使用 2024 位的 Morgan 3 指纹作为输入。</p>
 <section id="数据">
 <h3 id="数据">数据<a class="headerlink" href="#数据" title="链接到此标题。">¶</a></h3>
-<p>我们使用与 <strong>教程 T022</strong> 中相同的数据。这些数据是 ChEMBL 25 数据库中不同化合物对激酶 EGFR 的活性。配体使用 2048 位 Morgan 3 指纹进行编码。</p>
+<p>我们使用与 <strong>教程 T022</strong> 中相同的数据。这些数据是 ChEMBL 27 数据库中不同化合物对激酶 EGFR 的活性。配体使用 2048 位 Morgan 3 指纹进行编码。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 从 pickle 格式的 torch 张量中读取训练和测试数据。</span>
-<span class="n">x_train</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">"x_train"</span><span class="p">)</span>
-<span class="n">y_train</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">"y_train"</span><span class="p">)</span>
-<span class="n">x_test</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">"x_test"</span><span class="p">)</span>
-<span class="n">y_test</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">"y_test"</span><span class="p">)</span>
+<span class="n">x_train</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">"x_train.pt"</span><span class="p">)</span>
+<span class="n">y_train</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">"y_train.pt"</span><span class="p">)</span>
+<span class="n">x_test</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">"x_test.pt"</span><span class="p">)</span>
+<span class="n">y_test</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">"y_test.pt"</span><span class="p">)</span>
 
 <span class="c1"># 创建训练和测试的数据集。</span>
 <span class="n">training_data</span> <span class="o">=</span> <span class="n">TensorDataset</span><span class="p">(</span><span class="n">x_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
 <span class="n">test_data</span> <span class="o">=</span> <span class="n">TensorDataset</span><span class="p">(</span><span class="n">x_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
 
-<span class="c1"># Create data loaders to iterate over training and test sets.</span>
+<span class="c1"># 创建数据加载器以遍历训练集和测试集。</span>
 <span class="n">training_loader</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span><span class="n">training_data</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
 <span class="n">test_loader</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span><span class="n">test_data</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
 </pre></div>
@@ -709,7 +720,7 @@
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">NeuralNetwork</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""一个简单的前馈神经网络。"""</span>
+<span class="w">    </span><span class="sd">"""一个简单的线性前向神经网络。"""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p_dropout</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">n_hidden</span><span class="o">=</span><span class="mi">512</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">(</span><span class="n">NeuralNetwork</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -750,19 +761,20 @@
 <span class="sd">    loss_fn : function</span>
 <span class="sd">        一个可微的损失函数。</span>
 <span class="sd">    optimizer : torch.optimizer.Optimizer</span>
-<span class="sd">        The optimization procedure.</span>
+<span class="sd">        优化过程。</span>
 <span class="sd">    """</span>
     <span class="n">size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">dataloader</span><span class="o">.</span><span class="n">dataset</span><span class="p">)</span>
     <span class="n">num_batches</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">dataloader</span><span class="p">)</span>
     <span class="n">total_loss</span> <span class="o">=</span> <span class="mi">0</span>
 
     <span class="k">for</span> <span class="n">batch</span><span class="p">,</span> <span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">dataloader</span><span class="p">):</span>
-        <span class="c1"># Compute prediction and loss</span>
+        <span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">),</span> <span class="n">y</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>  <span class="c1"># &lt;-- 新增：将数据迁移到设备</span>
+        <span class="c1"># 计算预测值和损失</span>
         <span class="n">pred</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
         <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
         <span class="n">total_loss</span> <span class="o">+=</span> <span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
 
-        <span class="c1"># Backpropagation</span>
+        <span class="c1"># 反向传播</span>
         <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
         <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
         <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
@@ -772,28 +784,29 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_loop</span><span class="p">(</span><span class="n">dataloader</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">loss_fn</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Compute the test loss.</span>
+<span class="sd">    计算测试损失。</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    dataloader : torch.utils.data.DataLoader</span>
-<span class="sd">        Data loader for the test data.</span>
+<span class="sd">        测试数据的数据加载器。</span>
 <span class="sd">    model : torch.nn.Module</span>
-<span class="sd">        The model.</span>
+<span class="sd">        模型。</span>
 <span class="sd">    loss_fn : function</span>
-<span class="sd">        loss function.</span>
+<span class="sd">        损失函数。</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    test_loss : float</span>
-<span class="sd">        test loss according to `loss_fn`.</span>
+<span class="sd">        根据 `loss_fn` 计算的测试损失。</span>
 <span class="sd">    """</span>
     <span class="n">size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">dataloader</span><span class="o">.</span><span class="n">dataset</span><span class="p">)</span>
     <span class="n">num_batches</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">dataloader</span><span class="p">)</span>
     <span class="n">test_loss</span> <span class="o">=</span> <span class="mi">0</span>
 
-    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>  <span class="c1"># faster evaluation</span>
+    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>  <span class="c1"># 更快的评估</span>
         <span class="k">for</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">dataloader</span><span class="p">:</span>
+            <span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">),</span> <span class="n">y</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
             <span class="n">pred</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
             <span class="n">test_loss</span> <span class="o">+=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
 
@@ -816,18 +829,18 @@
 <span class="sd">    training_loader : torch.utils.data.DataLoader</span>
 <span class="sd">        训练数据的数据加载器。</span>
 <span class="sd">    test_loader : torch.utils.data.DataLoader</span>
-<span class="sd">        Data loader for the test data.</span>
+<span class="sd">        测试数据的数据加载器。</span>
 <span class="sd">    epochs : int, optional</span>
-<span class="sd">        The number of epochs to train.</span>
+<span class="sd">        要训练的 epoch 数。</span>
 <span class="sd">    verbose: bool, optional</span>
-<span class="sd">        Print the current epoch and test loss.</span>
+<span class="sd">        打印当前 epoch 和测试损失。</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    model: NeuralNetwork</span>
-<span class="sd">        A trained instance of `NeuralNetwork`.</span>
+<span class="sd">        已训练的 `NeuralNetwork` 实例。</span>
 <span class="sd">    """</span>
-    <span class="n">model</span> <span class="o">=</span> <span class="n">NeuralNetwork</span><span class="p">(</span><span class="o">**</span><span class="n">model_args</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"cpu"</span><span class="p">)</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">NeuralNetwork</span><span class="p">(</span><span class="o">**</span><span class="n">model_args</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
     <span class="n">loss_fn</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">MSELoss</span><span class="p">()</span>
     <span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">lr</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">epochs</span><span class="p">):</span>
@@ -855,64 +868,64 @@
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 Epoch 0
-Training loss: 19.594438
+Training loss: 40.019545
 
 Epoch 1
-Training loss: 1.833061
+Training loss: 10.523605
 
 Epoch 2
-Training loss: 1.200345
+Training loss: 2.598040
 
 Epoch 3
-Training loss: 0.898802
+Training loss: 1.836746
 
 Epoch 4
-Training loss: 0.730146
+Training loss: 1.458422
 
 Epoch 5
-Training loss: 0.610016
+Training loss: 1.190667
 
 Epoch 6
-Training loss: 0.515054
+Training loss: 0.997330
 
 Epoch 7
-Training loss: 0.442029
+Training loss: 0.839831
 
 Epoch 8
-Training loss: 0.374235
+Training loss: 0.722957
 
 Epoch 9
-Training loss: 0.318533
+Training loss: 0.632940
 
 Epoch 10
-Training loss: 0.282265
+Training loss: 0.555490
 
 Epoch 11
-Training loss: 0.241378
+Training loss: 0.488534
 
 Epoch 12
-Training loss: 0.210448
+Training loss: 0.435480
 
 Epoch 13
-Training loss: 0.183123
+Training loss: 0.382161
 
 Epoch 14
-Training loss: 0.160263
+Training loss: 0.345913
 
 Epoch 15
-Training loss: 0.140182
+Training loss: 0.310478
 
 Epoch 16
-Training loss: 0.125900
+Training loss: 0.275117
 
 Epoch 17
-Training loss: 0.112110
+Training loss: 0.254099
 
 Epoch 18
-Training loss: 0.102701
+Training loss: 0.216646
 
 Epoch 19
-Training loss: 0.095786
+Training loss: 0.208148
 
 </pre></div></div>
 </div>
@@ -924,12 +937,14 @@ Training loss: 0.095786
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pred</span> <span class="o">=</span> <span class="n">single_model</span><span class="p">(</span><span class="n">x_test</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">pred</span> <span class="o">=</span> <span class="n">single_model</span><span class="p">(</span><span class="n">x_test</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">))</span>
+    <span class="n">pred</span> <span class="o">=</span> <span class="n">pred</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span>
 <span class="n">sns</span><span class="o">.</span><span class="n">lmplot</span><span class="p">(</span>
     <span class="n">data</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
         <span class="p">{</span>
-            <span class="s2">"model"</span><span class="p">:</span> <span class="n">pred</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">(),</span>
-            <span class="s2">"true value"</span><span class="p">:</span> <span class="n">y_test</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">(),</span>
+            <span class="s2">"model"</span><span class="p">:</span> <span class="n">pred</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span>
+            <span class="s2">"true value"</span><span class="p">:</span> <span class="n">y_test</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span>
         <span class="p">}</span>
     <span class="p">),</span>
     <span class="n">x</span><span class="o">=</span><span class="s2">"model"</span><span class="p">,</span>
@@ -938,10 +953,10 @@ Training loss: 0.095786
 <span class="p">)</span>
 
 <span class="c1"># 平均绝对误差</span>
-<span class="n">mae_single_model</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">pred</span> <span class="o">-</span> <span class="n">y_test</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+<span class="n">mae_single_model</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">pred</span> <span class="o">-</span> <span class="n">y_test</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
 
 <span class="c1"># 均方误差</span>
-<span class="n">mse_single_model</span> <span class="o">=</span> <span class="p">((</span><span class="n">pred</span> <span class="o">-</span> <span class="n">y_test</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+<span class="n">mse_single_model</span> <span class="o">=</span> <span class="p">((</span><span class="n">pred</span> <span class="o">-</span> <span class="n">y_test</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
 
 <span class="n">display</span><span class="p">(</span>
     <span class="n">Markdown</span><span class="p">(</span>
@@ -955,7 +970,7 @@ Training loss: 0.095786
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<p>The mean absolute error is 758.59 and the mean squared error is 891.53.</p>
+<p>The mean absolute error is 0.78 and the mean squared error is 1.11.</p>
 </div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -974,7 +989,7 @@ Training loss: 0.095786
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ensemble_size</span> <span class="o">=</span> <span class="mi">20</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ensemble_size</span> <span class="o">=</span> <span class="mi">5</span>
 <span class="n">ensemble</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="o">.</span><span class="n">tqdm</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">ensemble_size</span><span class="p">)):</span>
     <span class="n">training_data</span> <span class="o">=</span> <span class="n">TensorDataset</span><span class="p">(</span><span class="n">x_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
@@ -991,14 +1006,16 @@ Training loss: 0.095786
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 20/20 [03:50&lt;00:00, 11.53s/it]
+100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████| 5/5 [00:31&lt;00:00,  6.24s/it]
 </pre></div></div>
 </div>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">preds</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">model</span><span class="p">(</span><span class="n">x_test</span><span class="p">)</span> <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">ensemble</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">ensemble_size</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">x_test</span><span class="p">))</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">preds</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">model</span><span class="p">(</span><span class="n">x_test</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">))</span> <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">ensemble</span><span class="p">])</span>
+    <span class="n">preds</span> <span class="o">=</span> <span class="n">preds</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">ensemble_size</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">x_test</span><span class="p">))</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1011,8 +1028,8 @@ Training loss: 0.095786
 <span class="n">var</span> <span class="o">=</span> <span class="n">preds</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">mean</span> <span class="o">=</span> <span class="n">preds</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">mae</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">mean</span> <span class="o">-</span> <span class="n">y_test</span><span class="o">.</span><span class="n">flatten</span><span class="p">())</span>
-<span class="n">total_mae</span> <span class="o">=</span> <span class="n">mae</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
-<span class="n">total_mse</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">mean</span> <span class="o">-</span> <span class="n">y_test</span><span class="o">.</span><span class="n">flatten</span><span class="p">())</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+<span class="n">total_mae</span> <span class="o">=</span> <span class="n">mae</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+<span class="n">total_mse</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">mean</span> <span class="o">-</span> <span class="n">y_test</span><span class="o">.</span><span class="n">flatten</span><span class="p">())</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1024,8 +1041,8 @@ Training loss: 0.095786
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sns</span><span class="o">.</span><span class="n">lmplot</span><span class="p">(</span>
     <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
         <span class="p">{</span>
-            <span class="s2">"ensemble mean"</span><span class="p">:</span> <span class="n">mean</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">(),</span>
-            <span class="s2">"true value"</span><span class="p">:</span> <span class="n">y_test</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">(),</span>
+            <span class="s2">"ensemble mean"</span><span class="p">:</span> <span class="n">mean</span><span class="o">.</span><span class="n">numpy</span><span class="p">(),</span>
+            <span class="s2">"true value"</span><span class="p">:</span> <span class="n">y_test</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">(),</span>
         <span class="p">}</span>
     <span class="p">),</span>
     <span class="n">x</span><span class="o">=</span><span class="s2">"ensemble mean"</span><span class="p">,</span>
@@ -1035,7 +1052,8 @@ Training loss: 0.095786
 
 <span class="n">display</span><span class="p">(</span>
     <span class="n">Markdown</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">"The mean absolute error decreased from </span><span class="si">{</span><span class="n">mae_single_model</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">total_mae</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">. The mean squared error decreased from </span><span class="si">{</span><span class="n">mse_single_model</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">total_mse</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">."</span>
+        <span class="sa">f</span><span class="s2">"The mean absolute error decreased from </span><span class="si">{</span><span class="n">mae_single_model</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">total_mae</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">."</span>
+        <span class="sa">f</span><span class="s2">"The mean squared error decreased from </span><span class="si">{</span><span class="n">mse_single_model</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">total_mse</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">."</span>
     <span class="p">)</span>
 <span class="p">)</span>
 </pre></div>
@@ -1045,7 +1063,7 @@ Training loss: 0.095786
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<p>The mean absolute error decreased from 758.59 to 727.53. The mean squared error decreased from 891.53 to 833.26.</p>
+<p>The mean absolute error decreased from 0.7761 to 0.7670.The mean squared error decreased from 1.1098 to 1.0851.</p>
 </div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -1055,7 +1073,7 @@ Training loss: 0.095786
 <img alt="../_images/talktorials_T037_uncertainty_estimation_32_1.png" src="../_images/talktorials_T037_uncertainty_estimation_32_1.png"/>
 </div>
 </div>
-<p>如我们所见，测试集上的预测质量提高了。 最初引入模型集成是为了提高预测质量的一种手段（参见 <a class="reference external" href="https://wires.onlinelibrary.wiley.com/doi/abs/10.1002/widm.1249">Sagi and Rokach 2018</a>）。 直观上，这是通过减轻单一模型的异常值来实现的。</p>
+<p>如我们所见，测试集上的预测质量略有提高。 最初引入模型集成是为了提高预测质量的一种手段（参见 <a class="reference external" href="https://wires.onlinelibrary.wiley.com/doi/abs/10.1002/widm.1249?casa_token=1RRjvfS1_k4AAAAA%3AdR5WbRw9n8cp8wuVWx4j1ygfElNKbIJ9wXSmIeBd3C61pD1TEqX0bqswzRhNl8vY1rLDEhl29dseag">Sagi and Rokach 2018</a>）。 直观上，这是通过减轻单一模型的异常值来实现的。</p>
 <section id="置信区间的覆盖">
 <h4 id="置信区间的覆盖">置信区间的覆盖<a class="headerlink" href="#置信区间的覆盖" title="链接到此标题。">¶</a></h4>
 <p>对于每个置信水平，我们可以基于从模型集成中获得的标准差计算置信区间。 根据置信区间在水平 <span class="math notranslate nohighlight">\(p\)</span> 的定义，该区间应以概率 <span class="math notranslate nohighlight">\(p\)</span> 覆盖实际值。 因此，如果我们绘制 <span class="math notranslate nohighlight">\([0,1]\)</span> 中所有水平的命中率与测试集的关系，理想情况下我们会得到一条完美的对角线（恒等函数）。</p>
@@ -1092,17 +1110,17 @@ Training loss: 0.095786
 </div>
 </div>
 </section>
-<section id="id19">
-<h4 id="id19">校准<a class="headerlink" href="#id19" title="链接到此标题。">¶</a></h4>
+<section id="id20">
+<h4 id="id20">校准<a class="headerlink" href="#id20" title="链接到此标题。">¶</a></h4>
 <p>首先，我们在测试集的一个小的、专用的部分上计算置信曲线。基于置信曲线，我们计算估计标准差的调整因子。这个过程可以通过计算更复杂的变换来优化。例如，我们可以为任意数量的_区间_（即间隔置信度）计算这样的因子。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">num_calib</span> <span class="o">=</span> <span class="mi">100</span>
-<span class="n">preds_calibration</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">model</span><span class="p">(</span><span class="n">x_test</span><span class="p">[:</span><span class="n">num_calib</span><span class="p">])</span> <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">ensemble</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span>
-    <span class="n">ensemble_size</span><span class="p">,</span> <span class="n">num_calib</span>
-<span class="p">)</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">preds_calibration</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">model</span><span class="p">(</span><span class="n">x_test</span><span class="p">[:</span><span class="n">num_calib</span><span class="p">]</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">))</span> <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">ensemble</span><span class="p">])</span>
+    <span class="n">preds_calibration</span> <span class="o">=</span> <span class="n">preds_calibration</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">ensemble_size</span><span class="p">,</span> <span class="n">num_calib</span><span class="p">)</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span>
 
 <span class="n">stds_calibration</span> <span class="o">=</span> <span class="n">preds_calibration</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">mean_calibration</span> <span class="o">=</span> <span class="n">preds_calibration</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
@@ -1162,7 +1180,7 @@ Training loss: 0.095786
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">idcs_mae</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">mae</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">descending</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
 <span class="n">idcs_conf</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">stds</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">descending</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="p">(</span><span class="n">total_mae</span> <span class="o">-</span> <span class="n">torch</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">mae</span><span class="p">[</span><span class="n">idcs_conf</span><span class="p">]</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span> <span class="o">/</span> <span class="n">total_mae</span><span class="p">,</span>
+    <span class="p">(</span><span class="n">mae</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">-</span> <span class="n">torch</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">mae</span><span class="p">[</span><span class="n">idcs_conf</span><span class="p">]</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span> <span class="o">/</span> <span class="n">mae</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
     <span class="n">label</span><span class="o">=</span><span class="s2">"ordered by est. uncertainty"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
@@ -1171,7 +1189,7 @@ Training loss: 0.095786
     <span class="n">label</span><span class="o">=</span><span class="s2">"linear decrease"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="p">(</span><span class="n">total_mae</span> <span class="o">-</span> <span class="n">torch</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">mae</span><span class="p">[</span><span class="n">idcs_mae</span><span class="p">],</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span> <span class="o">/</span> <span class="n">total_mae</span><span class="p">,</span>
+    <span class="p">(</span><span class="n">mae</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">-</span> <span class="n">torch</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">mae</span><span class="p">[</span><span class="n">idcs_mae</span><span class="p">],</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span> <span class="o">/</span> <span class="n">mae</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
     <span class="s2">"--"</span><span class="p">,</span>
     <span class="n">label</span><span class="o">=</span><span class="s2">"oracle"</span><span class="p">,</span>
 <span class="p">)</span>
@@ -1205,7 +1223,7 @@ Training loss: 0.095786
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ensemble_size</span> <span class="o">=</span> <span class="mi">20</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ensemble_size</span> <span class="o">=</span> <span class="mi">5</span>
 <span class="n">ensemble_bagg</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="o">.</span><span class="n">tqdm</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">ensemble_size</span><span class="p">)):</span>
     <span class="n">idcs</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="n">low</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="mf">0.75</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">x_train</span><span class="p">)),</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x_train</span><span class="p">),))</span>
@@ -1218,7 +1236,7 @@ Training loss: 0.095786
         <span class="n">training_loader</span><span class="p">,</span>
         <span class="n">model_args</span><span class="o">=</span><span class="p">{</span>
             <span class="s2">"n_hidden"</span><span class="p">:</span> <span class="mi">2</span> <span class="o">**</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
-            <span class="s2">"p_dropout"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span> <span class="o">*</span> <span class="mf">0.1</span><span class="p">,</span>
+            <span class="s2">"p_dropout"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span> <span class="o">*</span> <span class="mf">0.2</span><span class="p">,</span>
         <span class="p">},</span>
     <span class="p">)</span>
     <span class="n">ensemble_bagg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
@@ -1230,7 +1248,7 @@ Training loss: 0.095786
 </div>
 <div class="output_area stderr docutils container">
 <div class="highlight"><pre>
-100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 20/20 [01:47&lt;00:00,  5.38s/it]
+100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████| 5/5 [00:13&lt;00:00,  2.76s/it]
 </pre></div></div>
 </div>
 <p>现在，所有集成都已训练完成，我们计算所有集成成员的测试集预测。</p>
@@ -1238,9 +1256,9 @@ Training loss: 0.095786
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">preds_bagg</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">model</span><span class="p">(</span><span class="n">x_test</span><span class="p">)</span> <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">ensemble_bagg</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span>
-    <span class="n">ensemble_size</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">x_test</span><span class="p">)</span>
-<span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">preds_bagg</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">model</span><span class="p">(</span><span class="n">x_test</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">))</span> <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">ensemble_bagg</span><span class="p">])</span>
+    <span class="n">preds_bagg</span> <span class="o">=</span> <span class="n">preds_bagg</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">ensemble_size</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">x_test</span><span class="p">))</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1258,8 +1276,8 @@ Training loss: 0.095786
 </div>
 </div>
 </section>
-<section id="id24">
-<h4 id="id24">基于排序的评估<a class="headerlink" href="#id24" title="链接到此标题。">¶</a></h4>
+<section id="id25">
+<h4 id="id25">基于排序的评估<a class="headerlink" href="#id25" title="链接到此标题。">¶</a></h4>
 <p>现在我们重复上面的基于排序的评估。即，我们将置信曲线与恒定的递减基线和最优解（Oracle）进行比较。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
@@ -1274,7 +1292,7 @@ Training loss: 0.095786
     <span class="n">label</span><span class="o">=</span><span class="s2">"ensemble with more variance"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="p">(</span><span class="n">total_mae</span> <span class="o">-</span> <span class="n">torch</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">mae</span><span class="p">[</span><span class="n">idcs_conf</span><span class="p">]</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span> <span class="o">/</span> <span class="n">total_mae</span><span class="p">,</span>
+    <span class="p">(</span><span class="n">mae</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">-</span> <span class="n">torch</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">mae</span><span class="p">[</span><span class="n">idcs_conf</span><span class="p">]</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span> <span class="o">/</span> <span class="n">mae</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
     <span class="n">label</span><span class="o">=</span><span class="s2">"standard ensemble"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
@@ -1303,10 +1321,10 @@ Training loss: 0.095786
 <p>我们观察到与基线一致的改进。这意味着不确定性估计帮助我们获得了估计质量的印象。 较差的估计更可能具有比好的估计更高的估计不确定性。</p>
 </section>
 </section>
-<section id="id25">
-<h3 id="id25">测试时数据增强<a class="headerlink" href="#id25" title="链接到此标题。">¶</a></h3>
+<section id="id26">
+<h3 id="id26">测试时数据增强<a class="headerlink" href="#id26" title="链接到此标题。">¶</a></h3>
 <p>最后，我们展示测试时数据增强。其优点是它可以应用于几乎任何模型。 基本思想是对每个测试样本_附近_进行采样。 这组_相似_样本应该提供关于局部变异性的信息。 大的变异性被认为意味着更高的不确定性。</p>
-<p>在指纹的背景下，我们处理的是固定长度的位串。 为了对每个测试样本附近进行采样，我们用 <code class="docutils literal notranslate"><span class="pre">N_AUG</span></code> 个额外样本来增强每个测试样本。 在每个样本和位置上，我们引入一个突变，即以固定概率（此处 <span class="math notranslate nohighlight">\(p=0.01\)</span>）翻转一个位。</p>
+<p>在指纹的背景下，我们处理的是固定长度的位串。 为了对每个测试样本附近进行采样，我们用 <code class="docutils literal notranslate"><span class="pre">N_AUG</span></code> 个额外样本来增强每个测试样本。 在每个样本和位置上，我们引入一个突变，即以固定概率（此处 <span class="math notranslate nohighlight">\(p=0.01\)</span>）翻转一个位。 当然，这种方案通常不会生成对应化学上有效分子的指纹。 对于这项技术更高级的用法，例如，可以改为生成非常相似的有效分子。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
@@ -1320,8 +1338,9 @@ Training loss: 0.095786
 
 <span class="n">x_test_aug</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">x_test_aug</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 
-<span class="n">pred</span> <span class="o">=</span> <span class="n">single_model</span><span class="p">(</span><span class="n">x_test_aug</span><span class="p">)</span>
-<span class="n">pred</span> <span class="o">=</span> <span class="n">pred</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">N_AUG</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">pred</span> <span class="o">=</span> <span class="n">single_model</span><span class="p">(</span><span class="n">x_test_aug</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">))</span>
+    <span class="n">pred</span> <span class="o">=</span> <span class="n">pred</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">N_AUG</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span>
 <span class="p">((</span><span class="n">pred</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">y_test</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 
 <span class="n">stds_aug</span> <span class="o">=</span> <span class="n">pred</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
@@ -1385,7 +1404,7 @@ Training loss: 0.095786
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="T036_e3_equivariant_gnn.html" title="T036 · E(3)-等变图神经网络入门"
+            <a href="T036_e3_equivariant_gnn.html" title="T036 · E(3)-不变图神经网络入门"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -1394,7 +1413,7 @@ Training loss: 0.095786
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> T036 · E(3)-等变图神经网络入门 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> T036 · E(3)-不变图神经网络入门 </span>
               </div>
             </a>
           

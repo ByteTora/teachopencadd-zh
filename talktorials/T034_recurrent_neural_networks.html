@@ -8,10 +8,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://projects.volkamerlab.org/teachopencadd/talktorials/T034_recurrent_neural_networks.html" />
 <meta property="og:site_name" content="TeachOpenCADD" />
-<meta property="og:description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Azat Tagirdzhanov, 2022, 临床生物信息学教席, NextAID 项目, 萨尔大学. 本教程的目标: 通过 SMILES 字符串表示分子，为将自然语言处理技术应用于广泛的分子相关任务铺平了道路。在本教程中，我们将深入探讨其中一种技术：循环神经网络（RNN）。首先，我们将描述不同的 RNN 架构，然后将其应用于 QM9 数据集上的回归任务。 理论 部分内容: 分子作为文本- 分词和独热编码., 循环神经网络（..." />
+<meta property="og:description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Azat Tagirdzhanov, 2022, 临床生物信息学教席, NextAID 项目, 萨尔大学. 本教程的目标: 通过 SMILES 字符串表示分子，为将自然语言处理技术应用于广泛的分子相关任务铺平了道路。在本教程中，你将学习循环神经网络（RNN）如何处理序列数据，以及如何将其应用于分子性质预测。我们将介绍不同的 RNN 架构，讨论它们的优势和局限性，并演示如何使用 QM9 数据集在回归任务上实现、训练和评估这些模型。..." />
 <meta property="og:image" content="https://raw.githubusercontent.com/volkamerlab/teachopencadd/master/docs/_static/images/TeachOpenCADD_topics.png" />
 <meta property="og:image:alt" content="TeachOpenCADD" />
-<meta name="description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Azat Tagirdzhanov, 2022, 临床生物信息学教席, NextAID 项目, 萨尔大学. 本教程的目标: 通过 SMILES 字符串表示分子，为将自然语言处理技术应用于广泛的分子相关任务铺平了道路。在本教程中，我们将深入探讨其中一种技术：循环神经网络（RNN）。首先，我们将描述不同的 RNN 架构，然后将其应用于 QM9 数据集上的回归任务。 理论 部分内容: 分子作为文本- 分词和独热编码., 循环神经网络（..." />
+<meta name="description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Azat Tagirdzhanov, 2022, 临床生物信息学教席, NextAID 项目, 萨尔大学. 本教程的目标: 通过 SMILES 字符串表示分子，为将自然语言处理技术应用于广泛的分子相关任务铺平了道路。在本教程中，你将学习循环神经网络（RNN）如何处理序列数据，以及如何将其应用于分子性质预测。我们将介绍不同的 RNN 架构，讨论它们的优势和局限性，并演示如何使用 QM9 数据集在回归任务上实现、训练和评估这些模型。..." />
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -478,6 +478,8 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#数据集" class="md-nav__link">数据集</a><nav class="md-nav">
               <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#数据划分" class="md-nav__link">数据划分</a>
+        </li>
         <li class="md-nav__item"><a href="#预处理" class="md-nav__link">预处理</a>
         </li></ul>
             </nav>
@@ -519,7 +521,7 @@
 </ul>
 <section id="本教程的目标">
 <h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="链接到此标题。">¶</a></h2>
-<p>通过 SMILES 字符串表示分子，为将自然语言处理技术应用于广泛的分子相关任务铺平了道路。在本教程中，我们将深入探讨其中一种技术：循环神经网络（RNN）。首先，我们将描述不同的 RNN 架构，然后将其应用于 QM9 数据集上的回归任务。</p>
+<p>通过 SMILES 字符串表示分子，为将自然语言处理技术应用于广泛的分子相关任务铺平了道路。在本教程中，你将学习循环神经网络（RNN）如何处理序列数据，以及如何将其应用于分子性质预测。我们将介绍不同的 RNN 架构，讨论它们的优势和局限性，并演示如何使用 QM9 数据集在回归任务上实现、训练和评估这些模型。</p>
 <section id="理论-部分内容">
 <h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
@@ -568,7 +570,7 @@
 <li><p>Andrej Karpathy, The Unreasonable Effectiveness of Recurrent Neural Networks, <a class="reference external" href="https://karpathy.github.io/2015/05/21/rnn-effectiveness/">Andrej Karpathy blog</a></p></li>
 </ul>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -619,7 +621,7 @@
 <p>在标准 RNN 中，隐藏状态根据以下递推关系更新：</p>
 <div class="math notranslate nohighlight">
 \[h_{t} = \tanh( W x_{t} + U h_{t-1} + b),~~~t=1,2,\dots,L.\]</div>
-<p>这里 <span class="math notranslate nohighlight">\(W\)</span> 和 <span class="math notranslate nohighlight">\(U\)</span> 是权重矩阵，<span class="math notranslate nohighlight">\(b\)</span> 是偏置向量。初始隐藏状态 <span class="math notranslate nohighlight">\(h_0\)</span> 通常设为零向量。模型权重 <span class="math notranslate nohighlight">\(W\)</span>、<span class="math notranslate nohighlight">\(U\)</span> 和 <span class="math notranslate nohighlight">\(b\)</span> 在所有时间步之间共享。</p>
+<p>这里，<span class="math notranslate nohighlight">\(W\)</span> 是输入到隐藏层的权重矩阵，用于变换输入向量 <span class="math notranslate nohighlight">\(x_t\)</span>；<span class="math notranslate nohighlight">\(U\)</span> 是隐藏层到隐藏层（循环）的权重矩阵，用于变换上一个时间步的隐藏状态 <span class="math notranslate nohighlight">\(h_{t-1}\)</span>。向量 <span class="math notranslate nohighlight">\(b\)</span> 表示偏置。初始隐藏状态 <span class="math notranslate nohighlight">\(h_0\)</span> 通常初始化为零。相同的权重和偏置在所有时间步之间共享。</p>
 </section>
 <section id="训练-RNN">
 <h4 id="训练-RNN">训练 RNN<a class="headerlink" href="#训练-RNN" title="链接到此标题。">¶</a></h4>
@@ -627,7 +629,8 @@
 </section>
 <section id="梯度消失">
 <h4 id="梯度消失">梯度消失<a class="headerlink" href="#梯度消失" title="链接到此标题。">¶</a></h4>
-<p>标准 RNN 容易受到称为<em>梯度消失</em>的问题的影响。当网络靠前层的权重梯度在通过网络反向传播时变得非常小时，深度神经网络中就会出现这个问题。这可能导致训练缓慢和性能不佳。在 RNN 中，反向传播应用于展开的网络，而展开的网络往往非常深。此外，展开网络中 RNN 单元的所有副本共享相同的权重，这可能导致梯度以指数速度减小。有关梯度消失问题的更多详细信息，请参阅博客文章：<a class="reference external" href="https://dennybritz.com/posts/wildml/recurrent-neural-networks-tutorial-part-3/">随时间反向传播和梯度消失</a>。</p>
+<p>标准 RNN 容易受到称为<em>梯度消失</em>的问题的影响。当网络靠前层的权重梯度在通过网络反向传播时变得非常小时，深度神经网络中就会出现这个问题。这可能导致训练缓慢和性能不佳。在 RNN
+中，反向传播应用于展开的网络，而展开的网络往往非常深。当梯度穿过网络时会被反复相乘，这可能导致它们以指数速度变小。因此，模型可能难以学习序列中相距较远的元素之间的依赖关系。有关梯度消失问题的更多详细信息，请参阅博客文章：<a class="reference external" href="https://dennybritz.com/posts/wildml/recurrent-neural-networks-tutorial-part-3/">随时间反向传播和梯度消失</a>。</p>
 </section>
 <section id="门控循环单元（GRU）">
 <h4 id="门控循环单元（GRU）">门控循环单元（GRU）<a class="headerlink" href="#门控循环单元（GRU）" title="链接到此标题。">¶</a></h4>
@@ -666,9 +669,9 @@
 </section>
 <section id="实践">
 <h2 id="实践">实践<a class="headerlink" href="#实践" title="链接到此标题。">¶</a></h2>
-<p>在实践部分，我们将把循环神经网络应用于一个回归任务。</p>
+<p>在本节中，我们将使用循环神经网络根据 SMILES 字符串预测分子性质。</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -687,7 +690,7 @@
 </div>
 </div>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 如果可用则使用 cuda</span>
@@ -699,7 +702,7 @@
 </div>
 </div>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">_dh</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
@@ -709,9 +712,14 @@
 </div>
 <section id="数据集">
 <h3 id="数据集">数据集<a class="headerlink" href="#数据集" title="链接到此标题。">¶</a></h3>
-<p>在本教程中，我们使用来自 <a class="reference external" href="https://arxiv.org/abs/1703.00564">MoleculeNet</a> 论文的 <a class="reference external" href="https://pytorch-geometric.readthedocs.io/en/2.2.0/modules/datasets.html#torch_geometric.datasets.QM9">QM9</a> 数据集。该数据集包含大约 130,000 个分子及其量子化学性质。</p>
+<p>我们将使用 <a class="reference external" href="https://arxiv.org/abs/1703.00564">MoleculeNet</a> 论文中收录的 <a class="reference external" href="https://pytorch-geometric.readthedocs.io/en/2.2.0/modules/datasets.html#torch_geometric.datasets.QM9">QM9</a> 数据集。该数据集包含约 130,000 个分子及其量子化学性质。</p>
+<section id="数据划分">
+<h4 id="数据划分">数据划分<a class="headerlink" href="#数据划分" title="链接到此标题。">¶</a></h4>
+<p>数据划分是确保模型在彼此独立的数据子集上进行训练、验证和测试的重要步骤。这有助于更准确地评估模型性能并防止过拟合。</p>
+<p>有多种划分数据的方法，例如随机划分、分层划分，或根据样本间相似性等特定标准进行划分。在分子性质预测中，这类标准可以包括分子相似性，可用于降低各子集之间的结构相似性（分子相似性和聚类的介绍请参见 <strong>教程 T005</strong>）。关于生物机器学习中数据泄漏的最新讨论，请参见 <a class="reference external" href="https://doi.org/10.1038/s41592-024-02362-y">Bernett at al., 2024</a> 和 <a class="reference external" href="https://doi.org/10.1038/s41467-025-58606-8">Joeres et al., 2025</a>。</p>
+<p>在本教程中，为了简单起见，我们将采用随机划分，因为数据划分或分布外泛化并非本教程的重点。不过在实践中，考虑更精细的划分策略往往是有益的，可以避免信息泄漏，并对模型的泛化性能获得更真实的评估。</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 加载数据集</span>
@@ -721,7 +729,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
 <div class="output_area rendered_html docutils container">
@@ -892,12 +900,13 @@
 <p>5 rows × 21 columns</p>
 </div></div>
 </div>
-<p>在本教程中，我们将构建一个模型，根据上表中 <code class="docutils literal notranslate"><span class="pre">smiles</span></code> 列提供的分子字符串表示来预测其中一个性质——偶极矩 <code class="docutils literal notranslate"><span class="pre">mu</span></code>。</p>
+<p>我们的目标是构建一个模型，根据上表中 <code class="docutils literal notranslate"><span class="pre">smiles</span></code> 列提供的 SMILES 字符串来预测其中一个性质——偶极矩 <code class="docutils literal notranslate"><span class="pre">mu</span></code>。</p>
+</section>
 <section id="预处理">
 <h4 id="预处理">预处理<a class="headerlink" href="#预处理" title="链接到此标题。">¶</a></h4>
 <p>首先，定义我们将用于数据预处理的类和辅助函数。</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SmilesTokenizer</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
@@ -915,17 +924,17 @@
 
     <span class="k">def</span><span class="w"> </span><span class="nf">tokenize</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">smiles</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Tokenizes SMILES string.</span>
+<span class="sd">        对 SMILES 字符串进行分词。</span>
 
-<span class="sd">        Parameters</span>
+<span class="sd">        参数</span>
 <span class="sd">        ----------</span>
 <span class="sd">        smiles : str</span>
-<span class="sd">            Input SMILES string.</span>
+<span class="sd">            输入的 SMILES 字符串。</span>
 
-<span class="sd">        Returns</span>
+<span class="sd">        返回</span>
 <span class="sd">        -------</span>
 <span class="sd">        List[str]</span>
-<span class="sd">            A list of tokens.</span>
+<span class="sd">            标记列表。</span>
 <span class="sd">        """</span>
         <span class="n">tokens</span> <span class="o">=</span> <span class="p">[</span><span class="n">token</span> <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">regex</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">smiles</span><span class="p">)]</span>
         <span class="k">return</span> <span class="n">tokens</span>
@@ -933,14 +942,14 @@
 </div>
 </div>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">build_vocab</span><span class="p">(</span><span class="n">smiles_list</span><span class="p">,</span> <span class="n">tokenizer</span><span class="p">,</span> <span class="n">max_vocab_size</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    从 SMILES 字符串列表中构建由 N=max_vocab_size 个最常见标记组成的词汇表。</span>
 
-<span class="sd">    Parameters</span>
+<span class="sd">    参数</span>
 <span class="sd">    ----------</span>
 <span class="sd">    smiles_list : List[str]</span>
 <span class="sd">        SMILES 字符串列表。</span>
@@ -948,10 +957,10 @@
 <span class="sd">    max_vocab_size : int</span>
 <span class="sd">        词汇表的最大大小。</span>
 
-<span class="sd">    Returns</span>
+<span class="sd">    返回</span>
 <span class="sd">    -------</span>
 <span class="sd">    Dict[str, int]</span>
-<span class="sd">        A dictionary that defines mapping of a token to its index in the vocabulary.</span>
+<span class="sd">        将标记映射到其在词汇表中索引的字典。</span>
 <span class="sd">    """</span>
     <span class="n">tokenized_smiles</span> <span class="o">=</span> <span class="p">[</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">tokenize</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">smiles_list</span><span class="p">]</span>
     <span class="n">token_counter</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">tokenized_smiles</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">s</span><span class="p">)</span>
@@ -962,22 +971,21 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">smiles_to_ohe</span><span class="p">(</span><span class="n">smiles</span><span class="p">,</span> <span class="n">tokenizer</span><span class="p">,</span> <span class="n">vocab</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Transforms SMILES string to one-hot encoding representation.</span>
+<span class="sd">    将 SMILES 字符串转换为独热编码表示。</span>
 
-<span class="sd">    Parameters</span>
+<span class="sd">    参数</span>
 <span class="sd">    ----------</span>
 <span class="sd">    smiles : str</span>
-<span class="sd">        Input SMILES string.</span>
+<span class="sd">        输入的 SMILES 字符串。</span>
 <span class="sd">    tokenizer : SmilesTokenizer</span>
 <span class="sd">    vocab : Dict[str, int]</span>
-<span class="sd">        A dictionary that defines mapping of a token to its index in the vocabulary.</span>
+<span class="sd">        将标记映射到其在词汇表中索引的字典。</span>
 
-<span class="sd">    Returns</span>
+<span class="sd">    返回</span>
 <span class="sd">    -------</span>
 <span class="sd">    Tensor</span>
-<span class="sd">        A pytorch Tensor with shape (n_tokens, vocab_size), where n_tokens is the</span>
-<span class="sd">        length of tokenized input string, vocab_size is the number of tokens in</span>
-<span class="sd">        the vocabulary</span>
+<span class="sd">        一个形状为 (n_tokens, vocab_size) 的 PyTorch 张量，其中 n_tokens 为分词后</span>
+<span class="sd">        输入字符串的长度，vocab_size 为词汇表中的标记数量</span>
 <span class="sd">    """</span>
     <span class="n">unknown_token_id</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">vocab</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
     <span class="n">token_ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">vocab</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">unknown_token_id</span><span class="p">)</span> <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">tokenize</span><span class="p">(</span><span class="n">smiles</span><span class="p">)]</span>
@@ -988,7 +996,7 @@
 </div>
 <p>让我们通过一个简单的示例来看这些函数如何工作。这里，我们将使用与理论部分相同的 SMILES 字符串。</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tokenizer</span> <span class="o">=</span> <span class="n">SmilesTokenizer</span><span class="p">()</span>
@@ -998,7 +1006,7 @@
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Tokens:</span><span class="se">\n\t</span><span class="s2">"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">tokenize</span><span class="p">(</span><span class="n">smiles</span><span class="p">)))</span>
 <span class="n">vocab</span> <span class="o">=</span> <span class="n">build_vocab</span><span class="p">([</span><span class="n">smiles</span><span class="p">],</span> <span class="n">tokenizer</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Vocab:</span><span class="se">\n\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">vocab</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"OHE:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">smiles_to_ohe</span><span class="p">(</span><span class="n">smiles</span><span class="p">,</span> <span class="n">tokenizer</span><span class="p">,</span> <span class="n">vocab</span><span class="p">))</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"OHE:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">smiles_to_ohe</span><span class="p">(</span><span class="n">smiles</span><span class="p">,</span> <span class="n">tokenizer</span><span class="p">,</span> <span class="n">vocab</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1019,9 +1027,9 @@ OHE:
  [0. 0. 0. 1.]]
 </pre></div></div>
 </div>
-<p>现在，我们将这些预处理步骤应用于数据。为了减少运行时间，我们将仅使用整个 QM9 数据集的一个随机子集。数据集被分为训练集、验证集和测试集。我们仅基于训练集构建词汇表并定义目标的变换。</p>
+<p>现在，我们将这些预处理步骤应用于数据集。为了减少运行时间，我们使用 QM9 的一个随机子集，并通过随机划分将其进一步分为训练集、验证集和测试集。为避免数据泄漏，我们仅使用训练集构建词汇表并定义目标的变换。</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sample_size</span> <span class="o">=</span> <span class="mi">50000</span>
@@ -1040,22 +1048,22 @@ OHE:
 <span class="n">vocab</span> <span class="o">=</span> <span class="n">build_vocab</span><span class="p">(</span><span class="n">smiles</span><span class="p">[:</span><span class="n">n_train</span><span class="p">],</span> <span class="n">tokenizer</span><span class="p">,</span> <span class="n">max_vocab_size</span><span class="p">)</span>
 <span class="n">vocab_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">vocab</span><span class="p">)</span>
 
-<span class="c1"># 将 SMILES 转换为独热编码 encoded tensors and apply padding</span>
+<span class="c1"># 将 SMILES 转换为独热编码张量并进行填充</span>
 <span class="n">X</span> <span class="o">=</span> <span class="n">pad_sequence</span><span class="p">(</span>
     <span class="n">sequences</span><span class="o">=</span><span class="p">[</span><span class="n">smiles_to_ohe</span><span class="p">(</span><span class="n">smi</span><span class="p">,</span> <span class="n">tokenizer</span><span class="p">,</span> <span class="n">vocab</span><span class="p">)</span> <span class="k">for</span> <span class="n">smi</span> <span class="ow">in</span> <span class="n">smiles</span><span class="p">],</span>
     <span class="n">batch_first</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">padding_value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="c1"># normalize the target using the training data</span>
+<span class="c1"># 使用训练数据对目标进行归一化</span>
 <span class="n">train_mean</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="n">n_train</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 <span class="n">train_std</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="n">n_train</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
 <span class="n">y</span> <span class="o">=</span> <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">train_mean</span><span class="p">)</span> <span class="o">/</span> <span class="n">train_std</span>
 
-<span class="c1"># build dataset</span>
+<span class="c1"># 构建数据集</span>
 <span class="n">data</span> <span class="o">=</span> <span class="n">TensorDataset</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">(</span><span class="n">y</span><span class="p">))</span>
 
-<span class="c1"># define loaders</span>
+<span class="c1"># 定义数据加载器</span>
 <span class="n">ids_train</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_train</span><span class="p">)</span>
 <span class="n">ids_val</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_val</span><span class="p">)</span> <span class="o">+</span> <span class="n">n_train</span>
 <span class="n">ids_test</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_test</span><span class="p">)</span> <span class="o">+</span> <span class="n">n_train</span> <span class="o">+</span> <span class="n">n_val</span>
@@ -1083,7 +1091,7 @@ OHE:
 <h3 id="模型">模型<a class="headerlink" href="#模型" title="链接到此标题。">¶</a></h3>
 <p>在本教程中，我们比较两种循环网络。它们都包含一个循环层，后接一个全连接层，将最后一个时间步的隐藏状态转换为一维输出。在 <code class="docutils literal notranslate"><span class="pre">RNNRegressionModel</span></code> 中，我们使用标准 RNN 架构，而在 <code class="docutils literal notranslate"><span class="pre">GRURegressionModel</span></code> 中，我们使用更先进的 GRU 架构。</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">RNNRegressionModel</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
@@ -1091,9 +1099,9 @@ OHE:
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_size</span><span class="p">,</span> <span class="n">hidden_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">num_layers</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Vanilla RNN</span>
+<span class="sd">        标准 RNN</span>
 
-<span class="sd">        Parameters</span>
+<span class="sd">        参数</span>
 <span class="sd">        ----------</span>
 <span class="sd">        input_size : int</span>
 <span class="sd">            输入向量中期望的特征数量</span>
@@ -1118,13 +1126,13 @@ OHE:
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">GRURegressionModel</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""GRU network with one recurrent layer"""</span>
+<span class="w">    </span><span class="sd">"""带有一个循环层的 GRU 网络"""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_size</span><span class="p">,</span> <span class="n">hidden_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">num_layers</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        GRU network</span>
+<span class="sd">        GRU 网络</span>
 
-<span class="sd">        Parameters</span>
+<span class="sd">        参数</span>
 <span class="sd">        ----------</span>
 <span class="sd">        input_size : int</span>
 <span class="sd">            输入向量中期望的特征数量</span>
@@ -1135,7 +1143,7 @@ OHE:
         <span class="nb">super</span><span class="p">(</span><span class="n">GRURegressionModel</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">hidden_size</span> <span class="o">=</span> <span class="n">hidden_size</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">num_layers</span> <span class="o">=</span> <span class="n">num_layers</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">gru</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">GRU</span><span class="p">(</span><span class="n">input_size</span><span class="p">,</span> <span class="n">hidden_size</span><span class="p">,</span> <span class="n">num_layers</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">batch_first</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gru</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">GRU</span><span class="p">(</span><span class="n">input_size</span><span class="p">,</span> <span class="n">hidden_size</span><span class="p">,</span> <span class="n">num_layers</span><span class="o">=</span><span class="n">num_layers</span><span class="p">,</span> <span class="n">batch_first</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">fc</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">hidden_size</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">dropout</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">p</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
 
@@ -1153,7 +1161,7 @@ OHE:
 <section id="训练">
 <h3 id="训练">训练<a class="headerlink" href="#训练" title="链接到此标题。">¶</a></h3>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ModelTrainer</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
@@ -1161,14 +1169,14 @@ OHE:
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">lr</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">clip_gradients</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Initialization.</span>
+<span class="sd">        初始化。</span>
 
-<span class="sd">        Parameters</span>
+<span class="sd">        参数</span>
 <span class="sd">        ----------</span>
 <span class="sd">        model : nn.Module</span>
 <span class="sd">            模型</span>
 <span class="sd">        lr : float</span>
-<span class="sd">            学习率 for one training step</span>
+<span class="sd">            单次训练步骤的学习率</span>
 
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">model</span>
@@ -1213,8 +1221,8 @@ OHE:
                 <span class="n">y_pred</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">(</span><span class="n">X_batch</span><span class="p">)</span>
                 <span class="n">loss</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">criterion</span><span class="p">(</span><span class="n">y_pred</span><span class="p">,</span> <span class="n">y_batch</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
                 <span class="n">val_loss</span> <span class="o">+=</span> <span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
-                <span class="n">predictions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">y_pred</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">())</span>
-                <span class="n">targets</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">y_batch</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">())</span>
+                <span class="n">predictions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">y_pred</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">())</span>
+                <span class="n">targets</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">y_batch</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">())</span>
 
         <span class="n">predictions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">predictions</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
         <span class="n">targets</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">targets</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
@@ -1222,39 +1230,39 @@ OHE:
 
     <span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">train_loader</span><span class="p">,</span> <span class="n">val_loader</span><span class="p">,</span> <span class="n">n_epochs</span><span class="p">,</span> <span class="n">print_every</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Train the model</span>
+<span class="sd">        训练模型</span>
 
-<span class="sd">        Parameters</span>
+<span class="sd">        参数</span>
 <span class="sd">        ----------</span>
 <span class="sd">        train_loader :</span>
-<span class="sd">            a dataloader with training data</span>
+<span class="sd">            包含训练数据的数据加载器</span>
 <span class="sd">        val_loader :</span>
-<span class="sd">            a dataloader with training data</span>
+<span class="sd">            包含验证数据的数据加载器</span>
 <span class="sd">        n_epochs :</span>
-<span class="sd">            number of epochs to train for</span>
+<span class="sd">            要训练的 epoch 数</span>
 <span class="sd">        """</span>
         <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_epochs</span><span class="p">):</span>
             <span class="n">train_loss</span><span class="p">,</span> <span class="n">train_loss_batches</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_train_epoch</span><span class="p">(</span><span class="n">train_loader</span><span class="p">)</span>
-            <span class="n">val_loss</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_eval_epoch</span><span class="p">(</span><span class="n">test_loader</span><span class="p">)</span>
+            <span class="n">val_loss</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_eval_epoch</span><span class="p">(</span><span class="n">val_loader</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">batch_loss</span> <span class="o">+=</span> <span class="n">train_loss_batches</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">train_loss</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">train_loss</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">val_loss</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">val_loss</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">e</span> <span class="o">%</span> <span class="n">print_every</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Epoch </span><span class="si">{</span><span class="n">e</span><span class="o">+</span><span class="mi">0</span><span class="si">:</span><span class="s2">03</span><span class="si">}</span><span class="s2"> | train_loss: </span><span class="si">{</span><span class="n">train_loss</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> | val_loss: </span><span class="si">{</span><span class="n">val_loss</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">e</span> <span class="o">%</span> <span class="n">print_every</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">e</span> <span class="o">==</span> <span class="n">n_epochs</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Epoch </span><span class="si">{</span><span class="n">e</span><span class="si">:</span><span class="s2">03</span><span class="si">}</span><span class="s2"> | train_loss: </span><span class="si">{</span><span class="n">train_loss</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> | val_loss: </span><span class="si">{</span><span class="n">val_loss</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val_loader</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Validate the model</span>
+<span class="sd">        验证模型</span>
 
-<span class="sd">        Parameters</span>
+<span class="sd">        参数</span>
 <span class="sd">        ----------</span>
 <span class="sd">        val_loader :</span>
-<span class="sd">            a dataloader with training data</span>
+<span class="sd">            包含验证数据的数据加载器</span>
 
-<span class="sd">        Returns</span>
+<span class="sd">        返回</span>
 <span class="sd">        -------</span>
 <span class="sd">        Tuple[list, list, list]</span>
-<span class="sd">            Loss, y_predicted, y_target for each datapoint in val_loader.</span>
+<span class="sd">            val_loader 中每个数据点的损失、预测值 y_predicted 和目标值 y_target。</span>
 <span class="sd">        """</span>
         <span class="n">loss</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">y_targ</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_eval_epoch</span><span class="p">(</span><span class="n">val_loader</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">loss</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">y_targ</span>
@@ -1263,7 +1271,7 @@ OHE:
 </div>
 <p>现在我们定义模型并训练它们 50 个 epoch。两种模型的隐藏状态维度相同。</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model_rnn</span> <span class="o">=</span> <span class="n">ModelTrainer</span><span class="p">(</span>
@@ -1274,10 +1282,10 @@ OHE:
 </div>
 </div>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model_rnn</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">train_loader</span><span class="p">,</span> <span class="n">val_loader</span><span class="p">,</span> <span class="mi">51</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model_rnn</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">train_loader</span><span class="p">,</span> <span class="n">val_loader</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1286,16 +1294,16 @@ OHE:
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Epoch 000 | train_loss: 1.00060 | val_loss: 0.93796
-Epoch 010 | train_loss: 0.63185 | val_loss: 0.56341
-Epoch 020 | train_loss: 0.53801 | val_loss: 0.49376
-Epoch 030 | train_loss: 0.50546 | val_loss: 0.45505
-Epoch 040 | train_loss: 0.48365 | val_loss: 0.44333
-Epoch 050 | train_loss: 0.46981 | val_loss: 0.43694
+Epoch 000 | train_loss: 0.99944 | val_loss: 0.95913
+Epoch 010 | train_loss: 0.61774 | val_loss: 0.57837
+Epoch 020 | train_loss: 0.55579 | val_loss: 0.51782
+Epoch 030 | train_loss: 0.51739 | val_loss: 0.50218
+Epoch 040 | train_loss: 0.48915 | val_loss: 0.48103
+Epoch 049 | train_loss: 0.47334 | val_loss: 0.48469
 </pre></div></div>
 </div>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model_gru</span> <span class="o">=</span> <span class="n">ModelTrainer</span><span class="p">(</span>
@@ -1306,10 +1314,10 @@ Epoch 050 | train_loss: 0.46981 | val_loss: 0.43694
 </div>
 </div>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model_gru</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">train_loader</span><span class="p">,</span> <span class="n">val_loader</span><span class="p">,</span> <span class="mi">51</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model_gru</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">train_loader</span><span class="p">,</span> <span class="n">val_loader</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1318,20 +1326,20 @@ Epoch 050 | train_loss: 0.46981 | val_loss: 0.43694
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Epoch 000 | train_loss: 0.73387 | val_loss: 0.53829
-Epoch 010 | train_loss: 0.43030 | val_loss: 0.40386
-Epoch 020 | train_loss: 0.37359 | val_loss: 0.36704
-Epoch 030 | train_loss: 0.33639 | val_loss: 0.34342
-Epoch 040 | train_loss: 0.31038 | val_loss: 0.32925
-Epoch 050 | train_loss: 0.29032 | val_loss: 0.31914
+Epoch 000 | train_loss: 0.74164 | val_loss: 0.56089
+Epoch 010 | train_loss: 0.44117 | val_loss: 0.44618
+Epoch 020 | train_loss: 0.38290 | val_loss: 0.41924
+Epoch 030 | train_loss: 0.34908 | val_loss: 0.37716
+Epoch 040 | train_loss: 0.32176 | val_loss: 0.38094
+Epoch 049 | train_loss: 0.30159 | val_loss: 0.36670
 </pre></div></div>
 </div>
 </section>
 <section id="评估">
 <h3 id="评估">评估<a class="headerlink" href="#评估" title="链接到此标题。">¶</a></h3>
-<p>首先，我们比较模型在训练期间的表现。我们绘制了每个 epoch 在训练集和验证集上的损失。正如我们所见，GRU 模型训练更快，并且与标准 RNN 相比具有更好的整体性能。</p>
+<p>首先，我们比较两个模型在各个训练 epoch 中的训练损失和验证损失。如图所示，GRU 模型比标准 RNN 收敛得更快，并且达到了更低的损失。</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">model_rnn</span><span class="o">.</span><span class="n">train_loss</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"RNN train"</span><span class="p">)</span>
@@ -1348,12 +1356,12 @@ Epoch 050 | train_loss: 0.29032 | val_loss: 0.31914
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../_images/talktorials_T034_recurrent_neural_networks_46_0.png" src="../_images/talktorials_T034_recurrent_neural_networks_46_0.png"/>
+<img alt="../_images/talktorials_T034_recurrent_neural_networks_45_0.png" src="../_images/talktorials_T034_recurrent_neural_networks_45_0.png"/>
 </div>
 </div>
-<p>为了进一步评估模型的性能，我们计算测试集上的损失，并将预测值与真实值进行视觉比较。从图中可以看出，与 GRU 模型相比，标准 RNN 倾向于产生更偏斜的预测。</p>
+<p>最后，我们在测试集上评估两个模型，并将它们的预测值与真实的偶极矩进行比较。</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f</span><span class="p">,</span> <span class="n">axarr</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -1363,20 +1371,20 @@ Epoch 050 | train_loss: 0.29032 | val_loss: 0.31914
 <span class="n">loss</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">y_targ</span> <span class="o">=</span> <span class="n">model_rnn</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">test_loader</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"RNN test loss: </span><span class="si">{</span><span class="n">loss</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-<span class="n">_</span> <span class="o">=</span> <span class="n">axarr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">y_pred</span><span class="p">,</span> <span class="n">y_targ</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">_</span> <span class="o">=</span> <span class="n">axarr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">y_targ</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="n">_</span> <span class="o">=</span> <span class="n">axarr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y_targ</span><span class="p">,</span> <span class="n">y_targ</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">"r"</span><span class="p">)</span>
 <span class="n">_</span> <span class="o">=</span> <span class="n">axarr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"RNN"</span><span class="p">)</span>
 
 <span class="n">loss</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">y_targ</span> <span class="o">=</span> <span class="n">model_gru</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">test_loader</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"GRU test loss: </span><span class="si">{</span><span class="n">loss</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-<span class="n">_</span> <span class="o">=</span> <span class="n">axarr</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">y_pred</span><span class="p">,</span> <span class="n">y_targ</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">_</span> <span class="o">=</span> <span class="n">axarr</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">y_targ</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="n">_</span> <span class="o">=</span> <span class="n">axarr</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y_targ</span><span class="p">,</span> <span class="n">y_targ</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">"r"</span><span class="p">)</span>
 <span class="n">_</span> <span class="o">=</span> <span class="n">axarr</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"GRU"</span><span class="p">)</span>
 
 <span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axarr</span><span class="p">:</span>
-    <span class="n">_</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"y_pred"</span><span class="p">)</span>
-    <span class="n">_</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"y_true"</span><span class="p">)</span>
+    <span class="n">_</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Ground truth"</span><span class="p">)</span>
+    <span class="n">_</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Model prediction"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1385,22 +1393,24 @@ Epoch 050 | train_loss: 0.29032 | val_loss: 0.31914
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-RNN test loss: 0.437
-GRU test loss: 0.319
+RNN test loss: 0.450
+GRU test loss: 0.329
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../_images/talktorials_T034_recurrent_neural_networks_48_1.png" src="../_images/talktorials_T034_recurrent_neural_networks_48_1.png"/>
+<img alt="../_images/talktorials_T034_recurrent_neural_networks_47_1.png" src="../_images/talktorials_T034_recurrent_neural_networks_47_1.png"/>
 </div>
 </div>
+<p>GRU 的预测值总体上更接近对角线，表明其与真实值的一致性更好。不过，两个模型都倾向于低估较大的偶极矩。</p>
 </section>
 </section>
 <section id="讨论">
 <h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
-<p>基于自然语言处理的模型被证明是广泛应用于分子相关任务的强大工具。在本教程中，我们介绍了循环神经网络架构的基础知识，并演示了它们在 QM9 数据集上的回归任务中的应用。我们学习了如何预处理 SMILES 字符串、使用 PyTorch 构建模型，以及训练模型预测分子的偶极矩。</p>
+<p>自然语言处理技术已在广泛的化学信息学任务中得到应用。在本教程中，我们介绍了循环神经网络（RNN）的基础知识，并演示了其在 QM9 数据集上的分子性质预测应用。我们探索了如何预处理 SMILES 字符串、在 PyTorch 中实现并训练基于 RNN 的模型，以及评估它们预测分子偶极矩的性能。</p>
+<p>为了使示例简单且计算开销较低，我们使用了简化的模型架构、固定的超参数和随机数据划分。在实际应用中，可以优化模型架构和超参数（如隐藏状态维度、循环层数量、学习率和批大小）以获得更好的性能。读者可以通过修改上方的模型参数和训练设置来尝试不同的配置，并在验证集上比较它们的性能。关于超参数调优策略的概述，请参见 <a class="reference external" href="https://doi.org/10.1002/widm.1484">Bischl et al. (2023)</a>。</p>
 </section>
 <section id="测验">
 <h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>

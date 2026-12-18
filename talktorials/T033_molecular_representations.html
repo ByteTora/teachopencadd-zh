@@ -539,7 +539,7 @@
 <li><p><a class="reference external" href="https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Map%3A_Organic_Chemistry_(Vollhardt_and_Schore)/05._Stereoisomers/5.1%3A_Chiral__Molecules">手性教程</a></p></li>
 </ul>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -700,8 +700,8 @@ EE
 <section id="实践">
 <h2 id="实践">实践<a class="headerlink" href="#实践" title="链接到此标题。">¶</a></h2>
 <p>在本节中，我们将研究 RDKit 如何处理不同的分子表示和可视化。 我们从<em>图 1</em> 中的咖啡因分子开始。我们基于 SMILES 字符串定义分子，并找到骨架式的可视化。 但首先，我们导入所有库：</p>
-<div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
@@ -721,8 +721,14 @@ EE
 </pre></div>
 </div>
 </div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "1386b65d262641f18032cd93dd7287e0", "version_major": 2, "version_minor": 0}</script></div>
+</div>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 这里我们用 SMILES 定义一个咖啡因分子。</span>
@@ -732,7 +738,7 @@ EE
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
 <div class="output_area rendered_html docutils container">
@@ -884,7 +890,7 @@ L 201.7 35.1
 </div>
 <p>现在让我们考虑手性。 例如，考虑 <a class="reference external" href="https://en.wikipedia.org/wiki/2-Butanol">2-丁醇</a>。 该分子有两种互为镜像的构型（也称为<strong>对映体</strong>）。有关更多信息和 3D 可视化，请参阅<a class="reference external" href="https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Map%3A_Organic_Chemistry_(Vollhardt_and_Schore)/05._Stereoisomers/5.1%3A_Chiral__Molecules">此教程</a>。</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mol1</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmiles</span><span class="p">(</span><span class="s2">"CC[CH](C)O"</span><span class="p">)</span>  <span class="c1"># 不包含手性信息</span>
@@ -896,7 +902,7 @@ L 201.7 35.1
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -905,7 +911,7 @@ L 201.7 35.1
 </div>
 <p>NGLViewer 允许我们进行球棍可视化（示例取自<a class="reference external" href="http://nglviewer.org/nglview/release/v0.6.1/api.html">此</a>教程，我们也请读者参阅 <strong>教程 T009</strong>）。</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">m</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">AddHs</span><span class="p">(</span>
@@ -921,14 +927,14 @@ L 201.7 35.1
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<script type="application/vnd.jupyter.widget-view+json">{"model_id": "a8c820ae57f34e7fabe3426b5f0bd524", "version_major": 2, "version_minor": 0}</script></div>
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "2a52ec30986042308d779a7e1de0f82a", "version_major": 2, "version_minor": 0}</script></div>
 </div>
 <section id="构象">
 <h3 id="构象">构象<a class="headerlink" href="#构象" title="链接到此标题。">¶</a></h3>
 <p>我们可以使用 RDKit 改进的构象生成器 <a class="reference external" href="https://pubs.acs.org/doi/10.1021/acs.jcim.0c00025">ETKDGv3</a> 生成一组 n 个构象。</p>
 <p>我们以阿司匹林为例分子。</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 从 SMILES 生成分子</span>
@@ -938,7 +944,7 @@ L 201.7 35.1
 </div>
 <p>生成 200 个构象</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 添加氢原子</span>
@@ -953,7 +959,7 @@ L 201.7 35.1
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -962,7 +968,7 @@ L 201.7 35.1
 </pre></div></div>
 </div>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 重新移除氢原子</span>
@@ -971,7 +977,7 @@ L 201.7 35.1
 </div>
 </div>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># print the x,y,z coordinates of the 4 atoms of the first conformer.</span>
@@ -980,28 +986,28 @@ L 201.7 35.1
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-array([[ 3.15987641e+00,  1.17566666e+00,  5.56089570e-01],
-       [ 1.96983490e+00,  4.51907070e-01,  2.90463360e-03],
-       [ 1.90241828e+00,  1.05413955e-01, -1.20424633e+00],
-       [ 9.22339350e-01,  1.72063798e-01,  8.90885106e-01],
-       [-1.76149064e-01, -4.99241011e-01,  3.67780467e-01],
-       [-1.63191875e-01, -1.87917661e+00,  4.03548104e-01],
-       [-1.25154159e+00, -2.54770083e+00, -1.14652121e-01],
-       [-2.33914499e+00, -1.87201267e+00, -6.61153961e-01],
-       [-2.29972394e+00, -4.98815617e-01, -6.71155758e-01],
-       [-1.23281320e+00,  2.13872885e-01, -1.64384406e-01],
-       [-1.23221614e+00,  1.67320227e+00, -1.95212054e-01],
-       [-2.23673766e+00,  2.27885436e+00, -6.99583031e-01],
-       [-1.42211808e-01,  2.36024728e+00,  3.23420532e-01]])
+array([[ 3.15989686e+00,  1.17573550e+00,  5.56011321e-01],
+       [ 1.96987503e+00,  4.51989705e-01,  2.91555406e-03],
+       [ 1.90246673e+00,  1.05470914e-01, -1.20428740e+00],
+       [ 9.22360489e-01,  1.72148942e-01,  8.90928077e-01],
+       [-1.76187640e-01, -4.99213098e-01,  3.67795686e-01],
+       [-1.63254093e-01, -1.87917102e+00,  4.03573280e-01],
+       [-1.25153365e+00, -2.54771275e+00, -1.14590938e-01],
+       [-2.33910312e+00, -1.87200085e+00, -6.61095374e-01],
+       [-2.29975697e+00, -4.98806744e-01, -6.71153741e-01],
+       [-1.23284915e+00,  2.13904720e-01, -1.64388500e-01],
+       [-1.23234389e+00,  1.67323801e+00, -1.95282463e-01],
+       [-2.23690383e+00,  2.27890012e+00, -6.99698976e-01],
+       [-1.42393322e-01,  2.36038364e+00,  3.23328753e-01]])
 </pre></div></div>
 </div>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">show_conformers</span><span class="p">(</span><span class="n">molecule</span><span class="p">,</span> <span class="n">ids</span><span class="p">):</span>
@@ -1029,7 +1035,7 @@ array([[ 3.15987641e+00,  1.17566666e+00,  5.56089570e-01],
 </div>
 </div>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># print the x,y,z coordinates of the 4 atoms of the first conformer.</span>
@@ -1038,28 +1044,28 @@ array([[ 3.15987641e+00,  1.17566666e+00,  5.56089570e-01],
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-array([[ 3.15987641e+00,  1.17566666e+00,  5.56089570e-01],
-       [ 1.96983490e+00,  4.51907070e-01,  2.90463360e-03],
-       [ 1.90241828e+00,  1.05413955e-01, -1.20424633e+00],
-       [ 9.22339350e-01,  1.72063798e-01,  8.90885106e-01],
-       [-1.76149064e-01, -4.99241011e-01,  3.67780467e-01],
-       [-1.63191875e-01, -1.87917661e+00,  4.03548104e-01],
-       [-1.25154159e+00, -2.54770083e+00, -1.14652121e-01],
-       [-2.33914499e+00, -1.87201267e+00, -6.61153961e-01],
-       [-2.29972394e+00, -4.98815617e-01, -6.71155758e-01],
-       [-1.23281320e+00,  2.13872885e-01, -1.64384406e-01],
-       [-1.23221614e+00,  1.67320227e+00, -1.95212054e-01],
-       [-2.23673766e+00,  2.27885436e+00, -6.99583031e-01],
-       [-1.42211808e-01,  2.36024728e+00,  3.23420532e-01]])
+array([[ 3.15989686e+00,  1.17573550e+00,  5.56011321e-01],
+       [ 1.96987503e+00,  4.51989705e-01,  2.91555406e-03],
+       [ 1.90246673e+00,  1.05470914e-01, -1.20428740e+00],
+       [ 9.22360489e-01,  1.72148942e-01,  8.90928077e-01],
+       [-1.76187640e-01, -4.99213098e-01,  3.67795686e-01],
+       [-1.63254093e-01, -1.87917102e+00,  4.03573280e-01],
+       [-1.25153365e+00, -2.54771275e+00, -1.14590938e-01],
+       [-2.33910312e+00, -1.87200085e+00, -6.61095374e-01],
+       [-2.29975697e+00, -4.98806744e-01, -6.71153741e-01],
+       [-1.23284915e+00,  2.13904720e-01, -1.64388500e-01],
+       [-1.23234389e+00,  1.67323801e+00, -1.95282463e-01],
+       [-2.23690383e+00,  2.27890012e+00, -6.99698976e-01],
+       [-1.42393322e-01,  2.36038364e+00,  3.23328753e-01]])
 </pre></div></div>
 </div>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">show_conformers</span><span class="p">(</span><span class="n">molecule</span><span class="p">,</span> <span class="n">ids</span><span class="p">):</span>
@@ -1087,7 +1093,7 @@ array([[ 3.15987641e+00,  1.17566666e+00,  5.56089570e-01],
 </div>
 </div>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">show_conformers</span><span class="p">(</span><span class="n">aspirin_3d</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
@@ -1107,14 +1113,14 @@ array([[ 3.15987641e+00,  1.17566666e+00,  5.56089570e-01],
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<script type="application/vnd.jupyter.widget-view+json">{"model_id": "506e08b22a284ad598481929b3e59c51", "version_major": 2, "version_minor": 0}</script></div>
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "06e28819f21849a9aa96f7e98ad2a1a1", "version_major": 2, "version_minor": 0}</script></div>
 </div>
 </section>
 <section id="分子图">
 <h3 id="分子图">分子图<a class="headerlink" href="#分子图" title="链接到此标题。">¶</a></h3>
 <p>用于处理图的常用工具称为 <strong>networkX</strong>。我们使用它来创建两个同构图。</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 创建两个邻接矩阵</span>
@@ -1148,7 +1154,7 @@ Matrix 2:
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># draw</span>
@@ -1195,7 +1201,7 @@ And the corresponding graphs:
 <h3 id="指纹">指纹<a class="headerlink" href="#指纹" title="链接到此标题。">¶</a></h3>
 <p>生成圆形指纹（<code class="docutils literal notranslate"><span class="pre">ecfp</span></code>）并打印信息。</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fpg</span> <span class="o">=</span> <span class="n">rdFingerprintGenerator</span><span class="o">.</span><span class="n">GetMorganGenerator</span><span class="p">()</span>
@@ -1204,7 +1210,7 @@ And the corresponding graphs:
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -1213,7 +1219,7 @@ And the corresponding graphs:
 </pre></div></div>
 </div>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[36]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fp</span> <span class="o">=</span> <span class="n">fpg</span><span class="o">.</span><span class="n">GetFingerprintAsNumPy</span><span class="p">(</span><span class="n">mol_caffeine</span><span class="p">)</span>
@@ -1221,7 +1227,7 @@ And the corresponding graphs:
 </div>
 </div>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">visualize_fingerprint_info</span><span class="p">(</span><span class="n">fp</span><span class="p">):</span>
@@ -1237,26 +1243,33 @@ And the corresponding graphs:
 </div>
 </div>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[38]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">visualize_fingerprint_info</span><span class="p">(</span><span class="n">fp</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
-<div class="nboutput nblast docutils container">
+<div class="nboutput docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 Number of elements:  2048
-Types of entries:  {0, 1}
+Types of entries:  {np.uint8(0), np.uint8(1)}
 Number of Ones:  34
 </pre></div></div>
 </div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/talktorials_T033_molecular_representations_59_1.png" src="../_images/talktorials_T033_molecular_representations_59_1.png"/>
+</div>
+</div>
 <p>尝试另一种指纹：Rdkit 指纹</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[39]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fpg2</span> <span class="o">=</span> <span class="n">rdFingerprintGenerator</span><span class="o">.</span><span class="n">GetRDKitFPGenerator</span><span class="p">()</span>
@@ -1265,7 +1278,7 @@ Number of Ones:  34
 </div>
 </div>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[40]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># The "rdkit" fingerprint is less sparse than ECFP</span>
@@ -1279,7 +1292,7 @@ Number of Ones:  34
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 Number of elements:  2048
-Types of entries:  {0, 1}
+Types of entries:  {np.uint8(0), np.uint8(1)}
 Number of Ones:  759
 </pre></div></div>
 </div>
