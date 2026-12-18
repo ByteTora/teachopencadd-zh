@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../">
+<html lang="zh-CN" data-content_root="../">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -82,23 +82,24 @@
     <link rel="apple-touch-icon" href="../_static/images/apple-icon-152x152.png"/>
   
   
-    <title>T037 · 不确定性估计 &#8212; TeachOpenCADD 0.0.post1 documentation</title>
+    <title>T037 · 不确定性估计 &#8212; TeachOpenCADD 0.0.post1 文档</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=897d968c" />
-    <script src="../_static/documentation_options.js?v=3469de9b"></script>
+    <script src="../_static/documentation_options.js?v=d6ec0351"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/translations.js?v=540d3cec"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
-    <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" />
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="T038 · 蛋白质-配体相互作用预测" href="T038_protein_ligand_interaction_prediction.html" />
     <link rel="prev" title="T036 · E(3)-等变图神经网络入门" href="T036_e3_equivariant_gnn.html" />
   
@@ -126,7 +127,7 @@
   <nav class="md-header-nav md-grid">
     <div class="md-flex navheader">
       <div class="md-flex__cell md-flex__cell--shrink">
-        <a href="../index.html" title="TeachOpenCADD 0.0.post1 documentation"
+        <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档"
            class="md-header-nav__button md-logo">
           
             <i class="md-icon">school</i>
@@ -212,7 +213,7 @@
             <li class="md-tabs__item"><a href="../contact.html" class="md-tabs__link">Contact</a></li>
             
             <li class="md-tabs__item"><a href="../citation.html" class="md-tabs__link">Citation</a></li>
-          <li class="md-tabs__item"><a href="../all_talktorials.html" class="md-tabs__link">Complete list of talktorials</a></li>
+          <li class="md-tabs__item"><a href="../all_talktorials.html" class="md-tabs__link">Talktorials 完整列表</a></li>
       </ul>
     </div>
   </nav>
@@ -224,13 +225,13 @@
               <div class="md-sidebar__inner">
                 <nav class="md-nav md-nav--primary" data-md-level="0">
   <label class="md-nav__title md-nav__title--site" for="__drawer">
-    <a href="../index.html" title="TeachOpenCADD 0.0.post1 documentation" class="md-nav__button md-logo">
+    <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档" class="md-nav__button md-logo">
       
         <i class="md-icon">school</i>
       
     </a>
     <a href="../index.html"
-       title="TeachOpenCADD 0.0.post1 documentation">TeachOpenCADD</a>
+       title="TeachOpenCADD 0.0.post1 文档">TeachOpenCADD</a>
   </label>
     <div class="md-nav__source">
       <a href="https://github.com/volkamerlab/teachopencadd/" title="Go to repository" class="md-source" data-md-source="github">
@@ -253,20 +254,20 @@
   <ul class="md-nav__list">
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Our talktorials</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">我们的 talktorials</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../all_talktorials.html" class="md-nav__link">Complete list of talktorials</a>
+      <a href="../all_talktorials.html" class="md-nav__link">Talktorials 完整列表</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html" class="md-nav__link">Talktorials by collection</a>
+      <a href="../talktorials.html" class="md-nav__link">按集合分组的 Talktorials</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -285,35 +286,35 @@
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#ligand-based-cheminformatics" class="md-nav__link">Ligand-based cheminformatics</a>
+      <a href="../talktorials.html#id1" class="md-nav__link">基于配体的化学信息学</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#structural-biology" class="md-nav__link">Structural biology</a>
+      <a href="../talktorials.html#id2" class="md-nav__link">结构生物学</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#online-apis-servers" class="md-nav__link">Online APIs/servers</a>
+      <a href="../talktorials.html#api" class="md-nav__link">在线 API/服务器</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#kinase-similarity" class="md-nav__link">Kinase similarity</a>
+      <a href="../talktorials.html#id3" class="md-nav__link">激酶相似性</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#deep-learning" class="md-nav__link">Deep learning</a>
+      <a href="../talktorials.html#id4" class="md-nav__link">深度学习</a>
       
     
     </li></ul>
@@ -321,91 +322,91 @@
     </li>
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Run locally</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">本地运行</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../installing.html" class="md-nav__link">Installing</a>
+      <a href="../installing.html" class="md-nav__link">安装</a>
       
     
     </li>
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Development</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">开发</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../contribute.html" class="md-nav__link">For contributors</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../api.html" class="md-nav__link">API Documentation</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-      <span class="md-nav__link caption"><span class="caption-text">About TeachOpenCADD</span></span>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../contact.html" class="md-nav__link">Contact</a>
+      <a href="../contribute.html" class="md-nav__link">面向贡献者</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../acknowledgments.html" class="md-nav__link">Acknowledgments</a>
+      <a href="../api.html" class="md-nav__link">API 文档</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">关于 TeachOpenCADD</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../contact.html" class="md-nav__link">联系</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../citation.html" class="md-nav__link">Citation</a>
+      <a href="../acknowledgments.html" class="md-nav__link">致谢</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../license.html" class="md-nav__link">License</a>
+      <a href="../citation.html" class="md-nav__link">引用</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../funding.html" class="md-nav__link">Funding</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-      <span class="md-nav__link caption"><span class="caption-text">External resources</span></span>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../external_dependencies.html" class="md-nav__link">Packages and webservers used in TeachOpenCADD</a>
+      <a href="../license.html" class="md-nav__link">许可证</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../external_tutorials_collections.html" class="md-nav__link">External tutorials and collections</a>
+      <a href="../funding.html" class="md-nav__link">资助</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">外部资源</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../external_dependencies.html" class="md-nav__link">TeachOpenCADD 使用的包和 web 服务</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../external_tutorials_collections.html" class="md-nav__link">外部教程和集合</a>
       
     
     </li>
@@ -496,7 +497,7 @@
             </nav>
         </li>
     
-<li class="md-nav__item"><a class="md-nav__extra_link" href="../_sources/talktorials/T037_uncertainty_estimation.nblink.txt">Show Source</a> </li>
+<li class="md-nav__item"><a class="md-nav__extra_link" href="../_sources/talktorials/T037_uncertainty_estimation.nblink.txt">显示源代码</a> </li>
 
 <li id="searchbox" class="md-nav__item"></li>
 
@@ -510,7 +511,7 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="T037-·-不确定性估计">
-<h1 id="talktorials-t037-uncertainty-estimation--page-root">T037 · 不确定性估计<a class="headerlink" href="#talktorials-t037-uncertainty-estimation--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="talktorials-t037-uncertainty-estimation--page-root">T037 · 不确定性估计<a class="headerlink" href="#talktorials-t037-uncertainty-estimation--page-root" title="链接到此标题。">¶</a></h1>
 <p><strong>注：</strong> 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。</p>
 <p>作者：</p>
 <ul class="simple">
@@ -518,10 +519,10 @@
 </ul>
 <p><em>本教程中使用的预测设置（和模型类）改编自</em> <strong>教程 T022</strong><em>。</em></p>
 <section id="本教程的目标">
-<h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="Link to this heading">¶</a></h2>
+<h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="链接到此标题。">¶</a></h2>
 <p>研究人员通常只关注预测质量。然而，在应用预测模型时，研究人员也对他们在特定预测中的确定程度感兴趣。估计和提供此类信息是不确定性估计的目标。在本教程中，我们讨论一些常用的方法论，并在实践中展示集成方法。</p>
 <section id="理论-部分内容">
-<h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="Link to this heading">¶</a></h3>
+<h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>为什么模型不能也不应该确定</p></li>
 <li><p>校准</p></li>
@@ -535,7 +536,7 @@
 </ul>
 </section>
 <section id="实践-部分内容">
-<h3 id="实践-部分内容"><em>实践</em> 部分内容<a class="headerlink" href="#实践-部分内容" title="Link to this heading">¶</a></h3>
+<h3 id="实践-部分内容"><em>实践</em> 部分内容<a class="headerlink" href="#实践-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>数据</p></li>
 <li><p>模型</p>
@@ -560,7 +561,7 @@
 </ul>
 </section>
 <section id="参考文献">
-<h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="Link to this heading">¶</a></h3>
+<h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p><a class="reference external" href="https://arxiv.org/abs/2107.03342">Gawlikowski, Jakob, et al. “A survey of uncertainty in deep neural networks.” arXiv preprint (2021), arXiv:2107.03342</a></p></li>
 <li><p><a class="reference external" href="https://wires.onlinelibrary.wiley.com/doi/abs/10.1002/widm.1249">Sagi, O. and Rokach, L. “Ensemble learning: A survey”. Wiley Interdisciplinary Reviews: Data Mining and Knowledge Discovery, 8(4), (2018) p.e1249.</a></p></li>
@@ -584,10 +585,10 @@
 </section>
 </section>
 <section id="理论">
-<h2 id="理论">理论<a class="headerlink" href="#理论" title="Link to this heading">¶</a></h2>
+<h2 id="理论">理论<a class="headerlink" href="#理论" title="链接到此标题。">¶</a></h2>
 <p>研究人员经常非常关注整体估计的质量。 但要在实践中应用任何预测方法，知道对估计结果的_信任_程度同样重要。 因此，最好不仅有某物的点估计，而且还有关于给定估计结果我们有多_确定_的一些指示。 确定性通常通过用分布估计代替点估计来建模。 例如，输入上的模型 <span class="math notranslate nohighlight">\(f\)</span> 不仅预测 <span class="math notranslate nohighlight">\(f(x)=\hat\theta\)</span>，而是预测一个<a class="reference external" href="https://en.wikipedia.org/wiki/Normal_distribution">正态分布</a> <span class="math notranslate nohighlight">\(f(x)=N(\hat\theta, \hat\sigma)\)</span>。</p>
 <section id="为什么模型不能也不应该确定">
-<h3 id="为什么模型不能也不应该确定">为什么模型不能也不应该确定<a class="headerlink" href="#为什么模型不能也不应该确定" title="Link to this heading">¶</a></h3>
+<h3 id="为什么模型不能也不应该确定">为什么模型不能也不应该确定<a class="headerlink" href="#为什么模型不能也不应该确定" title="链接到此标题。">¶</a></h3>
 <p>在讨论如何估计不确定性之前，我们先看看不确定性的成因。 关于数据，我们可以区分两类不确定性。</p>
 <ol class="arabic simple">
 <li><p>_偶然不确定性_或_数据不确定性_是数据及其来源固有的</p></li>
@@ -598,12 +599,12 @@
 <p>不确定性的另一个方面是训练和测试数据的领域。存在_域内_不确定性，即测试样本的不确定性应该”大致”被训练样本覆盖。_域外_和_域漂移_不确定性源于训练数据不能很好代表的测试数据。对于大多数领域来说，确定给定样本是域内还是域外是一个难题，因为需要很好地理解问题才能确定样本是否在训练域内。这个问题在化学信息学中尤其困难，因为相似性度量可能由于_活性悬崖_而失效。在活性悬崖处，分子在指纹等度量上可能非常相似，但目标性质却截然不同。</p>
 </section>
 <section id="校准">
-<h3 id="校准">校准<a class="headerlink" href="#校准" title="Link to this heading">¶</a></h3>
+<h3 id="校准">校准<a class="headerlink" href="#校准" title="链接到此标题。">¶</a></h3>
 <p>假设我们有一个包含不确定性的机器学习模型。我们如何评估和改进预测的不确定性？ 这就是校准的用武之地。 校准处理的是不确定性估计给出的置信度的准确性。例如，一个良好校准的估计应该得到 30% 的置信区间，该区间在极限情况下应以 0.3 的概率覆盖真实值。通常，神经网络模型倾向于过度自信。</p>
 <p>有许多方法可以处理估计器的_校准_。其中最直接的方法之一是在训练后调整预测的不确定性。为此，我们可以使用一个留出的_校准集_。这个集目的是_调整_预测的不确定性。例如，在过度自信的模型中，它应该导致预测不确定性的增加。 在实践部分，我们演示了使用校准集进行简单的缩放。</p>
 </section>
 <section id="方法论概览">
-<h3 id="方法论概览">方法论概览<a class="headerlink" href="#方法论概览" title="Link to this heading">¶</a></h3>
+<h3 id="方法论概览">方法论概览<a class="headerlink" href="#方法论概览" title="链接到此标题。">¶</a></h3>
 <p>有各种各样的方法可以提供不确定性估计。<a class="reference external" href="https://arxiv.org/abs/2107.03342">Gawlikowski et al.</a> 给出了一个出色的综述。 在这里，我们坚持最常用和最广泛适用的方法。 这些方法——在模型方面——大致可以分为：</p>
 <ol class="arabic simple">
 <li><p>单一确定性方法和</p></li>
@@ -611,12 +612,12 @@
 </ol>
 <p>一种与模型无关的方法是测试时数据增强。</p>
 <section id="单一确定性方法">
-<h4 id="单一确定性方法">单一确定性方法<a class="headerlink" href="#单一确定性方法" title="Link to this heading">¶</a></h4>
+<h4 id="单一确定性方法">单一确定性方法<a class="headerlink" href="#单一确定性方法" title="链接到此标题。">¶</a></h4>
 <p>可以说是最直接的与点预测器一起预测不确定性的方法。通常这相当于预测一个分布而不是点估计。考虑在回归设置中预测正态分布的均值和方差参数作为示例。在分类设置中，我们通常预测类概率，这已经是一种不确定性预测，尽管有一些限制（参见 <a class="reference external" href="https://arxiv.org/abs/2107.03342">Gawlikowski et al.</a>）。</p>
 <p>另一种方法是直接预测不确定性。在这种情况下，训练一个次级模型来预测已经训练好的模型的不确定性。这有明显的优势，即不需要对预测模型本身进行任何修改。</p>
 </section>
 <section id="集成方法">
-<h4 id="集成方法">集成方法<a class="headerlink" href="#集成方法" title="Link to this heading">¶</a></h4>
+<h4 id="集成方法">集成方法<a class="headerlink" href="#集成方法" title="链接到此标题。">¶</a></h4>
 <p>集成方法建立在创建一个选择（即集成）的基础上，该选择由相似但不同的模型组成。作为这种集成的一个简单示例，考虑一个使用不同随机种子多次训练的神经网络模型。由于随机梯度下降中的固有随机性，每个训练版本的模型都会与其他版本不同。</p>
 <p><img alt="模型集成" src="../_images/nn.png"/></p>
 <p><em>图 1：</em> 由多次不同训练运行获得的具有不同权重的相似模型的集成。</p>
@@ -626,13 +627,13 @@
 <p>另一种增加集成多样性的方法是改变模型本身。这是通过显式改变模型的架构或通过具有概率性 dropout 的贝叶斯网络来完成的。在后一种情况下，由于随机的 dropout，我们在测试时实质上有了一个模型集成。</p>
 </section>
 <section id="测试时数据增强">
-<h4 id="测试时数据增强">测试时数据增强<a class="headerlink" href="#测试时数据增强" title="Link to this heading">¶</a></h4>
+<h4 id="测试时数据增强">测试时数据增强<a class="headerlink" href="#测试时数据增强" title="链接到此标题。">¶</a></h4>
 <p>另一种不确定性估计的方法是使用测试时数据增强。对于每个查询点，我们使用一些随机噪声创建一个增强的点集。在本 notebook 的实践示例中，我们处理的是指纹数据。 在这种二值数据中引入噪声的一种自然方式是以很小的概率翻转位。这样，我们为每个实际的查询点获得一组数据点。这反过来又为我们提供了对应于每个查询点的一组预测，希望这能代表该查询点的预测不确定性。</p>
 </section>
 </section>
 </section>
 <section id="实践">
-<h2 id="实践">实践<a class="headerlink" href="#实践" title="Link to this heading">¶</a></h2>
+<h2 id="实践">实践<a class="headerlink" href="#实践" title="链接到此标题。">¶</a></h2>
 <p>简要总结实践部分将进行的操作。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
@@ -677,7 +678,7 @@
 </div>
 <p>我们复用 <strong>教程 T022</strong> 的预测设置。它涉及根据 pIC50 值预测化合物对 EGFR 的活性。对于预测，我们使用 2024 位的 Morgan 3 指纹作为输入。</p>
 <section id="数据">
-<h3 id="数据">数据<a class="headerlink" href="#数据" title="Link to this heading">¶</a></h3>
+<h3 id="数据">数据<a class="headerlink" href="#数据" title="链接到此标题。">¶</a></h3>
 <p>我们使用与 <strong>教程 T022</strong> 中相同的数据。这些数据是 ChEMBL 25 数据库中不同化合物对激酶 EGFR 的活性。配体使用 2048 位 Morgan 3 指纹进行编码。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
@@ -701,7 +702,7 @@
 </div>
 </section>
 <section id="模型">
-<h3 id="模型">模型<a class="headerlink" href="#模型" title="Link to this heading">¶</a></h3>
+<h3 id="模型">模型<a class="headerlink" href="#模型" title="链接到此标题。">¶</a></h3>
 <p>作为模型，我们使用标准的前馈网络。这与 <strong>教程 T022</strong> 中描述的类似。但这里我们使用 <em>pytorch</em> 代替 <em>tensorflow</em>。更多 Pytorch 特定的细节可以在 <a class="reference external" href="https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html">pytorch 教程</a> 中找到。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
@@ -730,7 +731,7 @@
 </div>
 </div>
 <section id="训练">
-<h4 id="训练">训练<a class="headerlink" href="#训练" title="Link to this heading">¶</a></h4>
+<h4 id="训练">训练<a class="headerlink" href="#训练" title="链接到此标题。">¶</a></h4>
 <p>我们现在建立创建和训练模型的流程。 模型就位后，我们通过定义损失函数和优化程序来准备训练。作为损失函数，我们使用均方误差，因为我们处理的是回归任务。对于随机梯度下降优化方法，我们选择了 <em>Adam</em> 优化器，这是一个标准选择。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
@@ -917,7 +918,7 @@ Training loss: 0.095786
 </div>
 </section>
 <section id="评估">
-<h4 id="评估">评估<a class="headerlink" href="#评估" title="Link to this heading">¶</a></h4>
+<h4 id="评估">评估<a class="headerlink" href="#评估" title="链接到此标题。">¶</a></h4>
 <p>对于不确定性估计，我们不太关心预测质量。因此，我们仅通过视觉检查预测值与真实值之间的相关性。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
@@ -968,7 +969,7 @@ Training loss: 0.095786
 </section>
 </section>
 <section id="集成——多次训练模型">
-<h3 id="集成——多次训练模型">集成——多次训练模型<a class="headerlink" href="#集成——多次训练模型" title="Link to this heading">¶</a></h3>
+<h3 id="集成——多次训练模型">集成——多次训练模型<a class="headerlink" href="#集成——多次训练模型" title="链接到此标题。">¶</a></h3>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
@@ -1056,7 +1057,7 @@ Training loss: 0.095786
 </div>
 <p>如我们所见，测试集上的预测质量提高了。 最初引入模型集成是为了提高预测质量的一种手段（参见 <a class="reference external" href="https://wires.onlinelibrary.wiley.com/doi/abs/10.1002/widm.1249">Sagi and Rokach 2018</a>）。 直观上，这是通过减轻单一模型的异常值来实现的。</p>
 <section id="置信区间的覆盖">
-<h4 id="置信区间的覆盖">置信区间的覆盖<a class="headerlink" href="#置信区间的覆盖" title="Link to this heading">¶</a></h4>
+<h4 id="置信区间的覆盖">置信区间的覆盖<a class="headerlink" href="#置信区间的覆盖" title="链接到此标题。">¶</a></h4>
 <p>对于每个置信水平，我们可以基于从模型集成中获得的标准差计算置信区间。 根据置信区间在水平 <span class="math notranslate nohighlight">\(p\)</span> 的定义，该区间应以概率 <span class="math notranslate nohighlight">\(p\)</span> 覆盖实际值。 因此，如果我们绘制 <span class="math notranslate nohighlight">\([0,1]\)</span> 中所有水平的命中率与测试集的关系，理想情况下我们会得到一条完美的对角线（恒等函数）。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
@@ -1092,7 +1093,7 @@ Training loss: 0.095786
 </div>
 </section>
 <section id="id19">
-<h4 id="id19">校准<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h4>
+<h4 id="id19">校准<a class="headerlink" href="#id19" title="链接到此标题。">¶</a></h4>
 <p>首先，我们在测试集的一个小的、专用的部分上计算置信曲线。基于置信曲线，我们计算估计标准差的调整因子。这个过程可以通过计算更复杂的变换来优化。例如，我们可以为任意数量的_区间_（即间隔置信度）计算这样的因子。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
@@ -1152,7 +1153,7 @@ Training loss: 0.095786
 <p>好多了！要获得更好的校准，我们可以使用更复杂的校准方法。例如，我们可以使用基于区间的方案。特别是当曲线在过度估计或低估置信度方面不一致时，这种灵活的方案更合适。</p>
 </section>
 <section id="基于排序的评估">
-<h4 id="基于排序的评估">基于排序的评估<a class="headerlink" href="#基于排序的评估" title="Link to this heading">¶</a></h4>
+<h4 id="基于排序的评估">基于排序的评估<a class="headerlink" href="#基于排序的评估" title="链接到此标题。">¶</a></h4>
 <p>到目前为止，我们还没有真正审视我们的集成在估计不确定性方面的有用性。理想情况下，较差的估计会表明我们的预测——至少潜在上——具有更高的误差。为了在这个意义上评估我们的不确定性预测，我们可以查看_置信曲线_。在这种基于排序的方案中，我们按照不确定性递减的顺序对估计值进行排序，并查看一定数量样本下总绝对误差的减少量。然后，我们可以将生成的曲线与随机基线和理想曲线进行比较。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
@@ -1191,14 +1192,14 @@ Training loss: 0.095786
 </section>
 </section>
 <section id="为集成引入更多方差">
-<h3 id="为集成引入更多方差">为集成引入更多方差<a class="headerlink" href="#为集成引入更多方差" title="Link to this heading">¶</a></h3>
+<h3 id="为集成引入更多方差">为集成引入更多方差<a class="headerlink" href="#为集成引入更多方差" title="链接到此标题。">¶</a></h3>
 <p>通常，仅通过改变模型暴露于训练样本的顺序，集成中的方差太小。 为了更好地捕获不确定性，我们需要在集成中引入更多多样性。有两个领域可以引入更多的集成方差：数据和模型。</p>
 <section id="改变训练数据">
-<h4 id="改变训练数据">改变训练数据<a class="headerlink" href="#改变训练数据" title="Link to this heading">¶</a></h4>
+<h4 id="改变训练数据">改变训练数据<a class="headerlink" href="#改变训练数据" title="链接到此标题。">¶</a></h4>
 <p>除了改变训练运行之外，我们还额外改变训练数据。 这是通过对数据进行_bootstrapping and aggregating_（<em>bagging</em>）来完成的： 对于每次运行，我们使用替换对训练数据进行重新采样，以获得每个模型（可能）略微不同的训练集。此外，我们只使用该重新采样数据的一个子集，可能对某些集成成员隐藏一些数据点。</p>
 </section>
 <section id="改变模型参数">
-<h4 id="改变模型参数">改变模型参数<a class="headerlink" href="#改变模型参数" title="Link to this heading">¶</a></h4>
+<h4 id="改变模型参数">改变模型参数<a class="headerlink" href="#改变模型参数" title="链接到此标题。">¶</a></h4>
 <p>我们可以进一步改变整个集成中的模型参数。这种变化应该驱动模型以不同的方式学习底层数据。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
@@ -1258,7 +1259,7 @@ Training loss: 0.095786
 </div>
 </section>
 <section id="id24">
-<h4 id="id24">基于排序的评估<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h4>
+<h4 id="id24">基于排序的评估<a class="headerlink" href="#id24" title="链接到此标题。">¶</a></h4>
 <p>现在我们重复上面的基于排序的评估。即，我们将置信曲线与恒定的递减基线和最优解（Oracle）进行比较。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
@@ -1303,7 +1304,7 @@ Training loss: 0.095786
 </section>
 </section>
 <section id="id25">
-<h3 id="id25">测试时数据增强<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h3>
+<h3 id="id25">测试时数据增强<a class="headerlink" href="#id25" title="链接到此标题。">¶</a></h3>
 <p>最后，我们展示测试时数据增强。其优点是它可以应用于几乎任何模型。 基本思想是对每个测试样本_附近_进行采样。 这组_相似_样本应该提供关于局部变异性的信息。 大的变异性被认为意味着更高的不确定性。</p>
 <p>在指纹的背景下，我们处理的是固定长度的位串。 为了对每个测试样本附近进行采样，我们用 <code class="docutils literal notranslate"><span class="pre">N_AUG</span></code> 个额外样本来增强每个测试样本。 在每个样本和位置上，我们引入一个突变，即以固定概率（此处 <span class="math notranslate nohighlight">\(p=0.01\)</span>）翻转一个位。</p>
 <div class="nbinput docutils container">
@@ -1361,11 +1362,11 @@ Training loss: 0.095786
 </section>
 </section>
 <section id="讨论">
-<h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="Link to this heading">¶</a></h2>
+<h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
 <p>不确定性估计领域几乎与所有机器学习应用高度相关，计算机辅助药物发现也不例外。 因此，目前有大量精力投入到改进方法论上。 许多问题，如可解释性或不确定性量化的客观评估协议，仍有待解决。 然而，如果预测要应用于现实世界，就不能忽视不确定性。</p>
 </section>
 <section id="测验">
-<h2 id="测验">测验<a class="headerlink" href="#测验" title="Link to this heading">¶</a></h2>
+<h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>
 <ol class="arabic simple">
 <li><p>不确定性的主要来源是什么？</p></li>
 <li><p>我们如何在不训练许多模型的情况下获得模型集成？</p></li>

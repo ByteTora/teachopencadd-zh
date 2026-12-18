@@ -1,102 +1,59 @@
-Installing
+安装
 ==========
 
-.. note::
+本仓库是 TeachOpenCADD 的中文翻译版，包含 34 个可运行的中文 Jupyter
+Notebook。推荐的本地运行方式是从 GitHub 克隆本仓库，使用仓库自带的
+``teachopencadd`` 命令：它会为每个教程创建独立环境，安装该教程
+``requirements.txt`` 中的依赖，并启动 Jupyter Notebook。
 
-    We are assuming you have a working ``mamba`` installation in your computer. 
-    If this is not the case, please refer to their `official documentation <https://mamba.readthedocs.io/en/latest/installation.html#mamba>`_. 
-
-    If you installed ``mamba`` into an existing ``conda`` installation, also make sure that the ``conda-forge`` channel is configured by running ``conda config --add channels conda-forge``. 
-
-    If you prefer to work with ``conda``, please use ``conda`` in place of ``mamba`` in the instructions below. 
-    Please note that the TeachOpenCADD setup with ``conda`` takes much longer than with ``mamba``.
-
-
-Install from the conda package
+环境要求
 ------------------------------
-.. note::
 
-    The conda package does not yet include all packages necessary to run the deep learning edition talktorials (T033-T038).
+- Python 3.10 或更高版本
+- Git
+- 能访问互联网（首次运行需要安装依赖，部分教程还会访问在线 API）
+- ``uv``：用于纯 pip 依赖的教程创建虚拟环境（已包含在 ``pyproject.toml`` 的依赖中）
+- ``micromamba``、``mamba`` 或 ``conda``：带 conda 依赖的教程（如 T015、T016、T018、T019）需要其中之一
 
-    We are working on it and will post an update as soon as the new package is available.
+从源码安装
+------------------------------
 
-1. Create a new conda environment for TeachOpenCADD::
+1. 克隆仓库::
 
-    # Linux / MacOS
-    mamba create -n teachopencadd teachopencadd
+    git clone https://github.com/ByteTora/teachopencadd-zh.git
+    cd teachopencadd-zh
 
-    # Windows
-    mamba create -n teachopencadd teachopencadd -c conda-forge -c defaults
+2. 以可编辑模式安装::
 
-    # When using a MacBook Air 12.4 with an M1 chip you may need:
-    CONDA_SUBDIR=osx-64 mamba create -n teachopencadd teachopencadd
+    python -m pip install -e .
 
-2. Activate the new environment::
+3. 查看可用教程::
 
-    conda activate teachopencadd
+    teachopencadd -l
 
-3. Run ``teachopencadd -h`` to test that it works.
-4. Run ``teachopencadd start .`` to set up a new workspace with the TeachOpenCADD material. Follow the instructions printed in your terminal to open the material (Jupyter notebooks) with Jupyter Lab.
-   In this example command, you are setting up your workspace in the current directory ``.``; you can use any other path.
+4. 启动某一课（例如 T001）::
 
-You can always return to your TeachOpenCADD material with ``jupyter lab /path/to/your/teachopencadd/workspace``.
-If you need an introduction to Jupyter notebooks, please check out the suggested resources :ref:`here<jupyter_tutorial>`.
+    teachopencadd T001
 
-Install from the latest development snapshot
---------------------------------------------
+   首次运行会在 ``~/.teachopencadd_envs`` 下创建该教程的独立环境并安装依赖，随后启动 Jupyter Notebook。
+   可用 ``-e`` 指定环境目录、``-t`` 在教程环境中运行 nbval 测试、``-h`` 查看全部选项。
 
-1. Create a new conda environment and activate it::
+直接使用 JupyterLab
+------------------------------
 
-    mamba env create -f https://raw.githubusercontent.com/volkamerlab/TeachOpenCADD/master/devtools/test_env.yml
-    conda activate teachopencadd
-   
-   Note: If you are working on MacOS with an M1 chip and the above command is not working, e.g. "The environment can't be solved, aborting the operation", prefix the command with ``CONDA_SUBDIR=osx-64`` and try again::
-    
-    CONDA_SUBDIR=osx-64 mamba env create -f https://raw.githubusercontent.com/volkamerlab/TeachOpenCADD/master/devtools/test_env.yml
-    conda activate teachopencadd
+如果你更希望自己管理环境，也可以在克隆仓库后直接打开教程目录::
 
-2. Download a zipfile of the repository using `this link <https://github.com/volkamerlab/teachopencadd/archive/master.zip>`_.
-3. Unzip to your location of choice.
-4. Navigate to your location.
-5. Start Jupyter Lab.
-6. Double click on the lesson you want to start.
-
-Steps 2 to 5 are summarized below.
-
-.. Unix instructions
-
-.. raw:: html
-
-    <details>
-    <summary>Instructions for Linux / MacOS</summary>
-
-.. code-block:: bash
-
-    wget https://github.com/volkamerlab/teachopencadd/archive/master.zip -O teachopencadd.zip
-    mkdir -p ~/Documents
-    unzip teachopencadd.zip -d ~/Documents
-    cd ~/Documents/teachopencadd-master/teachopencadd/talktorials
+    cd teachopencadd/教程
     jupyter lab
 
-.. raw:: html
+此时请根据各教程目录下的 ``requirements.txt`` 自行安装依赖。
 
-    </details>
+在线运行
+------------------------------
 
-.. Windows instructions
+上游项目提供了在线文档和 Binder 环境（内容为英文）：
 
-.. raw:: html
+- `TeachOpenCADD 文档 <https://projects.volkamerlab.org/teachopencadd/>`_
+- `Binder <https://mybinder.org/v2/gh/volkamerlab/TeachOpenCADD/master>`_
 
-    <details>
-    <summary>Instructions for Windows (PowerShell)</summary>
-
-.. code-block::
-
-    wget https://github.com/volkamerlab/teachopencadd/archive/master.zip -O teachopencadd.zip
-    mkdir ~/Documents/
-    Expand-Archive teachopencadd.zip -d ~/Documents
-    cd ~/Documents/teachopencadd-master/teachopencadd/talktorials
-    jupyter lab
-
-.. raw:: html
-
-    </details>
+如果你需要 Jupyter Notebook 的入门介绍，请查看 :ref:`此处推荐的资源 <jupyter_tutorial>`。

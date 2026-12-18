@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../">
+<html lang="zh-CN" data-content_root="../">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -82,23 +82,24 @@
     <link rel="apple-touch-icon" href="../_static/images/apple-icon-152x152.png"/>
   
   
-    <title>T035 · 基于 GNN 的分子性质预测 &#8212; TeachOpenCADD 0.0.post1 documentation</title>
+    <title>T035 · 基于 GNN 的分子性质预测 &#8212; TeachOpenCADD 0.0.post1 文档</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=897d968c" />
-    <script src="../_static/documentation_options.js?v=3469de9b"></script>
+    <script src="../_static/documentation_options.js?v=d6ec0351"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/translations.js?v=540d3cec"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
-    <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" />
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="T036 · E(3)-等变图神经网络入门" href="T036_e3_equivariant_gnn.html" />
     <link rel="prev" title="T034 · 基于 RNN 的分子性质预测" href="T034_recurrent_neural_networks.html" />
   
@@ -126,7 +127,7 @@
   <nav class="md-header-nav md-grid">
     <div class="md-flex navheader">
       <div class="md-flex__cell md-flex__cell--shrink">
-        <a href="../index.html" title="TeachOpenCADD 0.0.post1 documentation"
+        <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档"
            class="md-header-nav__button md-logo">
           
             <i class="md-icon">school</i>
@@ -212,7 +213,7 @@
             <li class="md-tabs__item"><a href="../contact.html" class="md-tabs__link">Contact</a></li>
             
             <li class="md-tabs__item"><a href="../citation.html" class="md-tabs__link">Citation</a></li>
-          <li class="md-tabs__item"><a href="../all_talktorials.html" class="md-tabs__link">Complete list of talktorials</a></li>
+          <li class="md-tabs__item"><a href="../all_talktorials.html" class="md-tabs__link">Talktorials 完整列表</a></li>
       </ul>
     </div>
   </nav>
@@ -224,13 +225,13 @@
               <div class="md-sidebar__inner">
                 <nav class="md-nav md-nav--primary" data-md-level="0">
   <label class="md-nav__title md-nav__title--site" for="__drawer">
-    <a href="../index.html" title="TeachOpenCADD 0.0.post1 documentation" class="md-nav__button md-logo">
+    <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档" class="md-nav__button md-logo">
       
         <i class="md-icon">school</i>
       
     </a>
     <a href="../index.html"
-       title="TeachOpenCADD 0.0.post1 documentation">TeachOpenCADD</a>
+       title="TeachOpenCADD 0.0.post1 文档">TeachOpenCADD</a>
   </label>
     <div class="md-nav__source">
       <a href="https://github.com/volkamerlab/teachopencadd/" title="Go to repository" class="md-source" data-md-source="github">
@@ -253,20 +254,20 @@
   <ul class="md-nav__list">
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Our talktorials</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">我们的 talktorials</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../all_talktorials.html" class="md-nav__link">Complete list of talktorials</a>
+      <a href="../all_talktorials.html" class="md-nav__link">Talktorials 完整列表</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html" class="md-nav__link">Talktorials by collection</a>
+      <a href="../talktorials.html" class="md-nav__link">按集合分组的 Talktorials</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -285,35 +286,35 @@
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#ligand-based-cheminformatics" class="md-nav__link">Ligand-based cheminformatics</a>
+      <a href="../talktorials.html#id1" class="md-nav__link">基于配体的化学信息学</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#structural-biology" class="md-nav__link">Structural biology</a>
+      <a href="../talktorials.html#id2" class="md-nav__link">结构生物学</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#online-apis-servers" class="md-nav__link">Online APIs/servers</a>
+      <a href="../talktorials.html#api" class="md-nav__link">在线 API/服务器</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#kinase-similarity" class="md-nav__link">Kinase similarity</a>
+      <a href="../talktorials.html#id3" class="md-nav__link">激酶相似性</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#deep-learning" class="md-nav__link">Deep learning</a>
+      <a href="../talktorials.html#id4" class="md-nav__link">深度学习</a>
       
     
     </li></ul>
@@ -321,91 +322,91 @@
     </li>
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Run locally</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">本地运行</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../installing.html" class="md-nav__link">Installing</a>
+      <a href="../installing.html" class="md-nav__link">安装</a>
       
     
     </li>
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Development</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">开发</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../contribute.html" class="md-nav__link">For contributors</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../api.html" class="md-nav__link">API Documentation</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-      <span class="md-nav__link caption"><span class="caption-text">About TeachOpenCADD</span></span>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../contact.html" class="md-nav__link">Contact</a>
+      <a href="../contribute.html" class="md-nav__link">面向贡献者</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../acknowledgments.html" class="md-nav__link">Acknowledgments</a>
+      <a href="../api.html" class="md-nav__link">API 文档</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">关于 TeachOpenCADD</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../contact.html" class="md-nav__link">联系</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../citation.html" class="md-nav__link">Citation</a>
+      <a href="../acknowledgments.html" class="md-nav__link">致谢</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../license.html" class="md-nav__link">License</a>
+      <a href="../citation.html" class="md-nav__link">引用</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../funding.html" class="md-nav__link">Funding</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-      <span class="md-nav__link caption"><span class="caption-text">External resources</span></span>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../external_dependencies.html" class="md-nav__link">Packages and webservers used in TeachOpenCADD</a>
+      <a href="../license.html" class="md-nav__link">许可证</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../external_tutorials_collections.html" class="md-nav__link">External tutorials and collections</a>
+      <a href="../funding.html" class="md-nav__link">资助</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">外部资源</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../external_dependencies.html" class="md-nav__link">TeachOpenCADD 使用的包和 web 服务</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../external_tutorials_collections.html" class="md-nav__link">外部教程和集合</a>
       
     
     </li>
@@ -482,7 +483,7 @@
             </nav>
         </li>
     
-<li class="md-nav__item"><a class="md-nav__extra_link" href="../_sources/talktorials/T035_graph_neural_networks.nblink.txt">Show Source</a> </li>
+<li class="md-nav__item"><a class="md-nav__extra_link" href="../_sources/talktorials/T035_graph_neural_networks.nblink.txt">显示源代码</a> </li>
 
 <li id="searchbox" class="md-nav__item"></li>
 
@@ -496,17 +497,17 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="T035-·-基于-GNN-的分子性质预测">
-<h1 id="talktorials-t035-graph-neural-networks--page-root">T035 · 基于 GNN 的分子性质预测<a class="headerlink" href="#talktorials-t035-graph-neural-networks--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="talktorials-t035-graph-neural-networks--page-root">T035 · 基于 GNN 的分子性质预测<a class="headerlink" href="#talktorials-t035-graph-neural-networks--page-root" title="链接到此标题。">¶</a></h1>
 <p><strong>注：</strong> 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。</p>
 <p>作者：</p>
 <ul class="simple">
 <li><p>Paula Linh Kramer, 2022, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室</a>, <a class="reference external" href="https://nextaid.cs.uni-saarland.de/">NextAID</a> 项目, 萨尔大学</p></li>
 </ul>
 <section id="本教程的目标">
-<h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="Link to this heading">¶</a></h2>
+<h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="链接到此标题。">¶</a></h2>
 <p>在本教程中，我们将首先解释图神经网络（GNN）的基本概念，并介绍两种不同的 GNN 架构。我们将神经网络应用于 <code class="docutils literal notranslate"><span class="pre">QM9</span></code> 数据集，该数据集包含小分子数据。利用这个数据集，我们希望预测分子性质。我们将演示如何使用 PyTorch Geometric 逐步训练和评估 GNN。</p>
 <section id="理论-部分内容">
-<h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="Link to this heading">¶</a></h3>
+<h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>GNN 任务</p></li>
 <li><p>消息传递</p></li>
@@ -517,7 +518,7 @@
 </ul>
 </section>
 <section id="实践-部分内容">
-<h3 id="实践-部分内容"><em>实践</em> 部分内容<a class="headerlink" href="#实践-部分内容" title="Link to this heading">¶</a></h3>
+<h3 id="实践-部分内容"><em>实践</em> 部分内容<a class="headerlink" href="#实践-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>数据集</p></li>
 <li><p>定义 GCN 和 GIN</p></li>
@@ -526,7 +527,7 @@
 </ul>
 </section>
 <section id="参考文献">
-<h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="Link to this heading">¶</a></h3>
+<h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>论文：</p>
 <ul>
@@ -569,15 +570,15 @@
 </section>
 </section>
 <section id="理论">
-<h2 id="理论">理论<a class="headerlink" href="#理论" title="Link to this heading">¶</a></h2>
+<h2 id="理论">理论<a class="headerlink" href="#理论" title="链接到此标题。">¶</a></h2>
 <section id="图神经网络">
-<h3 id="图神经网络">图神经网络<a class="headerlink" href="#图神经网络" title="Link to this heading">¶</a></h3>
+<h3 id="图神经网络">图神经网络<a class="headerlink" href="#图神经网络" title="链接到此标题。">¶</a></h3>
 <p>有几种表示分子的方法，在 <strong>教程 T033</strong> 中已经解释和讨论过。当我们处理分子时，将深度学习应用于某些任务的一种直观方法是利用分子的图结构。图神经网络可以直接处理给定的图。分子很容易表示为图，如图 1 所示。给定一个图 <span class="math notranslate nohighlight">\(G=(V, E)\)</span>，<span class="math notranslate nohighlight">\(V\)</span> 表示顶点或节点。在分子图中，节点 <span class="math notranslate nohighlight">\(v_i \in \mathbb{R}^{d_v}\)</span> 代表一个原子。节点可以有 <span class="math notranslate nohighlight">\(d_v\)</span> 个不同的特征，例如原子序号和手性。边通常对应于原子之间的共价键。每条边 <span class="math notranslate nohighlight">\(e_{ij} \in \mathbb{R}^{d_e}\)</span> 由 <span class="math notranslate nohighlight">\(d_e\)</span>
 个特征描述，通常表示键类型。图神经网络是由可学习和可微分的函数组成的网络，对于图的排列具有不变性。图神经网络由所谓的消息传递层组成，下面将更详细地解释这些层，随后给出两种不同 GNN 架构的更具体说明。</p>
 <p align="center"><p><img alt="simple_graph" class="no-scaled-link" src="../_images/simple-graph.png" style="width: 600px;"/></p>
 </p><p align="center"><p>图 1: 分子图概览。图片来自 [1]</p>
 </p><section id="GNN-任务">
-<h4 id="GNN-任务">GNN 任务<a class="headerlink" href="#GNN-任务" title="Link to this heading">¶</a></h4>
+<h4 id="GNN-任务">GNN 任务<a class="headerlink" href="#GNN-任务" title="链接到此标题。">¶</a></h4>
 <p>我们可以使用 GNN 执行不同的任务：</p>
 <ul class="simple">
 <li><p>图级任务：一个应用是预测整个图的特定属性。这可以是分类任务（如毒性预测）或回归任务。在本教程中，我们将实现一个回归任务来预测分子性质。另一个图级任务是预测全新的图/分子。这在药物发现领域尤其重要，因为寻找新的候选药物是核心目标。</p></li>
@@ -586,7 +587,7 @@
 </ul>
 </section>
 <section id="消息传递">
-<h4 id="消息传递">消息传递<a class="headerlink" href="#消息传递" title="Link to this heading">¶</a></h4>
+<h4 id="消息传递">消息传递<a class="headerlink" href="#消息传递" title="链接到此标题。">¶</a></h4>
 <p>与标准神经网络中的 MLP 层不同，GNN 具有消息传递层，在其中我们收集关于邻居节点的信息。对于每个节点 <span class="math notranslate nohighlight">\(v\)</span>，我们查看直接邻居 <span class="math notranslate nohighlight">\(N(v)\)</span> 并收集信息。然后所有信息被聚合，例如使用求和。然后我们用聚合的消息更新节点 <span class="math notranslate nohighlight">\(v\)</span>。如果我们执行这个聚合和组合，每个节点包含直接邻居的信息（1 跳）。如果我们重复 <span class="math notranslate nohighlight">\(n\)</span> 次，我们就聚合了第 <span class="math notranslate nohighlight">\(n\)</span> 近的邻居的信息（<span class="math notranslate nohighlight">\(n\)</span> 跳）。</p>
 <div class="math notranslate nohighlight">
 \[a_v^{(k)} = \text{aggregate}^{(k)} (\{ h_u^{(k-1)}: u \in N(v) \})\]</div>
@@ -598,7 +599,7 @@
 </p><p>GNN 的一个重要特性是置换不变性。这意味着改变图中节点的顺序不应影响结果。例如，使用邻接矩阵时，改变节点的顺序意味着交换行和/或列。然而，这不会改变图的任何属性，但输入会不同。在 GNN 中，我们希望克服这个问题。因此，我们需要一个置换不变的聚合函数和组合函数，例如使用均值、最大值或求和。 使用置换不变的聚合函数可以确保图级输出也对置换具有不变性。 在本教程中，我们将解释图级回归任务，并将在下面介绍两种不同的 GNN 架构。</p>
 </section>
 <section id="GCN">
-<h4 id="GCN">GCN<a class="headerlink" href="#GCN" title="Link to this heading">¶</a></h4>
+<h4 id="GCN">GCN<a class="headerlink" href="#GCN" title="链接到此标题。">¶</a></h4>
 <p>最简单的 GNN 之一是图卷积网络（GCN）。对于 GCN，我们对节点 <span class="math notranslate nohighlight">\(v\)</span> 的所有邻居（包括节点 <span class="math notranslate nohighlight">\(v\)</span> 自身）求和并聚合所有信息。我们将其除以度数，以保持不同节点的数值范围可比。第 <span class="math notranslate nohighlight">\(k\)</span> 层的节点级聚合函数为：</p>
 <div class="math notranslate nohighlight">
 \[h_v^{(k)} = \Theta^{\top} \sum_{u \in N(v) \cup \{v\}} \frac{1}{\sqrt{d_v d_u}} \cdot h_u^{(k-1)}\]</div>
@@ -608,7 +609,7 @@
 </p><p align="center"><p>图 3: 使用 GCN 无法区分的两个图</p>
 </p></section>
 <section id="GIN">
-<h4 id="GIN">GIN<a class="headerlink" href="#GIN" title="Link to this heading">¶</a></h4>
+<h4 id="GIN">GIN<a class="headerlink" href="#GIN" title="链接到此标题。">¶</a></h4>
 <p>另一种类型的 GNN 是图同构网络（GIN），它被提出来克服上面解释的 GCN 的缺点。其聚合函数定义如下：</p>
 <div class="math notranslate nohighlight">
 \[h_v^{(k)} = h_\Theta((1+ \epsilon) \cdot h_v^{(k-1)} + \sum_{u \in N(v)} h_u^{(k-1)} )\]</div>
@@ -620,10 +621,10 @@
 </p><p align="center"><p>图 4: 使用 GIN 无法区分的两个图</p>
 </p></section>
 <section id="训练-GNN">
-<h4 id="训练-GNN">训练 GNN<a class="headerlink" href="#训练-GNN" title="Link to this heading">¶</a></h4>
+<h4 id="训练-GNN">训练 GNN<a class="headerlink" href="#训练-GNN" title="链接到此标题。">¶</a></h4>
 <p>与训练标准神经网络类似，需要决定不同的设计选择和超参数。我们将简要介绍一些神经网络中常用的概念，这些概念也可以用于 GNN。损失函数和激活函数已在 <strong>教程 T022</strong> 中讨论过。我们这里也使用了均方误差损失和 ReLU 激活函数。</p>
 <section id="批处理">
-<h5 id="批处理">批处理<a class="headerlink" href="#批处理" title="Link to this heading">¶</a></h5>
+<h5 id="批处理">批处理<a class="headerlink" href="#批处理" title="链接到此标题。">¶</a></h5>
 <p>在训练 GNN 时，通常进行批处理以提高性能。批大小表示在更新模型参数之前，有多少训练数据样本被送入神经网络。选择合适的批大小是在计算成本和泛化能力之间的权衡。对于较大的批次，模型更新的次数较少，训练速度更快。使用较小批次的模型可以更好地泛化，这意味着可以降低测试误差。由于这不是唯一的超参数，选择批大小也与学习率、训练 epoch 数量等相关。</p>
 <p>在 GNN 中实现批处理的一种方式是将批次中所有图的邻接矩阵对角堆叠，并将节点特征矩阵拼接起来。然而，图（尤其是分子图）可能具有相当稀疏的邻接矩阵。在这种情况下，使用边的稀疏表示更高效。例如，PyTorch Geometric 使用<a class="reference external" href="https://pytorch-geometric.readthedocs.io/en/latest/notes/batching.html">边列表</a>，其中只保存现有边的索引。在批处理过程中，这些列表被拼接起来。</p>
 <p align="center"><p><img alt="simple_graph" class="no-scaled-link" src="../_images/batching-ex.png" style="width: 600px;"/></p>
@@ -631,16 +632,16 @@
 </p></section>
 </section>
 <section id="池化">
-<h4 id="池化">池化<a class="headerlink" href="#池化" title="Link to this heading">¶</a></h4>
+<h4 id="池化">池化<a class="headerlink" href="#池化" title="链接到此标题。">¶</a></h4>
 <p>池化层帮助神经网络降低维度。这使模型对变化更加稳健。在图神经网络中，全局池化层可以从不同的节点嵌入产生图嵌入。有几种不同的池化方式，最常见的包括均值、最大值和求和，它们都是置换不变的。因此，池化层也是置换不变的。 对于我们的 GCN，我们使用全局均值池化层；对于我们的 GIN，我们使用全局求和池化层，正如上面参考文献中原始论文所提出的那样。池化层对于将层的大小减小到固定的图表示大小也非常有用，因此全局池化层也被称为读出层。</p>
 </section>
 <section id="Dropout（正则化）">
-<h4 id="Dropout（正则化）">Dropout（正则化）<a class="headerlink" href="#Dropout（正则化）" title="Link to this heading">¶</a></h4>
+<h4 id="Dropout（正则化）">Dropout（正则化）<a class="headerlink" href="#Dropout（正则化）" title="链接到此标题。">¶</a></h4>
 <p>深度学习任务中的一个常见问题是过拟合。这通常意味着用于训练神经网络的数据集太小。将过拟合的网络应用于不同的数据集会导致预测误差很高，因为模型过于贴合训练数据，泛化能力不足。为减少过拟合，一种方法是使用 dropout 层，这可以导致更好的模型泛化。在训练期间，节点被随机丢弃。丢弃节点的概率是另一个需要固定的超参数。在每次迭代中，神经网络中的节点（以及节点数量）因此可能不同。这意味着我们引入了更多噪声，从而迫使神经网络更好地泛化。</p>
 </section>
 </section>
 <section id="GNN-的应用">
-<h3 id="GNN-的应用">GNN 的应用<a class="headerlink" href="#GNN-的应用" title="Link to this heading">¶</a></h3>
+<h3 id="GNN-的应用">GNN 的应用<a class="headerlink" href="#GNN-的应用" title="链接到此标题。">¶</a></h3>
 <p>GNN 可以应用于涉及图的各种任务，这些可以基于小分子（如本教程），也可以基于蛋白质（参见 <strong>教程 T038</strong>）、基因调控网络等等。一些应用包括：</p>
 <ul class="simple">
 <li><p>分子的性质预测，如毒性和溶解度（参见：Wieder, Oliver, et al. <em>A compact review of molecular property prediction with graph neural networks</em> <a class="reference external" href="https://www.sciencedirect.com/science/article/pii/S1740674920300305">Drug Discovery Today: Technologies 37 (2020): 1-12.</a> 和 <em>MoleculeNet: a benchmark for molecular machine learning</em> by Zhenqin Wu et al., <a class="reference external" href="https://pubs.rsc.org/en/content/articlehtml/2018/sc/c7sc02664a">Chemical science 9.2 (2018): 513-530.</a>）</p></li>
@@ -651,7 +652,7 @@
 </section>
 </section>
 <section id="实践">
-<h2 id="实践">实践<a class="headerlink" href="#实践" title="Link to this heading">¶</a></h2>
+<h2 id="实践">实践<a class="headerlink" href="#实践" title="链接到此标题。">¶</a></h2>
 <p>在实践部分，我们使用了 PyTorch 和 PyTorch Geometric，它们帮助我们高效地处理图数据。例如，PyTorch Geometric 使用稀疏矩阵表示并实现了高效的图批处理。不过，Python 也有不同的图库，例如 <a class="reference external" href="https://www.dgl.ai/">Deep Graph Library</a>，本教程不涉及。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
@@ -692,7 +693,7 @@
 </div>
 </div>
 <section id="数据集">
-<h3 id="数据集">数据集<a class="headerlink" href="#数据集" title="Link to this heading">¶</a></h3>
+<h3 id="数据集">数据集<a class="headerlink" href="#数据集" title="链接到此标题。">¶</a></h3>
 <p>本教程使用 <a class="reference external" href="https://pytorch-geometric.readthedocs.io/en/latest/modules/datasets.html#torch_geometric.datasets.QM9">QM9</a> 数据集，可以使用 <code class="docutils literal notranslate"><span class="pre">torch_geometric</span></code> 导入。该数据集是名为 <a class="reference external" href="https://pubs.rsc.org/en/content/articlehtml/2018/sc/c7sc02664a">MoleculeNet</a> 的基准测试集合的一部分。它包含约 130,000 个小分子，最多 9 个重原子，以及各种分子性质。我们将选择一个性质进行预测。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
@@ -772,7 +773,7 @@ Data(x=[5, 11], edge_index=[2, 8], edge_attr=[8, 4], y=[1, 19], pos=[5, 3], idx=
 </div>
 </section>
 <section id="定义-GCN-和-GIN">
-<h3 id="定义-GCN-和-GIN">定义 GCN 和 GIN<a class="headerlink" href="#定义-GCN-和-GIN" title="Link to this heading">¶</a></h3>
+<h3 id="定义-GCN-和-GIN">定义 GCN 和 GIN<a class="headerlink" href="#定义-GCN-和-GIN" title="链接到此标题。">¶</a></h3>
 <p>以下两个 Python 类是本教程中将要考虑的两种 GNN。两者都有 3 个卷积层、1 个全局池化层、线性层、层间的 ReLU 激活函数以及一个 dropout 层。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
@@ -867,7 +868,7 @@ Data(x=[5, 11], edge_index=[2, 8], edge_attr=[8, 4], y=[1, 19], pos=[5, 3], idx=
 </div>
 </section>
 <section id="id14">
-<h3 id="id14">训练 GNN<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<h3 id="id14">训练 GNN<a class="headerlink" href="#id14" title="链接到此标题。">¶</a></h3>
 <p>在训练 GNN（或任何神经网络）时，我们有训练集、验证集和测试集。训练集用于训练，验证集用于在每个 epoch 不仅在训练集上测试损失，也在另一个数据集上测试（<em>监控泛化性能</em>）。测试集用于使用整个训练过程中未使用过的数据集计算完全训练好的模型的误差。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
@@ -1073,7 +1074,7 @@ Epoch: 8, Train loss: 0.4483247697353363, Val loss: 0.3967725932598114
 </div>
 </section>
 <section id="评估模型">
-<h3 id="评估模型">评估模型<a class="headerlink" href="#评估模型" title="Link to this heading">¶</a></h3>
+<h3 id="评估模型">评估模型<a class="headerlink" href="#评估模型" title="链接到此标题。">¶</a></h3>
 <p>为了评估，我们使用验证数据集来找到最佳模型，并使用测试集来测试模型在未见数据上的表现。 首先，我们绘制了训练集和验证集的损失。正如预期，GIN 模型的训练损失和验证损失更低。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
@@ -1233,12 +1234,12 @@ Test Loss for GIN: 0.3080717921257019
 </section>
 </section>
 <section id="讨论">
-<h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="Link to this heading">¶</a></h2>
+<h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
 <p>在本教程中，我们首先介绍了两种不同的图神经网络。我们将这两种 GNN 应用于分子数据集以预测分子性质。我们展示了如何使用 <em>pytorch</em> 和 <em>pytorch_geometric</em> 训练和评估简单的 GNN。该模型可用于任何类型的图级回归任务，并且通过小的修改（如损失函数），图级分类也很容易实现。</p>
 <p>GNN 的一个缺点是模型质量高度依赖于数据，训练集覆盖的化学空间越多，在新数据上的性能就越好。此外，训练模型可能相当复杂，因为有许多参数影响模型。模型参数，如学习率、批大小和隐藏维度数量，可以进行更彻底的评估以改进模型。要将其应用于实际任务，首先需要更大的数据集。当使用整个 QM9 数据集而不仅仅是小子集时，性能将会提高。此外，模型参数也仍然可以优化。模型架构也可以调整。这些更改可能导致更长的运行时间，这就是我们选择这个简化版本用于演示的原因。</p>
 </section>
 <section id="测验">
-<h2 id="测验">测验<a class="headerlink" href="#测验" title="Link to this heading">¶</a></h2>
+<h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>
 <ol class="arabic simple">
 <li><p>GCN 和 GIN 有什么区别？</p></li>
 <li><p>你将如何改变模型以适应分类任务？</p></li>

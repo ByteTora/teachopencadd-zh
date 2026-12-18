@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../">
+<html lang="zh-CN" data-content_root="../">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -82,23 +82,24 @@
     <link rel="apple-touch-icon" href="../_static/images/apple-icon-152x152.png"/>
   
   
-    <title>T022 · 基于配体的筛选：神经网络 &#8212; TeachOpenCADD 0.0.post1 documentation</title>
+    <title>T022 · 基于配体的筛选：神经网络 &#8212; TeachOpenCADD 0.0.post1 文档</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=897d968c" />
-    <script src="../_static/documentation_options.js?v=3469de9b"></script>
+    <script src="../_static/documentation_options.js?v=d6ec0351"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/translations.js?v=540d3cec"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
-    <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" />
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="T023 · 什么是激酶？" href="T023_what_is_a_kinase.html" />
     <link rel="prev" title="T021 · 独热编码（One-Hot Encoding）" href="T021_one_hot_encoding.html" />
   
@@ -126,7 +127,7 @@
   <nav class="md-header-nav md-grid">
     <div class="md-flex navheader">
       <div class="md-flex__cell md-flex__cell--shrink">
-        <a href="../index.html" title="TeachOpenCADD 0.0.post1 documentation"
+        <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档"
            class="md-header-nav__button md-logo">
           
             <i class="md-icon">school</i>
@@ -212,7 +213,7 @@
             <li class="md-tabs__item"><a href="../contact.html" class="md-tabs__link">Contact</a></li>
             
             <li class="md-tabs__item"><a href="../citation.html" class="md-tabs__link">Citation</a></li>
-          <li class="md-tabs__item"><a href="../all_talktorials.html" class="md-tabs__link">Complete list of talktorials</a></li>
+          <li class="md-tabs__item"><a href="../all_talktorials.html" class="md-tabs__link">Talktorials 完整列表</a></li>
       </ul>
     </div>
   </nav>
@@ -224,13 +225,13 @@
               <div class="md-sidebar__inner">
                 <nav class="md-nav md-nav--primary" data-md-level="0">
   <label class="md-nav__title md-nav__title--site" for="__drawer">
-    <a href="../index.html" title="TeachOpenCADD 0.0.post1 documentation" class="md-nav__button md-logo">
+    <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档" class="md-nav__button md-logo">
       
         <i class="md-icon">school</i>
       
     </a>
     <a href="../index.html"
-       title="TeachOpenCADD 0.0.post1 documentation">TeachOpenCADD</a>
+       title="TeachOpenCADD 0.0.post1 文档">TeachOpenCADD</a>
   </label>
     <div class="md-nav__source">
       <a href="https://github.com/volkamerlab/teachopencadd/" title="Go to repository" class="md-source" data-md-source="github">
@@ -253,20 +254,20 @@
   <ul class="md-nav__list">
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Our talktorials</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">我们的 talktorials</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../all_talktorials.html" class="md-nav__link">Complete list of talktorials</a>
+      <a href="../all_talktorials.html" class="md-nav__link">Talktorials 完整列表</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html" class="md-nav__link">Talktorials by collection</a>
+      <a href="../talktorials.html" class="md-nav__link">按集合分组的 Talktorials</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -285,35 +286,35 @@
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#ligand-based-cheminformatics" class="md-nav__link">Ligand-based cheminformatics</a>
+      <a href="../talktorials.html#id1" class="md-nav__link">基于配体的化学信息学</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#structural-biology" class="md-nav__link">Structural biology</a>
+      <a href="../talktorials.html#id2" class="md-nav__link">结构生物学</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#online-apis-servers" class="md-nav__link">Online APIs/servers</a>
+      <a href="../talktorials.html#api" class="md-nav__link">在线 API/服务器</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#kinase-similarity" class="md-nav__link">Kinase similarity</a>
+      <a href="../talktorials.html#id3" class="md-nav__link">激酶相似性</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#deep-learning" class="md-nav__link">Deep learning</a>
+      <a href="../talktorials.html#id4" class="md-nav__link">深度学习</a>
       
     
     </li></ul>
@@ -321,91 +322,91 @@
     </li>
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Run locally</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">本地运行</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../installing.html" class="md-nav__link">Installing</a>
+      <a href="../installing.html" class="md-nav__link">安装</a>
       
     
     </li>
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Development</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">开发</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../contribute.html" class="md-nav__link">For contributors</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../api.html" class="md-nav__link">API Documentation</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-      <span class="md-nav__link caption"><span class="caption-text">About TeachOpenCADD</span></span>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../contact.html" class="md-nav__link">Contact</a>
+      <a href="../contribute.html" class="md-nav__link">面向贡献者</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../acknowledgments.html" class="md-nav__link">Acknowledgments</a>
+      <a href="../api.html" class="md-nav__link">API 文档</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">关于 TeachOpenCADD</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../contact.html" class="md-nav__link">联系</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../citation.html" class="md-nav__link">Citation</a>
+      <a href="../acknowledgments.html" class="md-nav__link">致谢</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../license.html" class="md-nav__link">License</a>
+      <a href="../citation.html" class="md-nav__link">引用</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../funding.html" class="md-nav__link">Funding</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-      <span class="md-nav__link caption"><span class="caption-text">External resources</span></span>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../external_dependencies.html" class="md-nav__link">Packages and webservers used in TeachOpenCADD</a>
+      <a href="../license.html" class="md-nav__link">许可证</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../external_tutorials_collections.html" class="md-nav__link">External tutorials and collections</a>
+      <a href="../funding.html" class="md-nav__link">资助</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">外部资源</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../external_dependencies.html" class="md-nav__link">TeachOpenCADD 使用的包和 web 服务</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../external_tutorials_collections.html" class="md-nav__link">外部教程和集合</a>
       
     
     </li>
@@ -494,7 +495,7 @@
             </nav>
         </li>
     
-<li class="md-nav__item"><a class="md-nav__extra_link" href="../_sources/talktorials/T022_ligand_based_screening_neural_network.nblink.txt">Show Source</a> </li>
+<li class="md-nav__item"><a class="md-nav__extra_link" href="../_sources/talktorials/T022_ligand_based_screening_neural_network.nblink.txt">显示源代码</a> </li>
 
 <li id="searchbox" class="md-nav__item"></li>
 
@@ -508,7 +509,7 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="T022-·-基于配体的筛选：神经网络">
-<h1 id="talktorials-t022-ligand-based-screening-neural-network--page-root">T022 · 基于配体的筛选：神经网络<a class="headerlink" href="#talktorials-t022-ligand-based-screening-neural-network--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="talktorials-t022-ligand-based-screening-neural-network--page-root">T022 · 基于配体的筛选：神经网络<a class="headerlink" href="#talktorials-t022-ligand-based-screening-neural-network--page-root" title="链接到此标题。">¶</a></h1>
 <p>Developed in the CADD seminar 2020, Volkamer Lab, Charité/FU Berlin</p>
 <p><strong>注意：</strong> 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域的技能，并为研究项目提供流程模板作为起点。</p>
 <p>作者：</p>
@@ -519,10 +520,10 @@
 <li><p>Andrea Volkamer, 2021, <a class="reference external" href="https://volkamerlab.org">Volkamer lab</a>, Charité</p></li>
 </ul>
 <section id="本教程的目标">
-<h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="Link to this heading">¶</a></h2>
+<h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="链接到此标题。">¶</a></h2>
 <p>近年来，机器学习和深度学习在药物研究中的应用在解决药物发现中的各种问题方面展现了令人鼓舞的成果。在本教程中，我们将熟悉神经网络的基础知识。我们将学习如何构建一个简单的两层神经网络，并在 ChEMBL 数据的子集上训练它，以预测化合物针对 EGFR（目标激酶）的 pIC50 值。此外，我们将从一个外部未标注数据集中选出预测活性最高的三个化合物。</p>
 <section id="理论-部分的内容">
-<h3 id="理论-部分的内容"><em>理论</em> 部分的内容<a class="headerlink" href="#理论-部分的内容" title="Link to this heading">¶</a></h3>
+<h3 id="理论-部分的内容"><em>理论</em> 部分的内容<a class="headerlink" href="#理论-部分的内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>生物学背景</p>
 <ul>
@@ -544,7 +545,7 @@
 </ul>
 </section>
 <section id="实践-部分的内容">
-<h3 id="实践-部分的内容"><em>实践</em> 部分的内容<a class="headerlink" href="#实践-部分的内容" title="Link to this heading">¶</a></h3>
+<h3 id="实践-部分的内容"><em>实践</em> 部分的内容<a class="headerlink" href="#实践-部分的内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>数据准备</p></li>
 <li><p>定义神经网络</p></li>
@@ -562,7 +563,7 @@
 </ul>
 </section>
 <section id="参考文献">
-<h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="Link to this heading">¶</a></h3>
+<h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>理论背景：</p>
 <ul>
@@ -610,11 +611,11 @@
 </section>
 </section>
 <section id="理论">
-<h2 id="理论">理论<a class="headerlink" href="#理论" title="Link to this heading">¶</a></h2>
+<h2 id="理论">理论<a class="headerlink" href="#理论" title="链接到此标题。">¶</a></h2>
 <section id="生物学背景">
-<h3 id="生物学背景">生物学背景<a class="headerlink" href="#生物学背景" title="Link to this heading">¶</a></h3>
+<h3 id="生物学背景">生物学背景<a class="headerlink" href="#生物学背景" title="链接到此标题。">¶</a></h3>
 <section id="EGFR-激酶">
-<h4 id="EGFR-激酶">EGFR 激酶<a class="headerlink" href="#EGFR-激酶" title="Link to this heading">¶</a></h4>
+<h4 id="EGFR-激酶">EGFR 激酶<a class="headerlink" href="#EGFR-激酶" title="链接到此标题。">¶</a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://en.wikipedia.org/wiki/Epidermal_growth_factor_receptor">表皮生长因子受体 (EGFR)</a> 是存在于细胞膜上的一种跨膜蛋白/受体。它是 ErbB 受体家族的一员。</p></li>
 <li><p>EGFR 在控制正常细胞生长、凋亡和其他细胞功能方面发挥重要作用。</p></li>
@@ -623,22 +624,22 @@
 </ul>
 </section>
 <section id="化合物活性度量">
-<h4 id="化合物活性度量">化合物活性度量<a class="headerlink" href="#化合物活性度量" title="Link to this heading">¶</a></h4>
+<h4 id="化合物活性度量">化合物活性度量<a class="headerlink" href="#化合物活性度量" title="链接到此标题。">¶</a></h4>
 <ul class="simple">
 <li><p><strong>IC50</strong> 是药物的半数最大抑制浓度，表示需要多少药物才能将生物过程抑制一半。</p></li>
 <li><p><strong>pIC50</strong> 是 IC50 值的负对数。它比 IC50 值更容易解读，是衡量化合物效力的常用指标（更多细节请参见 <strong>教程 T001</strong>）。</p></li>
 </ul>
 </section>
 <section id="分子编码">
-<h4 id="分子编码">分子编码<a class="headerlink" href="#分子编码" title="Link to this heading">¶</a></h4>
+<h4 id="分子编码">分子编码<a class="headerlink" href="#分子编码" title="链接到此标题。">¶</a></h4>
 <p>对于机器学习算法，分子需要转换成机器可读的格式，例如特征列表。在本 notebook 中，使用分子指纹。</p>
 <p>分子指纹将化学结构和分子特征编码为一个位串，其中每个位置 “1” 表示存在某个特征，”0” 表示不存在某个特征。常用的指纹之一是 <strong>M</strong>olecular <strong>ACC</strong>ess <strong>S</strong>ystem 指纹 <a class="reference external" href="https://docs.eyesopen.com/toolkits/python/graphsimtk/fingerprint.html#maccs">(MACCS Keys)</a>，它是 166 位的结构键描述符，其中每个位与一个 <a class="reference external" href="https://docs.eyesopen.com/toolkits/python/oechemtk/glossary.html#term-smarts">SMARTS</a> 模式相关联，编码特定的子结构（更多细节请参见 <strong>教程 T004</strong>）。</p>
 </section>
 </section>
 <section id="神经网络">
-<h3 id="神经网络">神经网络<a class="headerlink" href="#神经网络" title="Link to this heading">¶</a></h3>
+<h3 id="神经网络">神经网络<a class="headerlink" href="#神经网络" title="链接到此标题。">¶</a></h3>
 <section id="什么是神经网络？">
-<h4 id="什么是神经网络？">什么是神经网络？<a class="headerlink" href="#什么是神经网络？" title="Link to this heading">¶</a></h4>
+<h4 id="什么是神经网络？">什么是神经网络？<a class="headerlink" href="#什么是神经网络？" title="链接到此标题。">¶</a></h4>
 <p>神经网络，也称为人工神经网络 (ANN)，是机器学习算法的一个子集。神经网络的结构和名称灵感来源于人脑，模拟了生物神经元相互传递信号的方式。</p>
 <p><img alt="基本结构" src="../_images/basic_structure.png"/></p>
 <p><em>图 1：</em> 该图展示了人工神经网络的基本结构。取自博客文章：”<em>Designing Your Neural Networks</em>”, Lavanya Shukla, <a class="reference external" href="https://towardsdatascience.com/designing-your-neural-networks-a5e4617027ed">towardsdatascience</a>.</p>
@@ -678,7 +679,7 @@
 <p>神经网络中的权重和偏置被称为 <em>可学习参数</em>。它们在训练模型时进行调整，以获得良好的性能。</p>
 </section>
 <section id="激活函数">
-<h4 id="激活函数">激活函数<a class="headerlink" href="#激活函数" title="Link to this heading">¶</a></h4>
+<h4 id="激活函数">激活函数<a class="headerlink" href="#激活函数" title="链接到此标题。">¶</a></h4>
 <p><strong>什么是激活函数？</strong></p>
 <p><a class="reference external" href="https://en.wikipedia.org/wiki/Activation_function">激活函数</a> 调节通过神经网络传递的信息量。该函数应用于每个神经元，决定神经元是否应该被激活。它作为输入到当前神经元和其输出到下一层之间的”门”，如下图所示。</p>
 <p><img alt="激活函数" src="../_images/activation.png"/></p>
@@ -706,7 +707,7 @@
 </ul>
 </section>
 <section id="损失函数">
-<h4 id="损失函数">损失函数<a class="headerlink" href="#损失函数" title="Link to this heading">¶</a></h4>
+<h4 id="损失函数">损失函数<a class="headerlink" href="#损失函数" title="链接到此标题。">¶</a></h4>
 <p>训练神经网络时，目标是优化预测误差，即真实值与模型预测值之间的差异。预测误差可以写成一个函数，称为目标函数、代价函数或 <strong>损失函数</strong>。因此目标是最小化损失函数，换句话说，找到局部最小值。损失函数是训练神经网络中的重要组成部分之一。有关损失函数的更多细节，请参考博客文章：<a class="reference external" href="https://machinelearningmastery.com/loss-and-loss-functions-for-training-deep-learning-neural-networks/">Loss and Loss Functions for Training Deep Learning Neural Networks</a>. 回归任务中常用的两种损失函数是</p>
 <ol class="arabic simple">
 <li><p><strong>均方误差 (MSE)</strong>：顾名思义，该损失通过取真实值与预测值之差的平方的均值来计算。</p></li>
@@ -715,7 +716,7 @@
 </section>
 </section>
 <section id="训练神经网络">
-<h3 id="训练神经网络">训练神经网络<a class="headerlink" href="#训练神经网络" title="Link to this heading">¶</a></h3>
+<h3 id="训练神经网络">训练神经网络<a class="headerlink" href="#训练神经网络" title="链接到此标题。">¶</a></h3>
 <p>开始使用神经网络时，参数，即权重和偏置，是随机初始化的。然后将输入馈入网络并产生输出。然而，相应的输出很可能与真实值相差很大。换句话说，预测误差会很差：损失函数远未达到最小。因此，必须优化初始参数以获得更好的预测。</p>
 <p>为此，我们需要最小化损失函数。找到这种最小值的一种有效方法是使用<a class="reference external" href="https://en.wikipedia.org/wiki/Gradient_descent#:~:text=Gradient%20descent%20is%20a%20first,the%20direction%20of%20steepest%20descent.">梯度下降</a>算法。这种优化方案是迭代的，使用损失函数的导数（或多变量情况下的梯度）和学习率。该算法的主要思想是沿着函数的最陡方向走，通过梯度获得该方向，并用学习率管理每一步的长度。后者通常被称为超参数，可以使用交叉验证进行调整（更多细节在后续教程中介绍）。</p>
 <p>在训练神经网络时，非常常用的是 <em>反向传播</em>，这是一种利用微分链式法则高效获得梯度的方法。</p>
@@ -724,7 +725,7 @@
 <p>如果使用的数据集非常大，计算损失函数的梯度可能非常昂贵。解决此问题的一种方法是每次使用训练数据的一个样本或 mini-batch，称为 <a class="reference external" href="https://en.wikipedia.org/wiki/Stochastic_gradient_descent">随机梯度下降 (SGD)</a> 或 <em>Mini-Batch 随机梯度下降</em>。</p>
 </section>
 <section id="Keras-工作流程">
-<h3 id="Keras-工作流程">Keras 工作流程<a class="headerlink" href="#Keras-工作流程" title="Link to this heading">¶</a></h3>
+<h3 id="Keras-工作流程">Keras 工作流程<a class="headerlink" href="#Keras-工作流程" title="链接到此标题。">¶</a></h3>
 <p><a class="reference external" href="https://keras.io/getting_started/">Keras</a> 是一个开源的机器学习库，更具体地说是神经网络的库。其 API 运行在非常知名的 <a class="reference external" href="https://www.tensorflow.org/">tensorflow</a> 深度学习平台之上。</p>
 <p>下面，我们介绍使用 <a class="reference external" href="https://keras.io/getting_started/">keras</a> 训练神经网络的常见工作流程。</p>
 <ul class="simple">
@@ -741,7 +742,7 @@
 </ul>
 </section>
 <section id="神经网络的优势与应用">
-<h3 id="神经网络的优势与应用">神经网络的优势与应用<a class="headerlink" href="#神经网络的优势与应用" title="Link to this heading">¶</a></h3>
+<h3 id="神经网络的优势与应用">神经网络的优势与应用<a class="headerlink" href="#神经网络的优势与应用" title="链接到此标题。">¶</a></h3>
 <p><strong>神经网络的优势</strong></p>
 <ul class="simple">
 <li><p><strong>有机学习</strong>：神经网络具有通过提取输入数据中的重要特征来学习的能力。</p></li>
@@ -761,7 +762,7 @@
 </section>
 </section>
 <section id="实践">
-<h2 id="实践">实践<a class="headerlink" href="#实践" title="Link to this heading">¶</a></h2>
+<h2 id="实践">实践<a class="headerlink" href="#实践" title="链接到此标题。">¶</a></h2>
 <p>第一步是导入所有必要的库。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
@@ -811,7 +812,7 @@ To enable the following instructions: AVX2 FMA, in other operations, rebuild Ten
 </div>
 </div>
 <section id="数据准备">
-<h3 id="数据准备">数据准备<a class="headerlink" href="#数据准备" title="Link to this heading">¶</a></h3>
+<h3 id="数据准备">数据准备<a class="headerlink" href="#数据准备" title="链接到此标题。">¶</a></h3>
 <p>让我们加载数据，这是 ChEMBL 中 EGFR 的一个子集。数据框中重要的列包括：</p>
 <ul class="simple">
 <li><p>CHEMBL-ID</p></li>
@@ -1157,7 +1158,7 @@ Shape of test data: (1172,)
 </div>
 </section>
 <section id="定义神经网络">
-<h3 id="定义神经网络">定义神经网络<a class="headerlink" href="#定义神经网络" title="Link to this heading">¶</a></h3>
+<h3 id="定义神经网络">定义神经网络<a class="headerlink" href="#定义神经网络" title="链接到此标题。">¶</a></h3>
 <p>通过指定隐藏层中的神经元数量和激活函数作为参数来定义 keras 模型。为了我们的目的，我们定义一个带有 <em>两个隐藏层</em> 的模型。我们在隐藏层中使用 ReLU，在输出层使用线性函数，因为目标是预测 pIC50 值。 最后，我们使用 <em>均方误差</em> 作为损失参数，使用 <em>adam</em> 作为优化器来编译模型。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
@@ -1199,7 +1200,7 @@ Shape of test data: (1172,)
 </div>
 </section>
 <section id="训练模型">
-<h3 id="训练模型">训练模型<a class="headerlink" href="#训练模型" title="Link to this heading">¶</a></h3>
+<h3 id="训练模型">训练模型<a class="headerlink" href="#训练模型" title="链接到此标题。">¶</a></h3>
 <p>我们尝试不同的 mini-batch 大小并绘制相应的损失。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
@@ -1295,7 +1296,7 @@ Shape of test data: (1172,)
 </div>
 </section>
 <section id="评估与在测试集上的预测">
-<h3 id="评估与在测试集上的预测">评估与在测试集上的预测<a class="headerlink" href="#评估与在测试集上的预测" title="Link to this heading">¶</a></h3>
+<h3 id="评估与在测试集上的预测">评估与在测试集上的预测<a class="headerlink" href="#评估与在测试集上的预测" title="链接到此标题。">¶</a></h3>
 <p><a class="reference external" href="https://keras.io/api/models/model_training_apis/#evaluate-method">evaluate()</a> 方法用于检查模型的性能。它报告 <strong>损失</strong>（在我们的例子中是 MSE）以及评估指标（<strong>mse</strong> 和 <strong>mae</strong>）。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
@@ -1349,7 +1350,7 @@ Evaluate the model on the test data
 </pre></div></div>
 </div>
 <section id="散点图">
-<h4 id="散点图">散点图<a class="headerlink" href="#散点图" title="Link to this heading">¶</a></h4>
+<h4 id="散点图">散点图<a class="headerlink" href="#散点图" title="链接到此标题。">¶</a></h4>
 <p>为了可视化预测结果，我们绘制测试集上预测值与真实 pIC50 值的散点图。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
@@ -1382,7 +1383,7 @@ Evaluate the model on the test data
 </section>
 </section>
 <section id="在外部/未标注数据上的预测">
-<h3 id="在外部/未标注数据上的预测">在外部/未标注数据上的预测<a class="headerlink" href="#在外部/未标注数据上的预测" title="Link to this heading">¶</a></h3>
+<h3 id="在外部/未标注数据上的预测">在外部/未标注数据上的预测<a class="headerlink" href="#在外部/未标注数据上的预测" title="链接到此标题。">¶</a></h3>
 <p>我们使用训练好的神经网络来预测 <code class="docutils literal notranslate"><span class="pre">test.csv</span></code> 文件中未标注化合物的 pIC50 值。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
@@ -1612,7 +1613,7 @@ Shape of dataframe :  (60, 2)
 </div>
 </div>
 <section id="选出前-3-个化合物">
-<h4 id="选出前-3-个化合物">选出前 3 个化合物<a class="headerlink" href="#选出前-3-个化合物" title="Link to this heading">¶</a></h4>
+<h4 id="选出前-3-个化合物">选出前 3 个化合物<a class="headerlink" href="#选出前-3-个化合物" title="链接到此标题。">¶</a></h4>
 <p>我们选出预测 pIC50 值最高的 3 个化合物，它们可以作为潜在的 EGFR 抑制剂进一步研究。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
@@ -1703,7 +1704,7 @@ Shape of dataframe :  (60, 2)
 </section>
 </section>
 <section id="讨论">
-<h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="Link to this heading">¶</a></h2>
+<h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
 <p>从上面我们可以看到这三个分子之间存在一些相似性。例如，它们都含有苯胺和嘧啶基团，以及多个芳香碳环。</p>
 <p><img alt="化合物相似性" src="../_images/drugs_similarity.png"/></p>
 <p><em>图 5：</em> 表示选出的前三个化合物分子之间的相似性。</p>
@@ -1715,7 +1716,7 @@ Shape of dataframe :  (60, 2)
 <p>然而，这个模型也有一些缺点：它高度依赖于训练数据的化学空间、参数调整以及变量初始化，这些都可能会影响最终结果。 这样的模型既不提供关于化合物副作用的信息，也不提供其潜在毒性的信息。</p>
 </section>
 <section id="测验">
-<h2 id="测验">测验<a class="headerlink" href="#测验" title="Link to this heading">¶</a></h2>
+<h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>
 <ul class="simple">
 <li><p>还有哪些其他超参数可以调整以获得更好的性能结果？</p></li>
 <li><p>在定义模型时可以使用哪些其他激活函数和指标？</p></li>

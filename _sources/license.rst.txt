@@ -1,4 +1,4 @@
-License
--------
+许可证
+--------
 
-This work is licensed under the `Attribution 4.0 International (CC BY 4.0) <http://creativecommons.org/licenses/by/4.0/>`_.
+本项目采用 `署名 4.0 国际许可协议（CC BY 4.0） <http://creativecommons.org/licenses/by/4.0/>`_ 授权。

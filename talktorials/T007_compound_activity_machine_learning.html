@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../">
+<html lang="zh-CN" data-content_root="../">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -82,23 +82,24 @@
     <link rel="apple-touch-icon" href="../_static/images/apple-icon-152x152.png"/>
   
   
-    <title>T007 · 基于配体的筛选：机器学习 &#8212; TeachOpenCADD 0.0.post1 documentation</title>
+    <title>T007 · 基于配体的筛选：机器学习 &#8212; TeachOpenCADD 0.0.post1 文档</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=897d968c" />
-    <script src="../_static/documentation_options.js?v=3469de9b"></script>
+    <script src="../_static/documentation_options.js?v=d6ec0351"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/translations.js?v=540d3cec"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
-    <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" />
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="T008 · 蛋白质数据获取：蛋白质数据库 (PDB)" href="T008_query_pdb.html" />
     <link rel="prev" title="T006 · 最大公共子结构" href="T006_compound_maximum_common_substructures.html" />
   
@@ -126,7 +127,7 @@
   <nav class="md-header-nav md-grid">
     <div class="md-flex navheader">
       <div class="md-flex__cell md-flex__cell--shrink">
-        <a href="../index.html" title="TeachOpenCADD 0.0.post1 documentation"
+        <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档"
            class="md-header-nav__button md-logo">
           
             <i class="md-icon">school</i>
@@ -212,7 +213,7 @@
             <li class="md-tabs__item"><a href="../contact.html" class="md-tabs__link">Contact</a></li>
             
             <li class="md-tabs__item"><a href="../citation.html" class="md-tabs__link">Citation</a></li>
-          <li class="md-tabs__item"><a href="../all_talktorials.html" class="md-tabs__link">Complete list of talktorials</a></li>
+          <li class="md-tabs__item"><a href="../all_talktorials.html" class="md-tabs__link">Talktorials 完整列表</a></li>
       </ul>
     </div>
   </nav>
@@ -224,13 +225,13 @@
               <div class="md-sidebar__inner">
                 <nav class="md-nav md-nav--primary" data-md-level="0">
   <label class="md-nav__title md-nav__title--site" for="__drawer">
-    <a href="../index.html" title="TeachOpenCADD 0.0.post1 documentation" class="md-nav__button md-logo">
+    <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档" class="md-nav__button md-logo">
       
         <i class="md-icon">school</i>
       
     </a>
     <a href="../index.html"
-       title="TeachOpenCADD 0.0.post1 documentation">TeachOpenCADD</a>
+       title="TeachOpenCADD 0.0.post1 文档">TeachOpenCADD</a>
   </label>
     <div class="md-nav__source">
       <a href="https://github.com/volkamerlab/teachopencadd/" title="Go to repository" class="md-source" data-md-source="github">
@@ -253,20 +254,20 @@
   <ul class="md-nav__list">
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Our talktorials</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">我们的 talktorials</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../all_talktorials.html" class="md-nav__link">Complete list of talktorials</a>
+      <a href="../all_talktorials.html" class="md-nav__link">Talktorials 完整列表</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html" class="md-nav__link">Talktorials by collection</a>
+      <a href="../talktorials.html" class="md-nav__link">按集合分组的 Talktorials</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -285,35 +286,35 @@
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#ligand-based-cheminformatics" class="md-nav__link">Ligand-based cheminformatics</a>
+      <a href="../talktorials.html#id1" class="md-nav__link">基于配体的化学信息学</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#structural-biology" class="md-nav__link">Structural biology</a>
+      <a href="../talktorials.html#id2" class="md-nav__link">结构生物学</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#online-apis-servers" class="md-nav__link">Online APIs/servers</a>
+      <a href="../talktorials.html#api" class="md-nav__link">在线 API/服务器</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#kinase-similarity" class="md-nav__link">Kinase similarity</a>
+      <a href="../talktorials.html#id3" class="md-nav__link">激酶相似性</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#deep-learning" class="md-nav__link">Deep learning</a>
+      <a href="../talktorials.html#id4" class="md-nav__link">深度学习</a>
       
     
     </li></ul>
@@ -321,91 +322,91 @@
     </li>
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Run locally</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">本地运行</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../installing.html" class="md-nav__link">Installing</a>
+      <a href="../installing.html" class="md-nav__link">安装</a>
       
     
     </li>
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Development</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">开发</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../contribute.html" class="md-nav__link">For contributors</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../api.html" class="md-nav__link">API Documentation</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-      <span class="md-nav__link caption"><span class="caption-text">About TeachOpenCADD</span></span>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../contact.html" class="md-nav__link">Contact</a>
+      <a href="../contribute.html" class="md-nav__link">面向贡献者</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../acknowledgments.html" class="md-nav__link">Acknowledgments</a>
+      <a href="../api.html" class="md-nav__link">API 文档</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">关于 TeachOpenCADD</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../contact.html" class="md-nav__link">联系</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../citation.html" class="md-nav__link">Citation</a>
+      <a href="../acknowledgments.html" class="md-nav__link">致谢</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../license.html" class="md-nav__link">License</a>
+      <a href="../citation.html" class="md-nav__link">引用</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../funding.html" class="md-nav__link">Funding</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-      <span class="md-nav__link caption"><span class="caption-text">External resources</span></span>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../external_dependencies.html" class="md-nav__link">Packages and webservers used in TeachOpenCADD</a>
+      <a href="../license.html" class="md-nav__link">许可证</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../external_tutorials_collections.html" class="md-nav__link">External tutorials and collections</a>
+      <a href="../funding.html" class="md-nav__link">资助</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">外部资源</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../external_dependencies.html" class="md-nav__link">TeachOpenCADD 使用的包和 web 服务</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../external_tutorials_collections.html" class="md-nav__link">外部教程和集合</a>
       
     
     </li>
@@ -490,7 +491,7 @@
             </nav>
         </li>
     
-<li class="md-nav__item"><a class="md-nav__extra_link" href="../_sources/talktorials/T007_compound_activity_machine_learning.nblink.txt">Show Source</a> </li>
+<li class="md-nav__item"><a class="md-nav__extra_link" href="../_sources/talktorials/T007_compound_activity_machine_learning.nblink.txt">显示源代码</a> </li>
 
 <li id="searchbox" class="md-nav__item"></li>
 
@@ -504,7 +505,7 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="T007-·-基于配体的筛选：机器学习">
-<h1 id="talktorials-t007-compound-activity-machine-learning--page-root">T007 · 基于配体的筛选：机器学习<a class="headerlink" href="#talktorials-t007-compound-activity-machine-learning--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="talktorials-t007-compound-activity-machine-learning--page-root">T007 · 基于配体的筛选：机器学习<a class="headerlink" href="#talktorials-t007-compound-activity-machine-learning--page-root" title="链接到此标题。">¶</a></h1>
 <p><strong>注：</strong> 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。</p>
 <p>作者：</p>
 <ul class="simple">
@@ -514,10 +515,10 @@
 </ul>
 <p><strong>教程 T007</strong>：本教程是 <a class="reference external" href="https://jcheminf.biomedcentral.com/articles/10.1186/s13321-019-0351-x">第一篇 TeachOpenCADD 论文</a>中描述的 TeachOpenCADD 流程的一部分，该流程包含教程 T001-T010。</p>
 <section id="本教程的目标">
-<h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="Link to this heading">¶</a></h2>
+<h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="链接到此标题。">¶</a></h2>
 <p>由于可用数据源越来越大，机器学习（ML）在药物发现，尤其是基于配体的虚拟筛选中发展迅速。本教程将学习如何使用不同的监督式 ML 算法预测新化合物对目标靶标（EGFR）的活性。</p>
 <section id="理论-部分内容">
-<h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="Link to this heading">¶</a></h3>
+<h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>数据准备：分子编码</p></li>
 <li><p>机器学习（ML）</p>
@@ -534,7 +535,7 @@
 </ul>
 </section>
 <section id="实践-部分内容">
-<h3 id="实践-部分内容"><em>实践</em> 部分内容<a class="headerlink" href="#实践-部分内容" title="Link to this heading">¶</a></h3>
+<h3 id="实践-部分内容"><em>实践</em> 部分内容<a class="headerlink" href="#实践-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>加载化合物和活性数据</p></li>
 <li><p>数据准备</p>
@@ -555,7 +556,7 @@
 </ul>
 </section>
 <section id="参考文献">
-<h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="Link to this heading">¶</a></h3>
+<h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>“RDKit 中的指纹”<a class="reference external" href="https://www.rdkit.org/UGM/2012/Landrum_RDKit_UGM.Fingerprints.Final.pptx.pdf">幻灯片</a>，G. Landrum, RDKit UGM 2012</p></li>
 <li><p>扩展连通性指纹（ECFP）：Rogers, David, and Mathew Hahn. “Extended-connectivity fingerprints.” <a class="reference external" href="https://pubs.acs.org/doi/abs/10.1021/ci100050t">J. Chem. Inf. Model. (2010), 50(5), 742-754</a></p></li>
@@ -584,12 +585,12 @@
 </section>
 </section>
 <section id="理论">
-<h2 id="理论">理论<a class="headerlink" href="#理论" title="Link to this heading">¶</a></h2>
+<h2 id="理论">理论<a class="headerlink" href="#理论" title="链接到此标题。">¶</a></h2>
 <p>要成功应用 ML，我们需要一个大型分子数据集、一个分子编码、数据集中每个分子的标签，以及一个用于训练模型的 ML 算法。随后即可对新分子进行预测。</p>
 <p><img alt="ML overview" src="../_images/ML_overview.png"/></p>
 <p><em>图 1</em>：机器学习概览：分子编码、标签、ML 算法和预测。图片由 Andrea Volkamer 提供。</p>
 <section id="数据准备：分子编码">
-<h3 id="数据准备：分子编码">数据准备：分子编码<a class="headerlink" href="#数据准备：分子编码" title="Link to this heading">¶</a></h3>
+<h3 id="数据准备：分子编码">数据准备：分子编码<a class="headerlink" href="#数据准备：分子编码" title="链接到此标题。">¶</a></h3>
 <p>对于 ML，需要将分子转换为特征列表。分子指纹常被用作表示。</p>
 <p>本教程中使用的指纹均由 RDKit 实现（更多信息见 G. Landrum 的<a class="reference external" href="https://www.rdkit.org/UGM/2012/Landrum_RDKit_UGM.Fingerprints.Final.pptx.pdf">报告幻灯片</a>）：</p>
 <ul class="simple">
@@ -599,7 +600,7 @@
 <p>此外，还存在其他分子表示方法，例如分子描述符或图表示。</p>
 </section>
 <section id="机器学习（ML）">
-<h3 id="机器学习（ML）">机器学习（ML）<a class="headerlink" href="#机器学习（ML）" title="Link to this heading">¶</a></h3>
+<h3 id="机器学习（ML）">机器学习（ML）<a class="headerlink" href="#机器学习（ML）" title="链接到此标题。">¶</a></h3>
 <p>ML 可以用于以下任务（文本改编自 <a class="reference external" href="http://scikit-learn.org/stable/">scikit-learn 页面</a>）：</p>
 <ul class="simple">
 <li><p><strong>分类（监督式）</strong>：识别对象所属类别（例如最近邻、朴素贝叶斯、RF、SVM 等）</p></li>
@@ -608,7 +609,7 @@
 </ul>
 <p>在本教程中，我们使用监督式机器学习，并训练分类模型。</p>
 <section id="监督式学习">
-<h4 id="监督式学习">监督式学习<a class="headerlink" href="#监督式学习" title="Link to this heading">¶</a></h4>
+<h4 id="监督式学习">监督式学习<a class="headerlink" href="#监督式学习" title="链接到此标题。">¶</a></h4>
 <p>学习算法通过在训练数据中发现模式来创建规则。</p>
 <ul class="simple">
 <li><p><strong>随机森林（RF）</strong>：决策树的集成。单棵决策树会以最大化目标函数的方式划分输入向量的特征。在随机森林算法中，由于分裂特征是随机选择的，生成的树之间相关性较低。</p></li>
@@ -618,9 +619,9 @@
 </section>
 </section>
 <section id="模型验证和评估">
-<h3 id="模型验证和评估">模型验证和评估<a class="headerlink" href="#模型验证和评估" title="Link to this heading">¶</a></h3>
+<h3 id="模型验证和评估">模型验证和评估<a class="headerlink" href="#模型验证和评估" title="链接到此标题。">¶</a></h3>
 <section id="验证策略：K-折交叉验证">
-<h4 id="验证策略：K-折交叉验证">验证策略：K 折交叉验证<a class="headerlink" href="#验证策略：K-折交叉验证" title="Link to this heading">¶</a></h4>
+<h4 id="验证策略：K-折交叉验证">验证策略：K 折交叉验证<a class="headerlink" href="#验证策略：K-折交叉验证" title="链接到此标题。">¶</a></h4>
 <ul class="simple">
 <li><p>这种模型验证技术以迭代方式将数据集分成两组：</p>
 <ul>
@@ -633,7 +634,7 @@
 </ul>
 </section>
 <section id="性能指标">
-<h4 id="性能指标">性能指标<a class="headerlink" href="#性能指标" title="Link to this heading">¶</a></h4>
+<h4 id="性能指标">性能指标<a class="headerlink" href="#性能指标" title="链接到此标题。">¶</a></h4>
 <ul class="simple">
 <li><p><strong>灵敏度</strong>，也称真阳性率</p>
 <ul>
@@ -681,7 +682,7 @@
 </section>
 </section>
 <section id="实践">
-<h2 id="实践">实践<a class="headerlink" href="#实践" title="Link to this heading">¶</a></h2>
+<h2 id="实践">实践<a class="headerlink" href="#实践" title="链接到此标题。">¶</a></h2>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
@@ -721,7 +722,7 @@
 </div>
 </div>
 <section id="加载化合物和活性数据">
-<h3 id="加载化合物和活性数据">加载化合物和活性数据<a class="headerlink" href="#加载化合物和活性数据" title="Link to this heading">¶</a></h3>
+<h3 id="加载化合物和活性数据">加载化合物和活性数据<a class="headerlink" href="#加载化合物和活性数据" title="链接到此标题。">¶</a></h3>
 <p>首先加载我们的数据，该数据聚焦于表皮生长因子受体（EGFR）激酶。来自 <strong>教程 T002</strong> 的 <em>csv</em> 文件被加载为包含重要列的数据框：</p>
 <ul class="simple">
 <li><p>ChEMBL ID</p></li>
@@ -934,9 +935,9 @@ Shape of dataframe :  (4635, 10)
 </div>
 </section>
 <section id="数据准备">
-<h3 id="数据准备">数据准备<a class="headerlink" href="#数据准备" title="Link to this heading">¶</a></h3>
+<h3 id="数据准备">数据准备<a class="headerlink" href="#数据准备" title="链接到此标题。">¶</a></h3>
 <section id="数据标注">
-<h4 id="数据标注">数据标注<a class="headerlink" href="#数据标注" title="Link to this heading">¶</a></h4>
+<h4 id="数据标注">数据标注<a class="headerlink" href="#数据标注" title="链接到此标题。">¶</a></h4>
 <p>我们需要将每个化合物分类为活性或非活性。因此，使用 pIC50 值。</p>
 <ul class="simple">
 <li><p>pIC50 = -log10(IC50)</p></li>
@@ -1048,7 +1049,7 @@ Number of inactive compounds: 2004
 </div>
 </section>
 <section id="分子编码">
-<h4 id="分子编码">分子编码<a class="headerlink" href="#分子编码" title="Link to this heading">¶</a></h4>
+<h4 id="分子编码">分子编码<a class="headerlink" href="#分子编码" title="链接到此标题。">¶</a></h4>
 <p>现在定义函数 <code class="docutils literal notranslate"><span class="pre">smiles_to_fp</span></code>，从 SMILES 生成指纹。目前支持以下指纹：</p>
 <ul class="simple">
 <li><p>MACCS</p></li>
@@ -1179,7 +1180,7 @@ Number of inactive compounds: 2004
 </section>
 </section>
 <section id="id15">
-<h3 id="id15">机器学习（ML）<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
+<h3 id="id15">机器学习（ML）<a class="headerlink" href="#id15" title="链接到此标题。">¶</a></h3>
 <p>下面将尝试多种 ML 方法来分类分子。我们将使用：</p>
 <ul class="simple">
 <li><p>随机森林（RF）</p></li>
@@ -1190,7 +1191,7 @@ Number of inactive compounds: 2004
 <p>目标是测试模型预测未见数据的能力，识别过拟合问题，并评估模型的泛化能力。</p>
 <p>首先定义函数 <code class="docutils literal notranslate"><span class="pre">model_training_and_validation</span></code>，用于训练和评估模型。</p>
 <section id="辅助函数">
-<h4 id="辅助函数">辅助函数<a class="headerlink" href="#辅助函数" title="Link to this heading">¶</a></h4>
+<h4 id="辅助函数">辅助函数<a class="headerlink" href="#辅助函数" title="链接到此标题。">¶</a></h4>
 <p>用于绘制自定义 ROC 曲线的辅助函数。代码灵感来自 <a class="reference external" href="https://stackoverflow.com/questions/42894871/how-to-plot-multiple-roc-curves-in-one-plot-with-legend-and-auc-scores-in-python">StackOverflow</a>。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
@@ -1370,7 +1371,7 @@ Test data size: 927
 </div>
 </section>
 <section id="随机森林分类器">
-<h4 id="随机森林分类器">随机森林分类器<a class="headerlink" href="#随机森林分类器" title="Link to this heading">¶</a></h4>
+<h4 id="随机森林分类器">随机森林分类器<a class="headerlink" href="#随机森林分类器" title="链接到此标题。">¶</a></h4>
 <p>从随机森林分类器开始，首先设置参数。</p>
 <p>在随机训练-测试拆分上训练模型并绘制结果。</p>
 <div class="nbinput nblast docutils container">
@@ -1425,7 +1426,7 @@ AUC: 0.90
 </div>
 </section>
 <section id="支持向量分类器">
-<h4 id="支持向量分类器">支持向量分类器<a class="headerlink" href="#支持向量分类器" title="Link to this heading">¶</a></h4>
+<h4 id="支持向量分类器">支持向量分类器<a class="headerlink" href="#支持向量分类器" title="链接到此标题。">¶</a></h4>
 <p>这里使用径向基函数核（也称平方指数核）训练 SVM。</p>
 <p>更多信息请参见 <a class="reference external" href="http://scikit-learn.org/stable/modules/generated/sklearn.gaussian_process.kernels.RBF.html">sklearn RBF kernel</a>。</p>
 <div class="nbinput docutils container">
@@ -1470,7 +1471,7 @@ AUC: 0.90
 </div>
 </section>
 <section id="神经网络分类器">
-<h4 id="神经网络分类器">神经网络分类器<a class="headerlink" href="#神经网络分类器" title="Link to this heading">¶</a></h4>
+<h4 id="神经网络分类器">神经网络分类器<a class="headerlink" href="#神经网络分类器" title="链接到此标题。">¶</a></h4>
 <p>最后尝试神经网络模型。我们训练一个 MLPClassifier（多层感知器分类器），包含 2 层：第一层 5 个神经元，第二层 3 个神经元。和之前一样，我们执行交叉验证过程并绘制结果。更多 MLP 信息见 <a class="reference external" href="http://scikit-learn.org/stable/modules/neural_networks_supervised.html">sklearn MLPClassifier</a>。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
@@ -1515,7 +1516,7 @@ AUC: 0.86
 <p>我们的模型在所有指标上都显示出较好的数值（见 AUC），因此看起来具有预测能力。</p>
 </section>
 <section id="交叉验证">
-<h4 id="交叉验证">交叉验证<a class="headerlink" href="#交叉验证" title="Link to this heading">¶</a></h4>
+<h4 id="交叉验证">交叉验证<a class="headerlink" href="#交叉验证" title="链接到此标题。">¶</a></h4>
 <p>接下来，将使用三种不同模型进行交叉验证实验。因此，我们定义一个辅助函数，在交叉验证循环中完成机器学习模型的训练和验证。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
@@ -1779,7 +1780,7 @@ Time taken : 11.43s
 </section>
 </section>
 <section id="讨论">
-<h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="Link to this heading">¶</a></h2>
+<h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
 <ul class="simple">
 <li><p>哪个模型在我们的数据集上表现最好，为什么？</p>
 <ul>
@@ -1800,7 +1801,7 @@ Time taken : 11.43s
 </ul>
 </section>
 <section id="测验">
-<h2 id="测验">测验<a class="headerlink" href="#测验" title="Link to this heading">¶</a></h2>
+<h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>
 <ul class="simple">
 <li><p>如何将 ML 应用于虚拟筛选？</p></li>
 <li><p>你了解哪些机器学习算法？</p></li>

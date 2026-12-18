@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../">
+<html lang="zh-CN" data-content_root="../">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -82,23 +82,24 @@
     <link rel="apple-touch-icon" href="../_static/images/apple-icon-152x152.png"/>
   
   
-    <title>T004 · 基于配体的筛选：化合物相似性 &#8212; TeachOpenCADD 0.0.post1 documentation</title>
+    <title>T004 · 基于配体的筛选：化合物相似性 &#8212; TeachOpenCADD 0.0.post1 文档</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=897d968c" />
-    <script src="../_static/documentation_options.js?v=3469de9b"></script>
+    <script src="../_static/documentation_options.js?v=d6ec0351"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/translations.js?v=540d3cec"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
-    <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" />
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="T005 · 化合物聚类" href="T005_compound_clustering.html" />
     <link rel="prev" title="T003 · 分子筛选：不想要的子结构" href="T003_compound_unwanted_substructures.html" />
   
@@ -126,7 +127,7 @@
   <nav class="md-header-nav md-grid">
     <div class="md-flex navheader">
       <div class="md-flex__cell md-flex__cell--shrink">
-        <a href="../index.html" title="TeachOpenCADD 0.0.post1 documentation"
+        <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档"
            class="md-header-nav__button md-logo">
           
             <i class="md-icon">school</i>
@@ -212,7 +213,7 @@
             <li class="md-tabs__item"><a href="../contact.html" class="md-tabs__link">Contact</a></li>
             
             <li class="md-tabs__item"><a href="../citation.html" class="md-tabs__link">Citation</a></li>
-          <li class="md-tabs__item"><a href="../all_talktorials.html" class="md-tabs__link">Complete list of talktorials</a></li>
+          <li class="md-tabs__item"><a href="../all_talktorials.html" class="md-tabs__link">Talktorials 完整列表</a></li>
       </ul>
     </div>
   </nav>
@@ -224,13 +225,13 @@
               <div class="md-sidebar__inner">
                 <nav class="md-nav md-nav--primary" data-md-level="0">
   <label class="md-nav__title md-nav__title--site" for="__drawer">
-    <a href="../index.html" title="TeachOpenCADD 0.0.post1 documentation" class="md-nav__button md-logo">
+    <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档" class="md-nav__button md-logo">
       
         <i class="md-icon">school</i>
       
     </a>
     <a href="../index.html"
-       title="TeachOpenCADD 0.0.post1 documentation">TeachOpenCADD</a>
+       title="TeachOpenCADD 0.0.post1 文档">TeachOpenCADD</a>
   </label>
     <div class="md-nav__source">
       <a href="https://github.com/volkamerlab/teachopencadd/" title="Go to repository" class="md-source" data-md-source="github">
@@ -253,20 +254,20 @@
   <ul class="md-nav__list">
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Our talktorials</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">我们的 talktorials</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../all_talktorials.html" class="md-nav__link">Complete list of talktorials</a>
+      <a href="../all_talktorials.html" class="md-nav__link">Talktorials 完整列表</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html" class="md-nav__link">Talktorials by collection</a>
+      <a href="../talktorials.html" class="md-nav__link">按集合分组的 Talktorials</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -285,35 +286,35 @@
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#ligand-based-cheminformatics" class="md-nav__link">Ligand-based cheminformatics</a>
+      <a href="../talktorials.html#id1" class="md-nav__link">基于配体的化学信息学</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#structural-biology" class="md-nav__link">Structural biology</a>
+      <a href="../talktorials.html#id2" class="md-nav__link">结构生物学</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#online-apis-servers" class="md-nav__link">Online APIs/servers</a>
+      <a href="../talktorials.html#api" class="md-nav__link">在线 API/服务器</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#kinase-similarity" class="md-nav__link">Kinase similarity</a>
+      <a href="../talktorials.html#id3" class="md-nav__link">激酶相似性</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#deep-learning" class="md-nav__link">Deep learning</a>
+      <a href="../talktorials.html#id4" class="md-nav__link">深度学习</a>
       
     
     </li></ul>
@@ -321,91 +322,91 @@
     </li>
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Run locally</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">本地运行</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../installing.html" class="md-nav__link">Installing</a>
+      <a href="../installing.html" class="md-nav__link">安装</a>
       
     
     </li>
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Development</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">开发</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../contribute.html" class="md-nav__link">For contributors</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../api.html" class="md-nav__link">API Documentation</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-      <span class="md-nav__link caption"><span class="caption-text">About TeachOpenCADD</span></span>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../contact.html" class="md-nav__link">Contact</a>
+      <a href="../contribute.html" class="md-nav__link">面向贡献者</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../acknowledgments.html" class="md-nav__link">Acknowledgments</a>
+      <a href="../api.html" class="md-nav__link">API 文档</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">关于 TeachOpenCADD</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../contact.html" class="md-nav__link">联系</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../citation.html" class="md-nav__link">Citation</a>
+      <a href="../acknowledgments.html" class="md-nav__link">致谢</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../license.html" class="md-nav__link">License</a>
+      <a href="../citation.html" class="md-nav__link">引用</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../funding.html" class="md-nav__link">Funding</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-      <span class="md-nav__link caption"><span class="caption-text">External resources</span></span>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../external_dependencies.html" class="md-nav__link">Packages and webservers used in TeachOpenCADD</a>
+      <a href="../license.html" class="md-nav__link">许可证</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../external_tutorials_collections.html" class="md-nav__link">External tutorials and collections</a>
+      <a href="../funding.html" class="md-nav__link">资助</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">外部资源</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../external_dependencies.html" class="md-nav__link">TeachOpenCADD 使用的包和 web 服务</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../external_tutorials_collections.html" class="md-nav__link">外部教程和集合</a>
       
     
     </li>
@@ -514,7 +515,7 @@
             </nav>
         </li>
     
-<li class="md-nav__item"><a class="md-nav__extra_link" href="../_sources/talktorials/T004_compound_similarity.nblink.txt">Show Source</a> </li>
+<li class="md-nav__item"><a class="md-nav__extra_link" href="../_sources/talktorials/T004_compound_similarity.nblink.txt">显示源代码</a> </li>
 
 <li id="searchbox" class="md-nav__item"></li>
 
@@ -528,7 +529,7 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="T004-·-基于配体的筛选：化合物相似性">
-<h1 id="talktorials-t004-compound-similarity--page-root">T004 · 基于配体的筛选：化合物相似性<a class="headerlink" href="#talktorials-t004-compound-similarity--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="talktorials-t004-compound-similarity--page-root">T004 · 基于配体的筛选：化合物相似性<a class="headerlink" href="#talktorials-t004-compound-similarity--page-root" title="链接到此标题。">¶</a></h1>
 <p><strong>注：</strong> 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。</p>
 <p>作者：</p>
 <ul class="simple">
@@ -539,10 +540,10 @@
 </ul>
 <p><strong>教程 T004</strong>：本教程是 <a class="reference external" href="https://jcheminf.biomedcentral.com/articles/10.1186/s13321-019-0351-x">第一篇 TeachOpenCADD 论文</a>中描述的 TeachOpenCADD 流程的一部分，该流程包含<strong>教程 T001-T010</strong>。</p>
 <section id="本教程的目标">
-<h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="Link to this heading">¶</a></h2>
+<h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="链接到此标题。">¶</a></h2>
 <p>在本教程中，我们将熟悉不同的分子编码方法（描述符、指纹）和比较方法（相似性度量）。此外，我们将以 EGFR 抑制剂吉非替尼（Gefitinib）为查询分子，对我们从 ChEMBL 数据库获取的 EGFR 化合物数据集进行虚拟筛选（相似性搜索）。</p>
 <section id="理论-部分内容">
-<h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="Link to this heading">¶</a></h3>
+<h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>分子相似性</p></li>
 <li><p>分子描述符</p></li>
@@ -568,7 +569,7 @@
 </ul>
 </section>
 <section id="实践-部分内容">
-<h3 id="实践-部分内容"><em>实践</em> 部分内容<a class="headerlink" href="#实践-部分内容" title="Link to this heading">¶</a></h3>
+<h3 id="实践-部分内容"><em>实践</em> 部分内容<a class="headerlink" href="#实践-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>导入并绘制分子</p></li>
 <li><p>计算分子描述符</p>
@@ -596,7 +597,7 @@
 </ul>
 </section>
 <section id="参考文献">
-<h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="Link to this heading">¶</a></h3>
+<h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>有关”药物化学中的分子相似性”的综述（<a class="reference external" href="https://pubmed.ncbi.nlm.nih.gov/24151987">J. Med. Chem. (2014), 57, 3186-3204</a>）</p></li>
 <li><p><a class="reference external" href="http://www.rdkit.org/docs/GettingStartedInPython.html#morgan-fingerprints-circular-fingerprints">Morgan 指纹</a> 通过 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code></p></li>
@@ -620,14 +621,14 @@
 </section>
 </section>
 <section id="理论">
-<h2 id="理论">理论<a class="headerlink" href="#理论" title="Link to this heading">¶</a></h2>
+<h2 id="理论">理论<a class="headerlink" href="#理论" title="链接到此标题。">¶</a></h2>
 <section id="分子相似性">
-<h3 id="分子相似性">分子相似性<a class="headerlink" href="#分子相似性" title="Link to this heading">¶</a></h3>
+<h3 id="分子相似性">分子相似性<a class="headerlink" href="#分子相似性" title="链接到此标题。">¶</a></h3>
 <p>分子相似性是化学信息学中一个众所周知且经常使用的概念。比较分子及其性质可以在许多不同方面发挥作用，帮助我们识别具有所需性质和生物活性的新分子。</p>
 <p>类似性质原理指出，结构相似的分子具有相似的物理和生物性质。相反，结构差异较大的分子在物理和生物性质上也可能存在较大差异。</p>
 </section>
 <section id="分子描述符">
-<h3 id="分子描述符">分子描述符<a class="headerlink" href="#分子描述符" title="Link to this heading">¶</a></h3>
+<h3 id="分子描述符">分子描述符<a class="headerlink" href="#分子描述符" title="链接到此标题。">¶</a></h3>
 <p>根据应用场景不同，相似性的评估方式也有所不同（参见 <a class="reference external" href="https://pubmed.ncbi.nlm.nih.gov/24151987">J. Med. Chem. (2014), 57, 3186-3204</a>）：</p>
 <ul class="simple">
 <li><p>1D 分子描述符：溶解度、logP、分子量、熔点。</p>
@@ -649,26 +650,26 @@
 <p><strong>注意</strong>：添加更多原子后，1D 描述符的值保持不变，但对分子指纹等重要 2D 描述符有负面影响（即指纹位串不再包含有效信息）。因此，我们之所以能够使用某些特定指纹进行虚拟筛选，是因为我们使用一组已知的预定义原子来生成位串指纹。</p>
 </section>
 <section id="分子指纹">
-<h3 id="分子指纹">分子指纹<a class="headerlink" href="#分子指纹" title="Link to this heading">¶</a></h3>
+<h3 id="分子指纹">分子指纹<a class="headerlink" href="#分子指纹" title="链接到此标题。">¶</a></h3>
 <section id="基于子结构的指纹">
-<h4 id="基于子结构的指纹">基于子结构的指纹<a class="headerlink" href="#基于子结构的指纹" title="Link to this heading">¶</a></h4>
+<h4 id="基于子结构的指纹">基于子结构的指纹<a class="headerlink" href="#基于子结构的指纹" title="链接到此标题。">¶</a></h4>
 <p>分子指纹是分子的计算表示，以位串、位向量或数组的形式编码化学和分子特征。每一位对应于一个预定义的分子特征或环境，其中”1”表示该特征存在，”0”表示不存在。这类指纹有时也称为基于子结构的指纹。</p>
 </section>
 <section id="MACCS-指纹">
-<h4 id="MACCS-指纹">MACCS 指纹<a class="headerlink" href="#MACCS-指纹" title="Link to this heading">¶</a></h4>
+<h4 id="MACCS-指纹">MACCS 指纹<a class="headerlink" href="#MACCS-指纹" title="链接到此标题。">¶</a></h4>
 <p>Molecular ACCess System（MACCS）指纹，也称为 MACCS 结构密钥，由 166 个预定义的结构片段组成。每一位查询某一特定结构片段或结构密钥的存在与否。各个密钥是由医药化学家根据经验定义的，以搜索特定分子结构等功能为目的。MACCS 密钥可以方便地通过 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 生成。</p>
 </section>
 <section id="Morgan-指纹与圆形指纹">
-<h4 id="Morgan-指纹与圆形指纹">Morgan 指纹与圆形指纹<a class="headerlink" href="#Morgan-指纹与圆形指纹" title="Link to this heading">¶</a></h4>
+<h4 id="Morgan-指纹与圆形指纹">Morgan 指纹与圆形指纹<a class="headerlink" href="#Morgan-指纹与圆形指纹" title="链接到此标题。">¶</a></h4>
 <p>这类指纹基于 Morgan 算法。每一位对应于分子中每个原子的圆形环境。考虑的邻近键和原子数量由半径（radius）设定。位串的长度也可以定义。这类指纹还可以计算为计数向量，而非位向量（参见 <a class="reference external" href="http://www.rdkit.org/docs/GettingStartedInPython.html#morgan-fingerprints-circular-fingerprints">Morgan 指纹</a>）。Morgan 指纹可以通过 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 方便地生成。</p>
 <p>Morgan 指纹是扩展连通性指纹（ECFP）的通用形式，具体有三种版本（ECFP2、ECFP4、ECFP6），其区别仅在于半径大小。ECFP4 对应于半径为 2 的 Morgan 指纹。</p>
 </section>
 </section>
 <section id="分子相似性度量">
-<h3 id="分子相似性度量">分子相似性度量<a class="headerlink" href="#分子相似性度量" title="Link to this heading">¶</a></h3>
+<h3 id="分子相似性度量">分子相似性度量<a class="headerlink" href="#分子相似性度量" title="链接到此标题。">¶</a></h3>
 <p>计算出描述符/指纹后，可以通过比较它们来评估两个分子之间的相似性。分子相似性可以用多种不同的相似性系数来量化，其中常用的相似性度量有 Tanimoto 系数和 Dice 系数（参见 <a class="reference external" href="https://pubmed.ncbi.nlm.nih.gov/24151987">J. Med. Chem. (2014), 57, 3186-3204</a>）。</p>
 <section id="Tanimoto-系数">
-<h4 id="Tanimoto-系数">Tanimoto 系数<a class="headerlink" href="#Tanimoto-系数" title="Link to this heading">¶</a></h4>
+<h4 id="Tanimoto-系数">Tanimoto 系数<a class="headerlink" href="#Tanimoto-系数" title="链接到此标题。">¶</a></h4>
 <div class="math notranslate nohighlight">
 \[T _{c}(A,B) = \frac{c}{a+b-c}\]</div>
 <ul class="simple">
@@ -678,7 +679,7 @@
 </ul>
 </section>
 <section id="Dice-系数">
-<h4 id="Dice-系数">Dice 系数<a class="headerlink" href="#Dice-系数" title="Link to this heading">¶</a></h4>
+<h4 id="Dice-系数">Dice 系数<a class="headerlink" href="#Dice-系数" title="链接到此标题。">¶</a></h4>
 <div class="math notranslate nohighlight">
 \[D_{c}(A,B) = \frac{c}{\frac{1}{2}(a+b)}\]</div>
 <ul class="simple">
@@ -691,14 +692,14 @@
 </section>
 </section>
 <section id="虚拟筛选">
-<h3 id="虚拟筛选">虚拟筛选<a class="headerlink" href="#虚拟筛选" title="Link to this heading">¶</a></h3>
+<h3 id="虚拟筛选">虚拟筛选<a class="headerlink" href="#虚拟筛选" title="链接到此标题。">¶</a></h3>
 <p>药物发现早期阶段的挑战是从浩瀚的化学空间（可合成的小分子）中，筛选出可能与目标靶标结合的少量候选小分子。需要注意的是，化学空间非常广阔：小分子可以由一些基本构建模块（C、N、O、S、P、F 等）通过多种排列方式组合而成。</p>
 <section id="使用相似性搜索进行虚拟筛选">
-<h4 id="使用相似性搜索进行虚拟筛选">使用相似性搜索进行虚拟筛选<a class="headerlink" href="#使用相似性搜索进行虚拟筛选" title="Link to this heading">¶</a></h4>
+<h4 id="使用相似性搜索进行虚拟筛选">使用相似性搜索进行虚拟筛选<a class="headerlink" href="#使用相似性搜索进行虚拟筛选" title="链接到此标题。">¶</a></h4>
 <p>将一组新型分子与一个（或多个）已知活性分子进行比较，以找到最相似的分子，可作为虚拟筛选的一种简单方式。根据类似性质原理，我们可以认为最相似的分子（例如根据它们的指纹和所使用的相似性度量）具有最高的活性概率。为了评估虚拟筛选的表现，可以使用实验富集图。</p>
 </section>
 <section id="富集图">
-<h4 id="富集图">富集图<a class="headerlink" href="#富集图" title="Link to this heading">¶</a></h4>
+<h4 id="富集图">富集图<a class="headerlink" href="#富集图" title="链接到此标题。">¶</a></h4>
 <p>富集图用于验证虚拟筛选结果，它显示了在排名列表的前 x% 中检测到的活性分子的比例，即：</p>
 <ul class="simple">
 <li><p>来自整个数据集的前 x% 排名分子（x 轴）对比</p></li>
@@ -708,11 +709,11 @@
 </section>
 </section>
 <section id="实践">
-<h2 id="实践">实践<a class="headerlink" href="#实践" title="Link to this heading">¶</a></h2>
+<h2 id="实践">实践<a class="headerlink" href="#实践" title="链接到此标题。">¶</a></h2>
 <p>在本实践部分的第一部分，我们将使用 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 对分子进行编码（分子指纹）并比较它们，以计算它们的相似性（分子相似性度量），如上述理论部分所述。</p>
 <p>在第二部分中，我们将利用这些编码和比较技术，以已知的 EGFR 抑制剂吉非替尼（Gefitinib）为查询分子，对 EGFR 化合物数据集进行相似性搜索（虚拟筛选）。</p>
 <section id="导入并绘制分子">
-<h3 id="导入并绘制分子">导入并绘制分子<a class="headerlink" href="#导入并绘制分子" title="Link to this heading">¶</a></h3>
+<h3 id="导入并绘制分子">导入并绘制分子<a class="headerlink" href="#导入并绘制分子" title="链接到此标题。">¶</a></h3>
 <p>首先，我们定义并绘制八个示例分子，稍后将对这些分子进行编码和比较。SMILES 格式的分子会被转换为 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 分子对象，并使用 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">Draw</span></code> 模块进行可视化。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
@@ -849,10 +850,10 @@
 </div>
 </section>
 <section id="计算分子描述符">
-<h3 id="计算分子描述符">计算分子描述符<a class="headerlink" href="#计算分子描述符" title="Link to this heading">¶</a></h3>
+<h3 id="计算分子描述符">计算分子描述符<a class="headerlink" href="#计算分子描述符" title="链接到此标题。">¶</a></h3>
 <p>我们提取并生成 1D 和 2D 分子描述符来比较我们的分子。对于 2D 描述符，我们生成不同类型的指纹，以便后续用于计算分子相似性。</p>
 <section id="1D-分子描述符：分子量">
-<h4 id="1D-分子描述符：分子量">1D 分子描述符：分子量<a class="headerlink" href="#1D-分子描述符：分子量" title="Link to this heading">¶</a></h4>
+<h4 id="1D-分子描述符：分子量">1D 分子描述符：分子量<a class="headerlink" href="#1D-分子描述符：分子量" title="链接到此标题。">¶</a></h4>
 <p>计算示例结构的分子量。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
@@ -986,7 +987,7 @@
 <p>为了在结构上区分分子，我们需要更多关于分子结构的详细信息。在使用分子指纹时，我们经常使用 2D 描述符。</p>
 </section>
 <section id="2D-分子描述符：MACCS-指纹">
-<h4 id="2D-分子描述符：MACCS-指纹">2D 分子描述符：MACCS 指纹<a class="headerlink" href="#2D-分子描述符：MACCS-指纹" title="Link to this heading">¶</a></h4>
+<h4 id="2D-分子描述符：MACCS-指纹">2D 分子描述符：MACCS 指纹<a class="headerlink" href="#2D-分子描述符：MACCS-指纹" title="链接到此标题。">¶</a></h4>
 <p><strong>示例分子</strong>：使用我们 <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> 中的一个示例分子。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
@@ -1044,7 +1045,7 @@
 </div>
 </section>
 <section id="2D-分子描述符：Morgan-指纹">
-<h4 id="2D-分子描述符：Morgan-指纹">2D 分子描述符：Morgan 指纹<a class="headerlink" href="#2D-分子描述符：Morgan-指纹" title="Link to this heading">¶</a></h4>
+<h4 id="2D-分子描述符：Morgan-指纹">2D 分子描述符：Morgan 指纹<a class="headerlink" href="#2D-分子描述符：Morgan-指纹" title="链接到此标题。">¶</a></h4>
 <p>我们还可以使用 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 计算圆形 Morgan 指纹。Morgan 指纹可以计算为 int 向量或 bit 向量。我们指定半径为 2，向量长度为 2048。</p>
 <p><strong>示例分子</strong>：再次使用我们的示例分子。</p>
 <p>生成 Morgan 指纹 <em>作为 int 向量</em>。</p>
@@ -1136,7 +1137,7 @@ Print top 400 fingerprint bits:
 </section>
 </section>
 <section id="计算分子相似性">
-<h3 id="计算分子相似性">计算分子相似性<a class="headerlink" href="#计算分子相似性" title="Link to this heading">¶</a></h3>
+<h3 id="计算分子相似性">计算分子相似性<a class="headerlink" href="#计算分子相似性" title="链接到此标题。">¶</a></h3>
 <p>接下来，我们将对两种指纹类型（<strong>MACCS</strong> 和 <strong>Morgan</strong> 指纹）应用两种相似性度量（<strong>Tanimoto</strong> 和 <strong>Dice</strong>）。</p>
 <p><strong>示例分子对</strong>：使用 Tanimoto 相似性比较两个 MACCS 指纹。</p>
 <div class="nbinput nblast docutils container">
@@ -1193,7 +1194,7 @@ Print top 400 fingerprint bits:
 </div>
 <p>接下来，我们想将查询分子与我们的分子列表进行比较。因此，我们使用 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">BulkTanimotoSimilarity</span></code> 和 <code class="docutils literal notranslate"><span class="pre">BulkDiceSimilarity</span></code>，它们基于相似性度量计算查询指纹与一系列指纹的相似性。我们将研究所有组合：MACCS 或 Morgan 指纹，结合 Tanimoto 或 Dice 相似性度量。</p>
 <section id="MACCS-指纹：Tanimoto-相似性-和-Dice-相似性">
-<h4 id="MACCS-指纹：Tanimoto-相似性-和-Dice-相似性">MACCS 指纹：Tanimoto 相似性 和 Dice 相似性<a class="headerlink" href="#MACCS-指纹：Tanimoto-相似性-和-Dice-相似性" title="Link to this heading">¶</a></h4>
+<h4 id="MACCS-指纹：Tanimoto-相似性-和-Dice-相似性">MACCS 指纹：Tanimoto 相似性 和 Dice 相似性<a class="headerlink" href="#MACCS-指纹：Tanimoto-相似性-和-Dice-相似性" title="链接到此标题。">¶</a></h4>
 <p>将 MACCS 指纹之间的 Tanimoto 和 Dice 相似性添加到 <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> 中。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
@@ -1355,7 +1356,7 @@ Print top 400 fingerprint bits:
 <p>对于 MACCS 指纹，四环素（Tetracycline）是最相似的分子（得分很高），其次是阿莫西林（Amoxicilline）。与 1D 分子量描述符的结果不同，线性分子双月桂酸乙二醇酯（Glycol dilaurate）被识别为不相似分子（排名最后）。</p>
 </section>
 <section id="Morgan-指纹：Tanimoto-相似性-和-Dice-相似性">
-<h4 id="Morgan-指纹：Tanimoto-相似性-和-Dice-相似性">Morgan 指纹：Tanimoto 相似性 和 Dice 相似性<a class="headerlink" href="#Morgan-指纹：Tanimoto-相似性-和-Dice-相似性" title="Link to this heading">¶</a></h4>
+<h4 id="Morgan-指纹：Tanimoto-相似性-和-Dice-相似性">Morgan 指纹：Tanimoto 相似性 和 Dice 相似性<a class="headerlink" href="#Morgan-指纹：Tanimoto-相似性-和-Dice-相似性" title="链接到此标题。">¶</a></h4>
 <p>将 Morgan 指纹之间的 Tanimoto 和 Dice 相似性添加到 <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> 中。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
@@ -1523,11 +1524,11 @@ Print top 400 fingerprint bits:
 </section>
 </section>
 <section id="id18">
-<h3 id="id18">使用相似性搜索进行虚拟筛选<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
+<h3 id="id18">使用相似性搜索进行虚拟筛选<a class="headerlink" href="#id18" title="链接到此标题。">¶</a></h3>
 <p>现在我们已经学会了如何计算指纹以及它们之间的相似性，我们可以将这些知识应用于一个查询分子与整个分子数据集的相似性搜索。</p>
 <p>我们使用已知的 EGFR 抑制剂吉非替尼（Gefitinib）作为查询分子，使用 <strong>教程 T002</strong> 提供的 ChEMBL 数据库中筛选后的 EGFR 测试分子数据集作为目标数据集。</p>
 <section id="将查询分子与数据集中的所有分子进行比较">
-<h4 id="将查询分子与数据集中的所有分子进行比较">将查询分子与数据集中的所有分子进行比较<a class="headerlink" href="#将查询分子与数据集中的所有分子进行比较" title="Link to this heading">¶</a></h4>
+<h4 id="将查询分子与数据集中的所有分子进行比较">将查询分子与数据集中的所有分子进行比较<a class="headerlink" href="#将查询分子与数据集中的所有分子进行比较" title="链接到此标题。">¶</a></h4>
 <p>我们从 <strong>教程 T002</strong> 提供的 ChEMBL 数据库中筛选后的 EGFR 测试分子的 <em>csv</em> 文件中导入分子。给定一个查询分子（此处为吉非替尼 Gefitinib），我们将对该数据集进行筛选，以找到相似分子。</p>
 <p><strong>数据集</strong>：从包含 SMILES 格式分子的 <em>csv</em> 文件中导入数据。</p>
 <div class="nbinput docutils container">
@@ -1847,7 +1848,7 @@ Number of molecules in dataset: 4635
 </div>
 </section>
 <section id="相似性值分布">
-<h4 id="相似性值分布">相似性值分布<a class="headerlink" href="#相似性值分布" title="Link to this heading">¶</a></h4>
+<h4 id="相似性值分布">相似性值分布<a class="headerlink" href="#相似性值分布" title="链接到此标题。">¶</a></h4>
 <p>如理论部分所述，对于同一种指纹（例如 MACCS 指纹），Tanimoto 相似性值低于 Dice 相似性值。此外，比较两种不同的指纹（例如 MACCS 和 Morgan 指纹），其相似性度量生成的相似性值分布也有很大差异。</p>
 <p>我们可以查看这些相似性值的分布，以了解相似性计算结果。</p>
 <p>首先，我们可以绘制 MACCS 指纹的 Tanimoto 相似性分布。</p>
@@ -1904,7 +1905,7 @@ Number of molecules in dataset: 4635
 <p>相似性值的分布对于解释相似性值非常重要，例如，对于 MACCS 或 Morgan 指纹，以及 Tanimoto 或 Dice 相似性，一个 0.6 的值需要不同的解读。</p>
 </section>
 <section id="可视化最相似分子">
-<h4 id="可视化最相似分子">可视化最相似分子<a class="headerlink" href="#可视化最相似分子" title="Link to this heading">¶</a></h4>
+<h4 id="可视化最相似分子">可视化最相似分子<a class="headerlink" href="#可视化最相似分子" title="链接到此标题。">¶</a></h4>
 <p>我们通过视觉检查吉非替尼（Gefitinib）的结构，与排名中最相似的分子进行比较，包括来自 ChEMBL 数据库的生物活性信息（pIC50 来源于 <strong>教程 T001</strong>）。</p>
 <p>这里，我们按基于 Morgan 指纹的 Tanimoto 相似性对 <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> 进行排序。</p>
 <div class="nbinput docutils container">
@@ -2018,7 +2019,7 @@ Number of molecules in dataset: 4635
 <p>与吉非替尼（Gefitinib）排名最高的分子是我们的数据集中吉非替尼（Gefitinib）的条目（排名 1 和 2），随后是吉非替尼（Gefitinib）的各种变体，例如不同的苯环取代模式。 注意：ChEMBL 包含了吉非替尼（Gefitinib）的完整结构-活性关系分析（作为一种被广泛研究的分子），这也就是为什么我们可以在数据库中为这个查询分子找到如此多相似的条目。</p>
 </section>
 <section id="生成富集图">
-<h4 id="生成富集图">生成富集图<a class="headerlink" href="#生成富集图" title="Link to this heading">¶</a></h4>
+<h4 id="生成富集图">生成富集图<a class="headerlink" href="#生成富集图" title="链接到此标题。">¶</a></h4>
 <p>为了验证我们的虚拟筛选并查看检测到的活性分子的比例，我们生成一个富集图。</p>
 <p><strong>富集图</strong> 显示：</p>
 <ul class="simple">
@@ -2322,7 +2323,7 @@ Number of molecules in dataset: 4635
 <p>富集图显示，基于 Morgan 指纹的指纹比较表现略优于基于 MACCS 指纹的比较。</p>
 </section>
 <section id="计算富集因子">
-<h4 id="计算富集因子">计算富集因子<a class="headerlink" href="#计算富集因子" title="Link to this heading">¶</a></h4>
+<h4 id="计算富集因子">计算富集因子<a class="headerlink" href="#计算富集因子" title="链接到此标题。">¶</a></h4>
 <p>（实验）<strong>富集因子（EF）</strong> 用于通过一个数值而不是图表来评估方法的成功程度。其思路是确定在排序分子的前 x%（例如 5%）中活性分子的比例，由以下辅助函数定义。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[48]:
@@ -2477,11 +2478,11 @@ Optimal EF for 5% of ranked dataset: 8.8%
 </section>
 </section>
 <section id="讨论">
-<h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="Link to this heading">¶</a></h2>
+<h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
 <p>我们学会了如何使用指纹和相似性度量来比较查询分子与数据集中的分子，并按相似性对分子进行排序。这种方法是分子虚拟筛选的一个示例。 富集图和富集因子可用于评估虚拟筛选的表现。对我们数据集上这一查询分子的应用表明，Morgan 指纹的表现略优于 MACCS 指纹（但超过某种分子指纹在性能上超过另一种的情况在药物发现项目中并不罕见，这也是为什么我们可以选择最适合特定项目的分子指纹）。</p>
 </section>
 <section id="测验">
-<h2 id="测验">测验<a class="headerlink" href="#测验" title="Link to this heading">¶</a></h2>
+<h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>
 <ul class="simple">
 <li><p>规避活性悬崖的切入点可能是什么？</p></li>
 <li><p>与彼此相比，MACCS 和 Morgan 指纹各有什么优缺点？</p></li>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../">
+<html lang="zh-CN" data-content_root="../">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -82,23 +82,24 @@
     <link rel="apple-touch-icon" href="../_static/images/apple-icon-152x152.png"/>
   
   
-    <title>T021 · 独热编码（One-Hot Encoding） &#8212; TeachOpenCADD 0.0.post1 documentation</title>
+    <title>T021 · 独热编码（One-Hot Encoding） &#8212; TeachOpenCADD 0.0.post1 文档</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=897d968c" />
-    <script src="../_static/documentation_options.js?v=3469de9b"></script>
+    <script src="../_static/documentation_options.js?v=d6ec0351"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/translations.js?v=540d3cec"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
-    <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" />
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="T022 · 基于配体的筛选：神经网络" href="T022_ligand_based_screening_neural_network.html" />
     <link rel="prev" title="T020 · 分子动力学模拟分析" href="T020_md_analysis.html" />
   
@@ -126,7 +127,7 @@
   <nav class="md-header-nav md-grid">
     <div class="md-flex navheader">
       <div class="md-flex__cell md-flex__cell--shrink">
-        <a href="../index.html" title="TeachOpenCADD 0.0.post1 documentation"
+        <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档"
            class="md-header-nav__button md-logo">
           
             <i class="md-icon">school</i>
@@ -212,7 +213,7 @@
             <li class="md-tabs__item"><a href="../contact.html" class="md-tabs__link">Contact</a></li>
             
             <li class="md-tabs__item"><a href="../citation.html" class="md-tabs__link">Citation</a></li>
-          <li class="md-tabs__item"><a href="../all_talktorials.html" class="md-tabs__link">Complete list of talktorials</a></li>
+          <li class="md-tabs__item"><a href="../all_talktorials.html" class="md-tabs__link">Talktorials 完整列表</a></li>
       </ul>
     </div>
   </nav>
@@ -224,13 +225,13 @@
               <div class="md-sidebar__inner">
                 <nav class="md-nav md-nav--primary" data-md-level="0">
   <label class="md-nav__title md-nav__title--site" for="__drawer">
-    <a href="../index.html" title="TeachOpenCADD 0.0.post1 documentation" class="md-nav__button md-logo">
+    <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档" class="md-nav__button md-logo">
       
         <i class="md-icon">school</i>
       
     </a>
     <a href="../index.html"
-       title="TeachOpenCADD 0.0.post1 documentation">TeachOpenCADD</a>
+       title="TeachOpenCADD 0.0.post1 文档">TeachOpenCADD</a>
   </label>
     <div class="md-nav__source">
       <a href="https://github.com/volkamerlab/teachopencadd/" title="Go to repository" class="md-source" data-md-source="github">
@@ -253,20 +254,20 @@
   <ul class="md-nav__list">
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Our talktorials</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">我们的 talktorials</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../all_talktorials.html" class="md-nav__link">Complete list of talktorials</a>
+      <a href="../all_talktorials.html" class="md-nav__link">Talktorials 完整列表</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html" class="md-nav__link">Talktorials by collection</a>
+      <a href="../talktorials.html" class="md-nav__link">按集合分组的 Talktorials</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -285,35 +286,35 @@
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#ligand-based-cheminformatics" class="md-nav__link">Ligand-based cheminformatics</a>
+      <a href="../talktorials.html#id1" class="md-nav__link">基于配体的化学信息学</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#structural-biology" class="md-nav__link">Structural biology</a>
+      <a href="../talktorials.html#id2" class="md-nav__link">结构生物学</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#online-apis-servers" class="md-nav__link">Online APIs/servers</a>
+      <a href="../talktorials.html#api" class="md-nav__link">在线 API/服务器</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#kinase-similarity" class="md-nav__link">Kinase similarity</a>
+      <a href="../talktorials.html#id3" class="md-nav__link">激酶相似性</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#deep-learning" class="md-nav__link">Deep learning</a>
+      <a href="../talktorials.html#id4" class="md-nav__link">深度学习</a>
       
     
     </li></ul>
@@ -321,91 +322,91 @@
     </li>
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Run locally</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">本地运行</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../installing.html" class="md-nav__link">Installing</a>
+      <a href="../installing.html" class="md-nav__link">安装</a>
       
     
     </li>
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Development</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">开发</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../contribute.html" class="md-nav__link">For contributors</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../api.html" class="md-nav__link">API Documentation</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-      <span class="md-nav__link caption"><span class="caption-text">About TeachOpenCADD</span></span>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../contact.html" class="md-nav__link">Contact</a>
+      <a href="../contribute.html" class="md-nav__link">面向贡献者</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../acknowledgments.html" class="md-nav__link">Acknowledgments</a>
+      <a href="../api.html" class="md-nav__link">API 文档</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">关于 TeachOpenCADD</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../contact.html" class="md-nav__link">联系</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../citation.html" class="md-nav__link">Citation</a>
+      <a href="../acknowledgments.html" class="md-nav__link">致谢</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../license.html" class="md-nav__link">License</a>
+      <a href="../citation.html" class="md-nav__link">引用</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../funding.html" class="md-nav__link">Funding</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-      <span class="md-nav__link caption"><span class="caption-text">External resources</span></span>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../external_dependencies.html" class="md-nav__link">Packages and webservers used in TeachOpenCADD</a>
+      <a href="../license.html" class="md-nav__link">许可证</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../external_tutorials_collections.html" class="md-nav__link">External tutorials and collections</a>
+      <a href="../funding.html" class="md-nav__link">资助</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">外部资源</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../external_dependencies.html" class="md-nav__link">TeachOpenCADD 使用的包和 web 服务</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../external_tutorials_collections.html" class="md-nav__link">外部教程和集合</a>
       
     
     </li>
@@ -435,7 +436,7 @@
         </li>
         <li class="md-nav__item"><a href="#参考文献" class="md-nav__link">参考文献</a>
         </li>
-        <li class="md-nav__item"><a href="#Theory" class="md-nav__link">Theory</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#理论" class="md-nav__link">理论</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#分子数据与表示" class="md-nav__link">分子数据与表示</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -497,7 +498,7 @@
         </li>
         <li class="md-nav__item"><a href="#讨论" class="md-nav__link">讨论</a>
         </li>
-        <li class="md-nav__item"><a href="#Quiz" class="md-nav__link">Quiz</a>
+        <li class="md-nav__item"><a href="#测验" class="md-nav__link">测验</a>
         </li>
         <li class="md-nav__item"><a href="#补充材料" class="md-nav__link">补充材料</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -517,9 +518,9 @@
         </li>
         <li class="md-nav__item"><a href="#Keras-实现独热编码" class="md-nav__link">Keras 实现独热编码</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id27" class="md-nav__link">无填充（维度不等）</a>
+        <li class="md-nav__item"><a href="#id29" class="md-nav__link">无填充（维度不等）</a>
         </li>
-        <li class="md-nav__item"><a href="#id28" class="md-nav__link">带填充（等维度）</a>
+        <li class="md-nav__item"><a href="#id30" class="md-nav__link">带填充（等维度）</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -528,7 +529,7 @@
             </nav>
         </li>
     
-<li class="md-nav__item"><a class="md-nav__extra_link" href="../_sources/talktorials/T021_one_hot_encoding.nblink.txt">Show Source</a> </li>
+<li class="md-nav__item"><a class="md-nav__extra_link" href="../_sources/talktorials/T021_one_hot_encoding.nblink.txt">显示源代码</a> </li>
 
 <li id="searchbox" class="md-nav__item"></li>
 
@@ -542,7 +543,7 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="T021-·-独热编码（One-Hot-Encoding）">
-<h1 id="talktorials-t021-one-hot-encoding--page-root">T021 · 独热编码（One-Hot Encoding）<a class="headerlink" href="#talktorials-t021-one-hot-encoding--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="talktorials-t021-one-hot-encoding--page-root">T021 · 独热编码（One-Hot Encoding）<a class="headerlink" href="#talktorials-t021-one-hot-encoding--page-root" title="链接到此标题。">¶</a></h1>
 <p>2020 年 CADD 研讨会开发，Volkamer 实验室，Charité/FU Berlin</p>
 <p><strong>注意：</strong> 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域的技能，并为研究项目提供流程模板作为起点。</p>
 <p>作者：</p>
@@ -553,10 +554,10 @@
 <li><p>Andrea Volkamer, 2020, <a class="reference external" href="https://volkamerlab.org">Volkamer lab</a>, Charité</p></li>
 </ul>
 <section id="本教程目标">
-<h2 id="本教程目标">本教程目标<a class="headerlink" href="#本教程目标" title="Link to this heading">¶</a></h2>
+<h2 id="本教程目标">本教程目标<a class="headerlink" href="#本教程目标" title="链接到此标题。">¶</a></h2>
 <p>本教程的目标是对 ChEMBL 数据集中一部分 SMILES 结构进行独热编码，以加深对独热编码概念的理解，以及为什么它在各种机器学习算法中作为预处理步骤非常有用。</p>
 <section id="理论-部分内容">
-<h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="Link to this heading">¶</a></h3>
+<h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>分子数据与表示</p>
 <ul>
@@ -583,7 +584,7 @@
 </ul>
 </section>
 <section id="实践-部分内容">
-<h3 id="实践-部分内容"><em>实践</em> 部分内容<a class="headerlink" href="#实践-部分内容" title="Link to this heading">¶</a></h3>
+<h3 id="实践-部分内容"><em>实践</em> 部分内容<a class="headerlink" href="#实践-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>导入必要的包</p></li>
 <li><p>读取输入数据</p></li>
@@ -614,7 +615,7 @@
 </section>
 </section>
 <section id="参考文献">
-<h2 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="Link to this heading">¶</a></h2>
+<h2 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="链接到此标题。">¶</a></h2>
 <ul class="simple">
 <li><p>理论背景：</p>
 <ul>
@@ -656,12 +657,12 @@
 </div>
 </div>
 </section>
-<section id="Theory">
-<h2 id="Theory">Theory<a class="headerlink" href="#Theory" title="Link to this heading">¶</a></h2>
+<section id="理论">
+<h2 id="理论">理论<a class="headerlink" href="#理论" title="链接到此标题。">¶</a></h2>
 <section id="分子数据与表示">
-<h3 id="分子数据与表示">分子数据与表示<a class="headerlink" href="#分子数据与表示" title="Link to this heading">¶</a></h3>
+<h3 id="分子数据与表示">分子数据与表示<a class="headerlink" href="#分子数据与表示" title="链接到此标题。">¶</a></h3>
 <section id="ChEMBL-数据库">
-<h4 id="ChEMBL-数据库">ChEMBL 数据库<a class="headerlink" href="#ChEMBL-数据库" title="Link to this heading">¶</a></h4>
+<h4 id="ChEMBL-数据库">ChEMBL 数据库<a class="headerlink" href="#ChEMBL-数据库" title="链接到此标题。">¶</a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://www.ebi.ac.uk/chembl/">ChEMBL</a> 是一个开放的大规模生物活性数据库，包含具有类药物性质的分子。</p></li>
 <li><p>最新版本（版本 25）包含从超过 <span class="math notranslate nohighlight">\(72,000\)</span> 篇文档中提取的信息。目前总共有超过 <span class="math notranslate nohighlight">\(1.8\)</span> 百万个化合物和 <span class="math notranslate nohighlight">\(15\)</span> 百万个生物活性数据点可用。</p></li>
@@ -669,7 +670,7 @@
 </ul>
 </section>
 <section id="SMILES-结构与规则">
-<h4 id="SMILES-结构与规则">SMILES 结构与规则<a class="headerlink" href="#SMILES-结构与规则" title="Link to this heading">¶</a></h4>
+<h4 id="SMILES-结构与规则">SMILES 结构与规则<a class="headerlink" href="#SMILES-结构与规则" title="链接到此标题。">¶</a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://en.wikipedia.org/wiki/Simplified_molecular-input_line-entry_system">SMILES</a>（简化分子线性输入规范）是一种化学表示法，允许用户以线性的方式表示分子的化学结构，使计算机可读（参见 “Modern Aspects of the Smiles Rearrangement” (2017), <a class="reference external" href="https://doi.org/10.1002/chem.201700353">Chemistry A European Journal, Volume23, Issue38, 8992-9008</a> 了解更多信息）。</p></li>
 <li><p>它包含一系列字母、数字和字符，用于指定分子的原子、连接方式、键级和手性。</p></li>
@@ -685,7 +686,7 @@
 </section>
 </section>
 <section id="什么是分类数据？">
-<h3 id="什么是分类数据？">什么是分类数据？<a class="headerlink" href="#什么是分类数据？" title="Link to this heading">¶</a></h3>
+<h3 id="什么是分类数据？">什么是分类数据？<a class="headerlink" href="#什么是分类数据？" title="链接到此标题。">¶</a></h3>
 <p>分类数据是包含标签而非数值的变量。 以下是一些示例：</p>
 <ul class="simple">
 <li><p>一个 “宠物” 变量，取值为：”狗” 和 “猫”。</p></li>
@@ -693,36 +694,36 @@
 <li><p>一个 “名次” 变量，取值为：”第一”、”第二” 和 “第三”。</p></li>
 </ul>
 <section id="分类数据有什么问题？">
-<h4 id="分类数据有什么问题？">分类数据有什么问题？<a class="headerlink" href="#分类数据有什么问题？" title="Link to this heading">¶</a></h4>
+<h4 id="分类数据有什么问题？">分类数据有什么问题？<a class="headerlink" href="#分类数据有什么问题？" title="链接到此标题。">¶</a></h4>
 <p>机器学习由通过低级编程语言转换为计算机指令的数学运算组成。计算机在处理数字方面非常出色，因此我们必须以某种方式将输入数据转换为数字。 许多机器学习算法无法直接处理分类数据。因此，分类数据必须转换为数值形式，使所有输入和输出变量都是数值（参见<a class="reference external" href="https://www.analyticsvidhya.com/blog/2020/03/one-hot-encoding-vs-label-encoding-using-scikit-learn/">博客文章</a>: Alakh Sethi, <em>One-Hot Encoding vs. Label Encoding using Scikit-Learn</em> , Analytics Vidya, accessed March 6th, 2020 了解更多信息）。</p>
 <p><img alt="计算机数据" src="../_images/computer_data.jpeg"/></p>
 <p><em>图 1</em>: 显示计算机理解输入所需的分类编码。该图来自这篇<a class="reference external" href="https://www.analyticsvidhya.com/blog/2020/03/one-hot-encoding-vs-label-encoding-using-scikit-learn/">博客文章</a>。</p>
 </section>
 <section id="如何将分类数据转换为数值数据？">
-<h4 id="如何将分类数据转换为数值数据？">如何将分类数据转换为数值数据？<a class="headerlink" href="#如何将分类数据转换为数值数据？" title="Link to this heading">¶</a></h4>
+<h4 id="如何将分类数据转换为数值数据？">如何将分类数据转换为数值数据？<a class="headerlink" href="#如何将分类数据转换为数值数据？" title="链接到此标题。">¶</a></h4>
 <p>有许多方法可以将分类值转换为数值。每种方法对特征集都有其自身的正面和负面影响。这里，我们将重点讨论两种主要方法：<em>独热</em>编码和<em>标签</em>编码。 这两种编码器都是 <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.LabelEncoder.html">scikit-learn</a> 库（最广泛使用的 Python 库之一）的一部分，用于将文本或分类数据转换为模型所需并能处理的数值数据。</p>
 </section>
 </section>
 <section id="独热编码（One-Hot-Encoding,-OHE）概念">
-<h3 id="独热编码（One-Hot-Encoding,-OHE）概念"><em>独热编码</em>（One-Hot Encoding, OHE）概念<a class="headerlink" href="#独热编码（One-Hot-Encoding,-OHE）概念" title="Link to this heading">¶</a></h3>
+<h3 id="独热编码（One-Hot-Encoding,-OHE）概念"><em>独热编码</em>（One-Hot Encoding, OHE）概念<a class="headerlink" href="#独热编码（One-Hot-Encoding,-OHE）概念" title="链接到此标题。">¶</a></h3>
 <p>独热编码是一种向量表示，其中向量的所有元素都设置为 <code class="docutils literal notranslate"><span class="pre">0</span></code>，除了一个元素具有 <code class="docutils literal notranslate"><span class="pre">1</span></code> 作为其值。例如，<code class="docutils literal notranslate"><span class="pre">[0</span> <span class="pre">0</span> <span class="pre">0</span> <span class="pre">1</span> <span class="pre">0</span> <span class="pre">0]</span></code> 就是一个独热向量。 简而言之，独热编码（也称为二进制编码）是将分类变量表示为二进制向量的二进制表示法。</p>
 <p>下图帮助我们从整体上理解独热编码的概念。</p>
 <p><img alt="独热编码" src="../_images/OneHotEncoding_eg.png"/></p>
 <p><em>图 2</em> : 展示甲苯分子的独热编码。图片取自文章 <a class="reference external" href="https://doi.org/10.1186/s12859-018-2523-5">BMC Bioinformatics. (2018), 19,526</a>，可在该文章中找到更多信息。</p>
 <p>让我们通过一个简单的示例更深入地了解独热编码这一概念，该示例将描述独热编码的基本概念、它的用处以及如何实现。</p>
 <section id="为什么使用独热编码？">
-<h4 id="为什么使用独热编码？">为什么使用独热编码？<a class="headerlink" href="#为什么使用独热编码？" title="Link to this heading">¶</a></h4>
+<h4 id="为什么使用独热编码？">为什么使用独热编码？<a class="headerlink" href="#为什么使用独热编码？" title="链接到此标题。">¶</a></h4>
 <p>独热编码使分类数据的表示更具表达性。 许多机器学习算法难以直接处理分类数据，这就是为什么分类标签值必须首先转换为数字作为预处理步骤。无论是输入变量还是输出变量，只要它们是分类数据，都需要进行这一转换。</p>
 <p>我们也可以直接使用<em>整数编码</em>。这对于类别之间存在自然顺序关系（进而整数值之间存在关系）的问题可能有效，例如温度标签 “冷”、”暖” 和 “热”。 当没有顺序关系时，使用整数编码来依赖任何此类关系来解决问题可能没有帮助。一个例子是标签 “狗” 和 “猫”。</p>
 </section>
 <section id="独热编码示例">
-<h4 id="独热编码示例">独热编码示例<a class="headerlink" href="#独热编码示例" title="Link to this heading">¶</a></h4>
+<h4 id="独热编码示例">独热编码示例<a class="headerlink" href="#独热编码示例" title="链接到此标题。">¶</a></h4>
 <p>让我们看一个非常简单的例子来理解这个概念。假设我们有一个 “颜色” 变量，它有三个标签 <code class="docutils literal notranslate"><span class="pre">红色</span></code>、<code class="docutils literal notranslate"><span class="pre">蓝色</span></code> 和 <code class="docutils literal notranslate"><span class="pre">绿色</span></code>。 所有这些标签必须转换为数值形式，以便我们的机器学习算法能够处理。这可以通过创建三个新列来实现，每列对应一个标签，对于相应标签的颜色使用 <code class="docutils literal notranslate"><span class="pre">1</span></code>，对于其他颜色使用 <code class="docutils literal notranslate"><span class="pre">0</span></code>，如图 3 所示。</p>
 <p><img alt="独热编码" src="../_images/OneHotEncoding_eg.png"/></p>
 <p><em>图 3</em> : 对变量 “颜色” 进行独热编码的可视化演示。图片取自文章: “<em>Building a One Hot Encoding Layer with TensorFlow</em>”, George Novack, <a class="reference external" href="https://medium.com/data-science/building-a-one-hot-encoding-layer-with-tensorflow-f907d686bf39">medium</a>，可在该文章中找到更多详细信息。</p>
 </section>
 <section id="独热编码的优点和缺点">
-<h4 id="独热编码的优点和缺点">独热编码的优点和缺点<a class="headerlink" href="#独热编码的优点和缺点" title="Link to this heading">¶</a></h4>
+<h4 id="独热编码的优点和缺点">独热编码的优点和缺点<a class="headerlink" href="#独热编码的优点和缺点" title="链接到此标题。">¶</a></h4>
 <p><strong>优点</strong></p>
 <ul class="simple">
 <li><p>如果分类特征的基数（类别数量）较低（相对于数据量），独热编码效果最好。</p></li>
@@ -737,7 +738,7 @@
 </section>
 </section>
 <section id="类似方法：整数编码或标签编码">
-<h3 id="类似方法：整数编码或标签编码">类似方法：整数编码或标签编码<a class="headerlink" href="#类似方法：整数编码或标签编码" title="Link to this heading">¶</a></h3>
+<h3 id="类似方法：整数编码或标签编码">类似方法：整数编码或标签编码<a class="headerlink" href="#类似方法：整数编码或标签编码" title="链接到此标题。">¶</a></h3>
 <p><a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.LabelEncoder.html">标签编码</a>（即整数编码）是一种处理分类变量的流行编码技术，且易于反向转换。在这种技术中，每个标签根据字母顺序被分配一个唯一的整数，以便机器能够正确处理它。 然后，机器学习算法可以更好地决定标签应该如何被操作。 对于监督学习中的结构化数据集，这是一个重要的预处理步骤。</p>
 <p><strong>整数编码示例</strong></p>
 <p>让我们使用一个与上面类似的例子：我们有一个颜色变量，可以将 <code class="docutils literal notranslate"><span class="pre">红色</span></code> 赋值为 <code class="docutils literal notranslate"><span class="pre">0</span></code>，<code class="docutils literal notranslate"><span class="pre">绿色</span></code> 赋值为 <code class="docutils literal notranslate"><span class="pre">1</span></code>，<code class="docutils literal notranslate"><span class="pre">蓝色</span></code> 赋值为 <code class="docutils literal notranslate"><span class="pre">2</span></code>，如图 4 所示。</p>
@@ -747,7 +748,7 @@
 <p>这两种编码技术之间没有太大区别，主要取决于所使用的数据类型和模型。例如，如果我们有不具有顺序关系的分类特征（狗或猫），则可以使用独热编码。标签编码最适合顺序数据，如 <code class="docutils literal notranslate"><span class="pre">差=0,</span> <span class="pre">较好=1,</span> <span class="pre">最好=2</span></code>。 此外，当分类变量很多时，选择标签编码可能是好的选择，以避免高内存消耗和稀疏性。</p>
 </section>
 <section id="什么是-填充（padding）？">
-<h3 id="什么是-填充（padding）？">什么是 <em>填充（padding）</em>？<a class="headerlink" href="#什么是-填充（padding）？" title="Link to this heading">¶</a></h3>
+<h3 id="什么是-填充（padding）？">什么是 <em>填充（padding）</em>？<a class="headerlink" href="#什么是-填充（padding）？" title="链接到此标题。">¶</a></h3>
 <p>填充用于在生成的独热编码矩阵中添加零。有不同类型的填充，我们在此选择了零填充。更多详情请参见此<a class="reference external" href="https://github.com/christianversloot/machine-learning-articles/blob/main/what-is-padding-in-a-neural-network.md">文章</a>。</p>
 <p><strong>为什么要进行填充？</strong></p>
 <p>填充的目的是使矩阵的维度相等——或保持高度和宽度——并在用作深度学习模型输入时无需过多担心张量维度。</p>
@@ -760,7 +761,7 @@
 </ul>
 </section>
 <section id="扩展阅读">
-<h3 id="扩展阅读">扩展阅读<a class="headerlink" href="#扩展阅读" title="Link to this heading">¶</a></h3>
+<h3 id="扩展阅读">扩展阅读<a class="headerlink" href="#扩展阅读" title="链接到此标题。">¶</a></h3>
 <p>本节列出了一些进一步阅读的资源：</p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://www.quora.com/What-is-one-hot-encoding-and-when-is-it-used-in-data-science">What is one-hot encoding and when is it used in data science?</a></p></li>
@@ -771,9 +772,9 @@
 </section>
 </section>
 <section id="实践">
-<h2 id="实践">实践<a class="headerlink" href="#实践" title="Link to this heading">¶</a></h2>
+<h2 id="实践">实践<a class="headerlink" href="#实践" title="链接到此标题。">¶</a></h2>
 <section id="导入必要的包">
-<h3 id="导入必要的包">导入必要的包<a class="headerlink" href="#导入必要的包" title="Link to this heading">¶</a></h3>
+<h3 id="导入必要的包">导入必要的包<a class="headerlink" href="#导入必要的包" title="链接到此标题。">¶</a></h3>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[69]:
 </pre></div>
@@ -813,7 +814,7 @@
 </div>
 </section>
 <section id="读取输入数据">
-<h3 id="读取输入数据">读取输入数据<a class="headerlink" href="#读取输入数据" title="Link to this heading">¶</a></h3>
+<h3 id="读取输入数据">读取输入数据<a class="headerlink" href="#读取输入数据" title="链接到此标题。">¶</a></h3>
 <p>使用 Pandas 库，我们首先加载 ChEMBL 数据集的子集，并使用 <code class="docutils literal notranslate"><span class="pre">rdkit.draw</span></code> 函数绘制分子。然后我们对数据进行预处理并应用我们的 <code class="docutils literal notranslate"><span class="pre">独热编码</span></code> Python 实现。</p>
 <p>让我们加载数据并快速分析其列值，检查是否存在缺失值:</p>
 <div class="nbinput docutils container">
@@ -962,7 +963,7 @@ memory usage: 152.7+ KB
 </div>
 </section>
 <section id="数据处理">
-<h3 id="数据处理">数据处理<a class="headerlink" href="#数据处理" title="Link to this heading">¶</a></h3>
+<h3 id="数据处理">数据处理<a class="headerlink" href="#数据处理" title="链接到此标题。">¶</a></h3>
 <p>SMILES 预处理：由于在 SMILES 表示中，原子可以用一个或两个字符来描述（取决于它们代表的周期表元素），而机器会按位置读取输入，因此我们将 SMILES 转换为化学感知的表示形式。</p>
 <ul class="simple">
 <li><p>首先，我们搜索当前数据集中存在的所有唯一字符，这使我们能够删除当前数据中不存在的字符。</p></li>
@@ -973,7 +974,7 @@ memory usage: 152.7+ KB
 <li><p>SMILES 字符串由于长度不同而具有不同的维度。对于机器学习应用，数据集中的维度必须相等。为此，我们可以首先查找具有最大长度的 SMILES 字符串（例如 <a class="reference external" href="https://www.geeksforgeeks.org/python-string-length-len/">len()</a> 方法），并在函数中将其作为参数传递给所有字符串。</p></li>
 </ul>
 <section id="双字符替换">
-<h4 id="双字符替换">双字符替换<a class="headerlink" href="#双字符替换" title="Link to this heading">¶</a></h4>
+<h4 id="双字符替换">双字符替换<a class="headerlink" href="#双字符替换" title="链接到此标题。">¶</a></h4>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[76]:
 </pre></div>
@@ -1326,7 +1327,7 @@ All unique characters found in the preprocessed data set:
 </div>
 </section>
 <section id="计算最长（和最短）SMILES">
-<h4 id="计算最长（和最短）SMILES">计算最长（和最短）SMILES<a class="headerlink" href="#计算最长（和最短）SMILES" title="Link to this heading">¶</a></h4>
+<h4 id="计算最长（和最短）SMILES">计算最长（和最短）SMILES<a class="headerlink" href="#计算最长（和最短）SMILES" title="链接到此标题。">¶</a></h4>
 <p>这里，我们计算数据框中最长和最短 SMILES 的长度和索引，稍后我们将在可视化部分中使用它们。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[82]:
@@ -1378,9 +1379,9 @@ Contains 12 characters, index in dataframe: 3428.
 </section>
 </section>
 <section id="Python-独热编码实现">
-<h3 id="Python-独热编码实现">Python 独热编码实现<a class="headerlink" href="#Python-独热编码实现" title="Link to this heading">¶</a></h3>
+<h3 id="Python-独热编码实现">Python 独热编码实现<a class="headerlink" href="#Python-独热编码实现" title="链接到此标题。">¶</a></h3>
 <section id="独热编码（padding=True）">
-<h4 id="独热编码（padding=True）">独热编码（padding=True）<a class="headerlink" href="#独热编码（padding=True）" title="Link to this heading">¶</a></h4>
+<h4 id="独热编码（padding=True）">独热编码（padding=True）<a class="headerlink" href="#独热编码（padding=True）" title="链接到此标题。">¶</a></h4>
 <p>我们定义一个函数 <code class="docutils literal notranslate"><span class="pre">smiles_encoder</span></code>，它接收 SMILES、用于填充的 SMILES 字符串最大长度（<code class="docutils literal notranslate"><span class="pre">max_len</span></code>）以及 <code class="docutils literal notranslate"><span class="pre">processed_canonical_smiles</span></code> 列中存在的唯一字符列表（<code class="docutils literal notranslate"><span class="pre">unique_char</span></code>），并返回固定形状的独热编码矩阵。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[84]:
@@ -1492,7 +1493,7 @@ Contains 12 characters, index in dataframe: 3428.
 </div>
 </section>
 <section id="可视化">
-<h4 id="可视化">可视化<a class="headerlink" href="#可视化" title="Link to this heading">¶</a></h4>
+<h4 id="可视化">可视化<a class="headerlink" href="#可视化" title="链接到此标题。">¶</a></h4>
 <p>Matplotlib 是 Python 编程语言的绘图库，Pyplot 是 matplotlib 模块的基于状态的接口，提供类似 MATLAB 的接口。 matplotlib 库的 pyplot 模块中的 <a class="reference external" href="https://matplotlib.org/3.2.1/api/_as_gen/matplotlib.pyplot.imshow.html">imshow</a> 函数用于将数据显示为图像，即在二维空间上显示。</p>
 <p>我们通过定义 <code class="docutils literal notranslate"><span class="pre">one_hot_matrix_plot</span></code> 函数来使用 <code class="docutils literal notranslate"><span class="pre">imshow</span></code> 可视化我们的独热编码矩阵，如下所示。</p>
 <div class="nbinput nblast docutils container">
@@ -1685,7 +1686,7 @@ First 3 rows of the ohe matrix, representing the characters ['@', 'S', ']']
 </section>
 </section>
 <section id="讨论">
-<h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="Link to this heading">¶</a></h2>
+<h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
 <p>在计算机辅助药物发现和开发领域，机器学习技术已被用于开发新型候选药物。设计药物靶点和发现新药的方法现在通常结合机器学习和深度学习算法，以提高开发输出的效率、效果和质量。</p>
 <p>但要使用任何机器学习或深度学习算法，输入数据必须是机器可读的格式。在计算机辅助药物设计中，我们主要处理分类或文本数据，即使用 SMILES 字符串格式表示的药物分子，因此我们必须将这些分类数据转换为数值格式。</p>
 <p><strong>独热编码</strong>是一种流行且高效的编码技术，可将数据转换为数值格式。它可以作为应用任何机器学习或深度学习算法之前的重要预处理步骤。</p>
@@ -1702,8 +1703,8 @@ First 3 rows of the ohe matrix, representing the characters ['@', 'S', ']']
 <span class="math notranslate nohighlight">\([0000\dots 100], [0000\dots 010], [0000\dots 001]\)</span>，以此类推。使用这种技术，普通句子可以表示为向量，然后可以在这个向量形式上进行数值运算。</p></li>
 </ul>
 </section>
-<section id="Quiz">
-<h2 id="Quiz">Quiz<a class="headerlink" href="#Quiz" title="Link to this heading">¶</a></h2>
+<section id="测验">
+<h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>
 <ul class="simple">
 <li><p>为什么要求独热编码矩阵具有相同的维度？</p></li>
 <li><p>还有其他预处理数据的方法吗？</p></li>
@@ -1711,14 +1712,14 @@ First 3 rows of the ohe matrix, representing the characters ['@', 'S', ']']
 </ul>
 </section>
 <section id="补充材料">
-<h2 id="补充材料">补充材料<a class="headerlink" href="#补充材料" title="Link to this heading">¶</a></h2>
+<h2 id="补充材料">补充材料<a class="headerlink" href="#补充材料" title="链接到此标题。">¶</a></h2>
 <p>如果你对其他独热编码的实现方式感兴趣，请继续阅读本节。内容包括：</p>
 <ul class="simple">
 <li><p>探索 <strong>scikit-learn</strong> 和 <strong>keras</strong> 的独热编码实现。</p></li>
 <li><p>在独热编码之前和之后进行 <strong>填充</strong>。</p></li>
 </ul>
 <section id="Scikit-learn-实现独热编码">
-<h3 id="Scikit-learn-实现独热编码">Scikit-learn 实现独热编码<a class="headerlink" href="#Scikit-learn-实现独热编码" title="Link to this heading">¶</a></h3>
+<h3 id="Scikit-learn-实现独热编码">Scikit-learn 实现独热编码<a class="headerlink" href="#Scikit-learn-实现独热编码" title="链接到此标题。">¶</a></h3>
 <p>在实现使用 scikit-learn 进行独热编码之前，我们定义了以下函数：</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">later_padding</span></code>，为给定矩阵添加水平和垂直填充，</p></li>
@@ -1862,7 +1863,7 @@ First 3 rows of the ohe matrix, representing the characters ['@', 'S', ']']
 </div>
 </div>
 <section id="无填充（维度不等）">
-<h4 id="无填充（维度不等）">无填充（维度不等）<a class="headerlink" href="#无填充（维度不等）" title="Link to this heading">¶</a></h4>
+<h4 id="无填充（维度不等）">无填充（维度不等）<a class="headerlink" href="#无填充（维度不等）" title="链接到此标题。">¶</a></h4>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[95]:
 </pre></div>
@@ -1966,9 +1967,9 @@ Associated canonical SMILES:  N([C@H](C)c1ccccc1)c1ncnc2oc(-c3ccccc3)cc12
 </div>
 </section>
 <section id="带填充（等维度）">
-<h4 id="带填充（等维度）">带填充（等维度）<a class="headerlink" href="#带填充（等维度）" title="Link to this heading">¶</a></h4>
+<h4 id="带填充（等维度）">带填充（等维度）<a class="headerlink" href="#带填充（等维度）" title="链接到此标题。">¶</a></h4>
 <section id="在独热编码之后进行填充">
-<h5 id="在独热编码之后进行填充">在独热编码之后进行填充<a class="headerlink" href="#在独热编码之后进行填充" title="Link to this heading">¶</a></h5>
+<h5 id="在独热编码之后进行填充">在独热编码之后进行填充<a class="headerlink" href="#在独热编码之后进行填充" title="链接到此标题。">¶</a></h5>
 <p>我们只需将 <code class="docutils literal notranslate"><span class="pre">sklearn_one_hot_encoded_matrix</span></code> 函数的 <code class="docutils literal notranslate"><span class="pre">islaterpadding</span></code> 布尔参数设为 <strong>True</strong>，如下所示，即可在进行独热编码后填充矩阵。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[97]:
@@ -2076,7 +2077,7 @@ Associated canonical SMILES:  O(C)c1c(C(=Cc2c3c(N)nc(N)nc3oc2)CCCC)cccc1
 </div>
 </section>
 <section id="在独热编码之前进行填充">
-<h5 id="在独热编码之前进行填充">在独热编码之前进行填充<a class="headerlink" href="#在独热编码之前进行填充" title="Link to this heading">¶</a></h5>
+<h5 id="在独热编码之前进行填充">在独热编码之前进行填充<a class="headerlink" href="#在独热编码之前进行填充" title="链接到此标题。">¶</a></h5>
 <p>在这种情况下，填充在 OHE 之前但整数编码之后进行——通过将 <code class="docutils literal notranslate"><span class="pre">sklearn_one_hot_encoded_matrix</span></code> 函数的 <code class="docutils literal notranslate"><span class="pre">initial_padding</span></code> 布尔参数设为 <strong>True</strong>，对 SMILES 字符列表进行填充。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[99]:
@@ -2190,7 +2191,7 @@ Associated canonical SMILES:  O(C)c1c(C(=Cc2c3c(N)nc(N)nc3oc2)CCCC)cccc1
 </section>
 </section>
 <section id="Keras-实现独热编码">
-<h3 id="Keras-实现独热编码">Keras 实现独热编码<a class="headerlink" href="#Keras-实现独热编码" title="Link to this heading">¶</a></h3>
+<h3 id="Keras-实现独热编码">Keras 实现独热编码<a class="headerlink" href="#Keras-实现独热编码" title="链接到此标题。">¶</a></h3>
 <p>Keras 也是一个非常强大且广泛使用的库，尤其用于深度学习任务。 可能有些情况下，我们已经有了整数编码的序列或字符串，那么我们可以使用 keras 库提供的 <a class="reference external" href="https://keras.io/api/utils/">to_categorical()</a> 函数直接对整数数据进行独热编码，否则我们可以使用 <a class="reference external" href="https://keras.io/api/preprocessing/text/">Tokenizer</a> 首先对字符串数据进行整数编码，然后使用 <code class="docutils literal notranslate"><span class="pre">to_categorical</span></code> 函数进行独热编码。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[101]:
@@ -2241,8 +2242,8 @@ Associated canonical SMILES:  O(C)c1c(C(=Cc2c3c(N)nc(N)nc3oc2)CCCC)cccc1
 <li><p>不带填充的 OHE，这将导致生成的独热编码矩阵维度不等，以及</p></li>
 <li><p>通过将 <code class="docutils literal notranslate"><span class="pre">keras_one_hot_encoded_matrix</span></code> 函数中的布尔参数 <code class="docutils literal notranslate"><span class="pre">islaterpadding</span></code> 设为 <code class="docutils literal notranslate"><span class="pre">True</span></code> 来进行带后续填充的 OHE。</p></li>
 </ul>
-<section id="id27">
-<h4 id="id27">无填充（维度不等）<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h4>
+<section id="id29">
+<h4 id="id29">无填充（维度不等）<a class="headerlink" href="#id29" title="链接到此标题。">¶</a></h4>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[102]:
 </pre></div>
@@ -2353,8 +2354,8 @@ Associated canonical SMILES:  N([C@H](C)c1ccccc1)c1ncnc2oc(-c3ccccc3)cc12
 </pre></div></div>
 </div>
 </section>
-<section id="id28">
-<h4 id="id28">带填充（等维度）<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h4>
+<section id="id30">
+<h4 id="id30">带填充（等维度）<a class="headerlink" href="#id30" title="链接到此标题。">¶</a></h4>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[104]:
 </pre></div>

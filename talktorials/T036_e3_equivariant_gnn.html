@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../">
+<html lang="zh-CN" data-content_root="../">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -82,23 +82,24 @@
     <link rel="apple-touch-icon" href="../_static/images/apple-icon-152x152.png"/>
   
   
-    <title>T036 · E(3)-等变图神经网络入门 &#8212; TeachOpenCADD 0.0.post1 documentation</title>
+    <title>T036 · E(3)-等变图神经网络入门 &#8212; TeachOpenCADD 0.0.post1 文档</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=897d968c" />
-    <script src="../_static/documentation_options.js?v=3469de9b"></script>
+    <script src="../_static/documentation_options.js?v=d6ec0351"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/translations.js?v=540d3cec"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
-    <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" />
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="T037 · 不确定性估计" href="T037_uncertainty_estimation.html" />
     <link rel="prev" title="T035 · 基于 GNN 的分子性质预测" href="T035_graph_neural_networks.html" />
   
@@ -126,7 +127,7 @@
   <nav class="md-header-nav md-grid">
     <div class="md-flex navheader">
       <div class="md-flex__cell md-flex__cell--shrink">
-        <a href="../index.html" title="TeachOpenCADD 0.0.post1 documentation"
+        <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档"
            class="md-header-nav__button md-logo">
           
             <i class="md-icon">school</i>
@@ -212,7 +213,7 @@
             <li class="md-tabs__item"><a href="../contact.html" class="md-tabs__link">Contact</a></li>
             
             <li class="md-tabs__item"><a href="../citation.html" class="md-tabs__link">Citation</a></li>
-          <li class="md-tabs__item"><a href="../all_talktorials.html" class="md-tabs__link">Complete list of talktorials</a></li>
+          <li class="md-tabs__item"><a href="../all_talktorials.html" class="md-tabs__link">Talktorials 完整列表</a></li>
       </ul>
     </div>
   </nav>
@@ -224,13 +225,13 @@
               <div class="md-sidebar__inner">
                 <nav class="md-nav md-nav--primary" data-md-level="0">
   <label class="md-nav__title md-nav__title--site" for="__drawer">
-    <a href="../index.html" title="TeachOpenCADD 0.0.post1 documentation" class="md-nav__button md-logo">
+    <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档" class="md-nav__button md-logo">
       
         <i class="md-icon">school</i>
       
     </a>
     <a href="../index.html"
-       title="TeachOpenCADD 0.0.post1 documentation">TeachOpenCADD</a>
+       title="TeachOpenCADD 0.0.post1 文档">TeachOpenCADD</a>
   </label>
     <div class="md-nav__source">
       <a href="https://github.com/volkamerlab/teachopencadd/" title="Go to repository" class="md-source" data-md-source="github">
@@ -253,20 +254,20 @@
   <ul class="md-nav__list">
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Our talktorials</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">我们的 talktorials</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../all_talktorials.html" class="md-nav__link">Complete list of talktorials</a>
+      <a href="../all_talktorials.html" class="md-nav__link">Talktorials 完整列表</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html" class="md-nav__link">Talktorials by collection</a>
+      <a href="../talktorials.html" class="md-nav__link">按集合分组的 Talktorials</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -285,35 +286,35 @@
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#ligand-based-cheminformatics" class="md-nav__link">Ligand-based cheminformatics</a>
+      <a href="../talktorials.html#id1" class="md-nav__link">基于配体的化学信息学</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#structural-biology" class="md-nav__link">Structural biology</a>
+      <a href="../talktorials.html#id2" class="md-nav__link">结构生物学</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#online-apis-servers" class="md-nav__link">Online APIs/servers</a>
+      <a href="../talktorials.html#api" class="md-nav__link">在线 API/服务器</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#kinase-similarity" class="md-nav__link">Kinase similarity</a>
+      <a href="../talktorials.html#id3" class="md-nav__link">激酶相似性</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#deep-learning" class="md-nav__link">Deep learning</a>
+      <a href="../talktorials.html#id4" class="md-nav__link">深度学习</a>
       
     
     </li></ul>
@@ -321,91 +322,91 @@
     </li>
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Run locally</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">本地运行</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../installing.html" class="md-nav__link">Installing</a>
+      <a href="../installing.html" class="md-nav__link">安装</a>
       
     
     </li>
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Development</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">开发</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../contribute.html" class="md-nav__link">For contributors</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../api.html" class="md-nav__link">API Documentation</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-      <span class="md-nav__link caption"><span class="caption-text">About TeachOpenCADD</span></span>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../contact.html" class="md-nav__link">Contact</a>
+      <a href="../contribute.html" class="md-nav__link">面向贡献者</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../acknowledgments.html" class="md-nav__link">Acknowledgments</a>
+      <a href="../api.html" class="md-nav__link">API 文档</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">关于 TeachOpenCADD</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../contact.html" class="md-nav__link">联系</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../citation.html" class="md-nav__link">Citation</a>
+      <a href="../acknowledgments.html" class="md-nav__link">致谢</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../license.html" class="md-nav__link">License</a>
+      <a href="../citation.html" class="md-nav__link">引用</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../funding.html" class="md-nav__link">Funding</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-      <span class="md-nav__link caption"><span class="caption-text">External resources</span></span>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../external_dependencies.html" class="md-nav__link">Packages and webservers used in TeachOpenCADD</a>
+      <a href="../license.html" class="md-nav__link">许可证</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../external_tutorials_collections.html" class="md-nav__link">External tutorials and collections</a>
+      <a href="../funding.html" class="md-nav__link">资助</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">外部资源</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../external_dependencies.html" class="md-nav__link">TeachOpenCADD 使用的包和 web 服务</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../external_tutorials_collections.html" class="md-nav__link">外部教程和集合</a>
       
     
     </li>
@@ -494,7 +495,7 @@
             </nav>
         </li>
     
-<li class="md-nav__item"><a class="md-nav__extra_link" href="../_sources/talktorials/T036_e3_equivariant_gnn.nblink.txt">Show Source</a> </li>
+<li class="md-nav__item"><a class="md-nav__extra_link" href="../_sources/talktorials/T036_e3_equivariant_gnn.nblink.txt">显示源代码</a> </li>
 
 <li id="searchbox" class="md-nav__item"></li>
 
@@ -508,14 +509,14 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="T036-·-E(3)-等变图神经网络入门">
-<h1 id="talktorials-t036-e3-equivariant-gnn--page-root">T036 · E(3)-等变图神经网络入门<a class="headerlink" href="#talktorials-t036-e3-equivariant-gnn--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="talktorials-t036-e3-equivariant-gnn--page-root">T036 · E(3)-等变图神经网络入门<a class="headerlink" href="#talktorials-t036-e3-equivariant-gnn--page-root" title="链接到此标题。">¶</a></h1>
 <p><strong>注：</strong> 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。</p>
 <p>作者：</p>
 <ul class="simple">
 <li><p>Gerrit Großmann, 2022, <a class="reference external" href="https://mosi.uni-saarland.de/people/gerrit/">建模与仿真教席</a>, <a class="reference external" href="https://nextaid.cs.uni-saarland.de/">NextAID</a> 项目, 萨尔大学</p></li>
 </ul>
 <section id="本教程的目标">
-<h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="Link to this heading">¶</a></h2>
+<h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="链接到此标题。">¶</a></h2>
 <p>在 <strong>教程 T035</strong> 中，我们学习了如何将图神经网络（GNN）应用于分子。然而，分子图作为分子表示存在一个内在缺陷：它们忽略了至关重要的 3D 信息。本教程希望弥合这一差距，并介绍基于分子的 3D 点云表示来构建 GNN 的基本概念。</p>
 <p>具体来说，我们将：</p>
 <ol class="arabic simple">
@@ -525,7 +526,7 @@
 </ol>
 <p>最后，我们希望你能确信，在数据可用的情况下，将 3D 信息纳入你的模型中是有价值的。</p>
 <section id="理论-部分内容">
-<h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="Link to this heading">¶</a></h3>
+<h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>为什么需要 3D 坐标？</p></li>
 <li><p>分子作为点云：数学背景</p></li>
@@ -536,7 +537,7 @@
 </ul>
 </section>
 <section id="实践-部分内容">
-<h3 id="实践-部分内容"><em>实践</em> 部分内容<a class="headerlink" href="#实践-部分内容" title="Link to this heading">¶</a></h3>
+<h3 id="实践-部分内容"><em>实践</em> 部分内容<a class="headerlink" href="#实践-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>点云可视化</p></li>
 <li><p>设置并检查 QM9 数据集</p>
@@ -564,7 +565,7 @@
 </ul>
 </section>
 <section id="参考文献">
-<h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="Link to this heading">¶</a></h3>
+<h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="链接到此标题。">¶</a></h3>
 <p><strong>本教程中使用的论文和文章</strong></p>
 <ul class="simple">
 <li><p><em>E(n) Equivariant Graph Neural Networks</em>, Satorras et al., 2021, <a class="reference external" href="https://arxiv.org/abs/2102.09844">[arXiv:2102.09844]</a></p></li>
@@ -601,16 +602,16 @@
 </section>
 </section>
 <section id="理论">
-<h2 id="理论">理论<a class="headerlink" href="#理论" title="Link to this heading">¶</a></h2>
+<h2 id="理论">理论<a class="headerlink" href="#理论" title="链接到此标题。">¶</a></h2>
 <section id="为什么需要-3D-坐标？">
-<h3 id="为什么需要-3D-坐标？">为什么需要 3D 坐标？<a class="headerlink" href="#为什么需要-3D-坐标？" title="Link to this heading">¶</a></h3>
+<h3 id="为什么需要-3D-坐标？">为什么需要 3D 坐标？<a class="headerlink" href="#为什么需要-3D-坐标？" title="链接到此标题。">¶</a></h3>
 <p>在 <strong>教程 T033</strong> 中，我们了解到分子有几种不同的表示方法。在 <strong>教程 T035</strong> 中，我们使用 <strong>分子图</strong> 作为 GNN 的输入。但正如我们在 <strong>教程 T033</strong> 中了解到的，分子图无法唯一地表征分子。回顾一下，2-丁醇（以及其他手性分子）的两种对映体具有相同的分子图（和相同的 SMILES），因此当仅使用 2D 分子图作为输入时，它们对于 GNN 来说是难以区分的。</p>
 <p>但分子的性质（如结合选择性）可能取决于其构型（即特定对映体）。在我们的分子性质预测任务中，如果图表示隐藏了这些细微差别，我们就无法期望我们的模型预测化学性质中依赖于构型的差异。</p>
 <p>因此，将 3D 信息纳入我们的分子表示中似乎是值得的。事实上，文献中有大量证据表明，纳入 3D 信息通常会提高分子性质预测的性能（参见 <a class="reference external" href="https://www.nature.com/articles/s42256-021-00418-8">Atz et al.</a> 的综述）。</p>
 <p>然而，正如我们将要讨论的，简单地用原子的 3D 坐标来增强分子图的节点特征，会引入一个全新的挑战，需要仔细考虑。</p>
 </section>
 <section id="分子作为点云：数学背景">
-<h3 id="分子作为点云：数学背景">分子作为点云：数学背景<a class="headerlink" href="#分子作为点云：数学背景" title="Link to this heading">¶</a></h3>
+<h3 id="分子作为点云：数学背景">分子作为点云：数学背景<a class="headerlink" href="#分子作为点云：数学背景" title="链接到此标题。">¶</a></h3>
 <p>在 3D 空间中使用点云表示分子意味着我们为每个原子分配一个 3D 坐标 <span class="math notranslate nohighlight">\((x, y, z)\)</span>。对于具有 <span class="math notranslate nohighlight">\(n\)</span> 个原子的分子，我们将所有坐标堆叠到一个 <span class="math notranslate nohighlight">\(n \times 3\)</span> 矩阵中：</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}X = \begin{pmatrix} x_1 &amp; y_1 &amp; z_1 \\  \vdots &amp; \vdots &amp; \vdots \\ x_n &amp; y_n &amp; z_n \end{pmatrix} \in \mathbb{R}^{n \times 3}\end{split}\]</div>
@@ -621,7 +622,7 @@
 <p>让我们在下一节中形式化这些概念。</p>
 </section>
 <section id="欧几里得空间中的等变性和不变性以及我们为什么关注">
-<h3 id="欧几里得空间中的等变性和不变性以及我们为什么关注">欧几里得空间中的等变性和不变性以及我们为什么关注<a class="headerlink" href="#欧几里得空间中的等变性和不变性以及我们为什么关注" title="Link to this heading">¶</a></h3>
+<h3 id="欧几里得空间中的等变性和不变性以及我们为什么关注">欧几里得空间中的等变性和不变性以及我们为什么关注<a class="headerlink" href="#欧几里得空间中的等变性和不变性以及我们为什么关注" title="链接到此标题。">¶</a></h3>
 <p>等变性和不变性是与变换相关的函数（=我们的模型）的属性。</p>
 <p>假设我们有一个函数 <span class="math notranslate nohighlight">\(f\)</span>（我们的神经网络），它将我们的点云 <span class="math notranslate nohighlight">\(X\)</span> 映射到某个输出 <span class="math notranslate nohighlight">\(y\)</span>（例如，一个分子性质）：</p>
 <div class="math notranslate nohighlight">
@@ -648,7 +649,7 @@
 <p><em>图 1</em>：等变性和不变性。两个旋转函数（红色表示）当应用于两个不同的输入（顶部和底部）时，以相同的方式变换。在（a）中，输出可以是向量（或一组向量）。在这种情况下，旋转函数应用于输入和输出。我们称之为等变函数。在（b）中，输出是一个标量，即单个数字。在这种情况下，函数是不变的：它不能旋转。图片来自 <a class="reference external" href="https://arxiv.org/abs/2102.09844">Satorras et al.</a>。</p>
 </section>
 <section id="如何构造-E(n)-不变和等变模型">
-<h3 id="如何构造-E(n)-不变和等变模型">如何构造 E(n)-不变和等变模型<a class="headerlink" href="#如何构造-E(n)-不变和等变模型" title="Link to this heading">¶</a></h3>
+<h3 id="如何构造-E(n)-不变和等变模型">如何构造 E(n)-不变和等变模型<a class="headerlink" href="#如何构造-E(n)-不变和等变模型" title="链接到此标题。">¶</a></h3>
 <p>从数学上讲，构建不变模型的一种方法是在<strong>任意</strong>变换下不变的量上操作。两个原子 <span class="math notranslate nohighlight">\(i\)</span> 和 <span class="math notranslate nohighlight">\(j\)</span> 之间的距离 <span class="math notranslate nohighlight">\(d_{ij}\)</span> 是一个这样的量：无论你如何刚性移动分子，距离保持不变。</p>
 <div class="math notranslate nohighlight">
 \[d_{ij} = || \vec{x}_i - \vec{x}_j ||_2\]</div>
@@ -662,14 +663,14 @@
 <p>EGNN 模型不仅具有保证的 E(3)-不变性，而且还计算量轻且易于实现（请参阅实践部分）。</p>
 </section>
 <section id="QM9-数据集">
-<h3 id="QM9-数据集">QM9 数据集<a class="headerlink" href="#QM9-数据集" title="Link to this heading">¶</a></h3>
+<h3 id="QM9-数据集">QM9 数据集<a class="headerlink" href="#QM9-数据集" title="链接到此标题。">¶</a></h3>
 <p>本教程中使用的数据集是 QM9，它包含 ~130,000 个分子，其中每个分子最多 9 个重原子（C、O、N、F）。该数据集在 <strong>教程 T034</strong> 和 <strong>T035</strong> 中已有描述，用于预测分子性质，如偶极矩、内能、空间范围等。</p>
 <p>在本教程中，我们将预测<strong>电子空间范围</strong> <span class="math notranslate nohighlight">\(\langle R^2 \rangle\)</span>，它描述了电子云的物理范围。</p>
 <p>由于 QM9 已包含 3D 坐标，它是探索 E(3)-不变 GNN 的完美数据集。</p>
 </section>
 </section>
 <section id="实践">
-<h2 id="实践">实践<a class="headerlink" href="#实践" title="Link to this heading">¶</a></h2>
+<h2 id="实践">实践<a class="headerlink" href="#实践" title="链接到此标题。">¶</a></h2>
 <p>在实践部分，我们将使用 <a class="reference external" href="https://pytorch-geometric.readthedocs.io/en/latest/modules/datasets.html#torch_geometric.datasets.QM9">QM9 的一个版本</a>，它已经包含在 PyTorch Geometric 中。</p>
 <p>由于运行大型数据集的实际训练循环可能很耗时，我们将 QM9 限制为 3000 个分子的子集。尽管如此，这足以证明概念。我们将训练模型预测<strong>电子空间范围</strong> <span class="math notranslate nohighlight">\(\langle R^2 \rangle\)</span>。</p>
 <p>但首先，让我们看看如何从结构层面访问和可视化 3D 坐标。</p>
@@ -724,7 +725,7 @@
 </div>
 </div>
 <section id="点云可视化">
-<h3 id="点云可视化">点云可视化<a class="headerlink" href="#点云可视化" title="Link to this heading">¶</a></h3>
+<h3 id="点云可视化">点云可视化<a class="headerlink" href="#点云可视化" title="链接到此标题。">¶</a></h3>
 <p>对于可视化教程，我们加载单个分子（索引 0），并使用 <strong>教程 T017</strong> 中讨论过的 NGLViewer 进行可视化。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
@@ -901,9 +902,9 @@ Text(0.5, 0.98, 'Random test point clouds')
 </div>
 </section>
 <section id="设置并检查-QM9-数据集">
-<h3 id="设置并检查-QM9-数据集">设置并检查 QM9 数据集<a class="headerlink" href="#设置并检查-QM9-数据集" title="Link to this heading">¶</a></h3>
+<h3 id="设置并检查-QM9-数据集">设置并检查 QM9 数据集<a class="headerlink" href="#设置并检查-QM9-数据集" title="链接到此标题。">¶</a></h3>
 <section id="预处理">
-<h4 id="预处理">预处理<a class="headerlink" href="#预处理" title="Link to this heading">¶</a></h4>
+<h4 id="预处理">预处理<a class="headerlink" href="#预处理" title="链接到此标题。">¶</a></h4>
 <p>首先，我们必须下载和解压原始数据（如果尚未完成）。如上所述，我们将使用整个数据集的子集以加快训练速度。我们还将过滤掉我们不需要的特定目标。无关的分子将被丢弃。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
@@ -1103,7 +1104,7 @@ tensor([[-0.0100,  1.0900,  0.0100],
 </div>
 </section>
 <section id="原子序数分布和点云大小">
-<h4 id="原子序数分布和点云大小">原子序数分布和点云大小<a class="headerlink" href="#原子序数分布和点云大小" title="Link to this heading">¶</a></h4>
+<h4 id="原子序数分布和点云大小">原子序数分布和点云大小<a class="headerlink" href="#原子序数分布和点云大小" title="链接到此标题。">¶</a></h4>
 <p>在深入实现之前，让我们看看数据集中的分子是什么样子的。首先，我们检查数据集中原子序数的分布。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
@@ -1135,7 +1136,7 @@ tensor([[-0.0100,  1.0900,  0.0100],
 <p><strong>注意</strong>：对于这种特殊的数据拆分，我们利用 <code class="docutils literal notranslate"><span class="pre">z</span></code>（原子序数）可用的事实。然而，原子序数在分子之间通常是可变的，不是像典型的监督学习目标那样是一个全局标签：每个分子可以有数量不等的原子，这些原子可能具有不同的原子序数。这种高信息量的结构在标准的临床预测问题中并不典型，但在分子建模中却是常态。</p>
 </section>
 <section id="数据拆分，回归目标电子空间范围的分布">
-<h4 id="数据拆分，回归目标电子空间范围的分布">数据拆分，回归目标电子空间范围的分布<a class="headerlink" href="#数据拆分，回归目标电子空间范围的分布" title="Link to this heading">¶</a></h4>
+<h4 id="数据拆分，回归目标电子空间范围的分布">数据拆分，回归目标电子空间范围的分布<a class="headerlink" href="#数据拆分，回归目标电子空间范围的分布" title="链接到此标题。">¶</a></h4>
 <p>现在，让我们按原子序数拆分数据：所有含有氟原子的分子进入测试集和验证集；所有不含氟的分子进入训练集。这是为了展示当数据拆分产生分布外测试集时会发生什么。这通常发生在低资源设置或探索性任务中。然而，在现实世界中，这样的拆分更为典型：我们几乎总是希望预测与我们已有的分子类型不同的分子性质。</p>
 <p>对于训练/验证/测试，我们按 70/15/15 的比例拆分。</p>
 <div class="nbinput nblast docutils container">
@@ -1274,9 +1275,9 @@ Text(0.5, 0.98, 'Random data split - target distribution')
 </section>
 </section>
 <section id="模型实现">
-<h3 id="模型实现">模型实现<a class="headerlink" href="#模型实现" title="Link to this heading">¶</a></h3>
+<h3 id="模型实现">模型实现<a class="headerlink" href="#模型实现" title="链接到此标题。">¶</a></h3>
 <section id="简单的%22朴素欧几里得%22GNN">
-<h4 id="简单的%22朴素欧几里得%22GNN">简单的”朴素欧几里得”GNN<a class="headerlink" href="#简单的%22朴素欧几里得%22GNN" title="Link to this heading">¶</a></h4>
+<h4 id="简单的%22朴素欧几里得%22GNN">简单的”朴素欧几里得”GNN<a class="headerlink" href="#简单的%22朴素欧几里得%22GNN" title="链接到此标题。">¶</a></h4>
 <p>我们将实现一个非常简单的 GNN，它使用 3D 坐标作为额外的节点特征。这个模型将是我们在实践部分实现的第二个模型 EGNN 的对照。</p>
 <p>该模型是一个简单的消息传递 GNN，使用与 <strong>T035</strong> 中<code class="docutils literal notranslate"><span class="pre">GCNConv</span></code>层类似的思想。它在这里被保留为一个简单的参考，以强调标准 GNN 的局限性。</p>
 <p>我们已经从理论部分了解到，在节点特征中包含坐标可能会因为等变性问题导致非最优学习。这个模型将作为对照实验。如果等变性实际上无关紧要，那么两个模型应该表现相似。如果在坐标中使用距离比使用原始坐标更好，那么 EGNN 应该优于简单的 GNN。在评估部分，我们将找出答案。</p>
@@ -1349,7 +1350,7 @@ Text(0.5, 0.98, 'Random data split - target distribution')
 </div>
 </section>
 <section id="示例：简单-GNN-不是-E(3)-不变的">
-<h4 id="示例：简单-GNN-不是-E(3)-不变的">示例：简单 GNN 不是 E(3)-不变的<a class="headerlink" href="#示例：简单-GNN-不是-E(3)-不变的" title="Link to this heading">¶</a></h4>
+<h4 id="示例：简单-GNN-不是-E(3)-不变的">示例：简单 GNN 不是 E(3)-不变的<a class="headerlink" href="#示例：简单-GNN-不是-E(3)-不变的" title="链接到此标题。">¶</a></h4>
 <p>让我们测试一个未训练的简单 GNN，通过比较原始数据与旋转版本上的预测来验证它是否违反等变性。我们还绘制了坐标作为参考。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
@@ -1441,7 +1442,7 @@ Text(0.5, 0.98, 'Random data split - target distribution')
 <p>多次执行上述单元格后，我们可以观察到旋转分子可能会在多次运行中<em>显著</em>改变原子的嵌入。从原则上来讲，这应该不会发生。因此，我们的简单 GNN 不是 E(3)-不变的。</p>
 </section>
 <section id="EGNN-模型">
-<h4 id="EGNN-模型">EGNN 模型<a class="headerlink" href="#EGNN-模型" title="Link to this heading">¶</a></h4>
+<h4 id="EGNN-模型">EGNN 模型<a class="headerlink" href="#EGNN-模型" title="链接到此标题。">¶</a></h4>
 <p>我们现在基于理论部分概述的原理实现一个 E(n)-不变 GNN。</p>
 <p>该实现直接遵循 <a class="reference external" href="https://arxiv.org/abs/2102.09844">Satorras et al.</a> 的 EGNN 论文。详细信息请参阅该论文。</p>
 <p>我们现在基于理论部分概述的原理实现一个 E(n)-不变 GNN。</p>
@@ -1576,7 +1577,7 @@ Text(0.5, 0.98, 'Random data split - target distribution')
 </div>
 </section>
 <section id="示例：我们的-EGNN-是-E(3)-不变的">
-<h4 id="示例：我们的-EGNN-是-E(3)-不变的">示例：我们的 EGNN 是 E(3)-不变的<a class="headerlink" href="#示例：我们的-EGNN-是-E(3)-不变的" title="Link to this heading">¶</a></h4>
+<h4 id="示例：我们的-EGNN-是-E(3)-不变的">示例：我们的 EGNN 是 E(3)-不变的<a class="headerlink" href="#示例：我们的-EGNN-是-E(3)-不变的" title="链接到此标题。">¶</a></h4>
 <p>现在让我们为 EGNN 重复不变性测试（请注意，EGNN 的输出是分子嵌入，而不是预测）。我们使用（随机初始化的）EGNN 生成嵌入，并检查旋转前后的嵌入是否相同。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
@@ -1635,7 +1636,7 @@ Text(0.5, 0.92, 'Model output for $(X, g(Z))$')
 </section>
 </section>
 <section id="训练和评估">
-<h3 id="训练和评估">训练和评估<a class="headerlink" href="#训练和评估" title="Link to this heading">¶</a></h3>
+<h3 id="训练和评估">训练和评估<a class="headerlink" href="#训练和评估" title="链接到此标题。">¶</a></h3>
 <p>我们在两个不同的数据拆分上训练模型：1) 随机拆分和 2) 按原子序数拆分。因此，我们有四种条件：</p>
 <ul class="simple">
 <li><p>简单 GNN + 随机拆分</p></li>
@@ -1887,7 +1888,7 @@ Text(0.5, 0.92, 'Model output for $(X, g(Z))$')
 </div>
 </div>
 <section id="训练-EGNN">
-<h4 id="训练-EGNN">训练 EGNN<a class="headerlink" href="#训练-EGNN" title="Link to this heading">¶</a></h4>
+<h4 id="训练-EGNN">训练 EGNN<a class="headerlink" href="#训练-EGNN" title="链接到此标题。">¶</a></h4>
 <p>使用随机拆分和按原子序数拆分，在 30 个 epoch 内训练 EGNN，并跟踪验证 MAE。</p>
 <p><strong>注意</strong>：根据你机器的不同，这可能需要几分钟。如果时间太长，你可以稍后通过设置 <code class="docutils literal notranslate"><span class="pre">EPOCHS</span> <span class="pre">=</span> <span class="pre">10</span></code> 来缩短训练时间。</p>
 <div class="nbinput docutils container">
@@ -1944,7 +1945,7 @@ Epoch  25 / 25 | train_loss:    46.54 | val_loss:    75.05 | train_mae:     5.02
 </div>
 </section>
 <section id="训练简单-GNN">
-<h4 id="训练简单-GNN">训练简单 GNN<a class="headerlink" href="#训练简单-GNN" title="Link to this heading">¶</a></h4>
+<h4 id="训练简单-GNN">训练简单 GNN<a class="headerlink" href="#训练简单-GNN" title="链接到此标题。">¶</a></h4>
 <p>使用随机拆分和按原子序数拆分，在 30 个 epoch 内训练简单 GNN。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
@@ -2074,7 +2075,7 @@ Epoch 100 / 100 | train_loss:  1487.12 | val_loss:  3027.48 | train_mae:    28.5
 </div>
 </section>
 <section id="对比评估">
-<h4 id="对比评估">对比评估<a class="headerlink" href="#对比评估" title="Link to this heading">¶</a></h4>
+<h4 id="对比评估">对比评估<a class="headerlink" href="#对比评估" title="链接到此标题。">¶</a></h4>
 <p>首先，让我们绘制四种条件下的损失和验证 MAE。</p>
 <p><strong>注意</strong>：在第二个图中，在按原子序数拆分的条件下，简单 GNN 的验证 MAE 可能是 NaN（不可见），如果某个批次中出现了 <code class="docutils literal notranslate"><span class="pre">edge_index</span></code> 为空的情况（即分子图没有边）。这是标准 GNN 在处理非常小的分子时的一个已知问题。</p>
 <div class="nbinput docutils container">
@@ -2202,7 +2203,7 @@ GNN test MAE: 32.60893801067947
 </section>
 </section>
 <section id="讨论">
-<h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="Link to this heading">¶</a></h2>
+<h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
 <p>在本次教程中，我们：</p>
 <ul class="simple">
 <li><p>讨论了为什么 3D 点云是分子的有用表示。</p></li>
@@ -2219,7 +2220,7 @@ GNN test MAE: 32.60893801067947
 <p>尽管存在这些挑战，3D 感知的深度学习模型可能会在药物发现中变得越来越重要。</p>
 </section>
 <section id="测验">
-<h2 id="测验">测验<a class="headerlink" href="#测验" title="Link to this heading">¶</a></h2>
+<h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>
 <ol class="arabic simple">
 <li><p>为什么分子的 3D 点云表示是唯一的（每个分子一个表示），但不是完备的？反过来呢？</p></li>
 <li><p>在 GNN 的消息传递框架中融入 3D 信息时，我们面临哪些挑战？</p></li>

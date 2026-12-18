@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../">
+<html lang="zh-CN" data-content_root="../">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -82,23 +82,24 @@
     <link rel="apple-touch-icon" href="../_static/images/apple-icon-152x152.png"/>
   
   
-    <title>T034 · 基于 RNN 的分子性质预测 &#8212; TeachOpenCADD 0.0.post1 documentation</title>
+    <title>T034 · 基于 RNN 的分子性质预测 &#8212; TeachOpenCADD 0.0.post1 文档</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=897d968c" />
-    <script src="../_static/documentation_options.js?v=3469de9b"></script>
+    <script src="../_static/documentation_options.js?v=d6ec0351"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/translations.js?v=540d3cec"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
-    <link rel="index" title="Index" href="../genindex.html" />
-    <link rel="search" title="Search" href="../search.html" />
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="T035 · 基于 GNN 的分子性质预测" href="T035_graph_neural_networks.html" />
     <link rel="prev" title="T033 · 分子表示" href="T033_molecular_representations.html" />
   
@@ -126,7 +127,7 @@
   <nav class="md-header-nav md-grid">
     <div class="md-flex navheader">
       <div class="md-flex__cell md-flex__cell--shrink">
-        <a href="../index.html" title="TeachOpenCADD 0.0.post1 documentation"
+        <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档"
            class="md-header-nav__button md-logo">
           
             <i class="md-icon">school</i>
@@ -212,7 +213,7 @@
             <li class="md-tabs__item"><a href="../contact.html" class="md-tabs__link">Contact</a></li>
             
             <li class="md-tabs__item"><a href="../citation.html" class="md-tabs__link">Citation</a></li>
-          <li class="md-tabs__item"><a href="../all_talktorials.html" class="md-tabs__link">Complete list of talktorials</a></li>
+          <li class="md-tabs__item"><a href="../all_talktorials.html" class="md-tabs__link">Talktorials 完整列表</a></li>
       </ul>
     </div>
   </nav>
@@ -224,13 +225,13 @@
               <div class="md-sidebar__inner">
                 <nav class="md-nav md-nav--primary" data-md-level="0">
   <label class="md-nav__title md-nav__title--site" for="__drawer">
-    <a href="../index.html" title="TeachOpenCADD 0.0.post1 documentation" class="md-nav__button md-logo">
+    <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档" class="md-nav__button md-logo">
       
         <i class="md-icon">school</i>
       
     </a>
     <a href="../index.html"
-       title="TeachOpenCADD 0.0.post1 documentation">TeachOpenCADD</a>
+       title="TeachOpenCADD 0.0.post1 文档">TeachOpenCADD</a>
   </label>
     <div class="md-nav__source">
       <a href="https://github.com/volkamerlab/teachopencadd/" title="Go to repository" class="md-source" data-md-source="github">
@@ -253,20 +254,20 @@
   <ul class="md-nav__list">
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Our talktorials</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">我们的 talktorials</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../all_talktorials.html" class="md-nav__link">Complete list of talktorials</a>
+      <a href="../all_talktorials.html" class="md-nav__link">Talktorials 完整列表</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html" class="md-nav__link">Talktorials by collection</a>
+      <a href="../talktorials.html" class="md-nav__link">按集合分组的 Talktorials</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -285,35 +286,35 @@
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#ligand-based-cheminformatics" class="md-nav__link">Ligand-based cheminformatics</a>
+      <a href="../talktorials.html#id1" class="md-nav__link">基于配体的化学信息学</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#structural-biology" class="md-nav__link">Structural biology</a>
+      <a href="../talktorials.html#id2" class="md-nav__link">结构生物学</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#online-apis-servers" class="md-nav__link">Online APIs/servers</a>
+      <a href="../talktorials.html#api" class="md-nav__link">在线 API/服务器</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#kinase-similarity" class="md-nav__link">Kinase similarity</a>
+      <a href="../talktorials.html#id3" class="md-nav__link">激酶相似性</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#deep-learning" class="md-nav__link">Deep learning</a>
+      <a href="../talktorials.html#id4" class="md-nav__link">深度学习</a>
       
     
     </li></ul>
@@ -321,91 +322,91 @@
     </li>
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Run locally</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">本地运行</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../installing.html" class="md-nav__link">Installing</a>
+      <a href="../installing.html" class="md-nav__link">安装</a>
       
     
     </li>
     <li class="md-nav__item">
     
-      <span class="md-nav__link caption"><span class="caption-text">Development</span></span>
+      <span class="md-nav__link caption"><span class="caption-text">开发</span></span>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../contribute.html" class="md-nav__link">For contributors</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../api.html" class="md-nav__link">API Documentation</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-      <span class="md-nav__link caption"><span class="caption-text">About TeachOpenCADD</span></span>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../contact.html" class="md-nav__link">Contact</a>
+      <a href="../contribute.html" class="md-nav__link">面向贡献者</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../acknowledgments.html" class="md-nav__link">Acknowledgments</a>
+      <a href="../api.html" class="md-nav__link">API 文档</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">关于 TeachOpenCADD</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../contact.html" class="md-nav__link">联系</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../citation.html" class="md-nav__link">Citation</a>
+      <a href="../acknowledgments.html" class="md-nav__link">致谢</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../license.html" class="md-nav__link">License</a>
+      <a href="../citation.html" class="md-nav__link">引用</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../funding.html" class="md-nav__link">Funding</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-      <span class="md-nav__link caption"><span class="caption-text">External resources</span></span>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../external_dependencies.html" class="md-nav__link">Packages and webservers used in TeachOpenCADD</a>
+      <a href="../license.html" class="md-nav__link">许可证</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../external_tutorials_collections.html" class="md-nav__link">External tutorials and collections</a>
+      <a href="../funding.html" class="md-nav__link">资助</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">外部资源</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../external_dependencies.html" class="md-nav__link">TeachOpenCADD 使用的包和 web 服务</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../external_tutorials_collections.html" class="md-nav__link">外部教程和集合</a>
       
     
     </li>
@@ -496,7 +497,7 @@
             </nav>
         </li>
     
-<li class="md-nav__item"><a class="md-nav__extra_link" href="../_sources/talktorials/T034_recurrent_neural_networks.nblink.txt">Show Source</a> </li>
+<li class="md-nav__item"><a class="md-nav__extra_link" href="../_sources/talktorials/T034_recurrent_neural_networks.nblink.txt">显示源代码</a> </li>
 
 <li id="searchbox" class="md-nav__item"></li>
 
@@ -510,17 +511,17 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="T034-·-基于-RNN-的分子性质预测">
-<h1 id="talktorials-t034-recurrent-neural-networks--page-root">T034 · 基于 RNN 的分子性质预测<a class="headerlink" href="#talktorials-t034-recurrent-neural-networks--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="talktorials-t034-recurrent-neural-networks--page-root">T034 · 基于 RNN 的分子性质预测<a class="headerlink" href="#talktorials-t034-recurrent-neural-networks--page-root" title="链接到此标题。">¶</a></h1>
 <p><strong>注：</strong> 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。</p>
 <p>作者：</p>
 <ul class="simple">
 <li><p>Azat Tagirdzhanov, 2022, <a class="reference external" href="https://www.ccb.uni-saarland.de/">临床生物信息学教席</a>, <a class="reference external" href="https://nextaid.cs.uni-saarland.de/">NextAID</a> 项目, 萨尔大学</p></li>
 </ul>
 <section id="本教程的目标">
-<h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="Link to this heading">¶</a></h2>
+<h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="链接到此标题。">¶</a></h2>
 <p>通过 SMILES 字符串表示分子，为将自然语言处理技术应用于广泛的分子相关任务铺平了道路。在本教程中，我们将深入探讨其中一种技术：循环神经网络（RNN）。首先，我们将描述不同的 RNN 架构，然后将其应用于 QM9 数据集上的回归任务。</p>
 <section id="理论-部分内容">
-<h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="Link to this heading">¶</a></h3>
+<h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>分子作为文本</p>
 <ul>
@@ -538,7 +539,7 @@
 </ul>
 </section>
 <section id="实践-部分内容">
-<h3 id="实践-部分内容"><em>实践</em> 部分内容<a class="headerlink" href="#实践-部分内容" title="Link to this heading">¶</a></h3>
+<h3 id="实践-部分内容"><em>实践</em> 部分内容<a class="headerlink" href="#实践-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>数据集</p></li>
 <li><p>模型定义</p></li>
@@ -547,9 +548,9 @@
 </ul>
 </section>
 <section id="参考文献">
-<h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="Link to this heading">¶</a></h3>
+<h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="链接到此标题。">¶</a></h3>
 <section id="系列教程">
-<h4 id="系列教程">系列教程<a class="headerlink" href="#系列教程" title="Link to this heading">¶</a></h4>
+<h4 id="系列教程">系列教程<a class="headerlink" href="#系列教程" title="链接到此标题。">¶</a></h4>
 <ul class="simple">
 <li><p><strong>教程 T021</strong>：独热编码</p></li>
 <li><p><strong>教程 T022</strong>：基于配体的筛选：神经网络</p></li>
@@ -558,7 +559,7 @@
 </ul>
 </section>
 <section id="理论背景">
-<h4 id="理论背景">理论背景<a class="headerlink" href="#理论背景" title="Link to this heading">¶</a></h4>
+<h4 id="理论背景">理论背景<a class="headerlink" href="#理论背景" title="链接到此标题。">¶</a></h4>
 <ul class="simple">
 <li><p>Michael Phi, Illustrated Guide to Recurrent Neural Networks, <a class="reference external" href="https://towardsdatascience.com/illustrated-guide-to-recurrent-neural-networks-79e5eb8049c9">towardsdatascience</a></p></li>
 <li><p>Michael Phi, Illustrated Guide to LSTM’s and GRU’s: A step by-step explanation, <a class="reference external" href="https://towardsdatascience.com/illustrated-guide-to-lstms-and-gru-s-a-step-by-step-explanation-44e9eb85bf21">towardsdatascience</a></p></li>
@@ -584,13 +585,13 @@
 </section>
 </section>
 <section id="理论">
-<h2 id="理论">理论<a class="headerlink" href="#理论" title="Link to this heading">¶</a></h2>
+<h2 id="理论">理论<a class="headerlink" href="#理论" title="链接到此标题。">¶</a></h2>
 <section id="分子作为文本">
-<h3 id="分子作为文本">分子作为文本<a class="headerlink" href="#分子作为文本" title="Link to this heading">¶</a></h3>
+<h3 id="分子作为文本">分子作为文本<a class="headerlink" href="#分子作为文本" title="链接到此标题。">¶</a></h3>
 <p>要将机器学习应用于分子数据，首先需要将分子转换为可以用作机器学习模型输入的表示。我们已经在 <strong>教程 T033</strong> 中讨论了许多分子表示的方法。在本教程中，我们将使用 SMILES 字符串的文本形式来表示分子。</p>
 <p>分子的字符串表示为将自然语言处理（NLP）技术应用于分子数据铺平了道路。近年来，NLP 模型取得了显著进展，其中最著名的是循环神经网络和变压器模型。这些模型被证明擅长捕捉文本语义，当应用于 SMILES 字符串时，可以捕捉分子在其文本表示中的结构。</p>
 <section id="分词和独热编码">
-<h4 id="分词和独热编码">分词和独热编码<a class="headerlink" href="#分词和独热编码" title="Link to this heading">¶</a></h4>
+<h4 id="分词和独热编码">分词和独热编码<a class="headerlink" href="#分词和独热编码" title="链接到此标题。">¶</a></h4>
 <p>与其他机器学习模型一样，NLP 模型设计用于处理数值输入。我们已经在 <strong>教程 T021</strong> 中讨论了如何将 SMILES 字符串转换为数值形式。在此，我们仅简要介绍关键步骤：</p>
 <ul>
 <li><p>要将字符串转换为向量序列，首先将字符串拆分为有意义的块，称为<em>标记</em>。例如，对 SMILES 字符串 <code class="docutils literal notranslate"><span class="pre">C=CCl</span></code> 进行分词的一种方法是将其拆分为单个原子和分支符号：<code class="docutils literal notranslate"><span class="pre">[C,</span> <span class="pre">=,</span> <span class="pre">C,</span> <span class="pre">Cl]</span></code>。</p></li>
@@ -606,7 +607,7 @@
 </section>
 </section>
 <section id="循环神经网络（RNN）">
-<h3 id="循环神经网络（RNN）">循环神经网络（RNN）<a class="headerlink" href="#循环神经网络（RNN）" title="Link to this heading">¶</a></h3>
+<h3 id="循环神经网络（RNN）">循环神经网络（RNN）<a class="headerlink" href="#循环神经网络（RNN）" title="链接到此标题。">¶</a></h3>
 <p>循环神经网络（RNN）专为处理序列数据而设计。为此，它们引入了时间的概念。输入序列的元素一个接一个地被处理，当前时间步的输出作为额外的输入传递到下一个时间步。这是通过引入一种称为<em>循环连接</em>的特殊连接类型来实现的（因此得名）。这种架构允许 RNN 积累关于过去的信息，从而捕捉序列中元素之间的依赖关系。</p>
 <p>下图说明了 RNN 的基本原理。RNN 单元有一个隐藏状态向量 <span class="math notranslate nohighlight">\(h_t\)</span>，它在每个时间步 <span class="math notranslate nohighlight">\(t\)</span> 被更新，负责聚合关于输入序列先前元素的信息。更新是通过将输入 <span class="math notranslate nohighlight">\(x_t\)</span> 与上一个时间步的隐藏状态 <span class="math notranslate nohighlight">\(h_{t-1}\)</span> 组合来执行的，该隐藏状态通过循环连接传递到 RNN 单元（图 1，左侧）。</p>
 <p>为了更好地可视化 RNN 如何处理数据序列，将网络在时间上展开是有帮助的（图 1，右侧）。RNN 通过在每个时间步复制每个单元并在所有单元之间共享权重和偏置来展开。展开的表示表明 RNN 可以视为具有共享参数的前馈神经网络。</p>
@@ -614,39 +615,39 @@
 <p><em>图 1：</em> 表示循环神经网络的两种方式：压缩形式（左）和在时间上展开的形式（右）。</p>
 <p>隐藏状态计算背后的机制因架构而异。RNN 架构的示例包括标准 RNN（Vanilla RNN）、长短期记忆网络（LSTM）和门控循环单元（GRU）。</p>
 <section id="标准-RNN（Vanilla-RNN）">
-<h4 id="标准-RNN（Vanilla-RNN）">标准 RNN（Vanilla RNN）<a class="headerlink" href="#标准-RNN（Vanilla-RNN）" title="Link to this heading">¶</a></h4>
+<h4 id="标准-RNN（Vanilla-RNN）">标准 RNN（Vanilla RNN）<a class="headerlink" href="#标准-RNN（Vanilla-RNN）" title="链接到此标题。">¶</a></h4>
 <p>在标准 RNN 中，隐藏状态根据以下递推关系更新：</p>
 <div class="math notranslate nohighlight">
 \[h_{t} = \tanh( W x_{t} + U h_{t-1} + b),~~~t=1,2,\dots,L.\]</div>
 <p>这里 <span class="math notranslate nohighlight">\(W\)</span> 和 <span class="math notranslate nohighlight">\(U\)</span> 是权重矩阵，<span class="math notranslate nohighlight">\(b\)</span> 是偏置向量。初始隐藏状态 <span class="math notranslate nohighlight">\(h_0\)</span> 通常设为零向量。模型权重 <span class="math notranslate nohighlight">\(W\)</span>、<span class="math notranslate nohighlight">\(U\)</span> 和 <span class="math notranslate nohighlight">\(b\)</span> 在所有时间步之间共享。</p>
 </section>
 <section id="训练-RNN">
-<h4 id="训练-RNN">训练 RNN<a class="headerlink" href="#训练-RNN" title="Link to this heading">¶</a></h4>
+<h4 id="训练-RNN">训练 RNN<a class="headerlink" href="#训练-RNN" title="链接到此标题。">¶</a></h4>
 <p>与其他神经网络类似，RNN 使用反向传播算法进行训练。RNN 中使用的一种变体称为<em>随时间反向传播</em>（BPTT）。BPTT 将反向传播应用于展开的网络，以计算网络权重的损失函数梯度，同时考虑参数共享。</p>
 </section>
 <section id="梯度消失">
-<h4 id="梯度消失">梯度消失<a class="headerlink" href="#梯度消失" title="Link to this heading">¶</a></h4>
+<h4 id="梯度消失">梯度消失<a class="headerlink" href="#梯度消失" title="链接到此标题。">¶</a></h4>
 <p>标准 RNN 容易受到称为<em>梯度消失</em>的问题的影响。当网络靠前层的权重梯度在通过网络反向传播时变得非常小时，深度神经网络中就会出现这个问题。这可能导致训练缓慢和性能不佳。在 RNN 中，反向传播应用于展开的网络，而展开的网络往往非常深。此外，展开网络中 RNN 单元的所有副本共享相同的权重，这可能导致梯度以指数速度减小。有关梯度消失问题的更多详细信息，请参阅博客文章：<a class="reference external" href="https://dennybritz.com/posts/wildml/recurrent-neural-networks-tutorial-part-3/">随时间反向传播和梯度消失</a>。</p>
 </section>
 <section id="门控循环单元（GRU）">
-<h4 id="门控循环单元（GRU）">门控循环单元（GRU）<a class="headerlink" href="#门控循环单元（GRU）" title="Link to this heading">¶</a></h4>
+<h4 id="门控循环单元（GRU）">门控循环单元（GRU）<a class="headerlink" href="#门控循环单元（GRU）" title="链接到此标题。">¶</a></h4>
 <p>门控循环单元（GRU）是一种更先进的循环网络架构，旨在解决梯度消失问题。除了隐藏状态向量之外，GRU 还引入了所谓的<em>更新门</em>和<em>重置门</em>。这两个向量帮助模型决定哪些信息应该向前传递。它们可以被训练为保留从很久以前的信息，而不会随时间流逝而冲掉，或者去除与预测无关的信息。</p>
 <section id="重置门">
-<h5 id="重置门">重置门<a class="headerlink" href="#重置门" title="Link to this heading">¶</a></h5>
+<h5 id="重置门">重置门<a class="headerlink" href="#重置门" title="链接到此标题。">¶</a></h5>
 <p>该门由 GRU 单元用于决定要忘记多少过去的信息。它的计算公式如下：</p>
 <div class="math notranslate nohighlight">
 \[r_t = \sigma(W_{r} x_t + U_{r} h_{t-1} + b_r).\]</div>
 <p>输入向量 <span class="math notranslate nohighlight">\(x_t\)</span> 与权重矩阵 <span class="math notranslate nohighlight">\(W_r\)</span> 相乘。来自前一个时间步的隐藏状态 <span class="math notranslate nohighlight">\(h_{t-1}\)</span> 也被输入到单元中，并与它的权重矩阵 <span class="math notranslate nohighlight">\(U_r\)</span> 相乘。两个结果与偏置向量 <span class="math notranslate nohighlight">\(b_r\)</span> 相加，然后通过 sigmoid 激活函数将输出限制在 0 到 1 之间。</p>
 </section>
 <section id="更新门">
-<h5 id="更新门">更新门<a class="headerlink" href="#更新门" title="Link to this heading">¶</a></h5>
+<h5 id="更新门">更新门<a class="headerlink" href="#更新门" title="链接到此标题。">¶</a></h5>
 <p>更新门使用类似的公式计算：</p>
 <div class="math notranslate nohighlight">
 \[z_t = \sigma(W_{z} x_t + U_{z} h_{t-1} + b_z),\]</div>
 <p>但它有自己的权重 <span class="math notranslate nohighlight">\(W_z\)</span>、<span class="math notranslate nohighlight">\(U_z\)</span>、<span class="math notranslate nohighlight">\(b_z\)</span>，并且服务于不同的目的。如下所示，更新门帮助 GRU 单元决定有多少过去的信息应该传递到未来的步骤。</p>
 </section>
 <section id="隐藏状态候选">
-<h5 id="隐藏状态候选">隐藏状态候选<a class="headerlink" href="#隐藏状态候选" title="Link to this heading">¶</a></h5>
+<h5 id="隐藏状态候选">隐藏状态候选<a class="headerlink" href="#隐藏状态候选" title="链接到此标题。">¶</a></h5>
 <p>候选隐藏状态存储来自过去的相关信息。它的计算方式如下：</p>
 <div class="math notranslate nohighlight">
 \[\hat{h}_t = \tanh(W_{h} x_t + U_{h}(r_t \odot h_{t-1}) + b_h),\]</div>
@@ -654,7 +655,7 @@
 个分量中包含的记忆将在候选向量中被丢弃。</p>
 </section>
 <section id="隐藏状态更新">
-<h5 id="隐藏状态更新">隐藏状态更新<a class="headerlink" href="#隐藏状态更新" title="Link to this heading">¶</a></h5>
+<h5 id="隐藏状态更新">隐藏状态更新<a class="headerlink" href="#隐藏状态更新" title="链接到此标题。">¶</a></h5>
 <p>最后，隐藏状态更新为 <span class="math notranslate nohighlight">\(h_{t-1}\)</span> 和隐藏状态候选的混合：</p>
 <div class="math notranslate nohighlight">
 \[h_t =   z_t \odot h_{t-1} + (1-z_t) \odot  \hat{h}_t.\]</div>
@@ -664,7 +665,7 @@
 </section>
 </section>
 <section id="实践">
-<h2 id="实践">实践<a class="headerlink" href="#实践" title="Link to this heading">¶</a></h2>
+<h2 id="实践">实践<a class="headerlink" href="#实践" title="链接到此标题。">¶</a></h2>
 <p>在实践部分，我们将把循环神经网络应用于一个回归任务。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
@@ -707,7 +708,7 @@
 </div>
 </div>
 <section id="数据集">
-<h3 id="数据集">数据集<a class="headerlink" href="#数据集" title="Link to this heading">¶</a></h3>
+<h3 id="数据集">数据集<a class="headerlink" href="#数据集" title="链接到此标题。">¶</a></h3>
 <p>在本教程中，我们使用来自 <a class="reference external" href="https://arxiv.org/abs/1703.00564">MoleculeNet</a> 论文的 <a class="reference external" href="https://pytorch-geometric.readthedocs.io/en/2.2.0/modules/datasets.html#torch_geometric.datasets.QM9">QM9</a> 数据集。该数据集包含大约 130,000 个分子及其量子化学性质。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
@@ -893,7 +894,7 @@
 </div>
 <p>在本教程中，我们将构建一个模型，根据上表中 <code class="docutils literal notranslate"><span class="pre">smiles</span></code> 列提供的分子字符串表示来预测其中一个性质——偶极矩 <code class="docutils literal notranslate"><span class="pre">mu</span></code>。</p>
 <section id="预处理">
-<h4 id="预处理">预处理<a class="headerlink" href="#预处理" title="Link to this heading">¶</a></h4>
+<h4 id="预处理">预处理<a class="headerlink" href="#预处理" title="链接到此标题。">¶</a></h4>
 <p>首先，定义我们将用于数据预处理的类和辅助函数。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
@@ -1079,7 +1080,7 @@ OHE:
 </section>
 </section>
 <section id="模型">
-<h3 id="模型">模型<a class="headerlink" href="#模型" title="Link to this heading">¶</a></h3>
+<h3 id="模型">模型<a class="headerlink" href="#模型" title="链接到此标题。">¶</a></h3>
 <p>在本教程中，我们比较两种循环网络。它们都包含一个循环层，后接一个全连接层，将最后一个时间步的隐藏状态转换为一维输出。在 <code class="docutils literal notranslate"><span class="pre">RNNRegressionModel</span></code> 中，我们使用标准 RNN 架构，而在 <code class="docutils literal notranslate"><span class="pre">GRURegressionModel</span></code> 中，我们使用更先进的 GRU 架构。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
@@ -1150,7 +1151,7 @@ OHE:
 </div>
 </section>
 <section id="训练">
-<h3 id="训练">训练<a class="headerlink" href="#训练" title="Link to this heading">¶</a></h3>
+<h3 id="训练">训练<a class="headerlink" href="#训练" title="链接到此标题。">¶</a></h3>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
@@ -1327,7 +1328,7 @@ Epoch 050 | train_loss: 0.29032 | val_loss: 0.31914
 </div>
 </section>
 <section id="评估">
-<h3 id="评估">评估<a class="headerlink" href="#评估" title="Link to this heading">¶</a></h3>
+<h3 id="评估">评估<a class="headerlink" href="#评估" title="链接到此标题。">¶</a></h3>
 <p>首先，我们比较模型在训练期间的表现。我们绘制了每个 epoch 在训练集和验证集上的损失。正如我们所见，GRU 模型训练更快，并且与标准 RNN 相比具有更好的整体性能。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
@@ -1398,11 +1399,11 @@ GRU test loss: 0.319
 </section>
 </section>
 <section id="讨论">
-<h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="Link to this heading">¶</a></h2>
+<h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
 <p>基于自然语言处理的模型被证明是广泛应用于分子相关任务的强大工具。在本教程中，我们介绍了循环神经网络架构的基础知识，并演示了它们在 QM9 数据集上的回归任务中的应用。我们学习了如何预处理 SMILES 字符串、使用 PyTorch 构建模型，以及训练模型预测分子的偶极矩。</p>
 </section>
 <section id="测验">
-<h2 id="测验">测验<a class="headerlink" href="#测验" title="Link to this heading">¶</a></h2>
+<h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>
 <ol class="arabic simple">
 <li><p>循环神经网络在训练过程中会遇到什么问题？</p></li>
 <li><p>在本教程中，我们使用了基于正则表达式的分词器。还可以使用哪些其他分词方法？</p></li>
