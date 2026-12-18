@@ -127,7 +127,11 @@ def fetch_talktorial(
 
     exclude = cfg.exclude_files
     if data_only:
-        exclude = exclude + ("README.md", "talktorial.ipynb")
+        exclude = exclude + (
+            "README.md",
+            "talktorial.ipynb",
+            "talktorial_zh.ipynb",
+        )
 
     output_dir = Path(".") if data_only else Path(folder_name)
     output_dir.mkdir(exist_ok=True)

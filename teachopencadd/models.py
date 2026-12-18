@@ -4,6 +4,8 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+from .config import settings
+
 
 @dataclass
 class Environment:
@@ -42,4 +44,13 @@ class Talktorial:
 
     @property
     def nb_file(self) -> Path:
-        return self.directory / "talktorial.ipynb"
+        """Path to the talktorial notebook.
+
+        Prefer the localized ``talktorial_zh.ipynb`` but keep the upstream
+        ``talktorial.ipynb`` as a fallback for workspaces using upstream files.
+        """
+        for name in (settings.talktorial_file, "talktorial.ipynb"):
+            candidate = self.directory / name
+            if candidate.exists():
+                return candidate
+        return self.directory / settings.talktorial_file

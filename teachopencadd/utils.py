@@ -128,7 +128,7 @@ def _talktorial_list_string(talktorials_dst_dir):
     if talktorials_dst_dir.is_dir():
         message.append("\nTalktorials available in your workspace:\n")
         for d in sorted(talktorials_dst_dir.glob("**/*")):
-            if (d / "talktorial.ipynb").exists():
+            if (d / "talktorial_zh.ipynb").exists() or (d / "talktorial.ipynb").exists():
                 message.append(f"  - {d.name}")
         message = "\n".join(message)
         return message

@@ -83,7 +83,7 @@ def _find_or_fetch_talktorial(t_id: str, cfg: Settings) -> Talktorial:
 def main(cfg: Settings = default_settings) -> int:
     parser = argparse.ArgumentParser(
         description="TeachOpenCADD 教程运行器",
-        epilog="访问 https://projects.volkamerlab.org/teachopencadd 获取更多信息。",
+        epilog="访问 https://github.com/ByteTora/teachopencadd-zh 获取更多信息。",
     )
     parser.add_argument("talktorial", nargs="?", help="教程 ID (例如 T001 或 1)")
     parser.add_argument(
@@ -140,6 +140,8 @@ def main(cfg: Settings = default_settings) -> int:
             return 0
 
         talk = _find_or_fetch_talktorial(t_id, cfg)
+        if not talk.nb_file.exists():
+            raise TeachOpenCADDError(f"未找到教程 notebook: {talk.nb_file}")
         env = configure_env(t_id, talk.req_file, cfg)
         env_vars = build_jupyter_env_vars(env)
 

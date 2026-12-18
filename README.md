@@ -43,18 +43,17 @@
 ## 让我们开始吧！
 
 <!-- markdown-link-check-disable -->
-[![GH Actions Docs](https://github.com/volkamerlab/teachopencadd/workflows/Docs/badge.svg)](https://projects.volkamerlab.org/teachopencadd/)
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/volkamerlab/TeachOpenCADD/master)
+[![GH Actions Docs](https://github.com/ByteTora/teachopencadd-zh/actions/workflows/docs.yml/badge.svg)](https://github.com/ByteTora/teachopencadd-zh/actions/workflows/docs.yml)
 <!-- markdown-link-check-enable -->
 
-如果您迫不及待地想要阅读项目内容，请访问[这里](https://projects.volkamerlab.org/teachopencadd/talktorials.html)的只读版本。
+如果您迫不及待地想要阅读项目内容，可以浏览 [teachopencadd/教程](teachopencadd/) 目录下的中文 Notebook，或查看 [docs](docs/) 中的文档。
 
-如果您想执行提供的笔记本，我们提供两种可能性：
+如果您想执行提供的笔记本，可以参考以下方式：
 
-- 在线使用 [Binder](https://mybinder.org/)。这需要大约10分钟准备时间，但不需要您进行任何设置。 点击这里使用: [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/volkamerlab/TeachOpenCADD/master). 一旦加载完成，您可以导航到 `teachopencadd/talktorials/`以找到可执行的示例。
-<!-- markdown-link-check-disable-next-line -->
+- 在本地克隆仓库后使用命令行工具：`git clone https://github.com/ByteTora/teachopencadd-zh.git`、`python -m pip install -e .`，再运行 `teachopencadd T001` 启动教程。命令行工具会为教程创建独立环境并安装对应的 `requirements.txt`。更多细节见[安装文档](docs/installing.rst)。
+- 也可以进入 `teachopencadd/教程/` 目录，用 JupyterLab 打开任意一篇 Notebook（需按该教程的 `requirements.txt` 自行安装依赖）。
+- 上游项目还提供 [Binder](https://mybinder.org/v2/gh/volkamerlab/TeachOpenCADD/master) 在线环境（英文内容）。
 
-- 在本地使用 `conda` 包. 更多细节在: [section of the documentation](https://projects.volkamerlab.org/teachopencadd/installing.html)。
 
 ## 动手学CADD KNIME 工作流
 

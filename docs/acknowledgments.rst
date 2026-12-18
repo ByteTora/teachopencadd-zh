@@ -1,15 +1,13 @@
-Acknowledgments
+致谢
 ===============
 
-TeachOpenCADD has been initiated by the members of `Volkamer Lab <https://volkamerlab.org/>`_,
-Charité - Universitätsmedizin Berlin, with special thanks to
-`@dominiquesydow <https://github.com/dominiquesydow/>`_,
-`@jaimergp <https://github.com/jaimergp/>`_ and
-`@AndreaVolkamer <https://github.com/andreavolkamer>`_.
-The platform has been filled with life by our students from the CADD courses taught in the
-bioinformatics program at Freie Universität Berlin.
+TeachOpenCADD 由柏林夏里特医学院（Charité - Universitätsmedizin Berlin）`Volkamer Lab <https://volkamerlab.org/>`_ 的成员发起，
+特别感谢
+`@dominiquesydow <https://github.com/dominiquesydow/>`_、
+`@jaimergp <https://github.com/jaimergp/>`_ 和
+`@AndreaVolkamer <https://github.com/andreavolkamer>`_。
+柏林自由大学（Freie Universität Berlin）生物信息学专业 CADD 课程的学生们让这个平台充满了活力。
 
-Many thanks to everyone who has contributed and is contributing to TeachOpenCADD
-by working on talktorials (check out the talktorial READMEs for author information)
-and/or by helping in any other way
-(see `GitHub contributors <https://github.com/volkamerlab/teachopencadd/graphs/contributors>`_).
+感谢所有曾经或正在为 TeachOpenCADD 做出贡献的人——无论是编写 talktorial
+（作者信息见各 talktorial 的 README），还是以其他方式提供帮助
+（见 `GitHub 贡献者 <https://github.com/volkamerlab/teachopencadd/graphs/contributors>`_）。

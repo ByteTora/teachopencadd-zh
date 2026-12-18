@@ -8,4 +8,4 @@ sphinx:
   configuration: docs/conf.py
 
 conda:
-  environment: devtools/conda-envs/test_env.yaml
+  environment: devtools/test_env.yml

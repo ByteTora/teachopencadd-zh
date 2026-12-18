@@ -11,13 +11,13 @@ class Settings:
         default_factory=lambda: Path.home() / ".teachopencadd_envs"
     )
     req_file: str = "requirements.txt"
-    talktorial_file: str = "talktorial.ipynb"
+    talktorial_file: str = "talktorial_zh.ipynb"
     is_win: bool = field(default_factory=lambda: sys.platform.startswith("win"))
-    repo_owner: str = "volkamerlab"
-    repo_name: str = "teachopencadd"
-    branch: str = "master"
+    repo_owner: str = "ByteTora"
+    repo_name: str = "teachopencadd-zh"
+    branch: str = "main"
     exclude_files: tuple[str, ...] = (".gitignore",)
-    api_root_path: str = "teachopencadd/talktorials/"
+    api_root_path: str = "teachopencadd/教程/"
 
     @property
     def api_base(self) -> str:
