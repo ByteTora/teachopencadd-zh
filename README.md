@@ -6,9 +6,9 @@
 ![TOC](https://img.shields.io/badge/Project-TeachOpenCADD-pink)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.1486226.svg)](https://doi.org/10.5281/zenodo.1486226)
 
-<!-- markdown-link-check-disable-next-line -->
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/volkamerlab/TeachOpenCADD/master)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![CI](https://github.com/ByteTora/teachopencadd-zh/actions/workflows/ci.yml/badge.svg)](https://github.com/ByteTora/teachopencadd-zh/actions/workflows/ci.yml)
+[![Docs](https://github.com/ByteTora/teachopencadd-zh/actions/workflows/docs.yml/badge.svg)](https://github.com/ByteTora/teachopencadd-zh/actions/workflows/docs.yml)
 
 
 > 如果您在出版物中使用了 TeachOpenCADD，请[引用](https://projects.volkamerlab.org/teachopencadd/citation.html)我们！
@@ -42,24 +42,74 @@
 
 ## 让我们开始吧！
 
-<!-- markdown-link-check-disable -->
-[![GH Actions Docs](https://github.com/ByteTora/teachopencadd-zh/actions/workflows/docs.yml/badge.svg)](https://github.com/ByteTora/teachopencadd-zh/actions/workflows/docs.yml)
-<!-- markdown-link-check-enable -->
-
 如果您迫不及待地想要阅读项目内容，可以浏览 [teachopencadd/教程](teachopencadd/) 目录下的中文 Notebook，或查看 [docs](docs/) 中的文档。
 
-如果您想执行提供的笔记本，可以参考以下方式：
+您可以选择在云端快速开始，或在本地进行完整开发。
 
-- 在本地克隆仓库后使用命令行工具：`git clone https://github.com/ByteTora/teachopencadd-zh.git`、`python -m pip install -e .`，再运行 `teachopencadd T001` 启动教程。命令行工具会为教程创建独立环境并安装对应的 `requirements.txt`。更多细节见[安装文档](docs/installing.rst)。
-- 也可以进入 `teachopencadd/教程/` 目录，用 JupyterLab 打开任意一篇 Notebook（需按该教程的 `requirements.txt` 自行安装依赖）。
-- 上游项目还提供 [Binder](https://mybinder.org/v2/gh/volkamerlab/TeachOpenCADD/master) 在线环境（英文内容）。
+### 在 Google Colab 中在线运行
+
+最快的方式是通过 **Google Colab**，无需安装。点击下方表格中的标题链接，即可在浏览器中打开并运行对应的中文 Notebook。
+
+| 教程 | 标题 |
+|     :-:    | :--- |
+|    T001    | [化合物数据获取 (ChEMBL)](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T001_%E6%9F%A5%E8%AF%A2ChEMBL/talktorial_zh.ipynb) |
+|    T002    | [分子筛选：ADME 和类先导化合物标准](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T002_%E5%8C%96%E5%90%88%E7%89%A9ADME/talktorial_zh.ipynb) |
+|    T003    | [分子筛选：不想要的子结构](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T003_%E5%8C%96%E5%90%88%E7%89%A9_%E4%B8%8D%E6%83%B3%E8%A6%81%E7%9A%84%E5%AD%90%E7%BB%93%E6%9E%84/talktorial_zh.ipynb) |
+|    T004    | [基于配体的筛选：化合物相似性](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T004_%E5%8C%96%E5%90%88%E7%89%A9_%E7%9B%B8%E4%BC%BC%E6%80%A7/talktorial_zh.ipynb) |
+|    T005    | [化合物聚类](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T005_%E5%8C%96%E5%90%88%E7%89%A9_%E8%81%9A%E7%B1%BB/talktorial_zh.ipynb) |
+|    T006    | [最大公共子结构](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T006_%E5%8C%96%E5%90%88%E7%89%A9_%E6%9C%80%E5%A4%A7%E5%85%AC%E5%85%B1%E5%AD%90%E7%BB%93%E6%9E%84/talktorial_zh.ipynb) |
+|    T007    | [基于配体的筛选：机器学习](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T007_%E5%8C%96%E5%90%88%E7%89%A9%E6%B4%BB%E6%80%A7%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/talktorial_zh.ipynb) |
+|    T008    | [蛋白质数据获取：蛋白质数据库 (PDB)](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T008_%E6%9F%A5%E8%AF%A2pdb/talktorial_zh.ipynb) |
+|    T009    | [基于配体的药效团](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T009_%E5%8C%96%E5%90%88%E7%89%A9%E8%8D%AF%E6%95%88%E5%9B%A2%E8%81%9A%E7%B1%BB/talktorial_zh.ipynb) |
+|    T010    | [结合位点相似性与脱靶预测](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T010_%E7%BB%93%E5%90%88%E4%BD%8D%E7%82%B9%E6%AF%94%E8%BE%83/talktorial_zh.ipynb) |
+|    T011    | [在线 API 网络服务查询](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T011_%E5%9C%A8%E7%BA%BFAPI%E7%BD%91%E7%BB%9C%E6%9C%8D%E5%8A%A1%E6%9F%A5%E8%AF%A2/talktorial_zh.ipynb) |
+|    T012    | [从KLIFS获取数据](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T012_KLIFS%E6%9F%A5%E8%AF%A2/talktorial_zh.ipynb) |
+|    T013    | [从 PubChem 获取数据](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T013_PubChem%E6%9F%A5%E8%AF%A2/talktorial_zh.ipynb) |
+|    T014    | [结合位点检测](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T014_%E7%BB%93%E5%90%88%E4%BD%8D%E7%82%B9%E6%A3%80%E6%B5%8B/talktorial_zh.ipynb) |
+|    T015    | [蛋白质-配体对接](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T015_%E8%9B%8B%E7%99%BD%E8%B4%A8-%E9%85%8D%E4%BD%93%E5%AF%B9%E6%8E%A5/talktorial_zh.ipynb) |
+|    T016    | [蛋白质-配体相互作用](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T016_%E8%9B%8B%E7%99%BD%E8%B4%A8-%E9%85%8D%E4%BD%93%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8/talktorial_zh.ipynb) |
+|    T017    | [高级NGLView使用](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T017_%E9%AB%98%E7%BA%A7NGLView%E4%BD%BF%E7%94%A8/talktorial_zh.ipynb) |
+|    T018    | [用于先导优化的自动化流程](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T018_%E8%87%AA%E5%8A%A8%E5%8C%96CADD%E6%B5%81%E7%A8%8B/talktorial_zh.ipynb) |
+|    T019    | [分子动力学模拟](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T019_%E5%88%86%E5%AD%90%E5%8A%A8%E5%8A%9B%E5%AD%A6%E6%A8%A1%E6%8B%9F/talktorial_zh.ipynb) |
+|    T020    | [分子动力学模拟分析](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T020_%E5%88%86%E5%AD%90%E5%8A%A8%E5%8A%9B%E5%AD%A6%E5%88%86%E6%9E%90/talktorial_zh.ipynb) |
+|    T021    | [独热编码（One-Hot Encoding）](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T021_%E7%8B%AC%E7%83%AD%E7%BC%96%E7%A0%81/talktorial_zh.ipynb) |
+|    T022    | [基于配体的筛选：神经网络](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T022_%E5%9F%BA%E4%BA%8E%E9%85%8D%E4%BD%93%E7%9A%84%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E7%AD%9B%E9%80%89/talktorial_zh.ipynb) |
+|    T023    | [什么是激酶？](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T023_%E4%BB%80%E4%B9%88%E6%98%AF%E6%BF%80%E9%85%B6/talktorial_zh.ipynb) |
+|    T024    | [激酶相似性：序列](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T024_%E6%BF%80%E9%85%B6%E5%BA%8F%E5%88%97%E7%9B%B8%E4%BC%BC%E6%80%A7/talktorial_zh.ipynb) |
+|    T025    | [激酶相似性：激酶口袋（KiSSim 指纹）](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T025_%E6%BF%80%E9%85%B6Kissim%E7%9B%B8%E4%BC%BC%E6%80%A7/talktorial_zh.ipynb) |
+|    T026    | [激酶相似性：相互作用指纹](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T026_%E6%BF%80%E9%85%B6%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E6%8C%87%E7%BA%B9%E7%9B%B8%E4%BC%BC%E6%80%A7/talktorial_zh.ipynb) |
+|    T027    | [激酶相似性：配体谱](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T027_%E6%BF%80%E9%85%B6%E9%85%8D%E4%BD%93%E8%B0%B1%E7%9B%B8%E4%BC%BC%E6%80%A7/talktorial_zh.ipynb) |
+|    T028    | [激酶相似性：不同视角比较](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T028_%E6%BF%80%E9%85%B6%E7%9B%B8%E4%BC%BC%E6%80%A7%E6%AF%94%E8%BE%83%E8%A7%86%E8%A7%92/talktorial_zh.ipynb) |
+|    T033    | [分子表示](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T033_%E5%88%86%E5%AD%90%E8%A1%A8%E7%A4%BA/talktorial_zh.ipynb) |
+|    T034    | [基于 RNN 的分子性质预测](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T034_%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/talktorial_zh.ipynb) |
+|    T035    | [基于 GNN 的分子性质预测](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T035_%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/talktorial_zh.ipynb) |
+|    T036    | [E(3)-不变图神经网络入门](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T036_E3%E7%AD%89%E5%8F%98%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/talktorial_zh.ipynb) |
+|    T037    | [不确定性估计](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T037_%E4%B8%8D%E7%A1%AE%E5%AE%9A%E6%80%A7%E4%BC%B0%E8%AE%A1/talktorial_zh.ipynb) |
+|    T038    | [蛋白质-配体相互作用预测](https://colab.research.google.com/github/ByteTora/teachopencadd-zh/blob/main/teachopencadd/%E6%95%99%E7%A8%8B/T038_%E8%9B%8B%E7%99%BD%E8%B4%A8-%E9%85%8D%E4%BD%93%E7%9B%B8%E4%BA%92%E4%BD%9C%E7%94%A8%E9%A2%84%E6%B5%8B/talktorial_zh.ipynb) |
+
+
+### 在本地运行
+
+本地运行方式及环境要求见[安装文档](docs/installing.rst)。简要步骤如下：
+
+```bash
+git clone https://github.com/ByteTora/teachopencadd-zh.git
+cd teachopencadd-zh
+python -m pip install -e .
+teachopencadd -l
+teachopencadd T001
+```
+
+`teachopencadd T001` 会为该教程创建独立环境、安装对应的 `requirements.txt` 中的依赖，并启动 Jupyter Notebook。您也可以进入 `teachopencadd/教程/` 目录，用 JupyterLab 打开任意一篇 Notebook（需按该教程的 `requirements.txt` 自行安装依赖）。
+
+上游项目还提供 [Binder](https://mybinder.org/v2/gh/volkamerlab/TeachOpenCADD/master) 在线环境（英文内容）。
 
 
 ## 动手学CADD KNIME 工作流
 
 <!-- markdown-link-check-disable-next-line -->
-[![DOI](https://img.shields.io/badge/DOI-10.1021%2Facs.jcim.9b00662-blue.svg)](https://pubs.acs.org/doi/10.1021/acs.jcim.9b00662)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3626897.svg)](https://doi.org/10.5281/zenodo.3626897)
+[![DOI](https://doi.org/10.1021%2Facs.jcim.9b00662-blue.svg)](https://pubs.acs.org/doi/10.1021/acs.jcim.9b00662)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3626897.svg)](https://zenodo.org/badge/DOI/10.5281/zenodo.3626897)
 [![KNIME Hub](https://img.shields.io/badge/KNIME%20Hub-TeachOpenCADD--KNIME-yellow.svg)](https://hub.knime.com/volkamerlab/spaces/Public/latest/TeachOpenCADD/TeachOpenCADD)
 
 如果你更倾向于在图形界面中工作，talktorials T001-T008 也以 [KNIME 工作流](https://hub.knime.com/volkamerlab/space/TeachOpenCADD/TeachOpenCADD)的形式提供。关于这个版本的任何问题，应该在[这篇](https://forum.knime.com/t/teachopencadd-knime/17174)文章的“讨论区”中提出。你需要创建一个 KNIME 账户才能使用论坛。

@@ -48,18 +48,14 @@ def test_all_tutorials_have_requirements_and_notebook():
         assert (directory / "requirements.txt").is_file(), (
             f"{directory.name} 缺少 requirements.txt"
         )
-        # T000 是模板目录，没有 notebook。
-        if not directory.name.startswith("T000_"):
-            assert (directory / "talktorial_zh.ipynb").is_file(), (
-                f"{directory.name} 缺少 talktorial_zh.ipynb"
-            )
+        assert (directory / "talktorial_zh.ipynb").is_file(), (
+            f"{directory.name} 缺少 talktorial_zh.ipynb"
+        )
 
 
 @pytest.mark.parametrize("talktorial_dir", _tutorial_dirs(), ids=lambda p: p.name[:4])
 def test_markdown_image_references_exist(talktorial_dir):
     notebook = talktorial_dir / "talktorial_zh.ipynb"
-    if not notebook.exists():
-        pytest.skip("模板目录没有 notebook")
 
     data = json.loads(notebook.read_text(encoding="utf-8"))
     missing = []
@@ -95,8 +91,6 @@ def test_all_nblink_targets_exist():
 @pytest.mark.parametrize("talktorial_dir", _tutorial_dirs(), ids=lambda p: p.name[:4])
 def test_data_file_references_exist(talktorial_dir):
     notebook = talktorial_dir / "talktorial_zh.ipynb"
-    if not notebook.exists():
-        pytest.skip("模板目录没有 notebook")
 
     data = json.loads(notebook.read_text(encoding="utf-8"))
     refs = set()
