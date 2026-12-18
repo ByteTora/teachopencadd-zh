@@ -25,10 +25,10 @@ from datetime import datetime
 
 # -- Project information -----------------------------------------------------
 
-project = "TeachOpenCADD"
+project = "动手学CADD"
 copyright = (
-    f"2018-{datetime.now().year}, Volkamer Lab. Project structure based on the "
-    "Computational Molecular Science Python Cookiecutter version 1.1"
+    f"2018-{datetime.now().year}, Volkamer Lab；中文翻译：ByteTora。"
+    "项目结构基于 Computational Molecular Science Python Cookiecutter 1.1"
 )
 author = "Volkamer Lab"
 
@@ -102,7 +102,8 @@ highlight_language = "none"
 
 # -- Options for HTML output -------------------------------------------------
 # -- HTML theme settings ------------------------------------------------
-html_short_title = "TeachOpenCADD"
+html_short_title = "动手学CADD"
+html_title = "动手学CADD 文档"
 html_show_sourcelink = True
 html_sidebars = {"**": ["logo-text.html", "globaltoc.html", "localtoc.html", "searchbox.html"]}
 
@@ -113,9 +114,8 @@ html_theme = "sphinx_material"
 # material theme options (see theme.conf for more information)
 html_theme_options = {
     # "base_url": "http://bashtage.github.io/sphinx-material/",
-    "repo_url": "https://github.com/volkamerlab/teachopencadd/",
-    "repo_name": "TeachOpenCADD",
-    "google_analytics_account": "G-Q6ZE82CNZB",
+    "repo_url": "https://github.com/ByteTora/teachopencadd-zh/",
+    "repo_name": "ByteTora/teachopencadd-zh",
     "html_minify": False,
     "html_prettify": False,
     "css_minify": False,
@@ -129,11 +129,11 @@ html_theme_options = {
     "master_doc": False,
     # "nav_title": "TeachOpenCADD",
     "nav_links": [
-        {"href": "talktorials", "internal": True, "title": "Our talktorials"},
-        {"href": "installing", "internal": True, "title": "Run locally"},
-        {"href": "contribute", "internal": True, "title": "Development"},
-        {"href": "contact", "internal": True, "title": "Contact"},
-        {"href": "citation", "internal": True, "title": "Citation"},
+        {"href": "talktorials", "internal": True, "title": "教程"},
+        {"href": "installing", "internal": True, "title": "本地运行"},
+        {"href": "contribute", "internal": True, "title": "参与开发"},
+        {"href": "contact", "internal": True, "title": "联系我们"},
+        {"href": "citation", "internal": True, "title": "引用"},
         # {
         #     "href": "https://squidfunk.github.io/mkdocs-material/",
         #     "internal": False,
@@ -141,9 +141,12 @@ html_theme_options = {
         # },
     ],
     "heroes": {
-        "index": "A teaching platform for computer-aided drug design",
-        "customization": "Configuration options to personalize your site.",
+        "index": "使用开源工具包和数据的计算机辅助药物设计（CADD）教学平台",
     },
+    "localtoc_label_text": "本页目录",
+    "nav_previous_text": "上一页",
+    "nav_next_text": "下一页",
+    "search_placeholder_text": "搜索文档",
     "version_dropdown": False,
     # "version_json": "_static/versions.json",
     # "version_info": {
@@ -224,13 +227,13 @@ html_static_path = ["_static"]
 html_css_files = [
     "custom.css",
 ]
-html_js_files = []
+html_js_files = ["custom.js"]
 
 
 # -- Extension for opengraph -------------------------------------------------
 
-ogp_site_url = "https://projects.volkamerlab.org/teachopencadd/"
-ogp_image = "https://raw.githubusercontent.com/volkamerlab/teachopencadd/master/docs/_static/images/TeachOpenCADD_topics.png"
+ogp_site_url = "https://bytetora.github.io/teachopencadd-zh/"
+ogp_image = "https://raw.githubusercontent.com/ByteTora/teachopencadd-zh/main/docs/_static/images/TeachOpenCADD_topics.png"
 ogp_description_length = 300
 ogp_type = "website"
 

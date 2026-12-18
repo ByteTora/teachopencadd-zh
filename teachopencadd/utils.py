@@ -1,5 +1,5 @@
 """
-Helper functions and constants for the TeachOpenCADD talktorials
+TeachOpenCADD 教程使用的辅助函数与常量。
 """
 
 from pathlib import Path
@@ -14,7 +14,7 @@ except Exception:
 
 
 def seed_everything(seed=22):
-    """Set the RNG seed in Python and Numpy"""
+    """设置 Python 与 NumPy 的随机数种子。"""
     import random
     import os
     import numpy as np
@@ -25,15 +25,15 @@ def seed_everything(seed=22):
 
 
 def show_pdf(pdf_url):
-    """PDF viewer in notebook
+    """在 Notebook 中显示 PDF 查看器。
 
     Parameters
     ----------
     pdf_url : str
-            URL to the PDF file.
+        PDF 文件的 URL。
     Notes
     -----
-    You might need to click "File> Trust this notebook for this live PDF preview to work".
+    可能需要点击 “File > Trust this notebook” 才能使用实时 PDF 预览。
     """
     from IPython.display import display, HTML
 
@@ -50,12 +50,12 @@ def show_pdf(pdf_url):
 
 
 def pdbqt_to_pdbblock(pdbqt):
-    """File converter
+    """文件转换器。
 
     Parameters
     ----------
     pdbqt :
-        pdbqt file.
+        pdbqt 文件。
 
     """
     lines = []
@@ -68,11 +68,11 @@ def pdbqt_to_pdbblock(pdbqt):
 
 def _greeting_string():
     """
-    Print TeachOpenCADD greeting.
+    输出 TeachOpenCADD 问候语。
 
     Notes
     -----
-    Generated with https://manytools.org/hacker-tools/ascii-banner/ (Font: Mini)
+    使用 https://manytools.org/hacker-tools/ascii-banner/（字体：Mini）生成。
     """
 
     message = f"""
@@ -90,12 +90,12 @@ def _greeting_string():
 
 def _run_jlab_string(talktorials_dst_dir):
     """
-    Print command for starting JupyterLab from workspace folder.
+    输出从工作区目录启动 JupyterLab 的命令。
 
     Parameters
     ----------
     talktorials_dst_dir : str or pathlib.Path
-        Path to directory containing the talktorial folders.
+        包含各教程文件夹的目录路径。
     """
 
     talktorials_dst_dir = Path(talktorials_dst_dir)
@@ -113,12 +113,12 @@ Enjoy!
 
 def _talktorial_list_string(talktorials_dst_dir):
     """
-    Print a list of all talktorials.
+    输出所有教程的列表。
 
     Parameters
     ----------
     talktorials_dst_dir : str or pathlib.Path
-        Path to directory containing the talktorial folders.
+        包含各教程文件夹的目录路径。
     """
 
     talktorials_dst_dir = Path(talktorials_dst_dir)

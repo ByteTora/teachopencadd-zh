@@ -1,8 +1,8 @@
 """
-TeachOpenCADD is a collection of Jupyter Notebooks
-to help you learn or teach computer aided drug design concepts.
+TeachOpenCADD 是一个 Jupyter Notebook 合集，
+用于帮助学习或教授计算机辅助药物设计（CADD）概念。
 
-The notebooks themselves are located under ``教程/``.
+Notebook 本身位于 ``教程/`` 目录下。
 """
 
 from .config import Settings, settings

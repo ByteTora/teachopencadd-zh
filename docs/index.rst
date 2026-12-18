@@ -3,8 +3,8 @@
    你可以完全按自己的喜好调整本文件，但它至少应
    包含根 `toctree` 指令。
 
-TeachOpenCADD
-=============
+动手学CADD（TeachOpenCADD）
+===========================
 
    本网站免费并向所有用户开放，无需登录！
 
@@ -43,6 +43,7 @@ TeachOpenCADD 是一个由学生为学生开发的教学平台，提供 CADD 核
    :caption: 本地运行
 
    installing
+   user_guide
 
 .. toctree::
    :maxdepth: 1
