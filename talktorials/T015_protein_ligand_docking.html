@@ -8,10 +8,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://projects.volkamerlab.org/teachopencadd/talktorials/T015_protein_ligand_docking.html" />
 <meta property="og:site_name" content="TeachOpenCADD" />
-<meta property="og:description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Jaime Rodríguez-Guerra, 2019-2020, Volkamer 实验室, Dominique Sydow, 2019-2020, Volkamer 实验室, Michele Wichmann, 2020, Volkamer 实验室. 本教程的目标: 在本教程中，我们将使用分子对接来预测小分子在蛋白质结合位点中的结合模式。表皮生长因子受体（ EGFR ）将作为我们的靶标蛋白。我们尝试将已知的 EGFR 抑制..." />
+<meta property="og:description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Jaime Rodríguez-Guerra, 2019-20, Volkamer 实验室, Charité, Dominique Sydow, 2019-20, Volkamer 实验室, Charité, Michele Wichmann, 2019-20, 在 Volkamer 实验室, Charité 的学生工作, Maria Trofimova, CADD 研讨会, 2020, Charité/FU Berlin, D..." />
 <meta property="og:image" content="https://raw.githubusercontent.com/volkamerlab/teachopencadd/master/docs/_static/images/TeachOpenCADD_topics.png" />
 <meta property="og:image:alt" content="TeachOpenCADD" />
-<meta name="description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Jaime Rodríguez-Guerra, 2019-2020, Volkamer 实验室, Dominique Sydow, 2019-2020, Volkamer 实验室, Michele Wichmann, 2020, Volkamer 实验室. 本教程的目标: 在本教程中，我们将使用分子对接来预测小分子在蛋白质结合位点中的结合模式。表皮生长因子受体（ EGFR ）将作为我们的靶标蛋白。我们尝试将已知的 EGFR 抑制..." />
+<meta name="description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Jaime Rodríguez-Guerra, 2019-20, Volkamer 实验室, Charité, Dominique Sydow, 2019-20, Volkamer 实验室, Charité, Michele Wichmann, 2019-20, 在 Volkamer 实验室, Charité 的学生工作, Maria Trofimova, CADD 研讨会, 2020, Charité/FU Berlin, D..." />
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -489,13 +489,16 @@
 <p><strong>注：</strong> 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。</p>
 <p>作者：</p>
 <ul class="simple">
-<li><p>Jaime Rodríguez-Guerra, 2019-2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室</a></p></li>
-<li><p>Dominique Sydow, 2019-2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室</a></p></li>
-<li><p>Michele Wichmann, 2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室</a></p></li>
+<li><p>Jaime Rodríguez-Guerra, 2019-20, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室, Charité</a></p></li>
+<li><p>Dominique Sydow, 2019-20, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室, Charité</a></p></li>
+<li><p>Michele Wichmann, 2019-20, 在 <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室, Charité</a> 的学生工作</p></li>
+<li><p>Maria Trofimova, CADD 研讨会, 2020, Charité/FU Berlin</p></li>
+<li><p>David Schaller, 2020-21, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室, Charité</a></p></li>
+<li><p>Andrea Volkamer, 2021, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室, Charité</a></p></li>
 </ul>
 <section id="本教程的目标">
 <h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="链接到此标题。">¶</a></h2>
-<p>在本教程中，我们将使用分子对接来预测小分子在蛋白质结合位点中的结合模式。表皮生长因子受体（<a class="reference external" href="https://www.uniprot.org/uniprot/P00533">EGFR</a>）将作为我们的靶标蛋白。我们尝试将已知的 EGFR 抑制剂重新对接（re-dock）到 EGFR 的结合位点中，以重现实验中观察到的结合模式。</p>
+<p>在本教程中，我们将使用分子对接来预测小分子在蛋白质结合位点中的结合模式。表皮生长因子受体（<a class="reference external" href="https://www.uniprot.org/uniprot/P00533">EGFR</a>）将作为模型系统，用于讲解使用对接软件 <a class="reference external" href="https://sourceforge.net/projects/smina/">Smina</a>（AutoDock Vina 的一个分支）进行分子对接工作流的重要步骤。</p>
 <section id="理论-部分内容">
 <h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
@@ -528,26 +531,24 @@
 <ul>
 <li><p>Pagadala <em>等</em>, <a class="reference external" href="https://doi.org/10.1007/s12551-016-0247-1">Biophy Rev (2017), 9, 91-102</a></p></li>
 <li><p>Meng <em>等</em>, <a class="reference external" href="https://doi.org/10.2174/157340911795677602">Curr Comput Aided Drug Des (2011), 7, 2, 146-157</a></p></li>
+<li><p>Gromski <em>等</em>, <a class="reference external" href="https://doi.org/10.1038/s41570-018-0066-y">Nat Rev Chem (2019), 3, 119-128</a></p></li>
 </ul>
 </li>
-<li><p>对接着眼点：</p>
+<li><p>对接与评分函数评估：</p>
 <ul>
-<li><p>Fischer <em>等</em>, <a class="reference external" href="https://pubs.acs.org/doi/10.1021/acs.jcim.1c00698">J. Chem. Inf. Model. (2021), 61, 12, 5716-5729</a></p></li>
-</ul>
-</li>
-<li><p>Smina 对接程序：</p>
-<ul>
+<li><p>Warren <em>等</em>, <a class="reference external" href="https://doi.org/10.1021/jm050362n">J Med Chem (2006), 49, 20, 5912-31</a></p></li>
+<li><p>Wang <em>等</em>, <a class="reference external" href="https://doi.org/10.1039/c6cp01555g">Phys Chem Chem Phys (2016), 18, 18, 12964-75</a></p></li>
 <li><p>Koes <em>等</em>, <a class="reference external" href="https://doi.org/10.1021/ci300604z">J Chem Inf Model (2013), 53, 8, 1893-1904</a></p></li>
+<li><p>Kimber <em>等</em>, <a class="reference external" href="https://doi.org/10.3390/ijms22094435">Int J Mol Sci (2021), 22, 9, 1-34</a></p></li>
+<li><p>McNutt <em>等</em>, <a class="reference external" href="https://doi.org/10.1186/s13321-021-00522-2">J Cheminform (2021), 13, 43, 13-43</a></p></li>
 </ul>
 </li>
-<li><p>NGLView 用于对接可视化：</p>
+<li><p>对接结果的视觉检查：Fischer <em>等</em>, <a class="reference external" href="https://doi.org/10.1021/acs.jmedchem.0c02227">J Med Chem (2021), 64, 5, 2489–2500</a></p></li>
+<li><p>所用工具</p>
 <ul>
-<li><p>Nguyen <em>等</em>, <a class="reference external" href="https://doi.org/10.1093/bioinformatics/btx789">Bioinformatics (2018), 34, 7, 1241-1242</a></p></li>
-</ul>
-</li>
-<li><p>OpenBabel：</p>
-<ul>
-<li><p>O’Boyle <em>等</em>, <a class="reference external" href="https://doi.org/10.1186/1758-2946-3-33">J Cheminform (2011), 3, 33</a></p></li>
+<li><p><a class="reference external" href="http://openbabel.org">OpenBabel</a></p></li>
+<li><p><a class="reference external" href="https://sourceforge.net/projects/smina/">Smina</a></p></li>
+<li><p><a class="reference external" href="http://nglviewer.org/nglview/latest/">NGLView</a></p></li>
 </ul>
 </li>
 </ul>
@@ -582,66 +583,87 @@
 <ul class="simple">
 <li><p>输入文件准备，例如质子化和转换为特定文件格式</p></li>
 <li><p>在结合口袋内对配体进行构象采样</p></li>
-<li><p>对采样构象进行评分</p></li>
+<li><p>对生成的对接姿势进行评分</p></li>
+<li><p>后处理，例如保存一组多样化且评分较高的对接姿势以供进一步分析</p></li>
 </ul>
-<p><img alt="Docking workflow" src="../_images/docking_workflow.png"/></p>
-<p><em>图 2：</em> 分子对接工作流（图由 Dominique Sydow 提供）。</p>
+<div class="line-block">
+<div class="line"><img alt="Docking workflow" src="../_images/docking_workflow.png"/></div>
+<div class="line"><strong>图 2：</strong> 分子对接工作流，<em>Michele Wichmann</em> 和 <em>David Schaller</em></div>
+</div>
 </section>
 <section id="采样算法">
 <h3 id="采样算法">采样算法<a class="headerlink" href="#采样算法" title="链接到此标题。">¶</a></h3>
-<p>目前大多数可用的分子对接工具使用以下一种或多种算法来对蛋白质结合口袋中配体的构象进行采样（<a class="reference external" href="https://doi.org/10.2174/157340911795677602">Curr Comput Aided Drug Des (2011), 7, 2, 146-157</a>）：</p>
+<p>目前大多数可用的分子对接工具使用以下一种或多种算法来对蛋白质结合口袋中配体的构象进行采样（<a class="reference external" href="https://doi.org/10.2174/157340911795677602">Curr Comput Aided Drug Des (2011), 7, 2, 146-157</a>）。</p>
 <ul class="simple">
-<li><p><strong>形状互补性</strong>：使用基于片段的方法对配体-受体的几何互补性进行采样（例如 DOCK, FRED）</p></li>
-<li><p><strong>系统搜索</strong>：对分子的所有自由度进行系统采样，以列举配体的可能构象（例如 Glide, eHITS）</p></li>
-<li><p><strong>随机搜索</strong>：随机改变配体的构象（例如 AutoDock, Gold, MOE）</p>
+<li><p><strong>匹配算法（MA）</strong> 比较配体构象与蛋白质结合口袋的形状相似性，通常还包括化学信息，例如氢键受体和供体。使用 MA 进行构象采样的程序通常属于最快的对接程序。然而，这些程序需要预先计算用于形状比较的配体构象。如果该构象库中不存在具有生物学相关性的构象，算法就会失败。</p></li>
+<li><p>在<strong>增量构建</strong>方法中，首先通过断裂可旋转键将配体拆解为较小的片段。首先将其中一个片段（例如最大的片段）放置到结合口袋中。随后，通过在核心片段的适当位置连接其余片段，在结合口袋内逐步构建出完整的配体。增量构建属于最快的一类算法，但仅限于中等大小的配体，因为片段数量的增加可能导致组合爆炸，从而极大地拖慢对接计算。</p></li>
+<li><p><strong>随机方法</strong>通过刚体的旋转和平移以及键的旋转来对配体构象进行采样。</p>
 <ul>
-<li><p>蒙特卡洛（Monte Carlo, MC）</p></li>
-<li><p>遗传算法（Genetic Algorithm, GA）</p></li>
+<li><p><strong>蒙特卡洛方法</strong>生成随机的放置，并使用基于能量的选择标准评估在蛋白质结合口袋内得到的构象。如果该姿势通过某一阈值，则保存该构象，随后对其进行随机修改以生成另一个构象。重复此过程，直到达到预先定义的构象数量。</p></li>
+<li><p><strong>遗传算法</strong>受到达尔文<em>进化论</em>中自然选择概念的启发。配体姿势的几何属性因此被存储在所谓的<em>染色体</em>上，这些染色体定义了配体的构象。突变和交叉等遗传操作被用来采样配体的构象空间。然后使用评分函数来评估结合口袋内构象的质量。具有最高评分的遗传改变群体最终被用于产生新一代，这类似于达尔文“适者生存”的概念。</p></li>
 </ul>
 </li>
 </ul>
 </section>
 <section id="评分函数">
 <h3 id="评分函数">评分函数<a class="headerlink" href="#评分函数" title="链接到此标题。">¶</a></h3>
-<p>评分函数用于区分正确和错误的对接姿势，即优先选择活性分子而非非活性分子。评分函数需要尽可能精确，同时应消耗较少的计算资源。目前有两种主要的评分函数类型：</p>
+<p>评分函数用于区分正确和错误的对接姿势，即优先选择活性分子而非非活性分子。它们需要尽可能准确，同时应消耗较少的计算时间。因此，为了降低计算成本，它们包含了许多假设和简化（<a class="reference external" href="https://doi.org/10.2174/157340911795677602">Curr Comput Aided Drug Des (2011), 7, 2, 146-157</a>，<a class="reference external" href="https://doi.org/10.3390/ijms22094435">Int J Mol Sci (2021), 22, 9, 1-34</a>，<a class="reference external" href="https://doi.org/10.1186/s13321-021-00522-2">J Cheminform (2021), 13, 43, 13-43</a>）。</p>
 <ul class="simple">
-<li><p><strong>基于力场</strong>：基于参数的函数，使用原子坐标来估算蛋白质-配体结合能，例如 DOCK、Gold。</p></li>
-<li><p><strong>经验性</strong>：基于参数的函数，使用可训练的数据集来拟合实验数据，例如 AutoDock、Glide、Smina。</p></li>
+<li><p><strong>基于力场</strong>的评分函数通过计算蛋白质-配体复合物的非键相互作用（例如范德华力、静电相互作用）的强度来估算结合能。这类方法的扩展还包括对配体结合时的熵和去溶剂化罚项的估算。这类评分函数的缺点是其计算成本相对较高。</p></li>
+<li><p><strong>经验性</strong>评分函数基于一些系数，这些系数用于估算不同相互作用类型（例如氢键、离子相互作用、疏水接触）的贡献。这些系数来自对具有已知结合亲和力的蛋白质-配体复合物的回归分析。</p></li>
+<li><p><strong>基于知识</strong>的评分函数整合了实验解析的蛋白质-配体复合物的统计分析结果，这些分析收集了蛋白质与配体之间观察到的原子间接触频率和距离信息。如果对接姿势表现出统计分析中经常观察到的接触特征，则会获得更高的评分。</p></li>
+<li><p><strong>基于 ML/DL</strong> 的评分函数是在一组可用的、具有已知结合亲和力的蛋白质-配体复合物上训练的机器学习（ML）/深度学习（DL）模型。在这里，蛋白质-配体复合物被编码为计算机可读的格式，例如相互作用指纹或图。这类评分函数可以在后处理阶段用于更准确地对命中化合物进行排序，也可以在姿势评估步骤中使用。</p></li>
 </ul>
-<p>一些对接软件支持使用来自不同评分函数的共识评分（consensus scoring），以增加识别真实结合模式的概率。</p>
-<p>ℹ <strong>提示</strong>：可以查看 Schrödinger 提供的这些培训视频，以回顾<a class="reference external" href="https://www.youtube.com/watch?v=u49k72rUdyc">药物-靶标相互作用</a>和<a class="reference external" href="https://www.schrodinger.com/training/videos/small-molecule-drug-discovery/hands-demo-covalent-docking-maestro">蛋白质-配体对接</a>的可视化演示。</p>
+<p>ℹ <strong>提示</strong>：可以查看 Schrödinger 提供的这些培训视频，以回顾<a class="reference external" href="https://www.youtube.com/watch?v=u49k72rUdyc">药物-靶标相互作用</a>和<a class="reference external" href="https://www.schrodinger.com/training/videos/small-molecule-drug-discovery/protein-ligand-docking">蛋白质-配体对接</a>的可视化演示。</p>
 </section>
 <section id="局限性">
 <h3 id="局限性">局限性<a class="headerlink" href="#局限性" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
-<li><p>对接程序可以在对接计算过程中将某些残基侧链视为柔性，以考虑结合口袋的灵活性。然而，蛋白质-配体结合的动态性和适应性在对接计算中难以得到充分的探索。</p></li>
-<li><p>目前可用的评分函数通常对于对接姿势排名和虚拟筛选来说还不够精确。</p></li>
-<li><p>配体的质子化对对接结果有很大影响，但大多数对接程序需要预先定义的质子化状态。</p></li>
-<li><p>在对接过程中，共晶水分子通常被去除，尽管它们可能对结合过程至关重要。</p></li>
-<li><p>由于缺乏足够且一致的结构训练数据，涉及非锌类金属的金属配位难以正确处理。</p></li>
+<li><p>对接程序可以在对接计算过程中将某些残基侧链视为柔性，以考虑结合口袋的灵活性。然而，蛋白质-配体对接尚未充分探索蛋白质-配体结合的动态性和适应性。这可能导致假阳性：即使配体在结合口袋中找到了合适的姿势，在允许蛋白质探索近极小构象之前，这一位置并不能得到保证。因此，现在推荐进行短时间的分子动力学模拟，以评估预测结合姿势的稳定性（<a class="reference external" href="https://doi.org/10.2174/157340911795677602">Curr Comput Aided Drug Des (2011), 7, 2, 146-157</a>）。</p></li>
+<li><p>对接程序使用的评分函数必须计算成本低廉。虽然其准确度足以区分好姿势和坏姿势，但在对最佳姿势进行排序时可能存在问题。例如，虽然大多数流行的对接程序能够在其计算中找到实验中的姿势，但该姿势很少是所提出集合中最好的那个。此外，多项回顾性研究表明，对接评分往往与结合亲和力相关性较差（<a class="reference external" href="https://doi.org/10.1021/jm050362n">J Med Chem (2006), 49, 20, 5912-31</a>，<a class="reference external" href="https://doi.org/10.1039/c6cp01555g">Phys Chem Chem Phys (2016), 18, 18, 12964-75</a>）。</p></li>
+<li><p>为了降低计算成本，对接流程仅在蛋白质的一个子集（通常围绕已知的结合口袋）中进行。如果结合口袋不是先验已知的，选择正确的结合位点可能成为另一个挑战。</p></li>
+<li><p>为了最大化计算的准确性，配体和蛋白质结构必须经过适当的准备。氨基酸和配体的质子化状态可能很难处理正确，尤其是对于（潜在的）互变异构体。这又构成了导致不良结果的另一个原因。</p></li>
 </ul>
 </section>
 <section id="视觉检查">
 <h3 id="视觉检查">视觉检查<a class="headerlink" href="#视觉检查" title="链接到此标题。">¶</a></h3>
-<p>由于前述采样算法和对接评分函数的局限性，在大多数对接场景中，视觉检查是常规步骤。有趣的是，一项调查显示，分子建模专家在识别真实的结合模式时优于评分函数（<a class="reference external" href="https://doi.org/10.1021/jm4011029">J. Med. Chem. (2014), 57, 7, 2817-2825</a>），即使视觉检查在对接结果数量很大的情况下存在已知瓶颈。</p>
-<p>在本教程中，我们通过将共晶配体重新对接到其结合位点来评估对接程序，即评估是否能重现实验观察到的结合模式。</p>
+<p>由于上述采样算法和对接评分函数的局限性，在大多数对接场景中通常会进行视觉检查。有趣的是，一项调查显示，分子建模专家认为对接评分是选择对接姿势时最不重要的标准（<a class="reference external" href="https://doi.org/10.1021/acs.jmedchem.0c02227">J Med Chem (2021), 64, 5, 2489–2500</a>）。相反，在选择对接姿势时会使用以下标准：</p>
+<ul class="simple">
+<li><p>与所关注蛋白质的可用晶体结构中观察到的结合模式的相似性</p></li>
+<li><p>配体与蛋白质在空间位阻以及静电和疏水性质上的互补性</p>
+<ul>
+<li><p>配体和蛋白质中未满足的氢键供体和受体基团</p></li>
+<li><p>暴露于溶剂的疏水性配体部分</p></li>
+</ul>
+</li>
+<li><p>与对蛋白质功能（例如酶活性）至关重要的侧链或金属离子之间的相互作用</p></li>
+<li><p>氢键的相互作用伙伴和定位</p>
+<ul>
+<li><p>在封闭的疏水性蛋白质环境中与蛋白质骨架形成的氢键被认为更有利</p></li>
+<li><p>与带电荷且暴露于溶剂的蛋白质侧链形成的氢键被认为不太有利</p></li>
+</ul>
+</li>
+<li><p>结合口袋中水分子的取代或与水分子的相互作用</p></li>
+<li><p>配体结合引起的蛋白质和配体应变</p></li>
+</ul>
+<p>然而，对接姿势的视觉检查也存在相当大的局限性。当然，视觉检查的成功在很大程度上取决于参与科学家的经验和直觉。此外，考虑到虚拟筛选中的可用化学空间，视觉检查只能针对相当少的分子进行。因此，视觉检查通常仅限于虚拟筛选流程中评分最高的分子，或仅针对科学家特别感兴趣的一小部分配体进行。最后，如果对接程序没有采样到正确的结合姿势，再优秀的专家也无法选出它。</p>
 </section>
 <section id="对接软件">
 <h3 id="对接软件">对接软件<a class="headerlink" href="#对接软件" title="链接到此标题。">¶</a></h3>
-<p>以下列举了几个有代表性的对接程序，并根据其免费许可的可用性进行了分类。更全面的列表可以在 <a class="reference external" href="https://en.wikipedia.org/wiki/List_of_protein-ligand_docking_software">Wikipedia</a> 找到。</p>
-<p><strong>商业软件</strong>：</p>
+<p>下面列举了几种有代表性的对接程序，并按照免费许可的可用性进行了分类。更全面的列表可以在 <a class="reference external" href="https://en.wikipedia.org/wiki/List_of_protein-ligand_docking_software">Wikipedia</a> 找到。</p>
+<p><strong>商业软件</strong></p>
 <ul class="simple">
-<li><p><a class="reference external" href="https://www.schrodinger.com/glide">Schrödinger Glide</a></p></li>
-<li><p><a class="reference external" href="https://www.ccdc.cam.ac.uk/solutions/csd-discovery/Components/Gold/">CCDC Gold</a></p></li>
-<li><p><a class="reference external" href="https://www.chemcomp.com/Products.htm">Chemical Computing Group MOE</a></p></li>
+<li><p><a class="reference external" href="https://www.ccdc.cam.ac.uk/solutions/csd-discovery/components/gold/">GOLD</a></p></li>
+<li><p><a class="reference external" href="https://www.schrodinger.com/glide">Glide</a></p></li>
+<li><p><a class="reference external" href="https://www.biosolveit.de/FlexX/">FlexX</a></p></li>
 </ul>
-<p><strong>对学术界免费</strong>：</p>
+<p><strong>对学术界免费</strong></p>
 <ul class="simple">
 <li><p><a class="reference external" href="http://autodock.scripps.edu/">AutoDock</a></p></li>
-<li><p>AutoDock Vina（<a class="reference external" href="https://doi.org/10.1002/jcc.21334">论文</a>、<a class="reference external" href="http://vina.scripps.edu/">网站</a>）</p></li>
-<li><p>Smina（<a class="reference external" href="https://doi.org/10.1021/ci300604z">论文</a>、<a class="reference external" href="https://sourceforge.net/projects/smina/">网站</a>）</p></li>
-<li><p><a class="reference external" href="https://ccsb.scripps.edu/adfr/">AutoDockFR</a></p></li>
-<li><p><a class="reference external" href="https://www.eyesopen.com/">OpenEye</a>（部分免费）</p></li>
+<li><p><a class="reference external" href="http://vina.scripps.edu/">AutoDock Vina</a></p></li>
+<li><p><a class="reference external" href="http://dock.compbio.ucsf.edu/">DOCK</a></p></li>
+<li><p><a class="reference external" href="https://www.eyesopen.com/">OpenEye</a></p></li>
+<li><p><a class="reference external" href="https://sourceforge.net/projects/smina/">Smina</a></p></li>
 </ul>
 </section>
 </section>
@@ -649,11 +671,9 @@
 <h2 id="实践">实践<a class="headerlink" href="#实践" title="链接到此标题。">¶</a></h2>
 <p>在本教程中，我们将使用对接软件 <a class="reference external" href="https://sourceforge.net/projects/smina/">Smina</a> 将共晶配体重新对接到 EGFR 的蛋白质结合口袋中。</p>
 <ul class="simple">
-<li><p>Smina（<a class="reference external" href="https://doi.org/10.1021/ci300604z">J Chem Inf Model (2013), 53, 8, 1893-1904</a>）是 AutoDock Vina 的一个分支，具有改进的评分功能和能量最小化算法。默认情况下，它使用了一种自定义的经验评分函数，但也支持用户自定义的评分函数。Smina 是基于命令行使用的，提供了许多自定义参数，我们可以使用 Python 进行封装，将其集成到我们的工作流中。</p></li>
-<li><p>我们将使用 <a class="reference external" href="http://openbabel.org">OpenBabel</a> 的 Python 接口 <code class="docutils literal notranslate"><span class="pre">pybel</span></code> 来准备蛋白质和配体结构（为对接计算做准备）。</p></li>
-<li><p>可视化在 <a class="reference external" href="http://nglviewer.org/nglview/latest/">NGLView</a> 的帮助下完成。</p></li>
+<li><p>Smina（<a class="reference external" href="https://doi.org/10.1021/ci300604z">J Chem Inf Model (2013), 53, 8, 1893-1904</a>）属于 AutoDock 系列对接软件，在对接之前需要对蛋白质和配体进行准备。</p></li>
+<li><p>对接完成后，将分析结果与晶体结构的偏差。</p></li>
 </ul>
-<p>我们使用 EGFR 与共晶配体 IRE（<a class="reference external" href="https://www.rcsb.org/structure/2ITO">PDB ID: 2ito</a>）作为示例结构，并尝试重现其结合模式。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
@@ -699,7 +719,7 @@
 </div>
 <section id="蛋白质与配体的准备">
 <h3 id="蛋白质与配体的准备">蛋白质与配体的准备<a class="headerlink" href="#蛋白质与配体的准备" title="链接到此标题。">¶</a></h3>
-<p>基于 AutoDock 套件的程序要求蛋白质和配体以 <code class="docutils literal notranslate"><span class="pre">PDBQT</span></code> 格式准备。这种文件格式与 PDB 格式非常相似，但额外存储了原子类型和部分电荷的信息。在 AutoDock 套件中，这些信息用于评分函数来评估蛋白质-配体相互作用。在将 PDB 和 SMILES 格式转换为 PDBQT 格式之前，需要进行一些准备步骤，例如根据给定的 pH 值设置正确的质子化状态。我们将使用 <code class="docutils literal notranslate"><span class="pre">pybel</span></code>（OpenBabel 的 Python 接口）来完成这一任务。</p>
+<p>基于 AutoDock 软件的程序要求蛋白质和配体以 <code class="docutils literal notranslate"><span class="pre">PDBQT</span></code> 格式进行准备。这种文件格式与 PDB 格式非常相似，但额外存储了原子类型和部分电荷的信息。幸运的是，<a class="reference external" href="http://openbabel.org">OpenBabel</a> 软件包提供了这一功能。首先，我们将从蛋白质数据银行（Protein Data Bank）获取 EGFR 的蛋白质-配体复合物（<a class="reference external" href="https://www.rcsb.org/structure/2ito">2ITO</a>），将蛋白质保存为 PDB 文件，并使用 OpenBabel 将其转换为 PDBQT 格式。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
@@ -774,7 +794,7 @@
 </div>
 </div>
 <p><strong>准备配体</strong></p>
-<p>接下来，我们将处理配体的准备工作。由于我们希望将共晶配体重新对接到结合位点中，我们可以直接从蛋白质数据银行（Protein Data Bank）获取 SMILES 格式的配体（配体 ID：<a class="reference external" href="https://www.rcsb.org/ligand/IRE">IRE</a>）。</p>
+<p>接下来，我们将处理配体的准备工作。由于我们希望将共晶配体重新对接到结合位点中，我们可以直接从蛋白质数据银行（Protein Data Bank）获取 SMILES 格式的配体（配体 ID：<a class="reference external" href="https://www.rcsb.org/ligand/IRE">IRE</a>）。同样，我们将使用 OpenBabel 生成 PDBQT 文件（包括生成三维构象）。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
@@ -827,8 +847,13 @@
 </section>
 <section id="结合位点定义">
 <h3 id="结合位点定义">结合位点定义<a class="headerlink" href="#结合位点定义" title="链接到此标题。">¶</a></h3>
-<p>理论上，可以考虑将整个蛋白质作为结合位点进行对接计算。然而，由于对接算法已知的局限性，通常建议将结合位点限制在对接程序搜索的主要区域。在这里，我们将配体 Ire 的结合口袋限制在距离共晶配体 14 Å 的范围内。</p>
-<p>我们使用 <code class="docutils literal notranslate"><span class="pre">opencadd.structure</span></code> 中内置的功能来提取结合位点定义。</p>
+<p>理论上，可以考虑将整个蛋白质作为结合位点进行对接计算。然而，由于对接算法已知的局限性，始终建议将结合位点限制在特定的感兴趣区域，以提高性能和准确性。在这里，我们可以使用共晶配体的坐标，通过一个矩形盒子来定义结合位点。</p>
+<ul class="simple">
+<li><p>我们将计算分子的几何中心，它代表矩形盒子的中心，</p></li>
+<li><p>以及分子在每个维度上的长度，它对应矩形盒子的边长。</p></li>
+<li><p>此外，我们会在每个维度上增加 5 Å 的缓冲，以便正确放置比共晶配体更大或以不同方式结合的配体。</p></li>
+<li><p>如果没有可用的共晶配体，也可以使用结合位点检测算法来识别用于对接的感兴趣区域（参见关于结合位点检测算法的<strong>教程 T014</strong>）。</p></li>
+</ul>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
@@ -843,13 +868,12 @@
 </section>
 <section id="对接计算">
 <h3 id="对接计算">对接计算<a class="headerlink" href="#对接计算" title="链接到此标题。">¶</a></h3>
-<p>最后，我们可以进行实际的对接计算了。Smina 是一个命令行工具，目前没有提供 Python API。</p>
+<p>最后，我们可以进行实际的对接计算了。Smina 是一个命令行工具，目前不提供 Python API。</p>
 <ul class="simple">
 <li><p>不过，我们可以编写一个函数，负责生成正确的命令并执行计算。</p></li>
-<li><p>函数 <code class="docutils literal notranslate"><span class="pre">run_smina</span></code> 需要输入配体结构（PDBQT 格式）、蛋白质结构（PDBQT 格式）、蛋白质结合位点以及对接的 exhaustiveness（详尽性）参数。该函数返回安装了配体对接姿势的蛋白质结构。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">smina</span></code> 可执行文件已经预装在 <code class="docutils literal notranslate"><span class="pre">teachopencadd</span></code> conda 环境中。因此，直接执行 <code class="docutils literal notranslate"><span class="pre">smina</span></code> 就可以像执行其他已安装命令一样。</p></li>
+<li><p>除了提供配体、蛋白质和结合口袋的信息外，我们还可以通过设置要生成的对接姿势数量，以及更改控制独立对接计算次数的 exhaustiveness（详尽性），来调整对接计算的行为。</p></li>
 </ul>
-<p><strong>注意</strong>：由于计算时间可能较长，我们生成的结果已经预先计算好并保存在 <code class="docutils literal notranslate"><span class="pre">data</span></code> 文件夹中。如果你想自己执行对接过程，请设置 <code class="docutils literal notranslate"><span class="pre">RUN_DOCKING</span> <span class="pre">=</span> <span class="pre">True</span></code>。</p>
+<p><strong>注意：</strong> 根据 CPU 速度和对接设置的不同，此步骤可能需要几分钟。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
@@ -978,7 +1002,8 @@ Loop time 25.464
 
 </pre></div></div>
 </div>
-<p>输出是一个包含对接姿势的文件，以及一个基于文本的对接结果描述，包括估计的亲和力以及每个姿势与亲和力预测最高的姿势之间的均方根偏差（RMSD）（<a class="reference external" href="http://vina.scripps.edu/manual.html">Vina 输出格式说明</a>）。</p>
+<p>输出是一个包含对接姿势的文件，以及一个基于文本的对接结果描述，其中包括估计的亲和力，以及每个姿势与预测亲和力最高的姿势之间的均方根偏差（RMSD）（<a class="reference external" href="https://vina.scripps.edu/manual/">Vina 输出格式说明</a>）。</p>
+<p>让我们再检查一下输出文件是否已生成。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
@@ -1000,8 +1025,8 @@ True
 </section>
 <section id="对接结果可视化">
 <h3 id="对接结果可视化">对接结果可视化<a class="headerlink" href="#对接结果可视化" title="链接到此标题。">¶</a></h3>
-<p>现在，让我们分析对接结果。我们是否能够重现实验解析结构中观察到的结合模式？</p>
-<p>生成了多个结合姿势并保存为单个 SDF 文件。为了能够单独检查每个对接姿势，我们提供了一个辅助函数 <code class="docutils literal notranslate"><span class="pre">split_sdf_file</span></code> 来拆分该文件。我们将所有对接姿势以列表形式读入，并选择最佳的 N 个对接姿势显示在下方的 NGLView 查看器中。</p>
+<p>现在，让我们分析对接结果。我们能否重现实验解析结构中观察到的结合模式？</p>
+<p>生成了多个结合姿势，并保存为单个 SDF 文件。为了使用 <a class="reference external" href="http://nglviewer.org/nglview/latest/">NGLView</a> 进行更清晰的可视化，我们将拆分该 SDF 文件，并将每个对接姿势保存到单独的文件中。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
@@ -1034,7 +1059,7 @@ True
 </pre></div>
 </div>
 </div>
-<p>在下一个单元中，我们可以分别可视化每个对接姿势，并将其与 X 射线结构中观察到的结合模式进行比较。你也可以提供包含所有配体的 SDF 文件，将它们一起可视化。共晶配体以原子着色（C：绿色）显示，而对接计算的配体则以橙色（C）显示。这些配体与蛋白质（灰色表面）结合位点叠加在一起。使用下拉菜单选择不同的对接姿势。</p>
+<p>在下一个单元中，我们可以分别可视化每个对接姿势，并将其与 X 射线结构中观察到的结合模式进行比较。你也可以提供包含所有配体的 SDF 文件，将它们一起可视化。共晶配体以球棍模型显示，对接姿势以 licorice（棒状）模型显示。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
@@ -1079,25 +1104,23 @@ True
 <img alt="../_images/talktorials_T015_protein_ligand_docking_43_0.png" src="../_images/talktorials_T015_protein_ligand_docking_43_0.png"/>
 </div>
 </div>
-<p>通过提供的可视化，你现在可以检查对接程序是否能够重现 X 射线结构中观察到的结合模式。此外，你还可以检查评分最优的对接姿势（<code class="docutils literal notranslate"><span class="pre">docking_pose_id</span> <span class="pre">=</span> <span class="pre">1</span></code>）是否比后续对接姿势更接近 X 射线结构。</p>
-<p>总结：</p>
-<ul class="simple">
-<li><p>Docking pose 1（最佳评分）似乎与实验结果吻合得最好。</p></li>
-<li><p>Docking pose 2 的重原子在结合口袋中偏离了共晶位置。</p></li>
-<li><p>Docking pose 3 似乎完全翻转了方向。</p></li>
-</ul>
+<p>通过提供的可视化，你现在可以检查对接程序是否能够重现 X 射线结构中观察到的结合姿势。此外，你还可以检查评分最佳的对接姿势（<code class="docutils literal notranslate"><span class="pre">docking_pose_id</span> <span class="pre">=</span> <span class="pre">1</span></code>）是否比评分最差的对接姿势（<code class="docutils literal notranslate"><span class="pre">docking_pose_id</span> <span class="pre">=</span> <span class="pre">10</span></code>）更接近 X 射线结构。</p>
 </section>
 </section>
 <section id="讨论">
 <h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
-<p>通过结合使用三种免费软件工具（<a class="reference external" href="http://openbabel.org">OpenBabel</a>、<a class="reference external" href="https://sourceforge.net/projects/smina/">Smina</a>、<a class="reference external" href="http://nglviewer.org/nglview/latest/">NGLView</a>），我们能够执行对接计算并在 Jupyter notebook 中可视化结果。这使我们可以评估对接软件是否能够重现实验观察到的结合模式。</p>
-<p>对于本例（EGFR PDB: 2ito，配体 IRE），Smina 被证明在评分最佳的结合姿势中成功重现了配体 Ire 的实验结合模式。</p>
+<div class="line-block">
+<div class="line">通过结合使用三种免费软件工具（<a class="reference external" href="http://openbabel.org">OpenBabel</a>、<a class="reference external" href="https://sourceforge.net/projects/smina/">Smina</a>、<a class="reference external" href="http://nglviewer.org/nglview/latest/">NGLView</a>），我们能够执行对接计算并可视化结果。</div>
+<div class="line">然而，我们面对的是一个相对简单的任务：重现实验观察到的结合模式。在这种情况下，结合口袋具有适合容纳配体的理想蛋白质构象。其他配体的对接可能会更加复杂，因为它们可能更倾向于结合不同的蛋白质构象。在这种情况下，将某些侧链视为柔性可能会改善对接结果，但如果蛋白质骨架在配体结合时发生构象变化，则仍会失败。</div>
+<div class="line">此外，本流程没有对任何缺失的原子或残基进行建模；如果结合口袋受到影响，这将阻碍对接计算。在这里，可以使用 <a class="reference external" href="https://github.com/openmm/pdbfixer">PDBFixer</a> 等分子建模工具来添加缺失的原子。</div>
+</div>
 </section>
 <section id="测验">
 <h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>
 <ul class="simple">
 <li><p>尝试通过 exhaustiveness 参数提高对接计算的精度。你看到任何改善吗？对所需的计算时间有何影响？</p></li>
-<li><p>在蛋白质数据银行（Protein Data Bank）中搜索另一个蛋白质-配体复合物，将配体重新对接到其靶标蛋白中，并检查配体的实验结合模式是否能够被重现。</p></li>
+<li><p>在蛋白质数据银行（Protein Data Bank）中搜索另一个蛋白质-配体复合物，并尝试重现它（重新对接）。</p></li>
+<li><p>Smina 提供了更多的命令行选项（<a class="reference external" href="https://sourceforge.net/projects/smina/files/">SourceForge 上的文档</a>）。你能否实现一个函数，对 X 射线结构中观察到的结合姿势进行评分？该评分比你评分最佳的对接姿势更好还是更差？</p></li>
 </ul>
 </section>
 </section>

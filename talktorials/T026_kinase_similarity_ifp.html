@@ -8,10 +8,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://projects.volkamerlab.org/teachopencadd/talktorials/T026_kinase_similarity_ifp.html" />
 <meta property="og:site_name" content="TeachOpenCADD" />
-<meta property="og:description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Dominique Sydow, 2021, Volkamer 实验室, Charité, Talia B. Kimber, 2021, Volkamer 实验室, Charité, Andrea Volkamer, 2021, Volkamer 实验室, Charité. 本教程的目标: 我们将根据可用复合物结构中检测到的蛋白质-配体相互作用来评估一组激酶之间的相似性。为此，我们使用 KLIFS 数据库中预计算的相互作用指纹（..." />
+<meta property="og:description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Dominique Sydow, 2021, Volkamer 实验室, Charité, Talia B. Kimber, 2021, Volkamer 实验室, Charité, Andrea Volkamer, 2021, Volkamer 实验室, Charité. 本教程的目标: 我们将根据可用复合物结构中检测到的蛋白质-配体相互作用来评估一组激酶之间的相似性。本练习将使用 KLIFS 相互作用指纹（IFP），它描述了..." />
 <meta property="og:image" content="https://raw.githubusercontent.com/volkamerlab/teachopencadd/master/docs/_static/images/TeachOpenCADD_topics.png" />
 <meta property="og:image:alt" content="TeachOpenCADD" />
-<meta name="description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Dominique Sydow, 2021, Volkamer 实验室, Charité, Talia B. Kimber, 2021, Volkamer 实验室, Charité, Andrea Volkamer, 2021, Volkamer 实验室, Charité. 本教程的目标: 我们将根据可用复合物结构中检测到的蛋白质-配体相互作用来评估一组激酶之间的相似性。为此，我们使用 KLIFS 数据库中预计算的相互作用指纹（..." />
+<meta name="description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Dominique Sydow, 2021, Volkamer 实验室, Charité, Talia B. Kimber, 2021, Volkamer 实验室, Charité, Andrea Volkamer, 2021, Volkamer 实验室, Charité. 本教程的目标: 我们将根据可用复合物结构中检测到的蛋白质-配体相互作用来评估一组激酶之间的相似性。本练习将使用 KLIFS 相互作用指纹（IFP），它描述了..." />
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -511,7 +511,7 @@
 </ul>
 <section id="本教程的目标">
 <h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="链接到此标题。">¶</a></h2>
-<p>我们将根据可用复合物结构中检测到的蛋白质-配体相互作用来评估一组激酶之间的相似性。为此，我们使用 KLIFS 数据库中预计算的相互作用指纹（IFP）。</p>
+<p>我们将根据可用复合物结构中检测到的蛋白质-配体相互作用来评估一组激酶之间的相似性。本练习将使用 <a class="reference external" href="https://klifs.net/">KLIFS</a> 相互作用指纹（IFP），它描述了在结构已解析的激酶-配体复合物中所见的相互作用。</p>
 <p><em>注意</em>：我们关注正构激酶结合位点之间的相似性；变构结合位点的相似性不在讨论范围内。</p>
 <section id="理论-部分内容">
 <h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="链接到此标题。">¶</a></h3>
@@ -552,25 +552,18 @@
 <li><p>蛋白质数据银行</p>
 <ul>
 <li><p>PDB URL：<a class="reference external" href="http://www.rcsb.org/">http://www.rcsb.org/</a></p></li>
-<li><p>PDB 数据库：<a class="reference external" href="https://doi.org/10.1107/S0907444902003451">Acta Cryst. (2002), D58, 899-907</a> 和 <a class="reference external" href="https://doi.org/10.1016/j.str.2012.01.010">Structure (2012), 20(3), 391-396</a></p></li>
+<li><p>PDB 数据库：<a class="reference external" href="https://doi.org/10.1107/S0907444902003451">Acta Cryst. (2002), D58, 899-907</a> 以及 <a class="reference external" href="https://doi.org/10.1016/j.str.2012.01.010">Structure (2012), 20(3), 391-396</a></p></li>
 </ul>
 </li>
 <li><p>KLIFS</p>
 <ul>
 <li><p>KLIFS URL：<a class="reference external" href="https://klifs.net/">https://klifs.net/</a></p></li>
 <li><p>KLIFS 数据库：<a class="reference external" href="https://doi.org/10.1093/nar/gkaa895">Nucleic Acid Res. (2020), 49(D1), D562-D569</a></p></li>
-<li><p>KLIFS 结合位点定义：<a class="reference external" href="https://doi.org/10.1021/jm400378w">J. Med. Chem. (2014), 57(2), 249-277</a></p></li>
-<li><p>相互作用指纹：<a class="reference external" href="https://doi.org/10.1021/jm400378w">J. Med. Chem. (2014), 57(2), 249-277</a></p></li>
+<li><p>KLIFS 结合位点定义及相互作用指纹计算：<a class="reference external" href="https://doi.org/10.1021/jm400378w">J. Med. Chem. (2014), 57(2), 249-277</a></p></li>
 </ul>
 </li>
-<li><p>结合位点比较综述：</p>
-<ul>
-<li><p><a class="reference external" href="https://www.eurekaselect.com/67606/article/how-measure-similarity-between-protein-ligand-binding-sites">Curr. Comput. Aided Drug Des. (2008), 4, 209-20</a></p></li>
-<li><p><a class="reference external" href="https://pubs.acs.org/doi/10.1021/acs.jmedchem.6b00078">J. Med. Chem. (2016), 9, 4121-51</a></p></li>
-</ul>
-</li>
-<li><p>Jaccard 距离：<a class="reference external" href="https://en.wikipedia.org/wiki/Jaccard_index">维基百科</a></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">opencadd</span></code></p>
+<li><p>相互作用指纹（IFP）：<a class="reference external" href="https://doi.org/10.1021/ci600342e">J. Chem. Inf. Model. (2007), 71(1), 195-207</a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opencadd</span></code>：用于结构化学信息学的 Python 库</p>
 <ul>
 <li><p>GitHub 仓库：<a class="reference external" href="https://github.com/volkamerlab/opencadd">https://github.com/volkamerlab/opencadd</a></p></li>
 <li><p>文档：<a class="reference external" href="https://opencadd.readthedocs.io">https://opencadd.readthedocs.io</a></p></li>
@@ -601,21 +594,19 @@
 </section>
 <section id="激酶相似性描述符：KLIFS-相互作用指纹">
 <h3 id="激酶相似性描述符：KLIFS-相互作用指纹">激酶相似性描述符：KLIFS 相互作用指纹<a class="headerlink" href="#激酶相似性描述符：KLIFS-相互作用指纹" title="链接到此标题。">¶</a></h3>
-<p>相互作用指纹（IFP）编码配体在结合位点中的结合模式。KLIFS 数据库已经预计算了所有可用结构之间的相互作用指纹，并存储在 KLIFS 数据库中。因此，我们可以在本教程中直接使用它们。</p>
-<p>相互作用指纹（图 1）编码了由 PLIP 在激酶口袋的每个残基上检测到的相互作用（更多信息请参见 <strong>教程 T016</strong>）。KLIFS 中的结合位点由 85 个残基组成。如果在一个残基上检测到某种相互作用，则分配 1，否则分配 0。</p>
-<p>在本教程中，我们感兴趣的是基于共晶配体在可用的激酶结构中的结合模式的相似性来评估一组激酶之间的相似性。</p>
-<p>因此，我们假设如果两个激酶对同一配体具有相似的结合模式，那么它们本身也可能在结构上相似，并且新设计的配体也可能以相似的方式与它们相互作用。</p>
-<p>这是相应 KLIFS 论文 <a class="reference external" href="https://doi.org/10.1021/jm400378w">J. Med. Chem. (2014), 57(2), 249-277</a> 中对 IFP 的解释：</p>
+<p>相互作用指纹（IFP）编码配体在结合位点中的结合模式，即在结构已解析的复合物中存在的蛋白质-配体相互作用。如果一种配体能够在非其指定蛋白（脱靶 vs. 在靶）的其他蛋白中形成相似的相互作用模式，那么这种配体可能会引起非预期的副作用。因此，关于蛋白质之间相似性的知识有助于避免此类脱靶效应；或者利用已知的相似性实现多药理学效应，使一种配体可以同时有意识地作用于多个蛋白质。</p>
+<p>在本教程中，我们感兴趣的是基于共晶配体结合模式之间的相似性，评估一组激酶之间的相似性。 我们将使用 KLIFS IFP：对于每个与配体共结晶的激酶结构，利用 Marcou 和 Rognan 的 IFP（<a class="reference external" href="https://pubs.acs.org/doi/10.1021/ci600342e">JCIM (2007), 71(1), 195-207</a>）描述 <span class="math notranslate nohighlight">\(85\)</span> 个 KLIFS 口袋残基（更多细节参见 <strong>教程 T023</strong>）与配体之间的所有相互作用。</p>
+<p>这是相关 KLIFS 论文 <a class="reference external" href="https://doi.org/10.1021/jm400378w">J. Med. Chem. (2014), 57(2), 249-277</a> 中对 IFP 的说明：</p>
 <blockquote>
-<div><p>相互作用指纹（IFP）基于七个结构不同的非共价相互作用的组合，包括疏水接触、芳香族（面-面和边-面）相互作用、氢键（蛋白质作为供体和受体）、离子相互作用和金属配位。</p>
+<div><p>对催化裂隙中的每个氨基酸，确定七种类型的蛋白质−配体相互作用。若存在某种类型的相互作用，则在位串中将相应位置设为“1”；否则用“0”表示不存在该相互作用。以下七种类型的相互作用被汇总在同一个位串中：第 1 位 = 疏水接触（HYD）；第 2 位 = 面-面芳香相互作用（F−F）；第 3 位 = 面-边芳香相互作用（F−E）；第 4 位 = 蛋白质氢键供体（DON）；第 5 位 = 蛋白质氢键受体（ACC）；第 6 位 = 蛋白质阳离子相互作用（ION+）；第 7 位 = 蛋白质阴离子相互作用（ION−）。</p>
 </div></blockquote>
-<p>这样就得到了一个 85 × 7 = 595 位的位向量。由于结合位点在所有激酶之间是对齐的，IFP 中的每个位位置都可以直接比较，从而使激酶之间的化合物模式相似性评估成为可能。</p>
+<p>这样就得到一个 <span class="math notranslate nohighlight">\(85 \times 7 = 595\)</span> 位的位向量。由于结合位点在所有激酶之间都是对齐的，因此该 IFP 中的每个位位置都可以与 KLIFS 中的所有 IFP 直接比较。这正是本教程实践部分将要做的。</p>
 <p><img alt="KLIFS IFP" src="../_images/T026_KLIFS_IFP.png"/></p>
-<p><em>图 1：</em> KLIFS 相互作用指纹（IFP）定义：在激酶口袋的每个残基上检测七种相互作用类型。有关这些相互作用的视觉表示，请参见 <strong>教程 T016</strong>。</p>
+<p><em>图 1</em>： KLIFS 相互作用指纹（IFP）定义：在激酶结构的 <span class="math notranslate nohighlight">\(85\)</span> 个口袋残基与共晶配体之间，针对每个残基检测七种相互作用类型。相互作用类型包括：疏水接触（HYD）、面-面芳香相互作用（F−F）、面-边芳香相互作用（F−E）、蛋白质氢键供体（DON）、蛋白质氢键受体（ACC）、蛋白质阳离子相互作用（ION+）和蛋白质阴离子相互作用（ION−）。 图片由 Dominique Sydow 绘制，改编自：<a class="reference external" href="https://doi.org/10.1021/jm400378w">J. Med. Chem. (2014), 57(2), 249-277</a>。</p>
 </section>
 <section id="使用-opencadd.databases.klifs-获取-KLIFS-数据">
 <h3 id="使用-opencadd.databases.klifs-获取-KLIFS-数据">使用 <code class="docutils literal notranslate"><span class="pre">opencadd.databases.klifs</span></code> 获取 KLIFS 数据<a class="headerlink" href="#使用-opencadd.databases.klifs-获取-KLIFS-数据" title="链接到此标题。">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">opencadd</span></code> 是一个用于结构化学信息学的 Python 库，由柏林 Charité 医学院的 <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室</a> 开发。该库是一个不断增长的模块集合，有助于促进和标准化结构生物信息学和化学信息学中的常见任务。今天，我们将使用 <code class="docutils literal notranslate"><span class="pre">opencadd.databases.klifs</span></code> 模块，该模块允许我们以 <code class="docutils literal notranslate"><span class="pre">pandas</span></code> DataFrame 的形式获取 KLIFS 数据。</p>
+<p><code class="docutils literal notranslate"><span class="pre">opencadd</span></code> 是一个用于结构化学信息学的 Python 库，由柏林 Charité 的 <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室</a> 开发。 该库是一个不断增长的模块集合，有助于促进和标准化结构生物信息学和化学信息学中的常见任务。今天，我们将使用 <code class="docutils literal notranslate"><span class="pre">opencadd.databases.klifs</span></code> 模块，它允许我们以 <code class="docutils literal notranslate"><span class="pre">pandas</span></code> DataFrame 的形式获取 KLIFS IFP。</p>
 <ul class="simple">
 <li><p>GitHub 仓库：<a class="reference external" href="https://github.com/volkamerlab/opencadd">https://github.com/volkamerlab/opencadd</a></p></li>
 <li><p>文档：<a class="reference external" href="https://opencadd.readthedocs.io">https://opencadd.readthedocs.io</a></p></li>
@@ -867,9 +858,10 @@ Kinases: CDK2 p38a EGFR ErbB2 MET LCK KDR BRAF p110a
 <ul class="simple">
 <li><p>物种：人（human）</p></li>
 <li><p>构象：DFG-in（活性激酶构象）</p></li>
-<li><p>分辨率：≤ 3 Å</p></li>
-<li><p>质量评分：≥ 6</p></li>
+<li><p>分辨率：<span class="math notranslate nohighlight">\(\le 3\)</span> Å</p></li>
+<li><p>质量评分*：<span class="math notranslate nohighlight">\(\ge 6\)</span></p></li>
 </ul>
+<p>* KLIFS 质量评分考虑了比对的质量，以及缺失残基和原子的数量。评分越高，表示结构质量越好。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
@@ -1203,10 +1195,10 @@ dtype: int64
 </section>
 <section id="比较结构">
 <h3 id="比较结构">比较结构<a class="headerlink" href="#比较结构" title="链接到此标题。">¶</a></h3>
-<p>我们将使用 <code class="docutils literal notranslate"><span class="pre">sklearn.metrics</span></code> 中的 Tanimoto/Jaccard 距离对结构的 IFP 进行成对比较。</p>
+<p>我们将使用 <code class="docutils literal notranslate"><span class="pre">sklearn.metrics.pairwise_distances</span></code> 中实现的 Tanimoto/Jaccard 距离对结构的 IFP 进行成对比较；该方法在底层使用 <code class="docutils literal notranslate"><span class="pre">scipy.spatial.distance</span></code> 中的方法。</p>
 <section id="将-IFP-准备为-numpy-数组">
 <h4 id="将-IFP-准备为-numpy-数组">将 IFP 准备为 <code class="docutils literal notranslate"><span class="pre">numpy</span></code> 数组<a class="headerlink" href="#将-IFP-准备为-numpy-数组" title="链接到此标题。">¶</a></h4>
-<p>KLIFS 将 IFP 存储为 0 和 1 的字符串。我们必须将 IFP 转换为布尔向量数组（这是 <code class="docutils literal notranslate"><span class="pre">sklearn</span></code> 的 <code class="docutils literal notranslate"><span class="pre">pairwise_distances</span></code> 函数的要求）。</p>
+<p>KLIFS 将 IFP 存储为 0 和 1 组成的字符串。我们必须将 IFP 转换为布尔向量数组（这是 <code class="docutils literal notranslate"><span class="pre">scipy.spatial.distance</span></code> 能够使用 Jaccard 距离所要求的）。该数组的每一行对应一个 IFP，每一列对应 IFP 的一个特征。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
@@ -1290,10 +1282,9 @@ array([[False, False, False, ..., False, False, False],
 </section>
 <section id="计算成对-Jaccard-距离">
 <h4 id="计算成对-Jaccard-距离">计算成对 Jaccard 距离<a class="headerlink" href="#计算成对-Jaccard-距离" title="链接到此标题。">¶</a></h4>
-<p>Jaccard 距离通常用于二值指纹的情况，其定义如下：</p>
+<p>Jaccard 距离常用于二值指纹的情况，其定义如下：</p>
 <div class="math notranslate nohighlight">
-\[d_J(A,B) = 1 - J(A,B) = 1 - \frac{|A \cap B|}{|A \cup B|}\]</div>
-<p>如果两个位向量是相同的，则 Jaccard 距离为 0。如果两个位向量完全不同（没有共同的位），则 Jaccard 距离为 1。</p>
+\[d_J(A,B) = 1 - J(A,B) = \frac{\mid A \cup B \mid - \mid A \cap B \mid}{\mid A \cup B \mid}.\]</div>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
@@ -1414,8 +1405,8 @@ Show matrix subset:
 </section>
 <section id="将结构映射到激酶距离矩阵">
 <h3 id="将结构映射到激酶距离矩阵">将结构映射到激酶距离矩阵<a class="headerlink" href="#将结构映射到激酶距离矩阵" title="链接到此标题。">¶</a></h3>
-<p>注意：到目前为止我们比较的是单个结构，但我们想要比较的是激酶（如上所述，每个激酶可能由多个结构表示）。</p>
-<p>首先，作为一个中间步骤，我们将使用结构距离矩阵，但不是用结构 KLIFS ID 标记数据，而是使用对应的激酶名称。</p>
+<p>注意：到目前为止我们比较的是单个结构，但我们想要比较的是激酶（如上文所绘制，一个激酶可能由多个结构表示）。</p>
+<p>首先，作为中间步骤，我们将创建一个结构距离矩阵，但 — 不是用结构 KLIFS ID 标记数据 — 而是使用对应的激酶名称。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
@@ -1523,8 +1514,8 @@ Show matrix subset:
 </table>
 </div></div>
 </div>
-<p>一个激酶对可以由许多不同的结构对表示，这些结构对具有不同的距离值。</p>
-<p>例如（在演示模式下），细胞周期蛋白依赖性激酶 CDK2 和 CDK4 由多个结构表示。因此，我们有一对一的”结构-结构”比较。</p>
+<p>一个激酶对可以由许多不同的结构对来表示，而这些结构对对应着不同的距离值。</p>
+<p>例如（在演示模式下），如果我们将 EGFR 的所有结构两两进行比较，距离值的范围已经相当大，因为我们可以观察到共晶配体的不同结合模式。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
 </pre></div>
@@ -1554,7 +1545,7 @@ Show matrix subset:
 <img alt="../_images/talktorials_T026_kinase_similarity_ifp_55_0.png" src="../_images/talktorials_T026_kinase_similarity_ifp_55_0.png"/>
 </div>
 </div>
-<p>在本教程中，对于每对激酶，我们将考虑显示最相似的结合模式的两个结构。因此，我们选择距离最小的结构对作为该激酶对的代表。</p>
+<p>在本教程中，对于每个激酶对，我们将考虑共晶配体结合模式最相似的两个结构。因此，我们选择 IFP 距离最小的结构对作为该激酶对的代表。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
@@ -1966,18 +1957,20 @@ Structure matrix of shape (1466, 1466) reduced to kinase matrix of shape (9, 9).
 </section>
 <section id="讨论">
 <h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
-<p>在本教程中，我们使用 KLIFS 相互作用指纹评估了激酶相似性，该指纹描述了共晶配体在激酶结构中的结合模式。我们通过为每个_激酶对_选择对应的最近_结构对_，将_结构_距离矩阵简化为_激酶_距离矩阵。</p>
-<p>我们需要牢记一点：</p>
+<p>在本教程中，我们使用 KLIFS 相互作用指纹评估了激酶相似性，该指纹描述了激酶结构中与激酶共结晶的配体的结合模式。</p>
+<p>我们需要牢记两点：</p>
 <ul class="simple">
-<li><p>相互作用指纹依赖于共晶配体的存在。因此，只能为具有已知共晶配体的激酶结构计算 IFP 相似性。此外，IFP 代表了特定配体的结合模式，如果包含不同的配体，这可能会使激酶比较产生偏差。</p></li>
+<li><p>如果共晶配体本身没有形成某种相互作用，但其他配体可能会形成，那么相互作用指纹可能会遗漏重要的关键相互作用。</p></li>
+<li><p>我们在这里对每个激酶对只比较了两个最接近的结合模式，尽管对于诸如 EGFR 和 CDK2 等激酶，我们拥有多得多的结合模式数据。作为替代方案，可以将每个激酶多个结合模式的信息汇总为一个指纹，报告在任何结构中出现过的所有相互作用。然而，这种方法也有其自身缺点：某些激酶的覆盖度远高于其他激酶，会导致信息量不平衡。</p></li>
 </ul>
-<p>上述激酶距离矩阵将在 <strong>教程 T028</strong> 中重新加载，届时我们将从不同角度比较激酶相似性，包括本教程中讨论的 IFP 角度。</p>
+<p>上述激酶距离矩阵将在 <strong>教程 T028</strong> 中重新加载，届时我们将从不同角度比较激酶相似性，包括本教程中讨论的相互作用角度。</p>
 </section>
 <section id="测验">
 <h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>
 <ol class="arabic simple">
-<li><p>用相互作用指纹描述激酶相似性有哪些优缺点？</p></li>
-<li><p>为什么激酶的结构覆盖度在不同的激酶之间变化如此之大？你能否想到在哪些研究中，这种覆盖度可能比序列覆盖度更好或更差？</p></li>
+<li><p>用相互作用指纹描述激酶相似性有哪些优点和缺点？</p></li>
+<li><p>为什么不同激酶之间的结构覆盖度差异如此之大？</p></li>
+<li><p>在某个步骤中，我们正在将结构对映射为激酶对。这里我们使用最小的结构距离。您还能想到哪些其他的映射策略？它们可能有哪些优点和缺点？</p></li>
 </ol>
 </section>
 </section>

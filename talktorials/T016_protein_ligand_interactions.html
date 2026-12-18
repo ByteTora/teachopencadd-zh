@@ -8,10 +8,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://projects.volkamerlab.org/teachopencadd/talktorials/T016_protein_ligand_interactions.html" />
 <meta property="og:site_name" content="TeachOpenCADD" />
-<meta property="og:description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Dominique Sydow, 2018, Volkamer 实验室, Charité, Jaime Rodríguez-Guerra, 2020, Volkamer 实验室, Charité, Talia B. Kimber, 2021, Volkamer 实验室, Charité, Michele Wichmann, 2021, Volkamer 实验室, Charité. 本教程的目标: 在本教程中，我们重点研究蛋白质-..." />
+<meta property="og:description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Jaime Rodríguez-Guerra 2019-2020, Volkamer 实验室, Michele Wichmann, 2019-2020, Charité/FU Berlin, Yonghui Chen, 2020, Volkamer 实验室, Talia B. Kimber, 2020, Volkamer 实验室, Andrea Volkamer, 2020, Volkamer 实验室. 本教程的目标: 在本教程..." />
 <meta property="og:image" content="https://raw.githubusercontent.com/volkamerlab/teachopencadd/master/docs/_static/images/TeachOpenCADD_topics.png" />
 <meta property="og:image:alt" content="TeachOpenCADD" />
-<meta name="description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Dominique Sydow, 2018, Volkamer 实验室, Charité, Jaime Rodríguez-Guerra, 2020, Volkamer 实验室, Charité, Talia B. Kimber, 2021, Volkamer 实验室, Charité, Michele Wichmann, 2021, Volkamer 实验室, Charité. 本教程的目标: 在本教程中，我们重点研究蛋白质-..." />
+<meta name="description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Jaime Rodríguez-Guerra 2019-2020, Volkamer 实验室, Michele Wichmann, 2019-2020, Charité/FU Berlin, Yonghui Chen, 2020, Volkamer 实验室, Talia B. Kimber, 2020, Volkamer 实验室, Andrea Volkamer, 2020, Volkamer 实验室. 本教程的目标: 在本教程..." />
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -493,15 +493,16 @@
 <p><strong>注：</strong> 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。</p>
 <p>作者：</p>
 <ul class="simple">
-<li><p>Dominique Sydow, 2018, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室, Charité</a></p></li>
-<li><p>Jaime Rodríguez-Guerra, 2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室, Charité</a></p></li>
-<li><p>Talia B. Kimber, 2021, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室, Charité</a></p></li>
-<li><p>Michele Wichmann, 2021, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室, Charité</a></p></li>
+<li><p>Jaime Rodríguez-Guerra 2019-2020, <a class="reference external" href="https://volkamerlab.org">Volkamer 实验室</a></p></li>
+<li><p>Michele Wichmann, 2019-2020, Charité/FU Berlin</p></li>
+<li><p>Yonghui Chen, 2020, <a class="reference external" href="https://volkamerlab.org">Volkamer 实验室</a></p></li>
+<li><p>Talia B. Kimber, 2020, <a class="reference external" href="https://volkamerlab.org">Volkamer 实验室</a></p></li>
+<li><p>Andrea Volkamer, 2020, <a class="reference external" href="https://volkamerlab.org">Volkamer 实验室</a></p></li>
 </ul>
 <section id="本教程的目标">
 <h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="链接到此标题。">¶</a></h2>
 <p>在本教程中，我们重点研究蛋白质-配体相互作用。理解这些驱动分子识别的相互作用是药物设计的基础。</p>
-<p>为此，我们将使用 PLIP（蛋白质-配体相互作用分析器）工具，该工具提供了一个命令行界面和一个 Python 库，用于检测和分析非共价相互作用。</p>
+<p>为此，我们使用两个 Python 工具：第一个名为蛋白质-配体相互作用分析器（Protein–Ligand Interaction Profiler，简称 <a class="reference external" href="https://doi.org/10.1093/nar/gkv315">PLIP</a>），用于深入了解任意示例复合物的蛋白质-配体相互作用；第二个是 <a class="reference external" href="https://doi.org/10.1093/bioinformatics/btx789">NGLView</a>，用于在三维中可视化这些相互作用。</p>
 <section id="理论-部分内容">
 <h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
@@ -532,10 +533,14 @@
 <h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>蛋白质-配体相互作用综述（<a class="reference external" href="https://www.mdpi.com/1422-0067/17/2/144">Int. J. Mol. Sci. (2016), 17, 144</a>）</p></li>
-<li><p>蛋白质数据库中非共价相互作用的系统分析（<a class="reference external" href="https://doi.org/10.1093/nar/gkt1199">Nucl. Acids Res. (2014), 42, D1, D397-D399</a>）</p></li>
-<li><p>PLIP：蛋白质-配体相互作用分析器网络服务（<a class="reference external" href="https://doi.org/10.1093/nar/gkv315">Nucl. Acids Res. (2015), 43, W1, W443-W447</a>）</p></li>
-<li><p>PLIP 命令行工具：PLIP 现已在命令行上可用（<a class="reference external" href="https://doi.org/10.1093/bioinformatics/btv696">Bioinformatics (2016), 32, 6, 932-934</a>）</p></li>
-<li><p>NGLView 用于可视化（<a class="reference external" href="https://doi.org/10.1093/bioinformatics/btx789">Bioinformatics (2018), 34, 7, 1241-1242</a>）</p></li>
+<li><p>PDB 数据库中非共价相互作用的系统分析（<a class="reference external" href="https://pubs.rsc.org/en/content/articlelanding/2017/md/c7md00381a#!divAbstract">M. Med. Chem. Commun. (2017), 8, 1970-1981</a>）</p></li>
+<li><p>关于蛋白质–配体相互作用为何是药物作用关键的一章（载于 <a class="reference external" href="https://link.springer.com/referenceworkentry/10.1007%2F978-3-642-17907-5_4">Klebe G. (eds) Drug Design. Springer, Berlin, Heidelberg.</a>）</p></li>
+<li><p>工具</p>
+<ul>
+<li><p>NGLView，用于 Jupyter notebook 的交互式分子可视化工具（<a class="reference external" href="https://doi.org/10.1093/bioinformatics/btx789">Bioinformatics (2018), 34, 1241–124</a>）</p></li>
+<li><p>PLIP，蛋白质–配体相互作用分析器（<a class="reference external" href="https://academic.oup.com/nar/article/43/W1/W443/2467865">Nucl. Acids Res. (2015), 43, W1, W443-W447</a>）</p></li>
+</ul>
+</li>
 </ul>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
@@ -558,14 +563,17 @@
 <h2 id="理论">理论<a class="headerlink" href="#理论" title="链接到此标题。">¶</a></h2>
 <section id="蛋白质-配体相互作用">
 <h3 id="蛋白质-配体相互作用">蛋白质-配体相互作用<a class="headerlink" href="#蛋白质-配体相互作用" title="链接到此标题。">¶</a></h3>
-<p>配体结合主要由配体与蛋白质口袋表面或蛋白质-蛋白质界面之间的非共价相互作用驱动。这个过程是分子识别的关键，也是药物设计中结合亲和力和选择性的主要决定因素。</p>
-<p>非共价相互作用包括氢键、疏水相互作用（包括 π-π 堆叠）、卤键、离子相互作用、金属配位以及范德华力。</p>
+<p>配体结合主要由配体与蛋白质口袋表面或蛋白质-蛋白质界面之间的非共价相互作用驱动。这一过程是静电互补性、形状互补性、诱导契合、去溶剂化过程等多种因素共同作用的结果。</p>
+<p>以下是文献中的一些引文：</p>
+<p>改编自 <a class="reference external" href="https://www.sciencedirect.com/science/article/pii/S1876162314000029">José L. Medina-Franco, Oscar Méndez-Lucio, Karina Martinez-Mayorga</a>：</p>
+<blockquote>
+<div><p>理解蛋白质–配体相互作用（PLIs）和蛋白质–蛋白质相互作用（PPIs）是分子识别的核心，在许多科学领域具有基础性作用。PLIs 和 PPIs 在药物发现中具有广泛的实际应用，包括但不限于分子对接、基于结构的设计、分子片段和小分子及其他类型化合物的虚拟筛选、复合物聚类以及对活性悬崖的结构解析，等等。</p>
+</div></blockquote>
 <p>这些相互作用可以通过多种方式进行合理化分析，这为系统分析对接结果打开了大门。</p>
 <p><img alt="蛋白质-配体非共价相互作用" src="../_images/protein_ligand_non_covalent.gif"/></p>
-<p><em>图 1</em>：<strong>非共价相互作用的频率。</strong> 从共晶复合物中提取的 750,873 个配体-蛋白质原子对中统计得出，数据来源为 PDBbind 数据库（<a class="reference external" href="https://doi.org/10.1093/nar/gkt1199">Nucl. Acids Res. (2014), 42, D1, D397-D399</a>）。</p>
-<p>有几种程序可以自动化分析蛋白质-配体相互作用。</p>
-<p>例如，激酶-配体相互作用指纹和结构数据库（<a class="reference external" href="https://klifs.net/">KLIFS</a>）是专门为激酶设计的数据集。相比之下，<a class="reference external" href="https://plip.biotec.tu-dresden.de/plip-web/plip/index">PLIP</a> 适用于任何蛋白质-配体复合物。本教程重点介绍 PLIP。</p>
-<p>有关激酶特定相互作用的更多信息，请参阅 <strong>教程 T026</strong>。</p>
+<p><em>图 1</em>：<strong>非共价相互作用的频率。</strong> 从 PDB 数据库中复合物提取的 750,873 个配体–蛋白质原子对中，最常见的 100 个原子对可以归为七种相互作用类型，如图所示（取自 de Freitas 和 Schapira 的论文 <a class="reference external" href="https://doi.org/10.1039/C7MD00381A">A systematic analysis of atomic protein–ligand interactions in the PDB</a>，2017）。</p>
+<p>有几种程序可以自动化评估蛋白质-配体相互作用。</p>
+<p>例如，激酶-配体相互作用指纹和结构数据库（<a class="reference external" href="https://klifs.net/">KLIFS</a>）是一个以激酶为中心的工具，提供可免费使用的网络服务。更多细节可以在<strong>教程 T012</strong>：“从 KLIFS 获取数据”中找到。</p>
 </section>
 <section id="PLIP：蛋白质-配体相互作用分析器">
 <h3 id="PLIP：蛋白质-配体相互作用分析器">PLIP：蛋白质-配体相互作用分析器<a class="headerlink" href="#PLIP：蛋白质-配体相互作用分析器" title="链接到此标题。">¶</a></h3>
@@ -574,7 +582,11 @@
 <h4 id="PLIP：网络服务">PLIP：网络服务<a class="headerlink" href="#PLIP：网络服务" title="链接到此标题。">¶</a></h4>
 <p>PLIP 网络服务是一个免费可用的工具，可以从任何 PDB 结构中展示蛋白质-配体相互作用，如下面的图 2 所示。</p>
 <p><img alt="芳香族相互作用" src="../_images/3POZ_PLIP.png"/></p>
-<p><em>图 2</em>：<strong>由 PLIP 网络服务生成的蛋白质-配体相互作用的可视化。</strong> 该示例显示了一个 EGFR 激酶复合物，配体为 ZINC6471838（绿色），疏水接触以灰白色虚线表示，氢键以实线蓝色表示，π-堆叠以绿色虚线表示。图片改编自 PLIP 网络服务。</p>
+<p><em>图 2</em>：<strong>由 PLIP 网络服务生成的蛋白质-配体相互作用可视化。</strong> 该示例展示了一个 EGFR 激酶复合物，相关 PDB ID 为 <a class="reference external" href="https://www.rcsb.org/structure/3POZ">3POZ</a>。该图截取自<a class="reference external" href="https://projects.biotec.tu-dresden.de/plip-web/plip">网络服务</a>的结果，展示了</p>
+<ul class="simple">
+<li><p>蛋白质和配体的三维图以及检测到的不同相互作用类型（参见右侧图例）。</p></li>
+<li><p>一张描述蛋白质与配体原子之间疏水相互作用的示例表格。</p></li>
+</ul>
 </section>
 <section id="PLIP：算法">
 <h4 id="PLIP：算法">PLIP：算法<a class="headerlink" href="#PLIP：算法" title="链接到此标题。">¶</a></h4>
@@ -589,7 +601,7 @@
 <li><p>卤键</p></li>
 </ul>
 <p>这些相互作用通过几何规则（如距离和角度阈值）来定义。</p>
-<p>随论文（<a class="reference external" href="https://doi.org/10.1093/nar/gkv315">Nucl. Acids Res. (2015), 43, W1, W443-W447</a>）附带的<a class="reference external" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4489249/bin/supp_gkv315_nar-00254-web-b-2015-File003.pdf">支持信息</a>包含了 PLIP 算法更详细的描述。</p>
+<p>随论文（<a class="reference external" href="https://academic.oup.com/nar/article/43/W1/W443/2467865">Nucl. Acids Res. (2015), 43, W1, W443-W447</a>）附带的<a class="reference external" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4489249/bin/supp_gkv315_nar-00254-web-b-2015-File003.pdf">支持信息</a>详细描述了结合位点检测和蛋白质-配体相互作用，请参见下方的 PDF 文档。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
@@ -629,7 +641,8 @@
 </section>
 <section id="可视化：复合物与相互作用">
 <h3 id="可视化：复合物与相互作用">可视化：复合物与相互作用<a class="headerlink" href="#可视化：复合物与相互作用" title="链接到此标题。">¶</a></h3>
-<p>我们将使用 <code class="docutils literal notranslate"><span class="pre">nglview</span></code> 进行可视化。它是一个<a class="reference external" href="https://doi.org/10.1093/bioinformatics/btx789">基于网络的分子查看器</a>，可以在 Jupyter notebook 上运行。关于 <code class="docutils literal notranslate"><span class="pre">nglview</span></code> 的更高级使用，请参阅 <strong>教程 T017</strong>。</p>
+<p>我们将使用 <code class="docutils literal notranslate"><span class="pre">nglview</span></code> 进行可视化。它是一个<a class="reference external" href="https://doi.org/10.1093/bioinformatics/btx789">基于网络的分子查看器</a>，可以在 Jupyter notebook 上运行。我们将首先以基本方式使用它来可视化感兴趣的复合物。然后，我们将利用 <code class="docutils literal notranslate"><span class="pre">ipywidgets</span></code> 布局来可视化蛋白质-配体相互作用。</p>
+<p>更多细节可以在关于高级 NGLview 与 widget 使用的<strong>教程 T017</strong>中找到。</p>
 </section>
 </section>
 <section id="实践">
@@ -706,7 +719,8 @@
 </div>
 <section id="PDB-复合物：EGFR-示例">
 <h3 id="PDB-复合物：EGFR-示例">PDB 复合物：EGFR 示例<a class="headerlink" href="#PDB-复合物：EGFR-示例" title="链接到此标题。">¶</a></h3>
-<p>作为本笔记本的测试用例，我们选择 EGFR 激酶。考虑的 PDB 结构由 ID <a class="reference external" href="http://dx.doi.org/10.2210/pdb3poz/pdb">3POZ</a> 给出。让我们使用 <code class="docutils literal notranslate"><span class="pre">nglview</span></code> 可视化该结构。</p>
+<p>作为本 notebook 的测试用例，我们选择 EGFR 激酶。所考虑的 PDB 结构由 ID <a class="reference external" href="http://dx.doi.org/10.2210/pdb3poz/pdb">3POZ</a> 给出。让我们使用 <code class="docutils literal notranslate"><span class="pre">nglview</span></code> 在 notebook 单元格中可视化该结构。</p>
+<p><em>注</em>：只需修改下方单元格中的 PDB ID，即可轻松更换复合物。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
@@ -782,9 +796,28 @@ Sending GET request to https://files.rcsb.org/download/3poz.pdb to fetch 3poz's 
 </section>
 <section id="使用-PLIP-分析蛋白质-配体相互作用">
 <h3 id="使用-PLIP-分析蛋白质-配体相互作用">使用 PLIP 分析蛋白质-配体相互作用<a class="headerlink" href="#使用-PLIP-分析蛋白质-配体相互作用" title="链接到此标题。">¶</a></h3>
-<p>PLIP 提供了一个<a class="reference external" href="https://projects.biotec.tu-dresden.de/plip-web/plip">网络服务器</a>用于自动化分析，但很遗憾没有提供 API。我们可以尝试像使用标准用户一样使用 HTML 表单，但这将构成网页抓取，并不稳定。不过，PLIP 也作为一个 Python 库提供，可以通过 <code class="docutils literal notranslate"><span class="pre">conda</span></code> 安装（包含在 <code class="docutils literal notranslate"><span class="pre">teachopencadd</span></code> 环境中）。</p>
-<p>我们将使用 PLIP（蛋白质-配体相互作用分析器）的 Python 实现。</p>
-<p>PLIP 接受 PDB 文件作为输入，因此我们可以将 PDB 文件传递给 PLIP，让它发挥它的魔力。<code class="docutils literal notranslate"><span class="pre">BindingSiteReport</span></code> 类处理 <code class="docutils literal notranslate"><span class="pre">PDBComplex</span></code> 中每个被检测到的结合位点，并创建一个包含相互作用信息的对象。让我们创建一个辅助函数来为我们处理这一点。</p>
+<p>PLIP 提供了一个<a class="reference external" href="https://projects.biotec.tu-dresden.de/plip-web/plip">网络服务器</a>用于自动化分析，但很遗憾没有提供 API。我们本可以尝试像使用标准网页界面那样使用 HTML 表单，但由于该库本身支持 Python 3，并且使用 <code class="docutils literal notranslate"><span class="pre">pip</span></code> 即可非常容易地安装，为简单起见，我们直接在本地使用它即可。</p>
+<p>PLIP 接受 PDB 文件作为输入，因此我们可以将 PDB 文件传递给 PLIP，让它发挥它的魔力。<code class="docutils literal notranslate"><span class="pre">BindingSiteReport</span></code> 类处理 <code class="docutils literal notranslate"><span class="pre">PDBComplex</span></code> 中每个被检测到的结合位点，并创建一个包含我们感兴趣的（八个）字段的对象，即</p>
+<ul class="simple">
+<li><p>疏水相互作用：<code class="docutils literal notranslate"><span class="pre">hydrophobic</span></code></p></li>
+<li><p>氢键：<code class="docutils literal notranslate"><span class="pre">hbond</span></code></p></li>
+<li><p>水桥：<code class="docutils literal notranslate"><span class="pre">waterbridge</span></code></p></li>
+<li><p>盐桥：<code class="docutils literal notranslate"><span class="pre">saltbridge</span></code></p></li>
+<li><p><span class="math notranslate nohighlight">\(\pi\)</span>-堆积（平行和垂直）：<code class="docutils literal notranslate"><span class="pre">pistacking</span></code></p></li>
+<li><p><span class="math notranslate nohighlight">\(\pi\)</span>-阳离子：<code class="docutils literal notranslate"><span class="pre">pication</span></code></p></li>
+<li><p>卤键：<code class="docutils literal notranslate"><span class="pre">halogen</span></code></p></li>
+<li><p>金属配位：<code class="docutils literal notranslate"><span class="pre">metal</span></code></p></li>
+</ul>
+<p>这些字段分为 <code class="docutils literal notranslate"><span class="pre">&lt;field&gt;_features</span></code>（包含列名）和 <code class="docutils literal notranslate"><span class="pre">&lt;field&gt;_info</span></code>（包含实际记录）。如果我们遍历该对象并使用 <code class="docutils literal notranslate"><span class="pre">getattr()</span></code> 获取正确的属性名，就可以组合成一个字典，传递给 <code class="docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code> 以获得清晰的概览。</p>
+<p>这个字典由两个层级组成：</p>
+<ul class="simple">
+<li><p>第一层是检测到的结合位点。</p></li>
+<li><p>对于每个结合位点，我们还有一个子字典，包含八个列表，每个列表对应一种特定的相互作用。</p>
+<ul>
+<li><p>每个列表的第一行包含列名，后续行包含数据（如果有的话）。</p></li>
+</ul>
+</li>
+</ul>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
@@ -1402,24 +1435,39 @@ with dict_keys(['03P:A:1023', 'SO4:A:1', 'SO4:A:2', 'SO4:A:3'])
 <h4 id="相互作用分析">相互作用分析<a class="headerlink" href="#相互作用分析" title="链接到此标题。">¶</a></h4>
 <p>正如我们在 NGL 查看器中看到的，PLIP 成功识别了结合位点中蛋白质和配体之间的不同相互作用，以我们的激酶示例（3poz）为例：</p>
 <ul class="simple">
-<li><p>典型的铰链区氢键双联体（MET793 的骨架 NH 和 CO）。</p></li>
-<li><p>配体邻近残基的额外疏水接触。</p></li>
-<li><p>MET793 骨架与 CYS797 骨架之间的额外氢键相互作用。</p></li>
+<li><p>与甲硫氨酸残基 MET793 形成的典型铰链区氢键。</p></li>
+<li><p>与以下残基的疏水相互作用：</p>
+<ul>
+<li><p>LYS745</p></li>
+<li><p>LEU788</p></li>
+<li><p>THR790</p></li>
+<li><p>THR854</p></li>
+<li><p>LEU858</p></li>
 </ul>
+</li>
+<li><p>与以下残基的卤键相互作用：</p>
+<ul>
+<li><p>MET766</p></li>
+<li><p>LEU788</p></li>
+<li><p>THR790</p></li>
+</ul>
+</li>
+</ul>
+<p>请注意，例如铰链区相互作用同样在 KLIFS 中被识别，参见 <a class="reference external" href="https://klifs.net/details.php?structure_id=7308">3poz KLIFS 指纹</a>，而 PLIP 识别出的疏水相互作用只是 KLIFS 中疏水相互作用的一部分。卤键相互作用在 KLIFS 中未明确注释。</p>
+<p>NGLview 中识别出的所有相互作用确实与上面生成的相互作用表相对应。</p>
 </section>
 </section>
 </section>
 <section id="讨论">
 <h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
-<p>在本教程中，我们学习了蛋白质-配体相互作用，具体来说是使用蛋白质-配体相互作用分析器（简称 PLIP）。我们为 PDB 复合物创建了一个包含相互作用信息的 DataFrame。此外，我们还看到了如何使用 NGL 查看器可视化相互作用，以进行视觉分析。</p>
-<p>该工作流可以很容易地应用于其他 PDB 复合物，并且可以在教程中介绍的相互作用类型之外进行扩展。</p>
+<p>在本教程中，我们学习了蛋白质-配体相互作用，具体来说是在蛋白质–配体相互作用分析器（简称 PLIP）的背景下。我们创建了一个 DataFrame，以表格的形式展示这些相互作用。此外，我们利用 NGL 查看器在三维中可视化这些相互作用，这需要大量的网页技术，主要围绕 NGL 查看器本身和 <code class="docutils literal notranslate"><span class="pre">ipywidgets</span></code> 布局。</p>
 </section>
 <section id="测验">
 <h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>
 <ul class="simple">
 <li><p>某些相互作用是否看起来比其他相互作用更重要？</p></li>
-<li><p>疏水相互作用和氢键之间有什么区别？它们有什么相似之处？</p></li>
-<li><p>考虑 PLIP 库的附加功能（另请参阅 PLIP 网络服务），分析蛋白质-配体相互作用的显著优势是什么？</p></li>
+<li><p>疏水相互作用和氢键之间的主要区别是什么？它们有什么相似之处？</p></li>
+<li><p>与 KLIFS 相比，使用 PLIP 可以带来什么显著优势？</p></li>
 </ul>
 </section>
 </section>

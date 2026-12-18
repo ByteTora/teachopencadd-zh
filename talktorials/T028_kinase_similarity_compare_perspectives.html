@@ -8,10 +8,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://projects.volkamerlab.org/teachopencadd/talktorials/T028_kinase_similarity_compare_perspectives.html" />
 <meta property="og:site_name" content="TeachOpenCADD" />
-<meta property="og:description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Talia B. Kimber, 2021, Volkamer 实验室, Charité, Dominique Sydow, 2021, Volkamer 实验室, Charité, Andrea Volkamer, 2021, Volkamer 实验室, Charité. 本教程的目标: 我们将比较激酶相似性的不同视角，这些视角在前面的 notebook 中已经详细讨论过： 教程 T024 ：激酶口袋序列（KLIFS 口袋序列..." />
+<meta property="og:description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Talia B. Kimber, 2021, Volkamer 实验室, Charité, Dominique Sydow, 2021, Volkamer 实验室, Charité, Andrea Volkamer, 2021, Volkamer 实验室, Charité. 本教程的目标: 我们将比较激酶相似性的不同视角，这些视角已在之前的 notebook 中详细讨论： 教程 T024 ：激酶口袋序列（KLIFS 口袋序列）,..." />
 <meta property="og:image" content="https://raw.githubusercontent.com/volkamerlab/teachopencadd/master/docs/_static/images/TeachOpenCADD_topics.png" />
 <meta property="og:image:alt" content="TeachOpenCADD" />
-<meta name="description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Talia B. Kimber, 2021, Volkamer 实验室, Charité, Dominique Sydow, 2021, Volkamer 实验室, Charité, Andrea Volkamer, 2021, Volkamer 实验室, Charité. 本教程的目标: 我们将比较激酶相似性的不同视角，这些视角在前面的 notebook 中已经详细讨论过： 教程 T024 ：激酶口袋序列（KLIFS 口袋序列..." />
+<meta name="description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Talia B. Kimber, 2021, Volkamer 实验室, Charité, Dominique Sydow, 2021, Volkamer 实验室, Charité, Andrea Volkamer, 2021, Volkamer 实验室, Charité. 本教程的目标: 我们将比较激酶相似性的不同视角，这些视角已在之前的 notebook 中详细讨论： 教程 T024 ：激酶口袋序列（KLIFS 口袋序列）,..." />
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -470,7 +470,7 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#可视化解激酶相似性" class="md-nav__link">可视化解激酶相似性</a>
+        <li class="md-nav__item"><a href="#可视化激酶相似性" class="md-nav__link">可视化激酶相似性</a>
         </li>
         <li class="md-nav__item"><a href="#结果分析" class="md-nav__link">结果分析</a>
         </li></ul>
@@ -485,8 +485,6 @@
         <li class="md-nav__item"><a href="#附录" class="md-nav__link">附录</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#序列热图（svg）" class="md-nav__link">序列热图（svg）</a>
-        </li>
-        <li class="md-nav__item"><a href="#序列热图（SVG）" class="md-nav__link">序列热图（SVG）</a>
         </li>
         <li class="md-nav__item"><a href="#序列树状图（svg）" class="md-nav__link">序列树状图（svg）</a>
         </li>
@@ -521,14 +519,14 @@
 </ul>
 <section id="本教程的目标">
 <h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="链接到此标题。">¶</a></h2>
-<p>我们将比较激酶相似性的不同视角，这些视角在前面的 notebook 中已经详细讨论过：</p>
+<p>我们将比较激酶相似性的不同视角，这些视角已在之前的 notebook 中详细讨论：</p>
 <ul class="simple">
 <li><p><strong>教程 T024</strong>：激酶口袋序列（KLIFS 口袋序列）</p></li>
-<li><p><strong>教程 T025</strong>：KiSSim 指纹（激酶结构相似性）</p></li>
-<li><p><strong>教程 T026</strong>：KLIFS 相互作用指纹（IFP）</p></li>
-<li><p><strong>教程 T027</strong>：ChEMBL 生物活性数据（配体谱）</p></li>
+<li><p><strong>教程 T025</strong>：激酶口袋结构（基于 KLIFS 口袋残基的 KiSSim 指纹）</p></li>
+<li><p><strong>教程 T026</strong>：激酶-配体相互作用谱（基于 KLIFS 口袋残基的 KLIFS IFP）</p></li>
+<li><p><strong>教程 T027</strong>：配体谱数据（使用 ChEMBL29 生物活性数据）</p></li>
 </ul>
-<p>在本教程中，我们重新加载这些距离矩阵，验证它们是否满足距离条件，并比较这些视角在共同激酶子集上的表现。</p>
+<p><em>注意</em>：我们只关注正构激酶结合位点之间的相似性；变构结合位点的相似性不在讨论范围内（T027 是一个例外，因为其分析数据不区分结合位点）。</p>
 <section id="理论-部分内容">
 <h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
@@ -550,11 +548,16 @@
 </li>
 <li><p>从四个不同视角可视化相似性</p>
 <ul>
-<li><p>预处理距离矩阵</p></li>
-<li><p>可视化解读</p></li>
+<li><p>预处理距离矩阵</p>
+<ul>
+<li><p>矩阵标准化</p></li>
+<li><p>定义激酶顺序</p></li>
 </ul>
 </li>
+<li><p>可视化激酶相似性</p></li>
 <li><p>结果分析</p></li>
+</ul>
+</li>
 </ul>
 </section>
 <section id="参考文献">
@@ -562,8 +565,12 @@
 <ul class="simple">
 <li><p>激酶数据集：<a class="reference external" href="https://www.mdpi.com/1420-3049/26/3/629">Molecules (2021), 26(3), 629</a></p></li>
 <li><p>使用 <code class="docutils literal notranslate"><span class="pre">scipy</span></code> 进行聚类和绘制树状图：<a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/cluster.hierarchy.html">https://docs.scipy.org/doc/scipy/reference/cluster.hierarchy.html</a></p></li>
-<li><p>系统发育树可视化：<a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.dendrogram.html">https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.dendrogram.html</a></p></li>
-<li><p>欧氏距离：<a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.euclidean.html">https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.euclidean.html</a></p></li>
+<li><p>距离矩阵：</p>
+<ul>
+<li><p><a class="reference external" href="https://en.wikipedia.org/wiki/Distance_matrix">https://en.wikipedia.org/wiki/Distance_matrix</a></p></li>
+<li><p>Gilbert, A. C. and Jain, L. “If it ain’t broke, don’t fix it: Sparse metric repair.” <em>2017 55th Annual Allerton Conference on Communication, Control, and Computing (Allerton)</em>. IEEE, 2017. <a class="reference external" href="https://arxiv.org/pdf/1710.10655.pdf">https://arxiv.org/pdf/1710.10655.pdf</a></p></li>
+</ul>
+</li>
 </ul>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
@@ -593,21 +600,22 @@
 <li><p><strong>教程 T024</strong> = KLIFS 口袋序列</p></li>
 <li><p><strong>教程 T025</strong> = KiSSim 指纹</p></li>
 <li><p><strong>教程 T026</strong> = KLIFS 相互作用指纹</p></li>
-<li><p><strong>教程 T027</strong> = ChEMBL 生物活性数据</p></li>
+<li><p><strong>教程 T027</strong> = 配体谱：ChEMBL29，生物活性</p></li>
 </ul>
+<p>有关每种方法的更多细节，请参阅相应的教程。</p>
 </section>
 <section id="距离矩阵条件">
 <h3 id="距离矩阵条件">距离矩阵条件<a class="headerlink" href="#距离矩阵条件" title="链接到此标题。">¶</a></h3>
-<p>一个实数方阵 <span class="math notranslate nohighlight">\(M \in \mathbb{R}^{n \times n}\)</span> 是距离矩阵的条件是 <span class="math notranslate nohighlight">\(M\)</span> 满足以下条件（遵循距离的定义）：</p>
+<p>对于实数方阵 <span class="math notranslate nohighlight">\(M \in \mathbb{R}^{n \times n}\)</span>，若 <span class="math notranslate nohighlight">\(M\)</span> 满足以下条件（遵循距离的定义），则它是一个距离矩阵：</p>
 <ol class="arabic simple">
 <li><ol class="loweralpha simple">
-<li><p>非负性：<span class="math notranslate nohighlight">\(M_{ij} \geq 0\)</span> 对于所有 <span class="math notranslate nohighlight">\(i, j\)</span></p></li>
-<li><p>同一性：<span class="math notranslate nohighlight">\(M_{ij} = 0 \iff i = j\)</span></p></li>
+<li><p>非负性：<span class="math notranslate nohighlight">\(M[x, y] \geq 0\)</span> 对所有 <span class="math notranslate nohighlight">\(x, y\)</span> 成立；以及 b. 零条件：<span class="math notranslate nohighlight">\(M[x, y] = 0 \iff x = y.\)</span></p></li>
 </ol>
 </li>
-<li><p>对称性：<span class="math notranslate nohighlight">\(M_{ij} = M_{ji}\)</span> 对于所有 <span class="math notranslate nohighlight">\(i, j\)</span></p></li>
-<li><p>三角不等式：<span class="math notranslate nohighlight">\(M_{ij} \leq M_{ik} + M_{kj}\)</span> 对于所有 <span class="math notranslate nohighlight">\(i, j, k\)</span></p></li>
+<li><p>对称性：<span class="math notranslate nohighlight">\(M[x, y] = M[y, x]\)</span> 对所有 <span class="math notranslate nohighlight">\(x, y.\)</span></p></li>
+<li><p>三角不等式：<span class="math notranslate nohighlight">\(M[x, z] \leq M[x, y] + M[y, z]\)</span> 对所有 <span class="math notranslate nohighlight">\(x, y, z.\)</span></p></li>
 </ol>
+<p><em>技术说明</em>：在某些情况下，可以放宽零条件，只需满足以下条件：<span class="math notranslate nohighlight">\(M[x, x] = 0, \forall x.\)</span> 在这种情况下，该术语称为半度量（semi-metric）。我们将在本 notebook 中使用这一条件。</p>
 </section>
 </section>
 <section id="实践">
@@ -911,7 +919,8 @@ Triangular inequality         Not Satisfied
 
 </pre></div></div>
 </div>
-<p>如果以下检查之一（维度、非负性、零对角线或对称性）失败，则 notebook 的其余部分将无法正常运行，需要重新检查前面 notebook 中的矩阵生成。</p>
+<p>如果以下检查之一（维度、非负性、零对角线或对称性）失败，则 notebook 的其余部分将无法正常运行，应检查之前 notebook 中的矩阵生成。</p>
+<p>三角不等式不必满足，notebook 才能运行；配体谱（ligand-profile）方法就是如此。其失败的原因在于描述两个激酶之间（不）相似性的函数并不是一个距离（参见 <strong>教程 T027</strong>）。</p>
 </section>
 <section id="可视化示例视角的相似性">
 <h3 id="可视化示例视角的相似性">可视化示例视角的相似性<a class="headerlink" href="#可视化示例视角的相似性" title="链接到此标题。">¶</a></h3>
@@ -1125,7 +1134,7 @@ Choices of precalculated descriptors: dict_keys(['sequence', 'kissim', 'ifp', 'l
 </section>
 <section id="将相似性可视化为树状图">
 <h4 id="将相似性可视化为树状图">将相似性可视化为树状图<a class="headerlink" href="#将相似性可视化为树状图" title="链接到此标题。">¶</a></h4>
-<p>由于距离矩阵是对称的，我们使用 <code class="docutils literal notranslate"><span class="pre">scipy</span></code> 函数 <code class="docutils literal notranslate"><span class="pre">squareform</span></code> 创建一个形状为 <span class="math notranslate nohighlight">\(n*(n-1)/2\)</span> 的距离矩阵压缩向量，其中 <span class="math notranslate nohighlight">\(n\)</span> 是距离矩阵的形状。</p>
+<p>由于距离矩阵是对称的，我们使用 <code class="docutils literal notranslate"><span class="pre">scipy</span></code> 函数 <code class="docutils literal notranslate"><span class="pre">squareform</span></code> 创建一个形状为 <span class="math notranslate nohighlight">\(n*(n-1)/2\)</span> 的距离矩阵压缩向量，其中 <span class="math notranslate nohighlight">\(n\)</span> 是距离矩阵的形状。该向量中的值对应于下三角矩阵的值。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
@@ -1150,7 +1159,7 @@ array([0.059037, 0.572938, 0.283953, 0.344972, 0.351553, 0.288679,
        0.318747, 0.343975, 0.276907, 0.309121, 0.337419, 0.370645])
 </pre></div></div>
 </div>
-<p>我们可以将这个压缩向量提交给层次聚类，以提取不同激酶之间的关系。我们在这里使用 <code class="docutils literal notranslate"><span class="pre">method="average"</span></code>，它代表 UPGMA（非加权对组法）连接方法。</p>
+<p>我们可以将这个压缩向量提交给层次聚类，以提取不同激酶之间的关系。我们在这里使用 <code class="docutils literal notranslate"><span class="pre">method="average"</span></code>，它代表连接方法 UPGMA（unweighted pair group method with arithmetic mean，非加权组平均法）。这意味着两个聚类 A 和 B 之间的距离定义为聚类 A 和 B 中各元素对之间所有距离的平均值。在每一步聚类中，平均距离最低的两个聚类被合并。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
@@ -1308,8 +1317,8 @@ Kinases present in ligand-profile kinase matrix:
 </div>
 </section>
 </section>
-<section id="可视化解激酶相似性">
-<h4 id="可视化解激酶相似性">可视化解激酶相似性<a class="headerlink" href="#可视化解激酶相似性" title="链接到此标题。">¶</a></h4>
+<section id="可视化激酶相似性">
+<h4 id="可视化激酶相似性">可视化激酶相似性<a class="headerlink" href="#可视化激酶相似性" title="链接到此标题。">¶</a></h4>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
 </pre></div>
@@ -1362,7 +1371,7 @@ Kinases present in ligand-profile kinase matrix:
 <p>为便于解释，下面显示的是：</p>
 <ul class="simple">
 <li><p>基于<strong>相似性</strong>矩阵的热图（值越高，相似性越高）。</p></li>
-<li><p>基于<strong>距离</strong>矩阵计算的树状图。</p></li>
+<li><p>基于<strong>距离</strong>矩阵计算的树状图，其中聚类描述了激酶之间的相似性。</p></li>
 </ul>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
@@ -1509,37 +1518,88 @@ Kinases present in ligand-profile kinase matrix:
 <ul class="simple">
 <li><p>_序列_方法很好地再现了 Manning 树的关系。</p>
 <ul>
-<li><p>TK 激酶 EGFR、ErbB2、MET 和 KDR 被分在一组，EGFR 和 ErbB2 之间的相似性最高（预期中的）。</p></li>
-<li><p>CMGC 激酶 CDK2 和 CDK4 聚集在一起。</p></li>
-<li><p>Other 组激酶 AurA 和 AurB 聚集在一起。</p></li>
-<li><p>p38a 是一个 MAP 激酶（CMGC 组），与 CDK 激酶关系最近。</p></li>
-<li><p>IGF1R 和 INSR（两者都是 TK 组）被归入 TK 组。</p></li>
+<li><p>TK 激酶 EGFR、ErbB2、MET 和 KDR 被分在一组，其中 EGFR 与 ErbB2 的相似性最高。</p></li>
+<li><p>TKL 激酶 LCK 聚集在 TK 激酶旁边。</p></li>
+<li><p>CMGC 激酶 p38a 和 CDK2 被分在一组。</p></li>
+<li><p>非典型激酶 p110a 是一个单例（singleton），即形成自己的聚类。</p></li>
 </ul>
 </li>
-<li><p><em>KiSSim</em> 方法也很好地再现了激酶组关系，尽管与序列方法相比分辨率较低。</p></li>
-<li><p><em>IFP</em> 方法部分再现了激酶组关系，但看来配体结合模式不足以说明激酶之间的关系。</p></li>
-<li><p>_配体谱_方法无法对激酶组进行良好区分，可能是由于数据稀疏（许多实验数据缺失）。</p></li>
+<li><p>当使用 <em>kissim</em> 方法考虑口袋结构（物理化学和空间性质）时，也可以得到类似的观察结果：</p>
+<ul>
+<li><p>典型激酶被分在一组，而非典型激酶 p110a 是一个单例。</p></li>
+<li><p>在典型激酶的组内，EGFR 和 ErbB2 最相似（但不如 _序列_方法中那样显著）。</p></li>
+<li><p>来自不同组的激酶，例如 CDK2（CMGC）和 BRAF（TKL），聚集在一起。</p></li>
 </ul>
-<p>总体而言，对于这些特定激酶，序列和 KiSSim（结构）方法在区分不同激酶组方面表现良好，而基于配体的方法（IFP 和配体谱）的表现则在某种程度上受到数据可用性的限制。</p>
-</section>
+</li>
+<li><p><em>ifp</em> 方法：</p>
+<ul>
+<li><p>BRAF 和非典型激酶 p110a 各自形成一个单例。</p></li>
+<li><p>令人惊讶的是，ErbB2 形成了一个单例（=未与 EGFR 分在一组），但我们必须记住，我们拥有的 ErbB2 数据点最少（<span class="math notranslate nohighlight">\(4\)</span> 个）。</p></li>
+</ul>
+</li>
+<li><p><em>配体谱</em>（ligand-profile）方法：</p>
+<ul>
+<li><p>有趣的是，CDK2 和 p110a 很早就形成了自己的聚类（即与其余激酶的相似性较低）。</p></li>
+<li><p>BRAF（TKL）、p38a（CMGC）、KDR 和 LCK（两者均为 TK）以及 EGFR 和 ErbB2（TK）各自形成一个聚类。</p></li>
+<li><p>令人惊讶的是，MET（TK）形成了一个单例（未与任何其他 TK 激酶聚类）。</p></li>
+</ul>
+</li>
+<li><p>总体观察：</p>
+<ul>
+<li><p>同一家族的成员（此处：EGFR 和 ErbB2）在 <em>序列</em>、<em>kissim</em> 和 _配体谱_方法中被紧密地分在一组。</p></li>
+<li><p>非典型激酶 p110a 在 <em>序列</em>、<em>kissim</em> 和 <em>ifp</em> 方法中表现出很高的相异度。</p></li>
+<li><p>出乎意料的是，KDR（TK）和 p38a（CMGC）在所有视角（_序列_除外）中都聚在一起。因此，进一步探索这种关系将会很有趣。</p></li>
+</ul>
+</li>
+</ul>
+<!---
+- 与 [<i>Molecules</i> (2021), <b>26(3)</b>, 629](https://www.mdpi.com/1420-3049/26/3/629) 中多靶点方案的比较
+  - 方案 1：
+    - EGFR/ErbB2 作为在靶，BRAF 作为反靶
+    - 从 "sequence"、"ligand-profile" 视角来看应当可行（从 "kisim" 和 "ifp" 视角来看不太清楚）
+  - 方案 2：
+    - EGFR/p110a 作为在靶，BRAF 作为反靶
+    - 从所有视角来看都应当很难设计
+  - 方案 3：
+    - EGFR/KDR 作为在靶，BRAF 作为反靶
+    - 除了 "sequence" 视角外，都应当很难设计
+---></section>
 </section>
 </section>
 <section id="讨论">
 <h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
-<p>我们已经从多个不同角度评估了激酶相似性：口袋序列、口袋结构、配体结合模式（相互作用指纹）和配体生物活性。我们看到这些方法在区分不同激酶组方面的效果不同，这取决于数据的可用性和质量。</p>
-<p>综上所述，选择哪种激酶相似性度量取决于回答的问题：</p>
+<p>我们已经从多个不同角度评估了激酶相似性：口袋序列、口袋结构、配体结合模式（相互作用指纹）和配体生物活性。从结果中我们看到，每种方法都可以得出不同的结论，但也有一些观察是一致的。 因此，考虑采用不同的策略来研究激酶相似性是有益的。</p>
+<p>不同方法各有优点和缺点：</p>
 <ul class="simple">
-<li><p>如果我正在寻找可能结合相似配体的新靶标，我会使用基于配体的相似性度量。</p></li>
-<li><p>如果我对基于已知结构-功能关系的新假设感兴趣，我会使用结构或序列度量。</p></li>
+<li><p>_序列_方法：序列数据对所有激酶都可用，但不包含关于结构或配体结合的信息。</p></li>
+<li><p><em>kissim</em>、<em>ifp</em> 和 _配体谱_方法：包含关于结构、配体结合或配体生物活性的信息，但某些激酶可能完全没有数据，某些激酶可能只有少量数据，而大多数激酶可能尚未被充分探索（即使有大量数据可用）。</p></li>
+<li><p>所有方法都依赖于简化！</p>
+<ul>
+<li><p>处理多次测量</p>
+<ul>
+<li><p>_配体谱_方法：此处每个激酶-配体只使用一次测量。</p></li>
+<li><p><em>kissim</em> 和 <em>ifp</em> 方法：此处每个激酶对只使用一个结构/IFP 对来代表。</p></li>
 </ul>
-<p>距离矩阵验证条件有助于评估生成的矩阵是否满足距离度量的要求。然而，在现实世界中，这些条件并不总是能被满足，例如三角不等式条件。在这种情况下，仍然可以使用这些矩阵，但通常需要在应用某些依赖于距离的方法之前修正它们（例如，通过添加一个常数来增强正定性）。更多信息参见 scipy 文档中的 <code class="docutils literal notranslate"><span class="pre">scipy.spatial.distance.squareform</span></code>。</p>
+</li>
+<li><p>在 _配体谱_方法中，使用生物活性阈值来定义活性/非活性化合物。</p></li>
+</ul>
+</li>
+</ul>
 </section>
 <section id="测验">
 <h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>
 <ol class="arabic simple">
 <li><p>你能想到评估激酶相似性的其他视角吗？</p></li>
-<li><p>还有哪些方法和可视化可以评估相似性？</p></li>
-<li><p>你能说出每种方法至少一个优点和一个缺点吗？</p></li>
+<li><p>还有其他评估和可视化相似性的方法吗？</p></li>
+<li><p>你能说出这里讨论的每种视角至少一个优点和一个缺点吗？</p></li>
+<li><p>这些不同方法通常可以应用于其他蛋白质吗？</p></li>
+<li><p>我们在热图和树状图中显示的距离有什么区别？</p></li>
+<li><p>在另一个激酶数据集上重新运行 notebook T023-T028。</p>
+<ol class="arabic simple">
+<li><p>如果你需要灵感，可以使用 <a class="reference external" href="https://doi.org/10.1371/journal.pcbi.1009302">Xiong et al.</a> 为预测 RET 驱动癌症的多靶点化合物所采用的激酶（见表 1）：RET、BRAF、SRC、RPS6KB1、MKNK1、TTK、PDK1 和 PAK3（注：我们省略了 ERK8，因为该激酶没有结构；RPS6KB1 在表 1 中列为 S6K）。请自行用必需列 <code class="docutils literal notranslate"><span class="pre">kinase_klifs</span></code> 和 <code class="docutils literal notranslate"><span class="pre">uniprot_id</span></code> 更新 <code class="docutils literal notranslate"><span class="pre">T023_what_is_a_kinase/data/kinase_selection.csv</span></code> 文件（或从 <code class="docutils literal notranslate"><span class="pre">T023_what_is_a_kinase/data/kinase_selection_xiong.csv</span></code> 复制粘贴数据）。</p></li>
+<li><p>按如下方式更新配置文件 <code class="docutils literal notranslate"><span class="pre">T023_what_is_a_kinase/data/pipeline_configs.csv</span></code>：<code class="docutils literal notranslate"><span class="pre">DEMO=0</span></code>、<code class="docutils literal notranslate"><span class="pre">N_STRUCTURES_PER_KINASE=2</span></code>（使用的结构越多，T025 耗时越长），并根据你的系统能力设置 <code class="docutils literal notranslate"><span class="pre">N_CORES</span></code>。</p></li>
+</ol>
+</li>
 </ol>
 </section>
 <section id="附录">
@@ -1547,9 +1607,6 @@ Kinases present in ligand-profile kinase matrix:
 <p>在本附录中，我们为序列视角生成单独的图（热图和树状图）。这些图将保存为 svg 格式。</p>
 <section id="序列热图（svg）">
 <h3 id="序列热图（svg）">序列热图（svg）<a class="headerlink" href="#序列热图（svg）" title="链接到此标题。">¶</a></h3>
-</section>
-<section id="序列热图（SVG）">
-<h3 id="序列热图（SVG）">序列热图（SVG）<a class="headerlink" href="#序列热图（SVG）" title="链接到此标题。">¶</a></h3>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
 </pre></div>
@@ -1606,7 +1663,8 @@ Kinases present in ligand-profile kinase matrix:
 </section>
 <section id="单一比较度量">
 <h3 id="单一比较度量">单一比较度量<a class="headerlink" href="#单一比较度量" title="链接到此标题。">¶</a></h3>
-<p>我们没有使用四种不同的相似性度量，而是计算一个等权重的平均值，以获得一个单一的相似性矩阵（以及相应的热图），该矩阵结合了有关激酶序列、结构和活性的信息。</p>
+<p>我们没有使用四种不同的相似性度量，而是计算一个等权重的平均值，以获得一个单一的相似性矩阵（以及相应的热图）和一个单一的距离矩阵（以及相应的树状图）。</p>
+<p>对各个视角进行不同的加权值得进一步研究。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
 </pre></div>
