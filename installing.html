@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta property="og:title" content="安装" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://projects.volkamerlab.org/teachopencadd/installing.html" />
-<meta property="og:site_name" content="TeachOpenCADD" />
+<meta property="og:url" content="https://bytetora.github.io/teachopencadd-zh/installing.html" />
+<meta property="og:site_name" content="动手学CADD" />
 <meta property="og:description" content="本仓库是 TeachOpenCADD 的中文翻译版，包含 34 个可运行的中文 Jupyter Notebook。推荐的本地运行方式是从 GitHub 克隆本仓库，使用仓库自带的 teachopencadd 命令：它会为每个教程创建独立环境，安装该教程 requirements.txt 中的依赖，并启动 Jupyter Notebook。 环境要求: Python 3.10 或更高版本, Git, 能访问互联网（首次运行需要安装依赖，部分教程还会访问在线 API）, uv ：用于纯 pip 依赖的教程创建虚拟环境（已包含在 pyproject.toml 的依赖中）, micromamba..." />
-<meta property="og:image" content="https://raw.githubusercontent.com/volkamerlab/teachopencadd/master/docs/_static/images/TeachOpenCADD_topics.png" />
-<meta property="og:image:alt" content="TeachOpenCADD" />
+<meta property="og:image" content="https://raw.githubusercontent.com/ByteTora/teachopencadd-zh/main/docs/_static/images/TeachOpenCADD_topics.png" />
+<meta property="og:image:alt" content="动手学CADD" />
 <meta name="description" content="本仓库是 TeachOpenCADD 的中文翻译版，包含 34 个可运行的中文 Jupyter Notebook。推荐的本地运行方式是从 GitHub 克隆本仓库，使用仓库自带的 teachopencadd 命令：它会为每个教程创建独立环境，安装该教程 requirements.txt 中的依赖，并启动 Jupyter Notebook。 环境要求: Python 3.10 或更高版本, Git, 能访问互联网（首次运行需要安装依赖，部分教程还会访问在线 API）, uv ：用于纯 pip 依赖的教程创建虚拟环境（已包含在 pyproject.toml 的依赖中）, micromamba..." />
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -52,37 +52,11 @@
   <meta name="theme-color" content="#2196f3">
   <script src="_static/javascripts/modernizr.js"></script>
   
-    <script async src="_static/cookieconsent.min.js"></script>
-    <script>
-        window.addEventListener("load", function(){
-        window.cookieconsent.initialise({
-            "palette": {
-            "popup": {
-                "background": "#f0f0f0",
-                "text": "#999"
-            },
-            "button": {
-                "text": "#fff",
-                "background": "#009688"
-            }
-            },
-            "theme": "classic"
-        })});
-    </script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q6ZE82CNZB"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-Q6ZE82CNZB');
-    </script>
   
     <link rel="apple-touch-icon" href="_static/images/apple-icon-152x152.png"/>
   
   
-    <title>安装 &#8212; TeachOpenCADD 0.0.post1 文档</title>
+    <title>安装 &#8212; 动手学CADD 文档</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -95,9 +69,10 @@
     <script src="_static/copybutton.js?v=f281be69"></script>
     <script src="_static/translations.js?v=540d3cec"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="_static/custom.js?v=a82570ec"></script>
     <link rel="index" title="索引" href="genindex.html" />
     <link rel="search" title="搜索" href="search.html" />
-    <link rel="next" title="面向贡献者" href="contribute.html" />
+    <link rel="next" title="用户指南" href="user_guide.html" />
     <link rel="prev" title="按集合分组的 Talktorials" href="talktorials.html" />
   
     <link rel="apple-touch-icon" href="_static/images/apple-icon-152x152.png"/>
@@ -124,7 +99,7 @@
   <nav class="md-header-nav md-grid">
     <div class="md-flex navheader">
       <div class="md-flex__cell md-flex__cell--shrink">
-        <a href="index.html" title="TeachOpenCADD 0.0.post1 文档"
+        <a href="index.html" title="动手学CADD 文档"
            class="md-header-nav__button md-logo">
           
             <i class="md-icon">school</i>
@@ -136,7 +111,7 @@
       </div>
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
-          <span class="md-header-nav__topic">TeachOpenCADD</span>
+          <span class="md-header-nav__topic">动手学CADD</span>
           <span class="md-header-nav__topic"> 安装 </span>
         </div>
       </div>
@@ -147,7 +122,7 @@
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" action="search.html" method="get" name="search">
-      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+      <input type="text" class="md-search__input" name="q" placeholder="搜索文档"
              autocapitalize="off" autocomplete="off" spellcheck="false"
              data-md-component="query" data-md-state="active">
       <label class="md-icon md-search__icon" for="__search"></label>
@@ -172,7 +147,7 @@
       
         <div class="md-flex__cell md-flex__cell--shrink">
           <div class="md-header-nav__source">
-            <a href="https://github.com/volkamerlab/teachopencadd/" title="Go to repository" class="md-source" data-md-source="github">
+            <a href="https://github.com/ByteTora/teachopencadd-zh/" title="Go to repository" class="md-source" data-md-source="github">
 
     <div class="md-source__icon">
       <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" width="28" height="28">
@@ -181,7 +156,7 @@
     </div>
   
   <div class="md-source__repository">
-    TeachOpenCADD
+    ByteTora/teachopencadd-zh
   </div>
 </a>
           </div>
@@ -201,15 +176,15 @@
     <div class="md-tabs__inner md-grid">
       <ul class="md-tabs__list">
             
-            <li class="md-tabs__item"><a href="talktorials.html" class="md-tabs__link">Our talktorials</a></li>
+            <li class="md-tabs__item"><a href="talktorials.html" class="md-tabs__link">教程</a></li>
             
-            <li class="md-tabs__item"><a href="#" class="md-tabs__link">Run locally</a></li>
+            <li class="md-tabs__item"><a href="#" class="md-tabs__link">本地运行</a></li>
             
-            <li class="md-tabs__item"><a href="contribute.html" class="md-tabs__link">Development</a></li>
+            <li class="md-tabs__item"><a href="contribute.html" class="md-tabs__link">参与开发</a></li>
             
-            <li class="md-tabs__item"><a href="contact.html" class="md-tabs__link">Contact</a></li>
+            <li class="md-tabs__item"><a href="contact.html" class="md-tabs__link">联系我们</a></li>
             
-            <li class="md-tabs__item"><a href="citation.html" class="md-tabs__link">Citation</a></li>
+            <li class="md-tabs__item"><a href="citation.html" class="md-tabs__link">引用</a></li>
       </ul>
     </div>
   </nav>
@@ -221,16 +196,16 @@
               <div class="md-sidebar__inner">
                 <nav class="md-nav md-nav--primary" data-md-level="0">
   <label class="md-nav__title md-nav__title--site" for="__drawer">
-    <a href="index.html" title="TeachOpenCADD 0.0.post1 文档" class="md-nav__button md-logo">
+    <a href="index.html" title="动手学CADD 文档" class="md-nav__button md-logo">
       
         <i class="md-icon">school</i>
       
     </a>
     <a href="index.html"
-       title="TeachOpenCADD 0.0.post1 文档">TeachOpenCADD</a>
+       title="动手学CADD 文档">动手学CADD</a>
   </label>
     <div class="md-nav__source">
-      <a href="https://github.com/volkamerlab/teachopencadd/" title="Go to repository" class="md-source" data-md-source="github">
+      <a href="https://github.com/ByteTora/teachopencadd-zh/" title="Go to repository" class="md-source" data-md-source="github">
 
     <div class="md-source__icon">
       <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" width="28" height="28">
@@ -239,7 +214,7 @@
     </div>
   
   <div class="md-source__repository">
-    TeachOpenCADD
+    ByteTora/teachopencadd-zh
   </div>
 </a>
     </div>
@@ -282,7 +257,7 @@
       
         
 <nav class="md-nav md-nav--secondary">
-    <label class="md-nav__title" for="__toc">"Contents"</label>
+    <label class="md-nav__title" for="__toc">本页目录</label>
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#installing--page-root" class="md-nav__link">安装</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -330,6 +305,13 @@
       
     
     </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="user_guide.html" class="md-nav__link">用户指南</a>
+      
     
     </li>
     <li class="md-nav__item">
@@ -422,7 +404,7 @@
               <div class="md-sidebar__inner">
                 
 <nav class="md-nav md-nav--secondary">
-    <label class="md-nav__title" for="__toc">"Contents"</label>
+    <label class="md-nav__title" for="__toc">本页目录</label>
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#installing--page-root" class="md-nav__link">安装</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -533,17 +515,17 @@ jupyter lab
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> 按集合分组的 Talktorials </span>
+                      class="md-footer-nav__direction"> 上一页 </span> 按集合分组的 Talktorials </span>
               </div>
             </a>
           
           
-            <a href="contribute.html" title="面向贡献者"
+            <a href="user_guide.html" title="用户指南"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> 面向贡献者 </span>
+                class="md-footer-nav__direction"> 下一页 </span> 用户指南 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -557,7 +539,7 @@ jupyter lab
       <div class="md-footer-meta__inner md-grid">
         <div class="md-footer-copyright">
           <div class="md-footer-copyright__highlight">
-              &#169; Copyright 2018-2026, Volkamer Lab. Project structure based on the Computational Molecular Science Python Cookiecutter version 1.1.
+              &#169; Copyright 2018-2026, Volkamer Lab；中文翻译：ByteTora。项目结构基于 Computational Molecular Science Python Cookiecutter 1.1.
               
           </div>
             Created using

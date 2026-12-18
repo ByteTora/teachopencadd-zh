@@ -3,8 +3,8 @@
 
 我们的 *talktorials*（*talk* 与 *tutorial* 的组合词）涵盖计算机辅助药物设计中的许多核心主题。我们整理了一些*集合*，将 :doc:`完整的 talktorials 列表 <all_talktorials>` 分组为围绕某一主题（包括化学信息学、在线查询与结构生物学）的连贯课程。尽情探索吧！
 
-Edition 2019 - JCIM
--------------------
+2019 年版 · JCIM
+----------------
 
 如原始 `JCIM 2019 文章 <https://jcheminf.biomedcentral.com/articles/10.1186/s13321-019-0351-x>`_ 中展示的 talktorials：
 
@@ -22,8 +22,8 @@ Edition 2019 - JCIM
    talktorials/T009_compound_ensemble_pharmacophores.nblink
    talktorials/T010_binding_site_comparison.nblink
 
-Edition 2021
-------------
+2021 年版
+-----------
 
 如 `Nucleic Acids Research 2022 文章 <https://academic.oup.com/nar/article/50/W1/W753/6582172>`_ 中展示的第二次重大发布的 talktorials：
 

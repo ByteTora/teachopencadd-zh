@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta property="og:title" content="T018 · 用于先导优化的自动化流程" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://projects.volkamerlab.org/teachopencadd/talktorials/T018_automated_cadd_pipeline.html" />
-<meta property="og:site_name" content="TeachOpenCADD" />
+<meta property="og:url" content="https://bytetora.github.io/teachopencadd-zh/talktorials/T018_automated_cadd_pipeline.html" />
+<meta property="og:site_name" content="动手学CADD" />
 <meta property="og:description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Armin Ariamajd, 2021, CADD 研讨课 2021, Charité/Freie Universität Berlin, Melanie Vogel, 2021, CADD 研讨课 2021, Charité/Freie Universität Berlin, Andrea Volkamer, 2021, Volkamer 实验室, Charité, Dominique Sydow, 2021, Volkam..." />
-<meta property="og:image" content="https://raw.githubusercontent.com/volkamerlab/teachopencadd/master/docs/_static/images/TeachOpenCADD_topics.png" />
-<meta property="og:image:alt" content="TeachOpenCADD" />
+<meta property="og:image" content="https://raw.githubusercontent.com/ByteTora/teachopencadd-zh/main/docs/_static/images/TeachOpenCADD_topics.png" />
+<meta property="og:image:alt" content="动手学CADD" />
 <meta name="description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Armin Ariamajd, 2021, CADD 研讨课 2021, Charité/Freie Universität Berlin, Melanie Vogel, 2021, CADD 研讨课 2021, Charité/Freie Universität Berlin, Andrea Volkamer, 2021, Volkamer 实验室, Charité, Dominique Sydow, 2021, Volkam..." />
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -52,37 +52,11 @@
   <meta name="theme-color" content="#2196f3">
   <script src="../_static/javascripts/modernizr.js"></script>
   
-    <script async src="../_static/cookieconsent.min.js"></script>
-    <script>
-        window.addEventListener("load", function(){
-        window.cookieconsent.initialise({
-            "palette": {
-            "popup": {
-                "background": "#f0f0f0",
-                "text": "#999"
-            },
-            "button": {
-                "text": "#fff",
-                "background": "#009688"
-            }
-            },
-            "theme": "classic"
-        })});
-    </script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q6ZE82CNZB"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-Q6ZE82CNZB');
-    </script>
   
     <link rel="apple-touch-icon" href="../_static/images/apple-icon-152x152.png"/>
   
   
-    <title>T018 · 用于先导优化的自动化流程 &#8212; TeachOpenCADD 0.0.post1 文档</title>
+    <title>T018 · 用于先导优化的自动化流程 &#8212; 动手学CADD 文档</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -98,6 +72,7 @@
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/custom.js?v=a82570ec"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="T019 · 分子动力学模拟" href="T019_md_simulation.html" />
@@ -127,7 +102,7 @@
   <nav class="md-header-nav md-grid">
     <div class="md-flex navheader">
       <div class="md-flex__cell md-flex__cell--shrink">
-        <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档"
+        <a href="../index.html" title="动手学CADD 文档"
            class="md-header-nav__button md-logo">
           
             <i class="md-icon">school</i>
@@ -139,7 +114,7 @@
       </div>
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
-          <span class="md-header-nav__topic">TeachOpenCADD</span>
+          <span class="md-header-nav__topic">动手学CADD</span>
           <span class="md-header-nav__topic"> T018 · 用于先导优化的自动化流程 </span>
         </div>
       </div>
@@ -150,7 +125,7 @@
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" action="../search.html" method="get" name="search">
-      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+      <input type="text" class="md-search__input" name="q" placeholder="搜索文档"
              autocapitalize="off" autocomplete="off" spellcheck="false"
              data-md-component="query" data-md-state="active">
       <label class="md-icon md-search__icon" for="__search"></label>
@@ -175,7 +150,7 @@
       
         <div class="md-flex__cell md-flex__cell--shrink">
           <div class="md-header-nav__source">
-            <a href="https://github.com/volkamerlab/teachopencadd/" title="Go to repository" class="md-source" data-md-source="github">
+            <a href="https://github.com/ByteTora/teachopencadd-zh/" title="Go to repository" class="md-source" data-md-source="github">
 
     <div class="md-source__icon">
       <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" width="28" height="28">
@@ -184,7 +159,7 @@
     </div>
   
   <div class="md-source__repository">
-    TeachOpenCADD
+    ByteTora/teachopencadd-zh
   </div>
 </a>
           </div>
@@ -204,15 +179,15 @@
     <div class="md-tabs__inner md-grid">
       <ul class="md-tabs__list">
             
-            <li class="md-tabs__item"><a href="../talktorials.html" class="md-tabs__link">Our talktorials</a></li>
+            <li class="md-tabs__item"><a href="../talktorials.html" class="md-tabs__link">教程</a></li>
             
-            <li class="md-tabs__item"><a href="../installing.html" class="md-tabs__link">Run locally</a></li>
+            <li class="md-tabs__item"><a href="../installing.html" class="md-tabs__link">本地运行</a></li>
             
-            <li class="md-tabs__item"><a href="../contribute.html" class="md-tabs__link">Development</a></li>
+            <li class="md-tabs__item"><a href="../contribute.html" class="md-tabs__link">参与开发</a></li>
             
-            <li class="md-tabs__item"><a href="../contact.html" class="md-tabs__link">Contact</a></li>
+            <li class="md-tabs__item"><a href="../contact.html" class="md-tabs__link">联系我们</a></li>
             
-            <li class="md-tabs__item"><a href="../citation.html" class="md-tabs__link">Citation</a></li>
+            <li class="md-tabs__item"><a href="../citation.html" class="md-tabs__link">引用</a></li>
           <li class="md-tabs__item"><a href="../all_talktorials.html" class="md-tabs__link">Talktorials 完整列表</a></li>
       </ul>
     </div>
@@ -225,16 +200,16 @@
               <div class="md-sidebar__inner">
                 <nav class="md-nav md-nav--primary" data-md-level="0">
   <label class="md-nav__title md-nav__title--site" for="__drawer">
-    <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档" class="md-nav__button md-logo">
+    <a href="../index.html" title="动手学CADD 文档" class="md-nav__button md-logo">
       
         <i class="md-icon">school</i>
       
     </a>
     <a href="../index.html"
-       title="TeachOpenCADD 0.0.post1 文档">TeachOpenCADD</a>
+       title="动手学CADD 文档">动手学CADD</a>
   </label>
     <div class="md-nav__source">
-      <a href="https://github.com/volkamerlab/teachopencadd/" title="Go to repository" class="md-source" data-md-source="github">
+      <a href="https://github.com/ByteTora/teachopencadd-zh/" title="Go to repository" class="md-source" data-md-source="github">
 
     <div class="md-source__icon">
       <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" width="28" height="28">
@@ -243,7 +218,7 @@
     </div>
   
   <div class="md-source__repository">
-    TeachOpenCADD
+    ByteTora/teachopencadd-zh
   </div>
 </a>
     </div>
@@ -272,28 +247,28 @@
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#edition-2019-jcim" class="md-nav__link">Edition 2019 - JCIM</a>
+      <a href="../talktorials.html#jcim" class="md-nav__link">2019 年版 · JCIM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#edition-2021" class="md-nav__link">Edition 2021</a>
+      <a href="../talktorials.html#id1" class="md-nav__link">2021 年版</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#id1" class="md-nav__link">基于配体的化学信息学</a>
+      <a href="../talktorials.html#id2" class="md-nav__link">基于配体的化学信息学</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#id2" class="md-nav__link">结构生物学</a>
+      <a href="../talktorials.html#id3" class="md-nav__link">结构生物学</a>
       
     
     </li>
@@ -307,14 +282,14 @@
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#id3" class="md-nav__link">激酶相似性</a>
+      <a href="../talktorials.html#id4" class="md-nav__link">激酶相似性</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#id4" class="md-nav__link">深度学习</a>
+      <a href="../talktorials.html#id5" class="md-nav__link">深度学习</a>
       
     
     </li></ul>
@@ -329,6 +304,13 @@
     
     
       <a href="../installing.html" class="md-nav__link">安装</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../user_guide.html" class="md-nav__link">用户指南</a>
       
     
     </li>
@@ -422,7 +404,7 @@
               <div class="md-sidebar__inner">
                 
 <nav class="md-nav md-nav--secondary">
-    <label class="md-nav__title" for="__toc">"Contents"</label>
+    <label class="md-nav__title" for="__toc">本页目录</label>
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#talktorials-t018-automated-cadd-pipeline--page-root" class="md-nav__link">T018 · 用于先导优化的自动化流程</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -462,6 +444,8 @@
         </li>
         <li class="md-nav__item"><a href="#实践" class="md-nav__link">实践</a><nav class="md-nav">
               <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#冻结数据说明" class="md-nav__link">冻结数据说明</a>
+        </li>
         <li class="md-nav__item"><a href="#虚拟筛选流程概览" class="md-nav__link">虚拟筛选流程概览</a>
         </li>
         <li class="md-nav__item"><a href="#创建新项目" class="md-nav__link">创建新项目</a>
@@ -581,30 +565,30 @@
 <p><img alt="流程概览" src="../_images/sb_vs_pipeline.png"/></p>
 <p><em>图 1</em>：基于结构的自动化虚拟筛选流程的总体架构。</p>
 <section id="理论-部分内容">
-<h3 id="理论-部分内容">理论 部分内容<a class="headerlink" href="#理论-部分内容" title="链接到此标题。">¶</a></h3>
+<h3 id="理论-部分内容"><a class="reference internal" href="#理论"><span class="std std-ref">理论</span></a> 部分内容<a class="headerlink" href="#理论-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
-<li><p>药物设计流程</p></li>
-<li><p>蛋白质结合位点</p></li>
-<li><p>化学相似性搜索</p></li>
-<li><p>分子对接</p></li>
-<li><p>蛋白质—配体相互作用</p></li>
-<li><p>对接结果的视觉检查</p></li>
+<li><p><a class="reference internal" href="#药物设计流程"><span class="std std-ref">药物设计流程</span></a></p></li>
+<li><p><a class="reference internal" href="#蛋白质结合位点"><span class="std std-ref">蛋白质结合位点</span></a></p></li>
+<li><p><a class="reference internal" href="#化学相似性搜索"><span class="std std-ref">化学相似性搜索</span></a></p></li>
+<li><p><a class="reference internal" href="#分子对接"><span class="std std-ref">分子对接</span></a></p></li>
+<li><p><a class="reference internal" href="#蛋白质—配体相互作用"><span class="std std-ref">蛋白质—配体相互作用</span></a></p></li>
+<li><p><a class="reference internal" href="#对接结果的视觉检查"><span class="std std-ref">对接结果的视觉检查</span></a></p></li>
 </ul>
 </section>
 <section id="实践-部分内容">
-<h3 id="实践-部分内容">实践 部分内容<a class="headerlink" href="#实践-部分内容" title="链接到此标题。">¶</a></h3>
+<h3 id="实践-部分内容"><a class="reference internal" href="#实践"><span class="std std-ref">实践</span></a> 部分内容<a class="headerlink" href="#实践-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
-<li><p>虚拟筛选流程概览</p></li>
-<li><p>创建新项目</p></li>
-<li><p>输入数据</p></li>
-<li><p>处理输入蛋白质数据</p></li>
-<li><p>处理输入配体数据</p></li>
-<li><p>结合位点检测</p></li>
-<li><p>配体相似性搜索</p></li>
-<li><p>对接计算</p></li>
-<li><p>蛋白质—配体相互作用分析</p></li>
-<li><p>选择最佳类似物</p></li>
-<li><p>整合：全自动化流程</p></li>
+<li><p><a class="reference internal" href="#虚拟筛选流程概览"><span class="std std-ref">虚拟筛选流程概览</span></a></p></li>
+<li><p><a class="reference internal" href="#创建新项目"><span class="std std-ref">创建新项目</span></a></p></li>
+<li><p><a class="reference internal" href="#输入数据"><span class="std std-ref">输入数据</span></a></p></li>
+<li><p><a class="reference internal" href="#处理输入蛋白质数据"><span class="std std-ref">处理输入蛋白质数据</span></a></p></li>
+<li><p><a class="reference internal" href="#处理输入配体数据"><span class="std std-ref">处理输入配体数据</span></a></p></li>
+<li><p><a class="reference internal" href="#结合位点检测"><span class="std std-ref">结合位点检测</span></a></p></li>
+<li><p><a class="reference internal" href="#配体相似性搜索"><span class="std std-ref">配体相似性搜索</span></a></p></li>
+<li><p><a class="reference internal" href="#对接计算"><span class="std std-ref">对接计算</span></a></p></li>
+<li><p><a class="reference internal" href="#蛋白质—配体相互作用分析"><span class="std std-ref">蛋白质—配体相互作用分析</span></a></p></li>
+<li><p><a class="reference internal" href="#选择最佳类似物"><span class="std std-ref">选择最佳类似物</span></a></p></li>
+<li><p><a class="reference internal" href="#整合：全自动化流程"><span class="std std-ref">整合：全自动化流程</span></a></p></li>
 </ul>
 </section>
 <section id="参考文献">
@@ -717,7 +701,7 @@
 <section id="理论">
 <h2 id="理论">理论<a class="headerlink" href="#理论" title="链接到此标题。">¶</a></h2>
 <section id="药物设计流程">
-<h3 id="药物设计流程">药物设计流程<a class="headerlink" href="#药物设计流程" title="链接到此标题。">¶</a></h3>
+<h3 id="药物设计流程"><a class="reference internal" href="#理论-部分内容"><span class="std std-ref">药物设计流程</span></a><a class="headerlink" href="#药物设计流程" title="链接到此标题。">¶</a></h3>
 <p>现代药物发现和开发是一个耗费时间和资源的过程，由多个阶段组成（图 2）。仅从初始 hit 到临床前阶段，这一过程就可能需要大约两到四年时间，并耗资数亿美元。临床前和临床阶段失败的原因包括化合物无效或不可预测的副作用。 因此，计算机辅助药物设计流程可以帮助加速药物发现项目，例如通过对化合物进行优先级排序。</p>
 <p>在本教程中，我们将重点关注该流程的 <strong>hit-to-lead</strong> 和<strong>先导优化</strong>阶段：目标是找到在结合亲和力、选择性、物理化学和药代动力学性质方面有所改善的类似物。</p>
 <details><summary><p>单击此处了解有关计算机辅助先导优化流程的详细信息。</p>
@@ -726,7 +710,7 @@
 <p><em>图 2</em>：现代药物发现流程中主要阶段的示意图。图片改编自 <a class="reference external" href="https://doi.org/10.1517/17460441.2010.515583">Expert Opin. Drug. Discov. 2010, 5, 1039-1045.</a></p>
 </section>
 <section id="蛋白质结合位点">
-<h3 id="蛋白质结合位点">蛋白质结合位点<a class="headerlink" href="#蛋白质结合位点" title="链接到此标题。">¶</a></h3>
+<h3 id="蛋白质结合位点"><a class="reference internal" href="#理论-部分内容"><span class="std std-ref">蛋白质结合位点</span></a><a class="headerlink" href="#蛋白质结合位点" title="链接到此标题。">¶</a></h3>
 <p>结合位点，也称为结合口袋，是蛋白质三维结构中的空腔（图 3）。它们大多位于蛋白质表面，是蛋白质与其他实体发生相互作用的主要区域。为了实现有利的相互作用，两个结合伙伴需要具有互补的空间和电子性质（参见锁-钥原理、诱导契合模型）。因此，结合口袋残基与例如小分子配体之间具有吸引力的分子间相互作用，是分子识别的关键因素之一，也因此是决定配体效力的关键因素之一。</p>
 <p><img alt="结合位点检测" src="../_images/binding_site.png"/></p>
 <p><em>图 3</em>：蛋白质（EGFR；PDB 代码：3W32）的晶体结构，其主结合位点（正构结合位点）中含有一个共结晶配体。蛋白质表面以灰色显示。结合位点以蓝色显示。配体的碳原子以绿色显示。图片使用 <em>PyMol</em> 创建。</p>
@@ -747,7 +731,7 @@ Gaussians，DoG）——来识别蛋白质表面上的凸起。通过这种方�
 </section>
 </section>
 <section id="化学相似性搜索">
-<h3 id="化学相似性搜索">化学相似性搜索<a class="headerlink" href="#化学相似性搜索" title="链接到此标题。">¶</a></h3>
+<h3 id="化学相似性搜索"><a class="reference internal" href="#理论-部分内容"><span class="std std-ref">化学相似性搜索</span></a><a class="headerlink" href="#化学相似性搜索" title="链接到此标题。">¶</a></h3>
 <p>在实验药物设计流程的 hit 扩展和先导优化步骤中，会化学合成初始 hit/先导化合物的若干衍生物。 根据相似性假设，也可以通过现有化合物数据库执行<a class="reference external" href="https://doi.org/10.1021/jm401411z">相似性搜索</a>来以计算方式获得类似物。为此，需要化合物的数值描述（图 5）以及用于比较它们的相似性度量。一个常见的例子是<a class="reference external" href="https://doi.org/10.1016/j.ymeth.2014.08.005">分子指纹描述符</a>与 <em>Tanimoto</em> 系数的组合。</p>
 <details><summary><p>单击此处了解有关化学描述符和相似性度量的更多信息。</p>
 </summary><p>分子最简单的描述符是所谓的 <strong>1D 描述符</strong>，它们是分子的某种属性的标量值，例如分子质量、辛醇-水分配系数（logP）或总极性表面积（TPSA）。</p>
@@ -767,7 +751,7 @@ Gaussians，DoG）——来识别蛋白质表面上的凸起。通过这种方�
 </section>
 </section>
 <section id="分子对接">
-<h3 id="分子对接">分子对接<a class="headerlink" href="#分子对接" title="链接到此标题。">¶</a></h3>
+<h3 id="分子对接"><a class="reference internal" href="#理论-部分内容"><span class="std std-ref">分子对接</span></a><a class="headerlink" href="#分子对接" title="链接到此标题。">¶</a></h3>
 <p>在靶标蛋白中确定了合适的结合位点，并获得目标配体的一组类似物之后，下一步是评估每个类似物的适用性，即它在结合位点中的位置（也称为结合模式）及其估计的匹配程度或结合亲和力。这可以通过<a class="reference external" href="https://doi.org/10.2174/157340911795677602">分子对接算法</a>来完成。</p>
 <p>该过程的工作原理是<strong>对配体在蛋白质结合位点中的构象空间进行采样</strong>，并使用<a class="reference external" href="https://doi.org/10.1021/jm050362n">评分函数</a>评估每个生成构象的蛋白质-配体相互作用能量。通过这种方式，可以估计每个对接姿势的<strong>结合亲和力</strong>，从而确定能量上最有利的<strong>结合模式</strong>。计算得到的对接姿势示例如图 6 所示。</p>
 <details><summary><p>单击此处了解有关对接过程的更多信息。</p>
@@ -786,7 +770,7 @@ Gaussians，DoG）——来识别蛋白质表面上的凸起。通过这种方�
 <p>有关蛋白质–配体对接的更多详细信息，请参阅 <a class="reference external" href="https://projects.volkamerlab.org/teachopencadd/talktorials/T015_protein_ligand_docking.html">教程 T015</a>。</p>
 </section>
 <section id="蛋白质—配体相互作用">
-<h3 id="蛋白质—配体相互作用">蛋白质—配体相互作用<a class="headerlink" href="#蛋白质—配体相互作用" title="链接到此标题。">¶</a></h3>
+<h3 id="蛋白质—配体相互作用"><a class="reference internal" href="#理论-部分内容"><span class="std std-ref">蛋白质—配体相互作用</span></a><a class="headerlink" href="#蛋白质—配体相互作用" title="链接到此标题。">¶</a></h3>
 <p>蛋白质与配体之间非共价<a class="reference external" href="https://doi.org/10.1039/C7MD00381A">分子间相互作用</a>（称为<a class="reference external" href="https://doi.org/10.3390/ijms17020144">蛋白质—配体相互作用</a>）的数量和类型是决定配体效力的因素。配体的总体亲和力是多种相互作用类型之间复杂的平衡，而这些相互作用主要受相互作用伙伴的空间和电子性质支配。</p>
 <p>虽然这些相互作用中最常见的部分是通过对接算法的评分函数估算的，但明确分析它们在对接计算生成的结合模式中的表现也是有用的。这些信息可用于验证计算得到的结合姿势，或通过选择那些与蛋白质中特定突变或非保守残基发生相互作用的衍生物，在选择性方面缩小最佳先导化合物的选择范围。</p>
 <p>在本教程中，我们将使用 <a class="reference external" href="https://github.com/pharmai/plip">PLIP</a> 包——用于 <a class="reference external" href="https://doi.org/10.1093/nar/gkv315">蛋白质—配体相互作用分析器（PLIP）</a> 的 Python 包，这是一个开源程序，并提供了可用的<a class="reference external" href="https://plip-tool.biotec.tu-dresden.de/plip-web/plip/index">网络服务器</a>。<em>PLIP</em> 可以分析任意给定蛋白质-配体复合物结构中的蛋白质-配体相互作用：它选择位于预定义距离截断值之内、分别来自蛋白质和配体的原子对，然后根据电子和几何方面的考虑识别所选原子对之间潜在的相互作用。</p>
@@ -796,7 +780,7 @@ Gaussians，DoG）——来识别蛋白质表面上的凸起。通过这种方�
 <p>有关蛋白质-配体相互作用的更多详细信息，请参阅 <a class="reference external" href="https://projects.volkamerlab.org/teachopencadd/talktorials/T016_protein_ligand_interactions.html">教程 T016</a>。</p>
 </section>
 <section id="对接结果的视觉检查">
-<h3 id="对接结果的视觉检查">对接结果的视觉检查<a class="headerlink" href="#对接结果的视觉检查" title="链接到此标题。">¶</a></h3>
+<h3 id="对接结果的视觉检查"><a class="reference internal" href="#理论-部分内容"><span class="std std-ref">对接结果的视觉检查</span></a><a class="headerlink" href="#对接结果的视觉检查" title="链接到此标题。">¶</a></h3>
 <p>对计算得到的对接姿势及其相应的蛋白质—配体相互作用进行视觉检查是必不可少的。然而，由于人工检查是一个耗时的过程，因此只能对一小部分计算得到的对接姿势执行检查。这些通常都是计算结合亲和力最高的姿势。</p>
 <p>选择结合模式时，一些最常见的考虑因素包括：</p>
 <ul class="simple">
@@ -836,6 +820,8 @@ Gaussians，DoG）——来识别蛋白质表面上的凸起。通过这种方�
 </pre></div>
 </div>
 </div>
+<section id="冻结数据说明">
+<h3 id="冻结数据说明">冻结数据说明<a class="headerlink" href="#冻结数据说明" title="链接到此标题。">¶</a></h3>
 <p><strong>由于维护方面的原因，我们在流程的两个步骤中使用了冻结数据集，否则每次执行本 notebook 都会返回略有不同的结果：</strong></p>
 <ul class="simple">
 <li><p><em>PubChem</em> 相似性搜索：由于 <em>PubChem</em> 数据库不断更新，相似性搜索结果可能会有所变化。因此，我们使用一组冻结的类似物，以确保本 notebook 中的结果稳定。</p></li>
@@ -868,8 +854,9 @@ Gaussians，DoG）——来识别蛋白质表面上的凸起。通过这种方�
 <div class="output_area docutils container">
 <script type="application/vnd.jupyter.widget-view+json">{"model_id": "ff9778d9139847559ccb0957bcc51eb8", "version_major": 2, "version_minor": 0}</script></div>
 </div>
+</section>
 <section id="虚拟筛选流程概览">
-<h3 id="虚拟筛选流程概览">虚拟筛选流程概览<a class="headerlink" href="#虚拟筛选流程概览" title="链接到此标题。">¶</a></h3>
+<h3 id="虚拟筛选流程概览"><a class="reference internal" href="#实践-部分内容"><span class="std std-ref">虚拟筛选流程概览</span></a><a class="headerlink" href="#虚拟筛选流程概览" title="链接到此标题。">¶</a></h3>
 <p>由于这是一个包含多种不同功能的相对较大的项目，使用<strong>类</strong>是一种良好的实践。我们将把这些类组织成一个类似于流程的处理序列，这对于按形式和功能组织程序非常有用。这样做时，代码将结构良好，更易于理解、维护、复用和扩展。</p>
 <details><summary><p>单击此处了解有关在面向对象编程中使用类、方法、属性和对象的更多信息。</p>
 </summary><p>类是一种代码模板，通常由若干函数（称为<strong>方法</strong>）和变量（称为<strong>属性</strong>）组成，甚至还可以包含其他类（称为<strong>子类</strong>）。该模板用于创建称为<strong>对象</strong>的动态程序片段，这些对象具有特定的行为和属性，分别由类中定义的方法和属性实现。</p>
@@ -926,10 +913,10 @@ Gaussians，DoG）——来识别蛋白质表面上的凸起。通过这种方�
 <p>对于对接，我们将使用 <a class="reference external" href="https://sourceforge.net/projects/smina/">Smina</a> 程序。它没有 Python API，但我们可以借助 <code class="docutils literal notranslate"><span class="pre">subprocess</span></code> 包通过 shell 命令与该程序通信。该模块包含向 <em>Smina</em> 提交对接任务、读取程序输出日志并提取有用数据的函数。该模块为流程的 <code class="docutils literal notranslate"><span class="pre">Docking</span></code> 类提供支持。</p>
 <p><strong>``plip`` 模块</strong></p>
 <p><code class="docutils literal notranslate"><span class="pre">`plip</span></code> &lt;<a class="reference external" href="https://github.com/pharmai/plip">https://github.com/pharmai/plip</a>&gt;`__ 包用于实现分析生成的对接姿势中非共价蛋白质-配体相互作用所需的函数。此外，还定义了几个函数，用于根据与蛋白质特定残基的理想相互作用来过滤对接姿势。这些选项使流程的 <code class="docutils literal notranslate"><span class="pre">InteractionAnalysis</span></code> 类能够验证对接姿势，并根据用户指定的输入数据选择对靶标蛋白表现出更高选择性的姿势。</p>
-</details><p>每个辅助模块的示例演示位于本教程末尾的补充信息下。</p>
+</details><p>每个辅助模块的示例演示位于本教程末尾的<a class="reference internal" href="#补充信息"><span class="std std-ref">补充信息</span></a>下。</p>
 </section>
 <section id="创建新项目">
-<h3 id="创建新项目">创建新项目<a class="headerlink" href="#创建新项目" title="链接到此标题。">¶</a></h3>
+<h3 id="创建新项目"><a class="reference internal" href="#实践-部分内容"><span class="std std-ref">创建新项目</span></a><a class="headerlink" href="#创建新项目" title="链接到此标题。">¶</a></h3>
 <p>要开始一个新项目，我们首先创建 <code class="docutils literal notranslate"><span class="pre">LeadOptimizationPipeline</span></code> 类的一个实例，我们将其称为 <code class="docutils literal notranslate"><span class="pre">project1</span></code>。出于演示目的，我们选择了图 1 中所示的相同蛋白质和配体，即表皮生长因子受体（<a class="reference external" href="https://www.uniprot.org/uniprot/P00533">EGFR</a>）作为靶标蛋白，以及 ChEMBL-ID 为 <a class="reference external" href="https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL328216/">CHEMBL328216</a> 的配体作为初始先导化合物。因此，我们简单地将先导优化项目命名为 <code class="docutils literal notranslate"><span class="pre">Project1_EGFR_CHEMBL328216</span></code>：</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
@@ -963,7 +950,7 @@ Gaussians，DoG）——来识别蛋白质表面上的凸起。通过这种方�
 </div>
 </section>
 <section id="输入数据">
-<h3 id="输入数据">输入数据<a class="headerlink" href="#输入数据" title="链接到此标题。">¶</a></h3>
+<h3 id="输入数据"><a class="reference internal" href="#实践-部分内容"><span class="std std-ref">输入数据</span></a><a class="headerlink" href="#输入数据" title="链接到此标题。">¶</a></h3>
 <section id="输入数据录入">
 <h4 id="输入数据录入">输入数据录入<a class="headerlink" href="#输入数据录入" title="链接到此标题。">¶</a></h4>
 <p>流程首先应当能够读取并处理蛋白质和配体的输入数据，以及需要对其执行的过程的规格说明。由于这涉及许多参数，最好使用文件来存储特定项目的所有必要输入数据。因此，对于每个项目，用户只需在模板输入文件中填写所有必要数据，然后在运行程序时指定输入数据的文件路径。</p>
@@ -1402,7 +1389,7 @@ Gaussians，DoG）——来识别蛋白质表面上的凸起。通过这种方�
 </section>
 </section>
 <section id="处理输入蛋白质数据">
-<h3 id="处理输入蛋白质数据">处理输入蛋白质数据<a class="headerlink" href="#处理输入蛋白质数据" title="链接到此标题。">¶</a></h3>
+<h3 id="处理输入蛋白质数据"><a class="reference internal" href="#实践-部分内容"><span class="std std-ref">处理输入蛋白质数据</span></a><a class="headerlink" href="#处理输入蛋白质数据" title="链接到此标题。">¶</a></h3>
 <p>流程的 <code class="docutils literal notranslate"><span class="pre">Protein</span></code> 类可以通过输入项目的蛋白质数据（现在存储在 <code class="docutils literal notranslate"><span class="pre">project1.Specs</span></code> 下）来实例化，即：</p>
 <ul class="simple">
 <li><p>蛋白质输入类型</p></li>
@@ -1549,7 +1536,7 @@ PosixPath('/Users/sakhawathsumit/Documents/teachopencadd/teachopencadd/talktoria
 </div>
 </section>
 <section id="处理输入配体数据">
-<h3 id="处理输入配体数据">处理输入配体数据<a class="headerlink" href="#处理输入配体数据" title="链接到此标题。">¶</a></h3>
+<h3 id="处理输入配体数据"><a class="reference internal" href="#实践-部分内容"><span class="std std-ref">处理输入配体数据</span></a><a class="headerlink" href="#处理输入配体数据" title="链接到此标题。">¶</a></h3>
 <p>使用 <code class="docutils literal notranslate"><span class="pre">pubchem</span></code> 和 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 辅助模块中定义的功能，我们实现了流程的 <code class="docutils literal notranslate"><span class="pre">Ligand</span></code> 类。与 <code class="docutils literal notranslate"><span class="pre">Protein</span></code> 类类似，这个类也接受配体的输入数据，并创建一个具有扩展属性和方法的对象来处理配体。</p>
 <p>现在我们使用项目配体的输入数据创建一个 <code class="docutils literal notranslate"><span class="pre">Ligand</span></code> 类的实例，并将其分配给我们的项目：</p>
 <div class="nbinput nblast docutils container">
@@ -1747,7 +1734,7 @@ PosixPath('/Users/sakhawathsumit/Documents/teachopencadd/teachopencadd/talktoria
 <p>这是对接过程所必需的，因为 <em>Smina</em> 在处理盐化合物的 PDBQT 文件时可能会出现问题。</p>
 </details></section>
 <section id="结合位点检测">
-<h3 id="结合位点检测">结合位点检测<a class="headerlink" href="#结合位点检测" title="链接到此标题。">¶</a></h3>
+<h3 id="结合位点检测"><a class="reference internal" href="#实践-部分内容"><span class="std std-ref">结合位点检测</span></a><a class="headerlink" href="#结合位点检测" title="链接到此标题。">¶</a></h3>
 <p>现在，所有输入数据的处理都已完成，我们可以开始对蛋白质进行结合位点检测。这一步由流程的 <code class="docutils literal notranslate"><span class="pre">BindingSiteDetection</span></code> 类执行；它会根据输入数据中的规格说明自动运行所有必需的流程，并将结果（例如最合适结合位点的坐标）作为实例属性存储在实例化对象中。</p>
 <p>在输入 CSV 文件中，你会注意到用户可以在三种结合位点定义方法之间进行选择：</p>
 <ol class="arabic simple">
@@ -2045,7 +2032,7 @@ Sending GET request to https://files.rcsb.org/download/3W32.pdb to fetch 3W32's 
 </div>
 </section>
 <section id="配体相似性搜索">
-<h3 id="配体相似性搜索">配体相似性搜索<a class="headerlink" href="#配体相似性搜索" title="链接到此标题。">¶</a></h3>
+<h3 id="配体相似性搜索"><a class="reference internal" href="#实践-部分内容"><span class="std std-ref">配体相似性搜索</span></a><a class="headerlink" href="#配体相似性搜索" title="链接到此标题。">¶</a></h3>
 <p>掌握了蛋白质结合位点的坐标后，我们现在专注于流程的配体相似性搜索部分。这是在 <code class="docutils literal notranslate"><span class="pre">LigandSimilaritySearch</span></code> 类中实现的，该类接受流程的 <code class="docutils literal notranslate"><span class="pre">Ligand</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Specs.LigandSimilaritySearch</span></code> 对象，并在 <code class="docutils literal notranslate"><span class="pre">pubchem</span></code> 辅助模块中实现的函数的帮助下，使用 <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/">PubChem</a> 网络服务器初始化相似性搜索。</p>
 <p>然后，在 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 模块的帮助下，为检索到的每个类似物自动计算若干药物相似性评分。使用这些评分，选择给定数量（在输入文件中指定）的最具药物相似性的类似物，并借助我们之前使用的 <code class="docutils literal notranslate"><span class="pre">Ligand</span></code> 类创建 <code class="docutils literal notranslate"><span class="pre">Ligand</span></code> 对象。这些对象既作为实例属性分配给 <code class="docutils literal notranslate"><span class="pre">LigandSimilaritySearch</span></code>，也分配给输入的 <code class="docutils literal notranslate"><span class="pre">Ligand</span></code> 对象。</p>
 <details><summary><p>单击此处了解有关药物相似性评分的更多信息。</p>
@@ -2057,7 +2044,7 @@ Sending GET request to https://files.rcsb.org/download/3W32.pdb to fetch 3W32's 
 </ul>
 </details><p>我们实例化该类并将其分配给我们的项目：</p>
 <p><em>注意</em>：对于本项目，此过程将需要<strong>约 2 分钟</strong>才能完成。</p>
-<p><em>注意</em>：这是流程中第一个使用冻结数据的地方（参见此处）。</p>
+<p><em>注意</em>：这是流程中第一个使用冻结数据的地方（参见<a class="reference internal" href="#冻结数据说明"><span class="std std-ref">此处</span></a>）。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
 </pre></div>
@@ -2532,7 +2519,7 @@ Sending GET request to https://files.rcsb.org/download/3W32.pdb to fetch 3W32's 
 </div>
 </section>
 <section id="对接计算">
-<h3 id="对接计算">对接计算<a class="headerlink" href="#对接计算" title="链接到此标题。">¶</a></h3>
+<h3 id="对接计算"><a class="reference internal" href="#实践-部分内容"><span class="std std-ref">对接计算</span></a><a class="headerlink" href="#对接计算" title="链接到此标题。">¶</a></h3>
 <p>我们现在已经成功</p>
 <ul class="simple">
 <li><p>定义了我们输入蛋白质的结合位点</p></li>
@@ -2541,7 +2528,7 @@ Sending GET request to https://files.rcsb.org/download/3W32.pdb to fetch 3W32's 
 <p>流程的下一步是使用配体类似物对蛋白质结合位点进行对接计算。这一步由流程的 <code class="docutils literal notranslate"><span class="pre">Docking</span></code> 类自动完成，它：</p>
 <ul class="simple">
 <li><p>使用 <a class="reference external" href="https://github.com/openbabel/openbabel/tree/master/scripts/python">OpenBabel</a> 包的 <a class="reference external" href="https://openbabel.org/docs/UseTheLibrary/Python_Pybel.html">Pybel</a> 模块（在 <code class="docutils literal notranslate"><span class="pre">obabel</span></code> 辅助模块中实现）准备用于对接的结构，</p></li>
-<li><p>使用 <a class="reference external" href="https://sourceforge.net/projects/smina/">Smina</a> 程序（在 <code class="docutils literal notranslate"><span class="pre">`smina</span></code> &lt;#smina_demo&gt;`__ 辅助模块中实现）将所有提供的类似物对接到蛋白质上，</p></li>
+<li><p>使用 <a class="reference external" href="https://sourceforge.net/projects/smina/">Smina</a> 程序（在 <code class="docutils literal notranslate"><span class="pre">`smina</span></code> &lt;#smina-辅助模块演示&gt;`__ 辅助模块中实现）将所有提供的类似物对接到蛋白质上，</p></li>
 <li><p>处理结果并针对每个对接姿势单独存储。</p></li>
 </ul>
 <p>此外，还会从每个类似物的所有对接姿势的结果中提取其他有意义的信息，并单独存储为该类似物的 <code class="docutils literal notranslate"><span class="pre">Ligand</span></code> 对象的新属性。</p>
@@ -2552,7 +2539,7 @@ Sending GET request to https://files.rcsb.org/download/3W32.pdb to fetch 3W32's 
 <li><p>以及项目的 <code class="docutils literal notranslate"><span class="pre">Specs.Docking</span></code> 对象。</p></li>
 </ul>
 <p><em>注意</em>：这是流程中计算量最大的步骤，对于 20 个配体而言将需要 <strong>5 到 10 分钟</strong>才能完成。</p>
-<p><em>注意</em>：这是流程中第二个使用冻结数据的地方（参见此处）。</p>
+<p><em>注意</em>：这是流程中第二个使用冻结数据的地方（参见<a class="reference internal" href="#冻结数据说明"><span class="std std-ref">此处</span></a>）。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
 </pre></div>
@@ -3051,7 +3038,7 @@ Predicted affinity value for pose 1 of input ligand &lt;= -8.5 [kcal/mol]: True.
 </section>
 </section>
 <section id="蛋白质—配体相互作用分析">
-<h3 id="蛋白质—配体相互作用分析">蛋白质—配体相互作用分析<a class="headerlink" href="#蛋白质—配体相互作用分析" title="链接到此标题。">¶</a></h3>
+<h3 id="蛋白质—配体相互作用分析"><a class="reference internal" href="#实践-部分内容"><span class="std std-ref">蛋白质—配体相互作用分析</span></a><a class="headerlink" href="#蛋白质—配体相互作用分析" title="链接到此标题。">¶</a></h3>
 <p>掌握了每个类似物的对接姿势后，我们现在可以专注于分析每个类似物的每个对接姿势中的蛋白质-配体相互作用。为了进行分析，我们使用了 <a class="reference external" href="https://github.com/pharmai/plip">PLIP</a> 包的功能，为此我们实现了辅助模块 <code class="docutils literal notranslate"><span class="pre">plip</span></code>。然后将其用于流程的 <code class="docutils literal notranslate"><span class="pre">InteractionAnalysis</span></code> 类，该类自动计算每个配体的每个对接姿势的所有相互作用信息。</p>
 <p><code class="docutils literal notranslate"><span class="pre">InteractionAnalysis</span></code> 类可以通过提供以下内容来实例化：</p>
 <ul class="simple">
@@ -3823,7 +3810,7 @@ Molecule CID: 11292933 has highest number of interactions &gt;= 11: True.
 </section>
 </section>
 <section id="选择最佳类似物">
-<h3 id="选择最佳类似物">选择最佳类似物<a class="headerlink" href="#选择最佳类似物" title="链接到此标题。">¶</a></h3>
+<h3 id="选择最佳类似物"><a class="reference internal" href="#实践-部分内容"><span class="std std-ref">选择最佳类似物</span></a><a class="headerlink" href="#选择最佳类似物" title="链接到此标题。">¶</a></h3>
 <p>至此，我们已经执行了流程中的所有步骤，并将所有信息收集到了 <code class="docutils literal notranslate"><span class="pre">LeadOptimizationPipeline</span></code> 实例（即 <code class="docutils literal notranslate"><span class="pre">project1</span></code>）中。</p>
 <p>回顾一下，我们已经</p>
 <ul class="simple">
@@ -4165,7 +4152,7 @@ Molecule CID: 11292933 has highest number of interactions &gt;= 11: True.
 </div>
 </section>
 <section id="整合：全自动化流程">
-<h3 id="整合：全自动化流程">整合：全自动化流程<a class="headerlink" href="#整合：全自动化流程" title="链接到此标题。">¶</a></h3>
+<h3 id="整合：全自动化流程"><a class="reference internal" href="#实践-部分内容"><span class="std std-ref">整合：全自动化流程</span></a><a class="headerlink" href="#整合：全自动化流程" title="链接到此标题。">¶</a></h3>
 <p>既然我们已经分别演示了流程的所有不同部分，现在我们将介绍一个方法 —<code class="docutils literal notranslate"><span class="pre">LeadOptimizationPipeline.run</span></code> — 来自动运行整个流程并显示结果。它接受项目名称、输入数据的文件路径和输出路径，并执行所有必要的过程以生成最终输出。它还会打印流程每个部分的中间结果摘要，以便跟踪整个过程。</p>
 <p>为了进行演示，让我们使用刚刚找到的优化类似物作为输入配体，看看我们是否能够比之前的优化结果更进一步，获得一个更好的类似物。</p>
 <p>我们首先需要创建相应的输入文件。为此，我们只需打开项目的输入文件，修改配体输入值，并将文件保存为新的输入文件：</p>
@@ -4338,7 +4325,7 @@ Molecule CID: 11292933 has highest number of interactions &gt;= 11: True.
 </div>
 </div>
 <p>现在让我们再次运行流程，这次是全自动的，并以已经优化过的配体作为输入。除了实时打印简短的结果摘要之外，该函数在最后还会将整个项目作为 <code class="docutils literal notranslate"><span class="pre">LeadOptimizationPipeline</span></code> 对象返回，类似于 <code class="docutils literal notranslate"><span class="pre">project1</span></code>。因此，通过将返回值赋给一个变量（这里为 <code class="docutils literal notranslate"><span class="pre">project2</span></code>），我们之后可以更详细地研究流程生成的信息。</p>
-<p><em>注意</em>：为了确保流程结果的稳定性，我们再次对相似性搜索结果和类似物三维构象的生成使用了冻结数据（参见此处）。</p>
+<p><em>注意</em>：为了确保流程结果的稳定性，我们再次对相似性搜索结果和类似物三维构象的生成使用了冻结数据（参见<a class="reference internal" href="#冻结数据说明"><span class="std std-ref">此处</span></a>）。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[64]:
 </pre></div>
@@ -5494,7 +5481,7 @@ Docking modes
 <p><img alt="流程输入和输出" src="../_images/pipeline_io.png"/></p>
 <p><em>图 9.</em> 流程在演示示例中的性能结果。从估计结合亲和力为 -8.8 kcal/mol 的配体开始，流程能够推荐一个估计亲和力提高至 -10.2 kcal/mol 的类似物。将该优化配体进行相同流程后，又得到一个估计结合亲和力为 -10.8 kcal/mol 的类似物。</p>
 <p>然而，默认情况下，流程的结果并非完全确定性的。这是由于流程与不断更新的在线数据库（即用于配体相似性搜索的 <a class="reference external" href="https://doi.org/10.1021/ci010132r">PubChem</a> 数据库）进行交互，以及执行具有不可避免随机成分的计算（即使用 <a class="reference external" href="https://github.com/openbabel/openbabel/tree/master/scripts/python">OpenBabel</a> 包生成用于对接实验的初始构象）。因此，为了保持本教程结果的稳定性，我们通过冻结上述流程的输出来规避这个问题。当然，这可以通过修改单个变量轻松取消，这样你就可以轻松地将该流程用于自己的项目。</p>
-<p>该流程的代码经过特别组织，易于理解、维护和扩展。针对流程的每项功能，都使用若干辅助模块创建了一个单独的类，这些辅助模块可以轻松地用于各种情况和需求并在此基础上构建。由于该流程还提供了本教程范围之外的其他选项，我们提供了一个补充信息部分，用于演示这些辅助模块的用法，并更详细地展示该流程的可能性。</p>
+<p>该流程的代码经过特别组织，易于理解、维护和扩展。针对流程的每项功能，都使用若干辅助模块创建了一个单独的类，这些辅助模块可以轻松地用于各种情况和需求并在此基础上构建。由于该流程还提供了本教程范围之外的其他选项，我们提供了一个<a class="reference internal" href="#补充信息"><span class="std std-ref">补充信息</span></a>部分，用于演示这些辅助模块的用法，并更详细地展示该流程的可能性。</p>
 </section>
 <section id="测验">
 <h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>
@@ -7975,7 +7962,7 @@ Index(['lig_cov', 'poc_cov', 'lig_name', 'volume', 'enclosure', 'surface',
 </pre></div>
 </div>
 </div>
-<p>该模块中的其他函数包括 <code class="docutils literal notranslate"><span class="pre">split_multistructure_file</span></code>，它允许你将多结构文件（例如 PDB、PDBQT、SDF）拆分为多个同类型文件，每个文件只包含一个结构。我们将在演示 <code class="docutils literal notranslate"><span class="pre">plip</span></code> 辅助模块的章节中使用该函数来分离配体的各个对接姿势。此外，<code class="docutils literal notranslate"><span class="pre">merge_molecules_to_single_file</span></code> 允许你执行相反的操作。</p>
+<p>该模块中的其他函数包括 <code class="docutils literal notranslate"><span class="pre">split_multistructure_file</span></code>，它允许你将多结构文件（例如 PDB、PDBQT、SDF）拆分为多个同类型文件，每个文件只包含一个结构。我们将在演示 <code class="docutils literal notranslate"><span class="pre">plip</span></code> 辅助模块的<a class="reference internal" href="#plip-辅助模块演示"><span class="std std-ref">章节</span></a>中使用该函数来分离配体的各个对接姿势。此外，<code class="docutils literal notranslate"><span class="pre">merge_molecules_to_single_file</span></code> 允许你执行相反的操作。</p>
 </section>
 <section id="smina-辅助模块演示">
 <h3 id="smina-辅助模块演示"><code class="docutils literal notranslate"><span class="pre">smina</span></code> 辅助模块演示<a class="headerlink" href="#smina-辅助模块演示" title="链接到此标题。">¶</a></h3>
@@ -8526,7 +8513,7 @@ Docking modes
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> T017 · 高级NGLView使用 </span>
+                      class="md-footer-nav__direction"> 上一页 </span> T017 · 高级NGLView使用 </span>
               </div>
             </a>
           
@@ -8536,7 +8523,7 @@ Docking modes
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> T019 · 分子动力学模拟 </span>
+                class="md-footer-nav__direction"> 下一页 </span> T019 · 分子动力学模拟 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -8550,7 +8537,7 @@ Docking modes
       <div class="md-footer-meta__inner md-grid">
         <div class="md-footer-copyright">
           <div class="md-footer-copyright__highlight">
-              &#169; Copyright 2018-2026, Volkamer Lab. Project structure based on the Computational Molecular Science Python Cookiecutter version 1.1.
+              &#169; Copyright 2018-2026, Volkamer Lab；中文翻译：ByteTora。项目结构基于 Computational Molecular Science Python Cookiecutter 1.1.
               
           </div>
             Created using

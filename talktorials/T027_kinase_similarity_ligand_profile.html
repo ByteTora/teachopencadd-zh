@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta property="og:title" content="T027 · 激酶相似性：配体谱" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://projects.volkamerlab.org/teachopencadd/talktorials/T027_kinase_similarity_ligand_profile.html" />
-<meta property="og:site_name" content="TeachOpenCADD" />
+<meta property="og:url" content="https://bytetora.github.io/teachopencadd-zh/talktorials/T027_kinase_similarity_ligand_profile.html" />
+<meta property="og:site_name" content="动手学CADD" />
 <meta property="og:description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。 作者： Talia B. Kimber, 2021, Volkamer 实验室, Charité, Dominique Sydow, 2021, Volkamer 实验室, Charité, Andrea Volkamer, 2021, Volkamer 实验室, Charité. 本教程的目标: 本教程的目标是通过配体谱数据（ChEMBL29）研究激酶相似性。在药物设计背景下，通常会作如下假设：如果某个化合物被测试为对两种不同的激酶具有活性，那么可以推测这两种激酶可..." />
-<meta property="og:image" content="https://raw.githubusercontent.com/volkamerlab/teachopencadd/master/docs/_static/images/TeachOpenCADD_topics.png" />
-<meta property="og:image:alt" content="TeachOpenCADD" />
+<meta property="og:image" content="https://raw.githubusercontent.com/ByteTora/teachopencadd-zh/main/docs/_static/images/TeachOpenCADD_topics.png" />
+<meta property="og:image:alt" content="动手学CADD" />
 <meta name="description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。 作者： Talia B. Kimber, 2021, Volkamer 实验室, Charité, Dominique Sydow, 2021, Volkamer 实验室, Charité, Andrea Volkamer, 2021, Volkamer 实验室, Charité. 本教程的目标: 本教程的目标是通过配体谱数据（ChEMBL29）研究激酶相似性。在药物设计背景下，通常会作如下假设：如果某个化合物被测试为对两种不同的激酶具有活性，那么可以推测这两种激酶可..." />
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -52,37 +52,11 @@
   <meta name="theme-color" content="#2196f3">
   <script src="../_static/javascripts/modernizr.js"></script>
   
-    <script async src="../_static/cookieconsent.min.js"></script>
-    <script>
-        window.addEventListener("load", function(){
-        window.cookieconsent.initialise({
-            "palette": {
-            "popup": {
-                "background": "#f0f0f0",
-                "text": "#999"
-            },
-            "button": {
-                "text": "#fff",
-                "background": "#009688"
-            }
-            },
-            "theme": "classic"
-        })});
-    </script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q6ZE82CNZB"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-Q6ZE82CNZB');
-    </script>
   
     <link rel="apple-touch-icon" href="../_static/images/apple-icon-152x152.png"/>
   
   
-    <title>T027 · 激酶相似性：配体谱 &#8212; TeachOpenCADD 0.0.post1 文档</title>
+    <title>T027 · 激酶相似性：配体谱 &#8212; 动手学CADD 文档</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -98,6 +72,7 @@
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/custom.js?v=a82570ec"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="T028 · 激酶相似性：不同视角比较" href="T028_kinase_similarity_compare_perspectives.html" />
@@ -127,7 +102,7 @@
   <nav class="md-header-nav md-grid">
     <div class="md-flex navheader">
       <div class="md-flex__cell md-flex__cell--shrink">
-        <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档"
+        <a href="../index.html" title="动手学CADD 文档"
            class="md-header-nav__button md-logo">
           
             <i class="md-icon">school</i>
@@ -139,7 +114,7 @@
       </div>
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
-          <span class="md-header-nav__topic">TeachOpenCADD</span>
+          <span class="md-header-nav__topic">动手学CADD</span>
           <span class="md-header-nav__topic"> T027 · 激酶相似性：配体谱 </span>
         </div>
       </div>
@@ -150,7 +125,7 @@
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" action="../search.html" method="get" name="search">
-      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+      <input type="text" class="md-search__input" name="q" placeholder="搜索文档"
              autocapitalize="off" autocomplete="off" spellcheck="false"
              data-md-component="query" data-md-state="active">
       <label class="md-icon md-search__icon" for="__search"></label>
@@ -175,7 +150,7 @@
       
         <div class="md-flex__cell md-flex__cell--shrink">
           <div class="md-header-nav__source">
-            <a href="https://github.com/volkamerlab/teachopencadd/" title="Go to repository" class="md-source" data-md-source="github">
+            <a href="https://github.com/ByteTora/teachopencadd-zh/" title="Go to repository" class="md-source" data-md-source="github">
 
     <div class="md-source__icon">
       <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" width="28" height="28">
@@ -184,7 +159,7 @@
     </div>
   
   <div class="md-source__repository">
-    TeachOpenCADD
+    ByteTora/teachopencadd-zh
   </div>
 </a>
           </div>
@@ -204,15 +179,15 @@
     <div class="md-tabs__inner md-grid">
       <ul class="md-tabs__list">
             
-            <li class="md-tabs__item"><a href="../talktorials.html" class="md-tabs__link">Our talktorials</a></li>
+            <li class="md-tabs__item"><a href="../talktorials.html" class="md-tabs__link">教程</a></li>
             
-            <li class="md-tabs__item"><a href="../installing.html" class="md-tabs__link">Run locally</a></li>
+            <li class="md-tabs__item"><a href="../installing.html" class="md-tabs__link">本地运行</a></li>
             
-            <li class="md-tabs__item"><a href="../contribute.html" class="md-tabs__link">Development</a></li>
+            <li class="md-tabs__item"><a href="../contribute.html" class="md-tabs__link">参与开发</a></li>
             
-            <li class="md-tabs__item"><a href="../contact.html" class="md-tabs__link">Contact</a></li>
+            <li class="md-tabs__item"><a href="../contact.html" class="md-tabs__link">联系我们</a></li>
             
-            <li class="md-tabs__item"><a href="../citation.html" class="md-tabs__link">Citation</a></li>
+            <li class="md-tabs__item"><a href="../citation.html" class="md-tabs__link">引用</a></li>
           <li class="md-tabs__item"><a href="../all_talktorials.html" class="md-tabs__link">Talktorials 完整列表</a></li>
       </ul>
     </div>
@@ -225,16 +200,16 @@
               <div class="md-sidebar__inner">
                 <nav class="md-nav md-nav--primary" data-md-level="0">
   <label class="md-nav__title md-nav__title--site" for="__drawer">
-    <a href="../index.html" title="TeachOpenCADD 0.0.post1 文档" class="md-nav__button md-logo">
+    <a href="../index.html" title="动手学CADD 文档" class="md-nav__button md-logo">
       
         <i class="md-icon">school</i>
       
     </a>
     <a href="../index.html"
-       title="TeachOpenCADD 0.0.post1 文档">TeachOpenCADD</a>
+       title="动手学CADD 文档">动手学CADD</a>
   </label>
     <div class="md-nav__source">
-      <a href="https://github.com/volkamerlab/teachopencadd/" title="Go to repository" class="md-source" data-md-source="github">
+      <a href="https://github.com/ByteTora/teachopencadd-zh/" title="Go to repository" class="md-source" data-md-source="github">
 
     <div class="md-source__icon">
       <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" width="28" height="28">
@@ -243,7 +218,7 @@
     </div>
   
   <div class="md-source__repository">
-    TeachOpenCADD
+    ByteTora/teachopencadd-zh
   </div>
 </a>
     </div>
@@ -272,28 +247,28 @@
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#edition-2019-jcim" class="md-nav__link">Edition 2019 - JCIM</a>
+      <a href="../talktorials.html#jcim" class="md-nav__link">2019 年版 · JCIM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#edition-2021" class="md-nav__link">Edition 2021</a>
+      <a href="../talktorials.html#id1" class="md-nav__link">2021 年版</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#id1" class="md-nav__link">基于配体的化学信息学</a>
+      <a href="../talktorials.html#id2" class="md-nav__link">基于配体的化学信息学</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#id2" class="md-nav__link">结构生物学</a>
+      <a href="../talktorials.html#id3" class="md-nav__link">结构生物学</a>
       
     
     </li>
@@ -307,14 +282,14 @@
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#id3" class="md-nav__link">激酶相似性</a>
+      <a href="../talktorials.html#id4" class="md-nav__link">激酶相似性</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../talktorials.html#id4" class="md-nav__link">深度学习</a>
+      <a href="../talktorials.html#id5" class="md-nav__link">深度学习</a>
       
     
     </li></ul>
@@ -329,6 +304,13 @@
     
     
       <a href="../installing.html" class="md-nav__link">安装</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../user_guide.html" class="md-nav__link">用户指南</a>
       
     
     </li>
@@ -422,7 +404,7 @@
               <div class="md-sidebar__inner">
                 
 <nav class="md-nav md-nav--secondary">
-    <label class="md-nav__title" for="__toc">"Contents"</label>
+    <label class="md-nav__title" for="__toc">本页目录</label>
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#talktorials-t027-kinase-similarity-ligand-profile--page-root" class="md-nav__link">T027 · 激酶相似性：配体谱</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -3451,7 +3433,7 @@ The values of the similarity matrix lie between: 0.00 and 0.81
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> T026 · 激酶相似性：相互作用指纹 </span>
+                      class="md-footer-nav__direction"> 上一页 </span> T026 · 激酶相似性：相互作用指纹 </span>
               </div>
             </a>
           
@@ -3461,7 +3443,7 @@ The values of the similarity matrix lie between: 0.00 and 0.81
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> T028 · 激酶相似性：不同视角比较 </span>
+                class="md-footer-nav__direction"> 下一页 </span> T028 · 激酶相似性：不同视角比较 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -3475,7 +3457,7 @@ The values of the similarity matrix lie between: 0.00 and 0.81
       <div class="md-footer-meta__inner md-grid">
         <div class="md-footer-copyright">
           <div class="md-footer-copyright__highlight">
-              &#169; Copyright 2018-2026, Volkamer Lab. Project structure based on the Computational Molecular Science Python Cookiecutter version 1.1.
+              &#169; Copyright 2018-2026, Volkamer Lab；中文翻译：ByteTora。项目结构基于 Computational Molecular Science Python Cookiecutter 1.1.
               
           </div>
             Created using
