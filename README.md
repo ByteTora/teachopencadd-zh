@@ -11,7 +11,7 @@
 [![Docs](https://github.com/ByteTora/teachopencadd-zh/actions/workflows/docs.yml/badge.svg)](https://github.com/ByteTora/teachopencadd-zh/actions/workflows/docs.yml)
 
 
-> 如果您在出版物中使用了 TeachOpenCADD，请[引用](https://projects.volkamerlab.org/teachopencadd/citation.html)我们！
+> 如果您在出版物中使用了 TeachOpenCADD，请[引用](https://bytetora.github.io/teachopencadd-zh/citation.html)我们！
 > 如果您在课堂上使用了 TeachOpenCADD，请包含一个链接回到我们的代码库。
 <!-- markdown-link-check-disable-next-line -->
 >无论哪种情况，请[star](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars)那些您认为对您的学习或教学活动有用的代码库（并告诉您的学生也给它们点赞😄）。
@@ -35,14 +35,14 @@
 动手学CADD是一个由学生为学生开发的教育平台，提供以计算机辅助药物设计（CADD）为核心主题的教学材料。由于我们涵盖了这些主题的理论和实践方面，平台面向具有生物学/化学背景以及计算背景的学生和研究人员。
 
 
-每个主题都通过交互式的 Jupyter Notebook 进行讲解，使用开源包，如 Python包 `rdkit`, `pypdb`, `biopandas`, `nglview`以及 `mdanalysis`等(在 [这里](https://projects.volkamerlab.org/teachopencadd/external_dependencies.html)找到完整列表)。主题正在不断扩展，并对社区的贡献开放。除了教学目的外，动手学CADD材料可以作为用户项目导向修改和扩展的起点。
+每个主题都通过交互式的 Jupyter Notebook 进行讲解，使用开源包，如 Python包 `rdkit`, `pypdb`, `biopandas`, `nglview`以及 `mdanalysis`等(在 [这里](https://bytetora.github.io/teachopencadd-zh/external_dependencies.html)找到完整列表)。主题正在不断扩展，并对社区的贡献开放。除了教学目的外，动手学CADD材料可以作为用户项目导向修改和扩展的起点。
 
 
 **版本更新**: 我们已经扩展了动手学CADD平台，新增了6个Notebook，介绍了深度学习及其在与CADD相关主题的应用。
 
 ## 让我们开始吧！
 
-如果您迫不及待地想要阅读项目内容，可以浏览 [teachopencadd/教程](teachopencadd/) 目录下的中文 Notebook，或查看 [docs](docs/) 中的文档。
+如果您迫不及待地想要阅读项目内容，可以浏览 [teachopencadd/教程](teachopencadd/) 目录下的中文 Notebook，或访问[在线中文文档](https://bytetora.github.io/teachopencadd-zh/)。
 
 您可以选择在云端快速开始，或在本地进行完整开发。
 
@@ -117,18 +117,18 @@ teachopencadd T001
 
 ## 关于动手学CADD
 
-- [联系](https://projects.volkamerlab.org/teachopencadd/contact.html)
-- [声明](https://projects.volkamerlab.org/teachopencadd/acknowledgments.html)
-- [引用](https://projects.volkamerlab.org/teachopencadd/citation.html)
-- [证书](https://projects.volkamerlab.org/teachopencadd/license.html)
-- [基金赞助](https://projects.volkamerlab.org/teachopencadd/funding.html)
+- [联系](https://bytetora.github.io/teachopencadd-zh/contact.html)
+- [声明](https://bytetora.github.io/teachopencadd-zh/acknowledgments.html)
+- [引用](https://bytetora.github.io/teachopencadd-zh/citation.html)
+- [证书](https://bytetora.github.io/teachopencadd-zh/license.html)
+- [基金赞助](https://bytetora.github.io/teachopencadd-zh/funding.html)
 
 
 ## 更多资源
 
 请访问我们的动手学CADD官网以获取更多资源:
-- [额外的包和网站资源](https://projects.volkamerlab.org/teachopencadd/external_dependencies.html)可以在动手学CADD材料中找到。
-- 有关Python编程、化学信息学和结构生物学等的[其他阅读材料](https://projects.volkamerlab.org/teachopencadd/external_tutorials_collections.html)。
+- [额外的包和网站资源](https://bytetora.github.io/teachopencadd-zh/external_dependencies.html)可以在动手学CADD材料中找到。
+- 有关Python编程、化学信息学和结构生物学等的[其他阅读材料](https://bytetora.github.io/teachopencadd-zh/external_tutorials_collections.html)。
 
 ## 关于
 翻译校对：ByteTora
