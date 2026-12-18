@@ -8,10 +8,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://projects.volkamerlab.org/teachopencadd/talktorials/T004_compound_similarity.html" />
 <meta property="og:site_name" content="TeachOpenCADD" />
-<meta property="og:description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Andrea Morger, 2017-2020, Volkamer 实验室, Franziska Fritz, CADD 研讨课 2018, Charité/FU Berlin, Juan Carlos Roldan-Castillo, 2020, Volkamer 实验室, Ingrid Vangone, 2022, Volkamer 实验室. 教程 T004 ：本教程是 第一篇 TeachOpenCADD 论文 中描述的 ..." />
+<meta property="og:description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Andrea Morger, 2017-2020, Volkamer 实验室 ，Charité, Franziska Fritz, CADD 研讨课 2018, Charité/FU Berlin, Yonghui Chen, 2019-2020, Volkamer 实验室 ，Charité, Dominique Sydow, 2018-2020, Volkamer 实验室 ，Charité. 教程 T004 ：本教程是 第一篇..." />
 <meta property="og:image" content="https://raw.githubusercontent.com/volkamerlab/teachopencadd/master/docs/_static/images/TeachOpenCADD_topics.png" />
 <meta property="og:image:alt" content="TeachOpenCADD" />
-<meta name="description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Andrea Morger, 2017-2020, Volkamer 实验室, Franziska Fritz, CADD 研讨课 2018, Charité/FU Berlin, Juan Carlos Roldan-Castillo, 2020, Volkamer 实验室, Ingrid Vangone, 2022, Volkamer 实验室. 教程 T004 ：本教程是 第一篇 TeachOpenCADD 论文 中描述的 ..." />
+<meta name="description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Andrea Morger, 2017-2020, Volkamer 实验室 ，Charité, Franziska Fritz, CADD 研讨课 2018, Charité/FU Berlin, Yonghui Chen, 2019-2020, Volkamer 实验室 ，Charité, Dominique Sydow, 2018-2020, Volkamer 实验室 ，Charité. 教程 T004 ：本教程是 第一篇..." />
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -533,15 +533,15 @@
 <p><strong>注：</strong> 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。</p>
 <p>作者：</p>
 <ul class="simple">
-<li><p>Andrea Morger, 2017-2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室</a></p></li>
+<li><p>Andrea Morger, 2017-2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室</a>，Charité</p></li>
 <li><p>Franziska Fritz, CADD 研讨课 2018, Charité/FU Berlin</p></li>
-<li><p>Juan Carlos Roldan-Castillo, 2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室</a></p></li>
-<li><p>Ingrid Vangone, 2022, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室</a></p></li>
+<li><p>Yonghui Chen, 2019-2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室</a>，Charité</p></li>
+<li><p>Dominique Sydow, 2018-2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室</a>，Charité</p></li>
 </ul>
 <p><strong>教程 T004</strong>：本教程是 <a class="reference external" href="https://jcheminf.biomedcentral.com/articles/10.1186/s13321-019-0351-x">第一篇 TeachOpenCADD 论文</a>中描述的 TeachOpenCADD 流程的一部分，该流程包含<strong>教程 T001-T010</strong>。</p>
 <section id="本教程的目标">
 <h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="链接到此标题。">¶</a></h2>
-<p>在本教程中，我们将熟悉不同的分子编码方法（描述符、指纹）和比较方法（相似性度量）。此外，我们将以 EGFR 抑制剂吉非替尼（Gefitinib）为查询分子，对我们从 ChEMBL 数据库获取的 EGFR 化合物数据集进行虚拟筛选（相似性搜索）。</p>
+<p>在本教程中，我们将熟悉不同的分子编码方法（描述符、指纹）和比较方法（相似性度量）。此外，我们将以 EGFR 抑制剂吉非替尼（Gefitinib）为查询分子，对我们从 ChEMBL 数据库获取的 EGFR 测试分子数据集进行虚拟筛选（相似性搜索），该数据集已按 Lipinski 的”五规则”筛选（见 <strong>教程 T002</strong>）。</p>
 <section id="理论-部分内容">
 <h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
@@ -601,8 +601,11 @@
 <ul class="simple">
 <li><p>有关”药物化学中的分子相似性”的综述（<a class="reference external" href="https://pubmed.ncbi.nlm.nih.gov/24151987">J. Med. Chem. (2014), 57, 3186-3204</a>）</p></li>
 <li><p><a class="reference external" href="http://www.rdkit.org/docs/GettingStartedInPython.html#morgan-fingerprints-circular-fingerprints">Morgan 指纹</a> 通过 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code></p></li>
-<li><p>MACCS 密钥的说明，请参阅 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 文档：<a class="reference external" href="https://www.rdkit.org/docs/GettingStartedInPython.html#maccs-gobbi-pharmacophore-fingerprint">Getting Started with the RDKit (ESP.cr)</a> 和 <a class="reference external" href="http://rdkit.org/docs/Cookbook.html#fingerchk">RDKit 学习材料</a></p></li>
-<li><p>富集图：<a class="reference external" href="https://pubs.acs.org/doi/full/10.1021/ci010246e">J. Chem. Inf. Comput. Sci. 2001, 41 (6), 1593-1604</a></p></li>
+<li><p>扩展连通性指纹 ECFP 的说明（<a class="reference external" href="https://pubs.acs.org/doi/abs/10.1021/ci100050t">J. Chem. Inf. Model. (2010), 50,742-754</a>）</p></li>
+<li><p>什么是化学空间？ (<a class="reference external" href="https://www.ncbi.nlm.nih.gov/pubmed/23019491">ACS Chem. Neurosci. (2012), 19, 649-57</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 中的<a class="reference external" href="https://www.rdkit.org/docs/GettingStartedInPython.html#list-of-available-descriptors">分子描述符</a>列表</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 中的<a class="reference external" href="https://www.rdkit.org/docs/GettingStartedInPython.html#list-of-available-fingerprints">指纹</a>列表</p></li>
+<li><p>富集图简介（<a class="reference external" href="https://onlinelibrary.wiley.com/doi/10.1002/9783527806539.ch6h">Applied Chemoinformatics, Wiley-VCH Verlag GmbH &amp; Co. KGaA, Weinheim, (2018), 1, 313-31</a>）</p></li>
 </ul>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
@@ -625,7 +628,7 @@
 <section id="分子相似性">
 <h3 id="分子相似性">分子相似性<a class="headerlink" href="#分子相似性" title="链接到此标题。">¶</a></h3>
 <p>分子相似性是化学信息学中一个众所周知且经常使用的概念。比较分子及其性质可以在许多不同方面发挥作用，帮助我们识别具有所需性质和生物活性的新分子。</p>
-<p>类似性质原理指出，结构相似的分子具有相似的物理和生物性质。相反，结构差异较大的分子在物理和生物性质上也可能存在较大差异。</p>
+<p>类似性质原理（SPP）以及构效关系（SAR）方法都基于这样一个假设：结构相似的分子具有相似的性质，因而具有相似的生物活性。在此背景下，虚拟筛选遵循这一思路，在一组已知结合亲和力的分子中搜索相似分子，并将其提出为潜在的新活性分子。</p>
 </section>
 <section id="分子描述符">
 <h3 id="分子描述符">分子描述符<a class="headerlink" href="#分子描述符" title="链接到此标题。">¶</a></h3>
@@ -633,36 +636,49 @@
 <ul class="simple">
 <li><p>1D 分子描述符：溶解度、logP、分子量、熔点。</p>
 <ul>
-<li><p>整体属性：仅用一个标量来描述分子。</p></li>
+<li><p>全局描述符：仅用一个值表示整个分子</p></li>
+<li><p>通常不包含足够的信息用于机器学习（ML）</p></li>
+<li><p>可以添加到 2D 指纹中，以改进用于 ML 的分子编码</p></li>
 </ul>
 </li>
-<li><p>2D 分子描述符：分子指纹。</p>
+<li><p>2D 分子描述符：分子图、路径、片段、原子环境</p>
 <ul>
-<li><p>分子结构和连通性：通过位串（bitstring）（一组二进制位，每个位编码了分子的某个特征，位值为 1 表示存在，0 表示不存在）进行数值表示。</p></li>
+<li><p>对分子各个部分的详细表示</p></li>
+<li><p>每个分子包含许多特征/位，称为指纹</p></li>
+<li><p>非常常用于相似性搜索和 ML</p></li>
 </ul>
 </li>
-<li><p>3D 分子描述符：形状、空间性质。</p>
+<li><p>3D 分子描述符：形状、立体化学</p>
 <ul>
-<li><p>基于 3D 构象的分子形状和空间性质。</p></li>
+<li><p>由于分子的柔性（什么是分子的”正确”构象？），不如 2D 表示稳健 生物相似性</p></li>
+<li><p>生物指纹，例如各个位表示针对不同靶标的生物活性度量</p></li>
+<li><p>独立于分子结构</p></li>
+<li><p>需要实验（或预测）数据</p></li>
 </ul>
 </li>
 </ul>
-<p><strong>注意</strong>：添加更多原子后，1D 描述符的值保持不变，但对分子指纹等重要 2D 描述符有负面影响（即指纹位串不再包含有效信息）。因此，我们之所以能够使用某些特定指纹进行虚拟筛选，是因为我们使用一组已知的预定义原子来生成位串指纹。</p>
+<p>我们已经在 <strong>教程 T002</strong> 中学习了如何计算 1D 物理化学参数，例如分子量和 logP。 关于这些<a class="reference external" href="https://www.rdkit.org/docs/GettingStartedInPython.html#list-of-available-descriptors">描述符</a>的更多信息，请参见 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 文档。</p>
+<p>在接下来的内容中，我们将重点介绍 2D 分子描述符的定义。由于这些描述符大多对每个分子具有唯一性，它们也被称为指纹。</p>
 </section>
 <section id="分子指纹">
 <h3 id="分子指纹">分子指纹<a class="headerlink" href="#分子指纹" title="链接到此标题。">¶</a></h3>
 <section id="基于子结构的指纹">
 <h4 id="基于子结构的指纹">基于子结构的指纹<a class="headerlink" href="#基于子结构的指纹" title="链接到此标题。">¶</a></h4>
-<p>分子指纹是分子的计算表示，以位串、位向量或数组的形式编码化学和分子特征。每一位对应于一个预定义的分子特征或环境，其中”1”表示该特征存在，”0”表示不存在。这类指纹有时也称为基于子结构的指纹。</p>
+<p>分子指纹是分子的计算表示，以位串、位向量或数组的形式编码化学和分子特征。每一位对应于一个预定义的分子特征或环境，其中”1”表示该特征存在，”0”表示不存在。请注意，有些实现是基于计数的，即它们会统计某一特定特征出现的频率。</p>
+<p>设计指纹的方法有多种。 在这里，我们介绍 MACCS 密钥和 Morgan 指纹这两种常用的 2D 指纹。 从 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 关于<a class="reference external" href="https://www.rdkit.org/docs/GettingStartedInPython.html#list-of-available-fingerprints">指纹</a>的文档可以看出，<code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 还提供了多种其他指纹。</p>
 </section>
 <section id="MACCS-指纹">
 <h4 id="MACCS-指纹">MACCS 指纹<a class="headerlink" href="#MACCS-指纹" title="链接到此标题。">¶</a></h4>
-<p>Molecular ACCess System（MACCS）指纹，也称为 MACCS 结构密钥，由 166 个预定义的结构片段组成。每一位查询某一特定结构片段或结构密钥的存在与否。各个密钥是由医药化学家根据经验定义的，以搜索特定分子结构等功能为目的。MACCS 密钥可以方便地通过 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 生成。</p>
+<p>Molecular ACCess System（MACCS）指纹，也称为 MACCS 结构密钥，由 166 个预定义的结构片段组成。每一位查询某一特定结构片段或结构密钥的存在与否。 各个密钥是由药物化学家根据经验定义的，简单易用且易于解释（<code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 关于 <a class="reference external" href="http://rdkit.org/Python_Docs/rdkit.Chem.MACCSkeys-module.html">MACCS 密钥</a>的文档）。</p>
+<p><img alt="图 1" src="../_images/maccs_fp.png"/></p>
+<p><em>图 1</em>：MACCS 指纹示意图（图由 Andrea Morger 绘制）。</p>
 </section>
 <section id="Morgan-指纹与圆形指纹">
 <h4 id="Morgan-指纹与圆形指纹">Morgan 指纹与圆形指纹<a class="headerlink" href="#Morgan-指纹与圆形指纹" title="链接到此标题。">¶</a></h4>
-<p>这类指纹基于 Morgan 算法。每一位对应于分子中每个原子的圆形环境。考虑的邻近键和原子数量由半径（radius）设定。位串的长度也可以定义。这类指纹还可以计算为计数向量，而非位向量（参见 <a class="reference external" href="http://www.rdkit.org/docs/GettingStartedInPython.html#morgan-fingerprints-circular-fingerprints">Morgan 指纹</a>）。Morgan 指纹可以通过 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 方便地生成。</p>
-<p>Morgan 指纹是扩展连通性指纹（ECFP）的通用形式，具体有三种版本（ECFP2、ECFP4、ECFP6），其区别仅在于半径大小。ECFP4 对应于半径为 2 的 Morgan 指纹。</p>
+<p>这类指纹基于 Morgan 算法。 每一位对应于分子中每个原子的圆形环境。 需要考虑的邻近键和原子数量由半径（radius）设定。 位串的长度也可以定义，较长的位串会被取模到所需的长度。 因此，Morgan 指纹并不局限于某个固定的位数。 关于 <a class="reference external" href="http://www.rdkit.org/docs/GettingStartedInPython.html#morgan-fingerprints-circular-fingerprints">Morgan 指纹</a> 的更多信息可在 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 文档中找到。 扩展连通性指纹（ECFP）也是常用的指纹，它是使用 Morgan 算法的一种变体推导出来的，更多信息请参见 <a class="reference external" href="https://pubs.acs.org/doi/abs/10.1021/ci100050t">J. Chem. Inf. Model. (2010),
+50,742-754</a>。</p>
+<p><img alt="图 2" src="../_images/morgan_fp.png"/></p>
+<p><em>图 2</em>：Morgan 圆形指纹示意图（图由 Andrea Morger 绘制）。</p>
 </section>
 </section>
 <section id="分子相似性度量">
@@ -687,34 +703,44 @@
 <li><p>b：分子 B 中存在的特征数量</p></li>
 <li><p>c：分子 A 和 B 共有的特征数量</p></li>
 </ul>
-<p>相似性度量通常只考虑每个指纹中存在的正位（1），即共有的特征。如果还需要考虑共有的缺失特征（0），则可以使用余弦相似性度量，由于在大多数指纹中 0 比 1 多得多，因此通常不建议这样做。</p>
-<p>Tanimoto 和 Dice 相似性度量的计算结果不同，具体差异因指纹类型而异。与 Tanimoto 相似性相比，Dice 相似性通常在数值上更高。</p>
+<p>相似性度量通常考虑每个指纹中存在的正位（1）的数量，以及两者共有的正位数量。 Dice 相似性通常比 Tanimoto 相似性返回更高的值，原因在于它们的分母不同：</p>
+<div class="math notranslate nohighlight">
+\[\frac{c}{a+b-c} \leq \frac{c}{\frac{1}{2}(a+b)}\]</div>
 </section>
 </section>
 <section id="虚拟筛选">
 <h3 id="虚拟筛选">虚拟筛选<a class="headerlink" href="#虚拟筛选" title="链接到此标题。">¶</a></h3>
-<p>药物发现早期阶段的挑战是从浩瀚的化学空间（可合成的小分子）中，筛选出可能与目标靶标结合的少量候选小分子。需要注意的是，化学空间非常广阔：小分子可以由一些基本构建模块（C、N、O、S、P、F 等）通过多种排列方式组合而成。</p>
+<p>药物发现早期阶段的挑战是，从庞大的现有化学空间中筛选出可能与所研究靶标结合的一小部分小分子。请注意，这个化学空间非常广阔：小分子可以由化学基团的 1020 种组合构成（<a class="reference external" href="https://www.ncbi.nlm.nih.gov/pubmed/23019491">ACS Chem. Neurosci. (2012), 19, 649-57</a>）。</p>
+<p>由于对所有这些小分子针对感兴趣靶标的活性进行实验高通量筛选（HTS）既昂贵又耗时，因此人们借助计算机辅助方法来提出一份聚焦的小分子待测清单。这一过程称为虚拟（高通量）筛选：通过规则和/或模式过滤一个大型小分子库，以识别那些最有可能与所研究靶标结合的小分子。</p>
 <section id="使用相似性搜索进行虚拟筛选">
 <h4 id="使用相似性搜索进行虚拟筛选">使用相似性搜索进行虚拟筛选<a class="headerlink" href="#使用相似性搜索进行虚拟筛选" title="链接到此标题。">¶</a></h4>
-<p>将一组新型分子与一个（或多个）已知活性分子进行比较，以找到最相似的分子，可作为虚拟筛选的一种简单方式。根据类似性质原理，我们可以认为最相似的分子（例如根据它们的指纹和所使用的相似性度量）具有最高的活性概率。为了评估虚拟筛选的表现，可以使用实验富集图。</p>
+<p>将一组新型分子与一个（或多个）已知活性分子进行比较，以找到最相似的分子，可以作为虚拟筛选的一种简单方式。 根据类似性质原理，我们可以假设与已知抑制剂最相似的分子也具有相似的效果。相似性搜索的要求如下（如前文详细讨论）：</p>
+<ul class="simple">
+<li><p>一种能够编码化学/分子特征的表示</p></li>
+<li><p>对特征的可能加权（可选）</p></li>
+<li><p>一种相似性度量</p></li>
+</ul>
+<p>相似性搜索可以通过计算一个分子与特定数据集中所有分子之间的相似性来进行。按相似性系数对数据集中的分子进行排序，就能把最相似的分子排在最前面。</p>
 </section>
 <section id="富集图">
 <h4 id="富集图">富集图<a class="headerlink" href="#富集图" title="链接到此标题。">¶</a></h4>
 <p>富集图用于验证虚拟筛选结果，它显示了在排名列表的前 x% 中检测到的活性分子的比例，即：</p>
 <ul class="simple">
-<li><p>来自整个数据集的前 x% 排名分子（x 轴）对比</p></li>
-<li><p>来自整个数据集的前 x% 排名分子中的活性分子比例（y 轴）。</p></li>
+<li><p>来自整个数据集的前 x% 排名分子的比例（x 轴）对比</p></li>
+<li><p>来自整个数据集的前 x% 排名分子中活性分子的比例（y 轴）。</p></li>
 </ul>
+<p><img alt="图 3" src="../_images/enrichment_plot.png"/></p>
+<p><em>图 3</em>：虚拟筛选结果富集图示例。</p>
 </section>
 </section>
 </section>
 <section id="实践">
 <h2 id="实践">实践<a class="headerlink" href="#实践" title="链接到此标题。">¶</a></h2>
 <p>在本实践部分的第一部分，我们将使用 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 对分子进行编码（分子指纹）并比较它们，以计算它们的相似性（分子相似性度量），如上述理论部分所述。</p>
-<p>在第二部分中，我们将利用这些编码和比较技术，以已知的 EGFR 抑制剂吉非替尼（Gefitinib）为查询分子，对 EGFR 化合物数据集进行相似性搜索（虚拟筛选）。</p>
+<p>在第二部分中，我们将利用这些编码和比较技术，以已知的 EGFR 抑制剂吉非替尼（Gefitinib）为查询分子，对我们从 ChEMBL 数据库（<strong>教程 T001</strong>）收集并按 Lipinski 的”五规则”筛选（<strong>教程 T002</strong>）的 EGFR 测试分子数据集进行相似性搜索（虚拟筛选）。</p>
 <section id="导入并绘制分子">
 <h3 id="导入并绘制分子">导入并绘制分子<a class="headerlink" href="#导入并绘制分子" title="链接到此标题。">¶</a></h3>
-<p>首先，我们定义并绘制八个示例分子，稍后将对这些分子进行编码和比较。SMILES 格式的分子会被转换为 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 分子对象，并使用 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">Draw</span></code> 模块进行可视化。</p>
+<p>首先，我们定义并绘制八个示例分子，稍后将对这些分子进行编码和比较。 SMILES 格式的分子会被转换为 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 分子对象，并使用 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">Draw</span></code> 模块进行可视化。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
@@ -737,7 +763,7 @@
 </pre></div>
 </div>
 </div>
-<p>定义一些分子示例。</p>
+<p>让我们定义一些分子示例。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
@@ -851,7 +877,7 @@
 </section>
 <section id="计算分子描述符">
 <h3 id="计算分子描述符">计算分子描述符<a class="headerlink" href="#计算分子描述符" title="链接到此标题。">¶</a></h3>
-<p>我们提取并生成 1D 和 2D 分子描述符来比较我们的分子。对于 2D 描述符，我们生成不同类型的指纹，以便后续用于计算分子相似性。</p>
+<p>我们提取并生成 1D 和 2D 分子描述符来比较我们的分子。 对于 2D 描述符，我们生成不同类型的指纹，以便后续用于计算分子相似性。</p>
 <section id="1D-分子描述符：分子量">
 <h4 id="1D-分子描述符：分子量">1D 分子描述符：分子量<a class="headerlink" href="#1D-分子描述符：分子量" title="链接到此标题。">¶</a></h4>
 <p>计算示例结构的分子量。</p>
@@ -866,7 +892,7 @@
 </pre></div>
 </div>
 </div>
-<p>我们绘制分子结构及其相似的分子量，以便进行视觉比较：分子量是否是描述分子相似性的可行描述符？</p>
+<p>我们绘制分子结构及其相近的分子量，以便进行视觉比较：分子量是否是描述分子相似性的可行描述符？</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
@@ -983,12 +1009,12 @@
 <img alt="../_images/talktorials_T004_compound_similarity_36_0.png" src="../_images/talktorials_T004_compound_similarity_36_0.png"/>
 </div>
 </div>
-<p>正如我们所看到的，分子量相似的分子可能结构也相似（例如多西环素/四环素），但它们也可能具有相似数量的原子，但排列方式完全不同（例如多西环素/双月桂酸乙二醇酯或氢氯噻嗪/异维A酸）。</p>
-<p>为了在结构上区分分子，我们需要更多关于分子结构的详细信息。在使用分子指纹时，我们经常使用 2D 描述符。</p>
+<p>正如我们所看到的，分子量相似的分子可能结构也相似（例如多西环素/四环素），但它们也可能具有相似数量的原子，却以完全不同的方式排列（例如多西环素/双月桂酸乙二醇酯或氢氯噻嗪/异维A酸）。</p>
+<p>为了考虑分子更详细的性质，我们现在来看 2D 分子描述符。</p>
 </section>
 <section id="2D-分子描述符：MACCS-指纹">
 <h4 id="2D-分子描述符：MACCS-指纹">2D 分子描述符：MACCS 指纹<a class="headerlink" href="#2D-分子描述符：MACCS-指纹" title="链接到此标题。">¶</a></h4>
-<p><strong>示例分子</strong>：使用我们 <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> 中的一个示例分子。</p>
+<p><strong>示例分子</strong>：让我们使用 <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> 中的一个示例分子。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
@@ -1006,7 +1032,7 @@
 <img alt="../_images/talktorials_T004_compound_similarity_40_0.png" src="../_images/talktorials_T004_compound_similarity_40_0.png"/>
 </div>
 </div>
-<p>MACCS 指纹可以通过 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 方便地生成。</p>
+<p>MACCS 指纹可以使用 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 轻松生成。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
@@ -1046,8 +1072,8 @@
 </section>
 <section id="2D-分子描述符：Morgan-指纹">
 <h4 id="2D-分子描述符：Morgan-指纹">2D 分子描述符：Morgan 指纹<a class="headerlink" href="#2D-分子描述符：Morgan-指纹" title="链接到此标题。">¶</a></h4>
-<p>我们还可以使用 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 计算圆形 Morgan 指纹。Morgan 指纹可以计算为 int 向量或 bit 向量。我们指定半径为 2，向量长度为 2048。</p>
-<p><strong>示例分子</strong>：再次使用我们的示例分子。</p>
+<p>我们还可以使用 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 计算圆形 Morgan 指纹。Morgan 指纹既可以计算为 int 向量，也可以计算为 bit 向量。我们指定半径为 2，向量长度为 2048。</p>
+<p><strong>示例分子</strong>：让我们再次使用我们的示例分子。</p>
 <p>生成 Morgan 指纹 <em>作为 int 向量</em>。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
@@ -1138,7 +1164,7 @@ Print top 400 fingerprint bits:
 </section>
 <section id="计算分子相似性">
 <h3 id="计算分子相似性">计算分子相似性<a class="headerlink" href="#计算分子相似性" title="链接到此标题。">¶</a></h3>
-<p>接下来，我们将对两种指纹类型（<strong>MACCS</strong> 和 <strong>Morgan</strong> 指纹）应用两种相似性度量（<strong>Tanimoto</strong> 和 <strong>Dice</strong>）。</p>
+<p>接下来，我们将对两种指纹类型（即 <strong>MACCS</strong> 和 <strong>Morgan</strong> 指纹）应用两种相似性度量（即 <strong>Tanimoto</strong> 和 <strong>Dice</strong>）。</p>
 <p><strong>示例分子对</strong>：使用 Tanimoto 相似性比较两个 MACCS 指纹。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
@@ -1154,7 +1180,7 @@ Print top 400 fingerprint bits:
 </pre></div>
 </div>
 </div>
-<p>计算两个不同分子之间的 Tanimoto 系数。</p>
+<p>计算_两个不同分子之间_的 Tanimoto 系数。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
@@ -1173,7 +1199,7 @@ Print top 400 fingerprint bits:
 0.5909090909090909
 </pre></div></div>
 </div>
-<p>计算相同分子之间的 Tanimoto 系数。</p>
+<p>计算_同一分子_的 Tanimoto 系数。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
@@ -1192,7 +1218,7 @@ Print top 400 fingerprint bits:
 1.0
 </pre></div></div>
 </div>
-<p>接下来，我们想将查询分子与我们的分子列表进行比较。因此，我们使用 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">BulkTanimotoSimilarity</span></code> 和 <code class="docutils literal notranslate"><span class="pre">BulkDiceSimilarity</span></code>，它们基于相似性度量计算查询指纹与一系列指纹的相似性。我们将研究所有组合：MACCS 或 Morgan 指纹，结合 Tanimoto 或 Dice 相似性度量。</p>
+<p>接下来，我们想将查询分子与我们的分子列表进行比较。 因此，我们使用 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">BulkTanimotoSimilarity</span></code> 和 <code class="docutils literal notranslate"><span class="pre">BulkDiceSimilarity</span></code>，它们基于相似性度量计算查询指纹与一系列指纹的相似性。我们将研究 MACCS/Morgan 指纹比较结合 Tanimoto/Dice 相似性度量的所有组合。</p>
 <section id="MACCS-指纹：Tanimoto-相似性-和-Dice-相似性">
 <h4 id="MACCS-指纹：Tanimoto-相似性-和-Dice-相似性">MACCS 指纹：Tanimoto 相似性 和 Dice 相似性<a class="headerlink" href="#MACCS-指纹：Tanimoto-相似性-和-Dice-相似性" title="链接到此标题。">¶</a></h4>
 <p>将 MACCS 指纹之间的 Tanimoto 和 Dice 相似性添加到 <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> 中。</p>
@@ -1520,13 +1546,13 @@ Print top 400 fingerprint bits:
 </div>
 </div>
 <p>使用不同的指纹（此处为：MACCS 和 Morgan 指纹）会导致不同的相似性值（此处为：Tanimoto 相似性），因此也可能导致不同的分子相似性排序，如此处所示。</p>
-<p>Morgan 指纹也识别出四环素（Tetracycline）为最相似分子，其次是甘氨胆酸（Glycocholic acid）和双月桂酸乙二醇酯（Glycol dilaurate）。虽然四环素（Tetracycline）相对这些分子在 MACCS 和 Morgan 指纹的 Tanimoto 相似性之间评分一致，但其他分子则不然，它们的排名在不同指纹之间变化较大。</p>
+<p>Morgan 指纹同样将四环素（Tetracycline）识别为与多西环素（Doxycycline）最相似的分子（但得分更低），并将双月桂酸乙二醇酯（Glycol dilaurate）识别为最不相似。不过，排名第二的是 Hemi-cycline D，它是四环素类（cyclines）的一个结构部分——这可能是因为 Morgan 指纹基于原子环境的算法（而 MACCS 指纹更多地是在询问某些性质是否出现）。</p>
 </section>
 </section>
 <section id="id18">
 <h3 id="id18">使用相似性搜索进行虚拟筛选<a class="headerlink" href="#id18" title="链接到此标题。">¶</a></h3>
 <p>现在我们已经学会了如何计算指纹以及它们之间的相似性，我们可以将这些知识应用于一个查询分子与整个分子数据集的相似性搜索。</p>
-<p>我们使用已知的 EGFR 抑制剂吉非替尼（Gefitinib）作为查询分子，使用 <strong>教程 T002</strong> 提供的 ChEMBL 数据库中筛选后的 EGFR 测试分子数据集作为目标数据集。</p>
+<p>我们使用已知的 EGFR 抑制剂吉非替尼（Gefitinib）作为查询分子，在我们从 ChEMBL 数据库（<strong>教程 T001</strong>）收集并按 Lipinski 的”五规则”筛选（<strong>教程 T002</strong>）的 EGFR 测试分子数据集中搜索相似分子。</p>
 <section id="将查询分子与数据集中的所有分子进行比较">
 <h4 id="将查询分子与数据集中的所有分子进行比较">将查询分子与数据集中的所有分子进行比较<a class="headerlink" href="#将查询分子与数据集中的所有分子进行比较" title="链接到此标题。">¶</a></h4>
 <p>我们从 <strong>教程 T002</strong> 提供的 ChEMBL 数据库中筛选后的 EGFR 测试分子的 <em>csv</em> 文件中导入分子。给定一个查询分子（此处为吉非替尼 Gefitinib），我们将对该数据集进行筛选，以找到相似分子。</p>
@@ -1849,8 +1875,8 @@ Number of molecules in dataset: 4635
 </section>
 <section id="相似性值分布">
 <h4 id="相似性值分布">相似性值分布<a class="headerlink" href="#相似性值分布" title="链接到此标题。">¶</a></h4>
-<p>如理论部分所述，对于同一种指纹（例如 MACCS 指纹），Tanimoto 相似性值低于 Dice 相似性值。此外，比较两种不同的指纹（例如 MACCS 和 Morgan 指纹），其相似性度量生成的相似性值分布也有很大差异。</p>
-<p>我们可以查看这些相似性值的分布，以了解相似性计算结果。</p>
+<p>如理论部分所述，对于同一种指纹（例如 MACCS 指纹），Tanimoto 相似性值低于 Dice 相似性值。 此外，比较两种不同的指纹（例如 MACCS 和 Morgan 指纹），其相似性度量值（例如 Tanimoto 相似性）也会有所不同。</p>
+<p>我们可以通过绘制直方图来查看这些相似性值的分布。</p>
 <p>首先，我们可以绘制 MACCS 指纹的 Tanimoto 相似性分布。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[38]:
@@ -2016,16 +2042,19 @@ Number of molecules in dataset: 4635
 <img alt="../_images/talktorials_T004_compound_similarity_110_0.png" src="../_images/talktorials_T004_compound_similarity_110_0.png"/>
 </div>
 </div>
-<p>与吉非替尼（Gefitinib）排名最高的分子是我们的数据集中吉非替尼（Gefitinib）的条目（排名 1 和 2），随后是吉非替尼（Gefitinib）的各种变体，例如不同的苯环取代模式。 注意：ChEMBL 包含了吉非替尼（Gefitinib）的完整结构-活性关系分析（作为一种被广泛研究的分子），这也就是为什么我们可以在数据库中为这个查询分子找到如此多相似的条目。</p>
+<p>与吉非替尼（Gefitinib）排名最高的分子是我们的数据集中吉非替尼（Gefitinib）的条目（排名 1 和 2），随后是吉非替尼（Gefitinib）的各种变体，例如不同的苯环取代模式。 注意：ChEMBL 包含了吉非替尼（Gefitinib）的完整结构-活性关系分析（作为一种被广泛研究的分子），因此我们的数据集中存在这么多吉非替尼类似分子并不令人意外。</p>
+<p>现在我们检查相似性搜索在区分数据集中活性与非活性分子方面的能力如何。为此，我们使用在 <strong>教程 T001</strong> 中从 ChEMBL 为每个分子收集的生物活性值（针对 EGFR 的生物活性）。</p>
 </section>
 <section id="生成富集图">
 <h4 id="生成富集图">生成富集图<a class="headerlink" href="#生成富集图" title="链接到此标题。">¶</a></h4>
 <p>为了验证我们的虚拟筛选并查看检测到的活性分子的比例，我们生成一个富集图。</p>
 <p><strong>富集图</strong> 显示：</p>
 <ul class="simple">
-<li><p>来自整个数据集的前 x% 排名分子（x 轴）对比</p></li>
-<li><p>来自整个数据集的前 x% 排名分子中的活性分子比例（y 轴）。</p></li>
+<li><p>来自整个数据集的前 x% 排名分子的比例（x 轴）对比</p></li>
+<li><p>来自整个数据集的前 x% 排名分子中活性分子的比例（y 轴）。</p></li>
 </ul>
+<p>我们比较 MACCS 和 Morgan 指纹的 Tanimoto 相似性。</p>
+<p>为了决定将一个分子视为活性还是非活性，我们采用常用的 pIC50 截断值 6.3。尽管文献中提出了若干从 pIC50 截断值 5 到 7 的建议，甚至建议定义排除区间，我们认为这个截断值是合理的。 相同的截断值将用于 <strong>教程 T010</strong> 中的机器学习。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[42]:
 </pre></div>
@@ -2382,7 +2411,7 @@ Number of molecules in dataset: 4635
 </pre></div>
 </div>
 </div>
-<p>这个辅助函数计算了在排序分子的前 x% 中活性分子的最优富集（<strong>最优富集因子</strong>）。随机和最优富集因子是评估某个方法的实验富集因子的参考基准。</p>
+<p>而这个辅助函数计算了在排序分子的前 x% 中活性分子的最优富集（<strong>最优富集因子</strong>）。随机和最优富集因子用于判断某个方法的实验富集因子有多好。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[50]:
 </pre></div>
@@ -2446,7 +2475,7 @@ Experimental EF for 5% of ranked dataset (tanimoto_maccs): 7.2%
 Experimental EF for 5% of ranked dataset (tanimoto_morgan): 7.8%
 </pre></div></div>
 </div>
-<p>…并将其与随机和最优富集因子进行比较。</p>
+<p>…并且可以将其与随机和最优富集因子进行比较。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[53]:
 </pre></div>
@@ -2479,7 +2508,8 @@ Optimal EF for 5% of ranked dataset: 8.8%
 </section>
 <section id="讨论">
 <h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
-<p>我们学会了如何使用指纹和相似性度量来比较查询分子与数据集中的分子，并按相似性对分子进行排序。这种方法是分子虚拟筛选的一个示例。 富集图和富集因子可用于评估虚拟筛选的表现。对我们数据集上这一查询分子的应用表明，Morgan 指纹的表现略优于 MACCS 指纹（但超过某种分子指纹在性能上超过另一种的情况在药物发现项目中并不罕见，这也是为什么我们可以选择最适合特定项目的分子指纹）。</p>
+<p>我们学会了如何使用指纹和相似性度量来比较查询分子与数据集中的分子，并按相似性对分子进行排序。这种方法是分子虚拟筛选的一个示例。 富集图和富集因子可用于评估其表现。</p>
+<p>基于分子指纹的相似性搜索的一个缺点是，它建立在分子相似性的基础上，因此不会产生任何新颖结构。使用分子相似性时的另一个挑战是所谓的活性悬崖，即分子中某个官能团的微小变化可能引起生物活性的跃变。</p>
 </section>
 <section id="测验">
 <h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>

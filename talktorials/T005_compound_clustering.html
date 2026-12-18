@@ -972,16 +972,16 @@ Elements in the triangular matrix (10739295) == tanimoto_distance_matrix(fingerp
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">cluster_指纹列表</span><span class="p">(</span><span class="n">指纹列表</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="mf">0.2</span><span class="p">):</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">cluster_fingerprints</span><span class="p">(</span><span class="n">fingerprints</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="mf">0.2</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""对指纹进行聚类</span>
 <span class="sd">    Parameters:</span>
 <span class="sd">        指纹列表</span>
 <span class="sd">        cutoff：聚类的阈值</span>
 <span class="sd">    """</span>
     <span class="c1"># Calculate Tanimoto distance matrix</span>
-    <span class="n">distance_matrix</span> <span class="o">=</span> <span class="n">tanimoto_distance_matrix</span><span class="p">(</span><span class="n">指纹列表</span><span class="p">)</span>
+    <span class="n">distance_matrix</span> <span class="o">=</span> <span class="n">tanimoto_distance_matrix</span><span class="p">(</span><span class="n">fingerprints</span><span class="p">)</span>
     <span class="c1"># Now cluster the data with the implemented Butina algorithm:</span>
-    <span class="n">clusters</span> <span class="o">=</span> <span class="n">Butina</span><span class="o">.</span><span class="n">ClusterData</span><span class="p">(</span><span class="n">distance_matrix</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">指纹列表</span><span class="p">),</span> <span class="n">cutoff</span><span class="p">,</span> <span class="n">isDistData</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">clusters</span> <span class="o">=</span> <span class="n">Butina</span><span class="o">.</span><span class="n">ClusterData</span><span class="p">(</span><span class="n">distance_matrix</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">fingerprints</span><span class="p">),</span> <span class="n">cutoff</span><span class="p">,</span> <span class="n">isDistData</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">clusters</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">clusters</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="nb">len</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">clusters</span>
 </pre></div>

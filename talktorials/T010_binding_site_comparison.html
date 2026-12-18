@@ -8,10 +8,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://projects.volkamerlab.org/teachopencadd/talktorials/T010_binding_site_comparison.html" />
 <meta property="og:site_name" content="TeachOpenCADD" />
-<meta property="og:description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供管道模板作为起点。 作者： Dominique Sydow, 2019-2020, Volkamer lab, Charité, Andrea Volkamer, 2020, Volkamer lab, Charité, Yonghui Chen, 2020, Volkamer lab, Charité. 教程 T010 ：本教程是 首篇 TeachOpenCADD 论文 中描述的 TeachOpenCADD 流程的一部分，包括 T001-T010 教程。 注意 ：请逐个单元格运行本 no..." />
+<meta property="og:description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供可作为起点的流程模板。 作者： Angelika Szengel, CADD 研讨会 2017, Charité/FU Berlin, Marvis Sydow, CADD 研讨会 2018, Charité/FU Berlin, Richard Gowers, RDKit UGM 黑客松 2019, Jaime Rodríguez-Guerra, 2020, Volkamer 实验室, Charité, Dominique Sydow, 2018-2020, Volkamer 实验室, ..." />
 <meta property="og:image" content="https://raw.githubusercontent.com/volkamerlab/teachopencadd/master/docs/_static/images/TeachOpenCADD_topics.png" />
 <meta property="og:image:alt" content="TeachOpenCADD" />
-<meta name="description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供管道模板作为起点。 作者： Dominique Sydow, 2019-2020, Volkamer lab, Charité, Andrea Volkamer, 2020, Volkamer lab, Charité, Yonghui Chen, 2020, Volkamer lab, Charité. 教程 T010 ：本教程是 首篇 TeachOpenCADD 论文 中描述的 TeachOpenCADD 流程的一部分，包括 T001-T010 教程。 注意 ：请逐个单元格运行本 no..." />
+<meta name="description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供可作为起点的流程模板。 作者： Angelika Szengel, CADD 研讨会 2017, Charité/FU Berlin, Marvis Sydow, CADD 研讨会 2018, Charité/FU Berlin, Richard Gowers, RDKit UGM 黑客松 2019, Jaime Rodríguez-Guerra, 2020, Volkamer 实验室, Charité, Dominique Sydow, 2018-2020, Volkamer 实验室, ..." />
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -440,7 +440,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#脱靶蛋白" class="md-nav__link">脱靶蛋白</a>
         </li>
-        <li class="md-nav__item"><a href="#计算脱靶预测：结合位点比较" class="md-nav__link">计算脱靶预测：结合位点比较</a>
+        <li class="md-nav__item"><a href="#计算辅助的脱靶预测：结合位点比较" class="md-nav__link">计算辅助的脱靶预测：结合位点比较</a>
         </li>
         <li class="md-nav__item"><a href="#成对-RMSD-作为相似性的简单度量" class="md-nav__link">成对 RMSD 作为相似性的简单度量</a>
         </li>
@@ -469,6 +469,8 @@
             </nav>
         </li>
         <li class="md-nav__item"><a href="#讨论" class="md-nav__link">讨论</a>
+        </li>
+        <li class="md-nav__item"><a href="#测验" class="md-nav__link">测验</a>
         </li></ul>
             </nav>
         </li>
@@ -488,23 +490,26 @@
             
   <section id="T010-·-结合位点相似性与脱靶预测">
 <h1 id="talktorials-t010-binding-site-comparison--page-root">T010 · 结合位点相似性与脱靶预测<a class="headerlink" href="#talktorials-t010-binding-site-comparison--page-root" title="链接到此标题。">¶</a></h1>
-<p><strong>注意：</strong> 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供管道模板作为起点。</p>
+<p><strong>注意：</strong> 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供可作为起点的流程模板。</p>
 <p>作者：</p>
 <ul class="simple">
-<li><p>Dominique Sydow, 2019-2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer lab, Charité</a></p></li>
-<li><p>Andrea Volkamer, 2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer lab, Charité</a></p></li>
-<li><p>Yonghui Chen, 2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer lab, Charité</a></p></li>
+<li><p>Angelika Szengel, CADD 研讨会 2017, Charité/FU Berlin</p></li>
+<li><p>Marvis Sydow, CADD 研讨会 2018, Charité/FU Berlin</p></li>
+<li><p>Richard Gowers, RDKit UGM 黑客松 2019</p></li>
+<li><p>Jaime Rodríguez-Guerra, 2020, <a class="reference external" href="https://volkamerlab.org">Volkamer 实验室</a>, Charité</p></li>
+<li><p>Dominique Sydow, 2018-2020, <a class="reference external" href="https://volkamerlab.org">Volkamer 实验室</a>, Charité</p></li>
+<li><p>Mareike Leja, 2020, <a class="reference external" href="https://volkamerlab.org">Volkamer 实验室</a>, Charité</p></li>
 </ul>
 <p><strong>教程 T010</strong>：本教程是 <a class="reference external" href="https://jcheminf.biomedcentral.com/articles/10.1186/s13321-019-0351-x">首篇 TeachOpenCADD 论文</a> 中描述的 TeachOpenCADD 流程的一部分，包括 T001-T010 教程。</p>
-<p><strong>注意</strong>：请逐个单元格运行本 notebook。也可以一次运行所有单元格，但执行某些单元格可能需要几秒钟。</p>
+<p><strong>注意</strong>：请逐个单元格运行本 notebook。也可以一次运行所有单元格，但部分 <code class="docutils literal notranslate"><span class="pre">nglview</span></code> 三维表示可能会缺失。</p>
 <section id="本教程目标">
 <h2 id="本教程目标">本教程目标<a class="headerlink" href="#本教程目标" title="链接到此标题。">¶</a></h2>
-<p>在本教程中，我们使用完整蛋白质及其结合位点的结构相似性来识别已知抑制剂的可能脱靶蛋白。</p>
+<p>在本教程中，我们利用完整蛋白质及结合位点的结构相似性来预测脱靶，即并非药物预期靶标的蛋白质。脱靶可能导致不良副作用，也可能实现药物所需的替代应用（药物重定位）。 我们讨论结合位点比较的主要步骤，并实现一种基本方法，即结构之间的几何差异（两个结构之间的均方根偏差）。</p>
 <section id="理论内容">
 <h3 id="理论内容">理论内容<a class="headerlink" href="#理论内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>脱靶蛋白</p></li>
-<li><p>计算脱靶预测：结合位点比较</p></li>
+<li><p>计算辅助的脱靶预测：结合位点比较</p></li>
 <li><p>成对 RMSD 作为相似性的简单度量</p></li>
 <li><p>Imatinib，一种酪氨酸激酶抑制剂</p></li>
 </ul>
@@ -513,7 +518,7 @@
 <h3 id="实践内容">实践内容<a class="headerlink" href="#实践内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>加载并可视化感兴趣的配体（Imatinib/STI）</p></li>
-<li><p>从 PDB 获取所有蛋白-STI 复合物</p></li>
+<li><p>从 PDB 获取所有蛋白质-STI 复合物</p></li>
 <li><p>可视化 PDB 结构</p></li>
 <li><p>对齐 PDB 结构（完整蛋白质）</p></li>
 <li><p>获取成对 RMSD（完整蛋白质）</p></li>
@@ -525,25 +530,39 @@
 <section id="参考文献">
 <h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
-<li><p>结合位点叠加和比较</p>
+<li><p>结合位点叠加与比较</p>
 <ul>
 <li><p>结合位点比较综述：</p>
 <ul>
-<li><p><a class="reference external" href="https://pubs.acs.org/doi/abs/10.1021/acs.jmedchem.6b00078">J. Med. Chem. (2016), 59, 4121-4151</a></p></li>
-<li><p><a class="reference external" href="https://onlinelibrary.wiley.com/doi/abs/10.1002/prot.21775">Proteins (2008), 71, 910-919</a></p></li>
+<li><p><a class="reference external" href="https://www.eurekaselect.com/67606/article/how-measure-similarity-between-protein-ligand-binding-sites">Curr. Comput. Aided Drug Des. (2008), 4, 209-20</a></p></li>
+<li><p><a class="reference external" href="https://pubs.acs.org/doi/10.1021/acs.jmedchem.6b00078">J. Med. Chem. (2016), 9, 4121-51</a></p></li>
 </ul>
 </li>
-<li><p>PDB 中与 Imatinib 共晶化的蛋白：</p>
-<ul>
-<li><p><a class="reference external" href="https://www.ncbi.nlm.nih.gov/pubmed/27181305">J. Med. Chem. (2016), 383, 188-97</a></p></li>
-</ul>
-</li>
+<li><p>使用 Python 进行分子叠加：<code class="docutils literal notranslate"><span class="pre">opencadd</span></code> 包（<code class="docutils literal notranslate"><span class="pre">structure.superposition</span></code> 模块）（<a class="reference external" href="https://github.com/volkamerlab/opencadd">GitHub 仓库</a>）</p></li>
+<li><p>关于均方根偏差的 Wikipedia 文章（<a class="reference external" href="https://en.wikipedia.org/wiki/Root-mean-square_deviation_of_atomic_positions">RMSD</a>）以及<a class="reference external" href="https://en.wikipedia.org/wiki/Structural_alignment">结构叠加</a></p></li>
+<li><p>结构叠加： <a class="reference external" href="https://www.sciencedirect.com/science/article/pii/B9780128001684000056?via%3Dihub">Book chapter: Algorithms, Applications, and Challenges of Protein Structure Alignment in Advances in Protein Chemistry and Structural Biology (2014), 94, 121-75</a></p></li>
 </ul>
 </li>
 <li><p>Imatinib</p>
 <ul>
-<li><p><a class="reference external" href="https://en.wikipedia.org/wiki/Imatinib">Imatinib (Wikipedia)</a> 和 <a class="reference external" href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2008/021588s024lbl.pdf">FDA 标签</a></p></li>
-<li><p><a class="reference external" href="https://www.nature.com/articles/nrc2123">Nat. Rev. Cancer (2007), 7, 345-356</a></p></li>
+<li><p>Imatinib 综述： <a class="reference external" href="https://www.nature.com/articles/nrclinonc.2016.41">Nat. Rev. Clin. Oncol. (2016), 13, 431-46</a></p></li>
+<li><p>Imatinib 的混杂性： <a class="reference external" href="https://jbiol.biomedcentral.com/articles/10.1186/jbiol134">J. Biol. (2009), 8, 30</a></p></li>
+<li><p><a class="reference external" href="https://www.ebi.ac.uk/chembl/compound/inspect/CHEMBL941">ChEMBL 中关于 Imatinib 的信息</a></p></li>
+<li><p><a class="reference external" href="https://www.rcsb.org/ligand/STI">PDB 中关于 Imatinib 的信息</a></p></li>
+<li><p>Imatinib 的副作用</p>
+<ul>
+<li><p><a class="reference external" href="https://www.drugs.com/cdi/imatinib.html">MedFacts Consumer Drug Information</a></p></li>
+<li><p><a class="reference external" href="https://go.drugbank.com/drugs/DB00619">DrugBank</a></p></li>
+<li><p><a class="reference external" href="https://bmcstructbiol.biomedcentral.com/articles/10.1186/1472-6807-9-7">BMC Struct. Biol. (2009), 9</a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>PDB 查询</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">pypdb</span></code> Python 包 <a class="reference external" href="https://academic.oup.com/bioinformatics/article-lookup/doi/10.1093/bioinformatics/btv543">Bioinformatics (2016), 1, 159-60</a>；<a class="reference external" href="http://www.wgilpin.com/pypdb_docs/html/">文档</a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">biotite</span></code> Python 包 <a class="reference external" href="https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-018-2367-z">BMC Bioinformatics (2018), 19</a>；<a class="reference external" href="https://www.biotite-python.org/">文档</a></p></li>
+<li><p>有关 PDB 查询的更多详情，请查看 <strong>教程 T008</strong></p></li>
 </ul>
 </li>
 </ul>
@@ -567,25 +586,34 @@
 <h2 id="理论">理论<a class="headerlink" href="#理论" title="链接到此标题。">¶</a></h2>
 <section id="脱靶蛋白">
 <h3 id="脱靶蛋白">脱靶蛋白<a class="headerlink" href="#脱靶蛋白" title="链接到此标题。">¶</a></h3>
-<p>脱靶可以是与药物或其代谢物相互作用的任何蛋白质，能够产生未预期的治疗效果或副作用。因此，预测可能的脱靶有助于更好地了解副作用，并为设计选择性（因此更安全）的药物提供更好的起点。事实上，一种给定的药物可能已被证明对多种疾病有疗效，这归因于脱靶效应。</p>
+<p>脱靶可以指与药物或（其一种）代谢物相互作用、但并非指定靶标蛋白的任何蛋白质。 由脱靶引起的分子反应可能导致不良副作用，其影响程度从相当轻微到极其严重不等。 脱靶之所以发生，主要是因为靶内蛋白与脱靶蛋白在其结合位点中具有相似的结构基序，因此能够结合相似的配体。</p>
 </section>
-<section id="计算脱靶预测：结合位点比较">
-<h3 id="计算脱靶预测：结合位点比较">计算脱靶预测：结合位点比较<a class="headerlink" href="#计算脱靶预测：结合位点比较" title="链接到此标题。">¶</a></h3>
-<p>计算辅助预测可能的脱靶的一种方法是比较感兴趣蛋白质的结合位点与数据库中蛋白质的结合位点。 如果两个结合位点在结构上相似，我们可以推断另一种蛋白质是可能的脱靶。</p>
+<section id="计算辅助的脱靶预测：结合位点比较">
+<h3 id="计算辅助的脱靶预测：结合位点比较">计算辅助的脱靶预测：结合位点比较<a class="headerlink" href="#计算辅助的脱靶预测：结合位点比较" title="链接到此标题。">¶</a></h3>
+<p>计算辅助的潜在脱靶预测旨在最大程度降低开发可能危险的医疗物质的风险。 评估结合位点相似性的算法有多种，但它们始终包含三个主要步骤：</p>
+<ol class="arabic simple">
+<li><p><strong>结合位点编码</strong>：使用不同的描述符技术对结合位点进行编码，并将其存储在靶标数据库中。</p></li>
+<li><p><strong>结合位点比较</strong>：使用不同的相似性度量，将查询结合位点与靶标数据库进行比较。</p></li>
+<li><p><strong>靶标排序</strong>：基于合适的评分方法对靶标进行排序。</p></li>
+</ol>
+<p>关于不同相似性度量和现有工具的详细信息，请参阅两篇优秀的结合位点比较综述（<a class="reference external" href="https://www.eurekaselect.com/67606/article/how-measure-similarity-between-protein-ligand-binding-sites">Curr. Comput. Aided Drug Des. (2008), 4, 209-20</a> 和 <a class="reference external" href="https://pubs.acs.org/doi/10.1021/acs.jmedchem.6b00078">J. Med. Chem. (2016), 9, 4121-51</a>）。</p>
+<p><img alt="结合位点比较步骤" src="../_images/binding_site_comparison_steps.png"/></p>
+<p><em>图 1</em>：结合位点比较方法的主要步骤（图由 Dominique Sydow 绘制）。</p>
 </section>
 <section id="成对-RMSD-作为相似性的简单度量">
 <h3 id="成对-RMSD-作为相似性的简单度量">成对 RMSD 作为相似性的简单度量<a class="headerlink" href="#成对-RMSD-作为相似性的简单度量" title="链接到此标题。">¶</a></h3>
-<p>评分相似性的一个简单直接的方法是在结构叠加后计算两个结合位点之间的成对 RMSD。然而，更复杂的方法也存在，如在<strong>教程 T025</strong>中介绍的 KiSSim 指纹。</p>
+<p>一种简单直接的相似性评分方法是使用计算得到的均方根偏差（RMSD），它是两个对齐结构原子之间距离平方的平均值的平方根（<a class="reference external" href="https://en.wikipedia.org/wiki/Root-mean-square_deviation_of_atomic_positions">Wikipedia</a>）。</p>
+<p>为了找到两个结构之间要比较的对应原子，首先需要基于序列依赖或序列无关的对齐算法将它们对齐（<a class="reference external" href="https://www.sciencedirect.com/science/article/pii/B9780128001684000056?via%3Dihub">Book chapter: Algorithms, Applications, and Challenges of Protein Structure Alignment in Advances in Protein Chemistry and Structural Biology (2014), 94, 121-75</a>）。</p>
 </section>
 <section id="Imatinib，一种酪氨酸激酶抑制剂">
 <h3 id="Imatinib，一种酪氨酸激酶抑制剂">Imatinib，一种酪氨酸激酶抑制剂<a class="headerlink" href="#Imatinib，一种酪氨酸激酶抑制剂" title="链接到此标题。">¶</a></h3>
-<p>激酶将 ATP 的磷酸基团转移到蛋白质上，这一过程称为磷酸化。这个过程是许多细胞信号转导途径的核心。激酶抑制剂因此被开发为抗癌药物，因为癌细胞生长通常由失调的激酶活性驱动。Imatinib 是第一个 FDA 批准的小分子蛋白激酶抑制剂，是一种抗癌药物；最初用于慢性粒细胞白血病，很快扩展到更多类型的癌症。</p>
-<p>它的主要靶标是 Abl1（Abelson murine leukemia viral oncogene homolog 1，也称为 ABL），但也靶向其他激酶，如 KIT、PDGFR 和 DDR。</p>
+<p>激酶将磷酸基团从 ATP 转移到蛋白质上，从而调节信号转导、代谢和蛋白质调控等多种细胞过程。 如果这些激酶（由于基因组突变而）持续活化，就会扰乱调控过程并导致癌症。 癌症治疗的一个例子是 Imatinib（<a class="reference external" href="https://www.nature.com/articles/nrclinonc.2016.41">Nat. Rev. Clin. Oncol. (2016), 13, 431-46</a>），这是一种用于治疗癌症的小分子酪氨酸激酶抑制剂，更具体地说，用于治疗慢性粒细胞白血病（CML）和胃肠道间质瘤（GIST）。</p>
+<p>事实证明，Imatinib 并非完全特异，它还会靶向其主靶标之外的酪氨酸激酶。这被用于药物重定位，即 Imatinib 获批用于其他癌症类型（<a class="reference external" href="https://jbiol.biomedcentral.com/articles/10.1186/jbiol134">J. Biol. (2009), 8, 30</a>）；然而它也可能表现出不良副作用，例如过敏反应的迹象、感染、出血或头痛（<a class="reference external" href="https://www.drugs.com/cdi/imatinib.html">MedFacts Consumer Drug Information</a>）。</p>
 </section>
 </section>
 <section id="实践">
 <h2 id="实践">实践<a class="headerlink" href="#实践" title="链接到此标题。">¶</a></h2>
-<p>接下来，我们将获取并筛选与 Imatinib 结合的 PDB 结构。我们将首先对齐完整蛋白质，然后对齐结合位点，并比较 RMSD 以检测异常值。</p>
+<p>接下来，我们将获取并筛选能够结合 Imatinib 的 PDB 结构。我们将研究 Imatinib 结合蛋白（即已解析蛋白质结构的那些）之间的结构相似性。 所使用的相似性度量是成对 RMSD 计算（作为一种简单的相似性度量），以表明这种简单方法可以用作潜在脱靶的初步检验。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
@@ -657,7 +685,7 @@
 </div>
 <section id="加载并可视化感兴趣的配体（Imatinib/STI）">
 <h3 id="加载并可视化感兴趣的配体（Imatinib/STI）">加载并可视化感兴趣的配体（Imatinib/STI）<a class="headerlink" href="#加载并可视化感兴趣的配体（Imatinib/STI）" title="链接到此标题。">¶</a></h3>
-<p>Imatinib 的 SMILES 格式可以从 PDB 中的配体条目获取。我们将 Imatinib 的三个字母代码 STI 映射到其 SMILES 表示。</p>
+<p>Imatinib 的 SMILES 格式可以从例如 <a class="reference external" href="https://www.ebi.ac.uk/chembl/compound/inspect/CHEMBL941">ChEMBL 数据库中 ID 为 CHEMBL941 的化合物</a> 或 <a class="reference external" href="https://www.rcsb.org/ligand/STI">PDB 数据库中配体 Expo ID 为 STI 的条目</a> 获取。 我们只需从 Chemical Component Summary 表格的 “Isomeric SMILES” 条目中复制字符串，然后在这里手动加载该配体。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
@@ -675,7 +703,8 @@
 <img alt="../_images/talktorials_T010_binding_site_comparison_19_0.png" src="../_images/talktorials_T010_binding_site_comparison_19_0.png"/>
 </div>
 </div>
-<p>为了检查 STI 的三维结构，我们使用开源工具 <code class="docutils literal notranslate"><span class="pre">nglview</span></code>。在我们可以可视化 3D 坐标之前，我们需要为配体生成 3D 坐标。</p>
+<p>为了检查 STI 的三维结构，我们使用开源工具 <code class="docutils literal notranslate"><span class="pre">nglview</span></code>。 在 <code class="docutils literal notranslate"><span class="pre">nglview</span></code> 中查看 STI 之前，我们需要计算其三维坐标。</p>
+<p>首先，我们向分子添加氢原子，这些氢原子在 SMILES 格式中并不总是被明确表示。 其次，我们使用距离几何方法获得分子的初始坐标，并使用力场 UFF（Universal Force Field，通用力场）优化分子结构。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
@@ -754,14 +783,45 @@
 </section>
 <section id="从-PDB-获取蛋白质-STI-复合物">
 <h3 id="从-PDB-获取蛋白质-STI-复合物">从 PDB 获取蛋白质-STI 复合物<a class="headerlink" href="#从-PDB-获取蛋白质-STI-复合物" title="链接到此标题。">¶</a></h3>
-<p>接下来，我们将搜索描述 Imatinib/STI 与蛋白质共晶化的 PDB ID。我们使用 <code class="docutils literal notranslate"><span class="pre">biotite</span></code> 包中的 FieldQuery，如<strong>教程 T008</strong>所述。</p>
-<p>我们筛选以下条件：</p>
+<p>接下来，我们将搜索 PDB 中描述满足以下标准的结构的 PDB ID：</p>
 <ul class="simple">
-<li><p>包含 STI（作为配体）的结构</p></li>
-<li><p>通过 X 射线晶体学解析的结构</p></li>
-<li><p>分辨率 ≤ 3.0 Å 的结构</p></li>
-<li><p>仅有一条链的结构</p></li>
+<li><p>结构结合有 Imatinib（配体 Expo ID：STI）</p></li>
+<li><p>结构通过 X 射线晶体学实验解析</p></li>
+<li><p>结构的分辨率小于或等于 <span class="math notranslate nohighlight">\(3.0\)</span></p></li>
+<li><p>结构仅含一条链（为简单起见）</p></li>
 </ul>
+<p>PDB 数据库中的每个结构都关联到许多不同字段，用于保存元信息，例如我们定义的筛选标准。请在 RCSB 网站上查看可用的<a class="reference external" href="https://search.rcsb.org/chemical-search-attributes.html">化学分子</a>/<a class="reference external" href="https://search.rcsb.org/structure-search-attributes.html">结构</a>字段的完整列表以及支持的运算符。</p>
+<p><code class="docutils literal notranslate"><span class="pre">biotite</span></code> 包提供了一个非常好用的模块
+<code class="docutils literal notranslate"><span class="pre">databases.rcsb</span></code>（参见<a class="reference external" href="https://www.biotite-python.org/apidoc/biotite.database.rcsb.html">文档</a>），它允许我们查询一个（<code class="docutils literal notranslate"><span class="pre">FieldQuery</span></code>，参见<a class="reference external" href="https://www.biotite-python.org/apidoc/biotite.database.rcsb.FieldQuery.html#biotite.database.rcsb.FieldQuery">文档</a>）或多个（<code class="docutils literal notranslate"><span class="pre">CompositeQuery</span></code>，参见<a class="reference external" href="https://www.biotite-python.org/apidoc/biotite.database.rcsb.CompositeQuery.html#biotite.database.rcsb.CompositeQuery">文档</a>）这些字段，以检索符合我们标准的 PDB ID
+的数量（<code class="docutils literal notranslate"><span class="pre">count</span></code>）或列表（<code class="docutils literal notranslate"><span class="pre">search</span></code>）。</p>
+<p>下表总结了我们的查询：</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>字段</p></th>
+<th class="head"><p>运算符</p></th>
+<th class="head"><p>值</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rcsb_nonpolymer_entity_container_identifiers.nonpolymer_comp_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exact_match</span></code></p></td>
+<td><p>STI</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">exptl.method</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">exact_match</span></code></p></td>
+<td><p>X-RAY DIFFRACTION</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rcsb_entry_info.resolution_combined</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">less_or_equal</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(3.0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rcsb_entry_info.deposited_polymer_entity_instance_count</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">equals</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(1\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>我们将首先分别执行每个查询，并检查每个条件下的匹配数量。之后，我们将使用 <code class="docutils literal notranslate"><span class="pre">and</span></code> 运算符组合所有查询，以仅匹配满足所有条件的 PDB ID。</p>
 <p><strong>查询与 STI 结合的结构</strong></p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
@@ -800,7 +860,7 @@ Number of matches: 29
 Number of matches: 200337
 </pre></div></div>
 </div>
-<p><strong>查询分辨率小于等于 3.0 的结构</strong></p>
+<p><strong>查询分辨率小于或等于 3.0 的结构</strong></p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
@@ -818,7 +878,7 @@ Number of matches: 200337
 Number of matches: 197276
 </pre></div></div>
 </div>
-<p><strong>查询仅有一条链的结构</strong></p>
+<p><strong>查询仅含一条链的结构</strong></p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
@@ -839,7 +899,7 @@ Number of matches: 85341
 </pre></div></div>
 </div>
 <p><strong>查询满足以上所有条件的结构</strong></p>
-<p>使用 <code class="docutils literal notranslate"><span class="pre">and</span></code> 运算符组合查询列表。</p>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">and</span></code> 运算符组合上述查询列表。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
 </pre></div>
@@ -887,7 +947,7 @@ Selected PDB IDs:
 ['1T46', '1XBB', '2PL0', '3FW1', '3GVU', '3HEC', '4CSV', '4R7I', '6JOL']
 </pre></div></div>
 </div>
-<p><strong>注意</strong>：下一步仅出于技术原因。为了自动维护 notebook，我们定义了一个包含最后结果 PDB ID 的冻结集合。如有疑问，请注释掉冻结单元格。</p>
+<p><strong>注意</strong>：下一步仅出于技术原因。为了自动维护 notebook，我们在此定义一组固定的 PDB ID 供后续使用。因此，即使有新的符合我们筛选标准的 PDB 结构被添加到 PDB 中，它们也不会被纳入下游分析，输出因而保持不变。如果你想使用完整的 PDB 结构集，请移除这一步。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
@@ -910,7 +970,7 @@ Final set of PDB IDs:
 </section>
 <section id="可视化-PDB-结构">
 <h3 id="可视化-PDB-结构">可视化 PDB 结构<a class="headerlink" href="#可视化-PDB-结构" title="链接到此标题。">¶</a></h3>
-<p>首先，我们在 <code class="docutils literal notranslate"><span class="pre">nglview</span></code> 中加载所有结构以进行可视化检查。</p>
+<p>首先，我们在 <code class="docutils literal notranslate"><span class="pre">nglview</span></code> 中加载所有结构，以对蛋白质数据集的三维结构进行目视检查。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
@@ -992,11 +1052,9 @@ Final set of PDB IDs:
 </section>
 <section id="对齐-PDB-结构（完整蛋白质）">
 <h3 id="对齐-PDB-结构（完整蛋白质）">对齐 PDB 结构（完整蛋白质）<a class="headerlink" href="#对齐-PDB-结构（完整蛋白质）" title="链接到此标题。">¶</a></h3>
-<p>我们将使用 <code class="docutils literal notranslate"><span class="pre">opencadd</span></code> 包中的一个（<code class="docutils literal notranslate"><span class="pre">structure.superposition</span></code> 模块）来对齐结构。</p>
-<ul class="simple">
-<li><p>对所有结构的第一个结构进行成对序列对齐</p></li>
-<li><p>基于匹配残基的成对结构叠加</p></li>
-</ul>
+<p>我们将使用 <code class="docutils literal notranslate"><span class="pre">opencadd</span></code> 包中的一个模块（<code class="docutils literal notranslate"><span class="pre">structure.superposition</span></code> 模块）来指导不同蛋白质的结构对齐。我们采用的方法是基于序列对齐所提供匹配残基的叠加引导。该包中还包含其他方法，但这个简单的方法足以展示一些相似性。</p>
+<p>注意：这种方法会使分析偏向于序列相似的结构。对于自动化工作流程（我们不知道蛋白质对的序列或结构相似性），一种解决方案是基于所有三种度量计算 RMSD，并保留最佳结果用于进一步分析。</p>
+<p>首先，我们展示所有结构与列表中第一个结构的对齐情况。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
 </pre></div>
@@ -1474,8 +1532,8 @@ Number of non-finite values: 0
 1XBB  14.331909
 </pre></div></div>
 </div>
-<p>RMSD 比较显示一种蛋白质与其他蛋白质差异最大，即 3FW1。让我们尝试找出此异常值可能由什么引起。</p>
-<p>蛋白质通过其催化的化学反应进行分类，使用 EC（酶委员会）编号，这些信息作为元信息保存在 PDB 结构中。</p>
+<p>RMSD 比较显示，有一种蛋白质与其他蛋白质的差异最大，即 3FW1。让我们通过检查数据集中包含哪些蛋白质来尝试理解这一点。</p>
+<p>蛋白质通过其所催化的化学反应，使用 EC（Enzyme Commission，酶委员会）编号进行分类。我们将在这里使用这些编号来检查蛋白质所属的酶学类别。让我们使用 <code class="docutils literal notranslate"><span class="pre">pypdb</span></code> 包从 PDB 获取 EC 编号（更多详细信息请参见 <strong>教程 T008</strong>）。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[36]:
 </pre></div>
@@ -1564,11 +1622,13 @@ Number of non-finite values: 0
 </table>
 </div></div>
 </div>
-<p>我们可以看到 3FW1 是人醌还原酶 2（NQO2），是这些蛋白质中唯一不属于激酶类（EC 2.7.-.-）的蛋白质，而所有其他蛋白质都是激酶。尽管 Imatinib 还与 NQO2 结合，但这一结果表明 Imatinib 的结合姿势可能与其他研究中的激酶不同。</p>
+<p>我们可以看到，3FW1 是人醌还原酶 2（NQO2），是唯一不属于 2.7 类（磷转移酶）的蛋白质，而 2.7 类包含酪氨酸激酶（EC 2.7.10.2），即 Imatinib 的指定靶标。3FW1 是一种已有报道的脱靶，其”对药物设计和慢性粒细胞白血病患者治疗具有潜在意义”（<a class="reference external" href="https://bmcstructbiol.biomedcentral.com/articles/10.1186/1472-6807-9-7">BMC Struct. Biol. (2009), 9</a>）。</p>
 </section>
 <section id="对齐-PDB-结构（结合位点）">
 <h3 id="对齐-PDB-结构（结合位点）">对齐 PDB 结构（结合位点）<a class="headerlink" href="#对齐-PDB-结构（结合位点）" title="链接到此标题。">¶</a></h3>
-<p>到目前为止，我们使用了完整的蛋白质结构进行对齐和 RMSD 精修。然而，配体结合于结合位点，这就是配体相似性（因此脱靶可能性）最相关的地方。我们现在将仅对齐结合位点区域，并观察 RMSD 精修对此子结构的效果如何。</p>
+<p>到目前为止，我们使用完整蛋白质结构进行对齐和 RMSD 精修。然而，配体只结合在蛋白质的结合位点处。 因此，结合位点的相似性比完整蛋白质结构的相似性更适合作为脱靶预测的依据。</p>
+<p>我们通过选择与任何配体原子距离在 10 Å 以内的所有残基来定义蛋白质的结合位点。这些结合位点残基用于对齐，并且只有它们的 Cɑ 原子（蛋白质骨架）用于 RMSD 精修。在此，我们展示所有结构与列表中第一个结构的对齐情况。</p>
+<p>请注意，为了使对齐工具正常工作，必须在距离搜索中选中完整残基，因此需要使用 <code class="docutils literal notranslate"><span class="pre">same</span> <span class="pre">residue</span> <span class="pre">as</span> <span class="pre">(...)</span></code> 查询。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
 </pre></div>
@@ -1808,15 +1868,17 @@ Number of non-finite values: 0
 <img alt="../_images/talktorials_T010_binding_site_comparison_85_0.png" src="../_images/talktorials_T010_binding_site_comparison_85_0.png"/>
 </div>
 </div>
-<p>此热图中的关键观察是什么？</p>
+<p>这张热图的关键观察结果是什么？</p>
 <ul class="simple">
-<li><p>正如在<em>完整蛋白质</em>比较中已经观察到的，3FW1 在结合位点上也与所有其他蛋白质不同。</p></li>
-<li><p>有趣的是，在<em>结合位点</em>水平上，其他蛋白质的相似性比在<em>完整蛋白质</em>水平上低得多。因此，结合位点相似性是对将靶标视为脱靶更严格的测试。</p></li>
+<li><p>正如在<em>完整蛋白质</em>比较中已经观察到的，<em>结合位点</em>比较也显示 <code class="docutils literal notranslate"><span class="pre">3FW1</span></code> 的差异性最高。由于 <code class="docutils literal notranslate"><span class="pre">3FW1</span></code> 是我们数据集中唯一一个不表示激酶的结构，我们对该相似性度量能够发现这一点感到满意。如前所述，人醌还原酶 2（<code class="docutils literal notranslate"><span class="pre">3FW1</span></code>）是一种已有报道的 Imatinib 脱靶。</p></li>
+<li><p>激酶 <code class="docutils literal notranslate"><span class="pre">1XBB</span></code> 与其他激酶相比也表现出较高的差异性。这可以解释为 <code class="docutils literal notranslate"><span class="pre">1XBB</span></code> 以不同于其他激酶（DFG-out）的构象（DFG-in）解析。DFG 基序是激酶中的一个重要结构元件，用于定义激酶是有活性（DFG-in 构象）还是没有活性（DFG-out 构象）。注意：激酶结构的 DFG 构象可以在例如 <a class="reference external" href="https://www.klifs.net">KLIFS 数据库</a> 中查询。</p></li>
+<li><p>其余结构彼此相对相似，这是我们可以预期的，因为它们都表示总体构象相同的激酶。</p></li>
 </ul>
+<p>请注意，此处计算的 RMSD 值取决于残基选择（结合位点定义）以及先验序列对齐的质量。</p>
 </section>
 <section id="过滤异常值">
 <h3 id="过滤异常值">过滤异常值<a class="headerlink" href="#过滤异常值" title="链接到此标题。">¶</a></h3>
-<p>为了更清晰地展示最相似的结构，我们可以过滤 <code class="docutils literal notranslate"><span class="pre">3FW1</span></code>（NQO2）。</p>
+<p>为了更清晰地展示最相似的结构，我们可以过滤掉 <code class="docutils literal notranslate"><span class="pre">3FW1</span></code> 和 <code class="docutils literal notranslate"><span class="pre">1XBB</span></code>，然后重新运行结合位点比较。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[47]:
 </pre></div>
@@ -2036,8 +2098,17 @@ Number of non-finite values: 0
 </section>
 <section id="讨论">
 <h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
-<p>在本教程中，我们使用了一种简单的比较方法，即基于结合位点区域序列对齐的结构叠加，然后进行 RMSD 计算，以识别 Imatinib 的可能脱靶。我们能够将 NQO2 识别为异常值。</p>
-<p>我们可以使用的另一个分析是查看原子级结合位点特征之间的相似性，例如在 TeachOpenCADD 激酶教程（<strong>T023-T028</strong>）中介绍的 KiSSim 指纹。此外，我们可以使用几何方法进行结合位点比较，如 <strong>T015</strong> 和 <strong>T016</strong> 中讨论的对接方法。</p>
+<p>在本教程中，我们使用了一种简单的比较方法，即序列对齐以及随后对 (i) 完整蛋白质和 (ii) 结合位点的 RMSD 精修，来评估一小部分 Imatinib 结合蛋白结构的相似性与差异性。 在我们的数据集中，我们能够发现 Imatinib 的一个脱靶（差异性最高），以及一个与其余激酶相比以不同构象解析的激酶（同样具有相对较高的差异性）。 鉴于我们采用的是简单方法，我们对这些结果感到满意！</p>
+<p>在实际场景中，Imatinib 的脱靶会通过将 Imatinib 预期靶标（一种酪氨酸激酶）的结合位点与一个包含已解析结构的大型数据库（PDB）进行比较来预测。 由于这会导致与相似性较低的序列进行比较，因此应当采用更复杂的方法，这些方法使用序列无关的对齐算法，并纳入结合位点的物理化学性质。</p>
+</section>
+<section id="测验">
+<h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>
+<ol class="arabic simple">
+<li><p>解释药物的靶内（on-target）和脱靶（off-target）这两个术语。</p></li>
+<li><p>解释为什么结合位点相似性可用于基于查询靶标寻找脱靶。</p></li>
+<li><p>讨论 (i) 完整蛋白质和 (ii) 蛋白质结合位点的 RMSD 值对脱靶预测有多大用处。</p></li>
+<li><p>思考编码结合位点信息的其他方法。</p></li>
+</ol>
 </section>
 </section>
 

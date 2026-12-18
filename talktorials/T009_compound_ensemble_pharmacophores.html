@@ -8,10 +8,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://projects.volkamerlab.org/teachopencadd/talktorials/T009_compound_ensemble_pharmacophores.html" />
 <meta property="og:site_name" content="TeachOpenCADD" />
-<meta property="og:description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供管道模板作为起点。 作者： Dominique Sydow, 2019-2020, Volkamer lab, Charité, Andrea Volkamer, 2020, Volkamer lab, Charité, Yonghui Chen, 2020, Volkamer lab, Charité, Mareike Wiedmann, CADD seminar, 2018, Charité/FU Berlin. 教程 T009 ：本教程是 首篇 TeachOpenCADD 论文 中描..." />
+<meta property="og:description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供管道模板作为起点。 作者： Pratik Dhakal, CADD seminar, 2017, Charité/FU Berlin, Florian Gusewski, CADD seminar, 2018, Charité/FU Berlin, Jaime Rodríguez-Guerra, Volkamer lab, Charité, Dominique Sydow, Volkamer lab, Charité. 教程 T009 ：本教程是 首篇 TeachOpenCADD 论文 中..." />
 <meta property="og:image" content="https://raw.githubusercontent.com/volkamerlab/teachopencadd/master/docs/_static/images/TeachOpenCADD_topics.png" />
 <meta property="og:image:alt" content="TeachOpenCADD" />
-<meta name="description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供管道模板作为起点。 作者： Dominique Sydow, 2019-2020, Volkamer lab, Charité, Andrea Volkamer, 2020, Volkamer lab, Charité, Yonghui Chen, 2020, Volkamer lab, Charité, Mareike Wiedmann, CADD seminar, 2018, Charité/FU Berlin. 教程 T009 ：本教程是 首篇 TeachOpenCADD 论文 中描..." />
+<meta name="description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供管道模板作为起点。 作者： Pratik Dhakal, CADD seminar, 2017, Charité/FU Berlin, Florian Gusewski, CADD seminar, 2018, Charité/FU Berlin, Jaime Rodríguez-Guerra, Volkamer lab, Charité, Dominique Sydow, Volkamer lab, Charité. 教程 T009 ：本教程是 首篇 TeachOpenCADD 论文 中..." />
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -486,7 +486,7 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#显示聚类结果" class="md-nav__link">显示聚类结果</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#显示聚类" class="md-nav__link">显示聚类</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id26" class="md-nav__link">氢键供体</a>
         </li>
@@ -501,6 +501,8 @@
             </nav>
         </li>
         <li class="md-nav__item"><a href="#讨论" class="md-nav__link">讨论</a>
+        </li>
+        <li class="md-nav__item"><a href="#课后思考" class="md-nav__link">课后思考</a>
         </li></ul>
             </nav>
         </li>
@@ -523,16 +525,16 @@
 <p><strong>注意：</strong> 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供管道模板作为起点。</p>
 <p>作者：</p>
 <ul class="simple">
-<li><p>Dominique Sydow, 2019-2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer lab, Charité</a></p></li>
-<li><p>Andrea Volkamer, 2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer lab, Charité</a></p></li>
-<li><p>Yonghui Chen, 2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer lab, Charité</a></p></li>
-<li><p>Mareike Wiedmann, CADD seminar, 2018, Charité/FU Berlin</p></li>
+<li><p>Pratik Dhakal, CADD seminar, 2017, Charité/FU Berlin</p></li>
+<li><p>Florian Gusewski, CADD seminar, 2018, Charité/FU Berlin</p></li>
+<li><p>Jaime Rodríguez-Guerra, <a class="reference external" href="https://volkamerlab.org/">Volkamer lab</a>, Charité</p></li>
+<li><p>Dominique Sydow, <a class="reference external" href="https://volkamerlab.org/">Volkamer lab</a>, Charité</p></li>
 </ul>
-<p><strong>教程 T009</strong>：本教程是 <a class="reference external" href="https://jcheminf.biomedcentral.com/articles/10.1186/s13321-019-0351-x">首篇 TeachOpenCADD 论文</a> 中描述的 TeachOpenCADD 流程的一部分，包括 T001-T010 教程。</p>
-<p><strong>注意</strong>：请逐个单元格运行本 notebook。也可以一次运行所有单元格，但部分 nglview 的 3D 显示可能无法正常渲染。</p>
+<p><strong>教程 T009</strong>：本教程是 <a class="reference external" href="https://jcheminf.biomedcentral.com/articles/10.1186/s13321-019-0351-x">首篇 TeachOpenCADD 论文</a> 中描述的 TeachOpenCADD 流程的一部分，包括教程 T001-T010。</p>
+<p><strong>注意</strong>：请逐个单元格运行本 notebook。也可以一次运行所有单元格，但部分 nglview 的 3D 表示可能缺失。</p>
 <section id="本教程目标">
 <h2 id="本教程目标">本教程目标<a class="headerlink" href="#本教程目标" title="链接到此标题。">¶</a></h2>
-<p>在本教程中，我们使用在前一个教程中选定并对齐的已知 EGFR 配体来生成基于配体的药效团。由此产生的药效团模型可用于虚拟筛选（VS），以识别潜在的新 EGFR 配体。</p>
+<p>在本教程中，我们使用前一个教程中选定并对齐的已知 EGFR 配体，为每个配体识别供体、受体和疏水药效团特征。随后对这些特征进行聚类，定义一个整合药效团，它代表了这组已知 EGFR 配体的性质，并可用于通过虚拟筛选寻找新的 EGFR 配体。</p>
 </section>
 <section id="学习目标">
 <h2 id="学习目标">学习目标<a class="headerlink" href="#学习目标" title="链接到此标题。">¶</a></h2>
@@ -544,7 +546,7 @@
 <li><p>基于结构和基于配体的药效团建模</p></li>
 </ul>
 </li>
-<li><p>虚拟筛选与药效团</p></li>
+<li><p>使用药效团进行虚拟筛选</p></li>
 <li><p>聚类：k-means</p></li>
 </ul>
 </section>
@@ -554,31 +556,43 @@
 <li><p>从上一个教程获取预对齐的配体</p></li>
 <li><p>使用 NGLView 展示配体</p></li>
 <li><p>提取药效团特征</p></li>
-<li><p>显示所有配体的药效团特征</p></li>
+<li><p>显示所有配体的药效团特征</p>
+<ul>
+<li><p>氢键供体</p></li>
+<li><p>氢键受体</p></li>
+<li><p>疏水接触</p></li>
+</ul>
+</li>
 <li><p>按特征类型收集特征的坐标</p></li>
-<li><p>生成整合药效团（通过 k-means 聚类）</p></li>
-<li><p>显示聚类结果</p></li>
+<li><p>生成整合药效团</p>
+<ul>
+<li><p>设置 k-means 聚类的静态参数</p></li>
+<li><p>设置聚类选择的静态参数</p></li>
+<li><p>定义 k-means 聚类和聚类选择函数</p></li>
+<li><p>聚类特征</p></li>
+<li><p>选择相关簇</p></li>
+<li><p>获取选定簇的坐标</p></li>
+</ul>
+</li>
+<li><p>显示聚类</p>
+<ul>
+<li><p>氢键供体</p></li>
+<li><p>氢键受体</p></li>
+<li><p>疏水接触</p></li>
+</ul>
+</li>
 <li><p>显示整合药效团</p></li>
 </ul>
 </section>
 <section id="参考文献">
 <h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
-<li><p>IUPAC 药效团定义（<a class="reference external" href="https://www.degruyter.com/view/journals/pac/70/5/article-p1129.xml">Pure &amp; Appl. Chem (1998), 70, 1129-43</a>）</p></li>
-<li><p>药效团建模综述（<a class="reference external" href="https://www.mdpi.com/1661-6596/20/23/5874">Int. J. Mol. Sci. (2019), 20(23), 1-23</a>）</p></li>
-<li><p>关于药效团的三部分系列博文：</p>
-<ul>
-<li><p><a class="reference external" href="https://blog.mol2vec.com/an-introduction-to-pharmacophore-modeling/">药效团建模介绍</a></p></li>
-<li><p><a class="reference external" href="https://blog.mol2vec.com/from-ligand-to-pharmacophore-using-rdkit/">从配体到药效团：使用 RDKit</a></p></li>
-<li><p><a class="reference external" href="https://blog.mol2vec.com/virtual-screening-with-pharmacophores/">虚拟筛选与药效团</a></p></li>
-</ul>
-</li>
-<li><p>k-means 聚类</p>
-<ul>
-<li><p><a class="reference external" href="https://en.wikipedia.org/wiki/K-means_clustering">k-means 聚类（Wikipedia）</a></p></li>
-<li><p><a class="reference external" href="https://elki-project.github.io/tutorial/kmeans">k-means 聚类的 ELKI 教程</a></p></li>
-</ul>
-</li>
+<li><p>IUPAC 药效团定义 (<a class="reference external" href="https://www.degruyter.com/view/journals/pac/70/5/article-p1129.xml">Pure &amp; Appl. Chem (1998), 70, 1129-43</a>)</p></li>
+<li><p>LigandScout 中的 3D 药效团 (<a class="reference external" href="https://pubs.acs.org/doi/10.1021/ci049885e">J. Chem. Inf. Model. (2005), 45, 160-9</a>)</p></li>
+<li><p>书籍章节：药效团感知与应用 (<a class="reference external" href="https://onlinelibrary.wiley.com/doi/10.1002/9783527806539.ch6f">Applied Chemoinformatics, Wiley-VCH Verlag GmbH &amp; Co. KGaA, Weinheim, (2018), 1, 259-82</a>)</p></li>
+<li><p>书籍章节：基于结构的虚拟筛选（<a class="reference external" href="https://onlinelibrary.wiley.com/doi/10.1002/9783527806539.ch6h">Applied Chemoinformatics, Wiley-VCH Verlag GmbH &amp; Co. KGaA, Weinheim, (2018), 1, 313-31</a>）。</p></li>
+<li><p>Monty Kier 与药效团概念的起源 (<a class="reference external" href="http://biochempress.com/Files/iejmd_2007_6_0271.pdf">Internet Electron. J. Mol. Des. (2007), 6, 271-9</a>)</p></li>
+<li><p>Nik Stiefl 使用 RDKit 进行药效团建模的演示 (<a class="reference external" href="https://github.com/rdkit/UGM_2016/blob/master/Notebooks/Stiefl_RDKitPh4FullPublication.ipynb">GitHub 上的 RDKit UGM 2016</a>)</p></li>
 </ul>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
@@ -600,34 +614,31 @@
 <h2 id="理论">理论<a class="headerlink" href="#理论" title="链接到此标题。">¶</a></h2>
 <section id="药效团">
 <h3 id="药效团">药效团<a class="headerlink" href="#药效团" title="链接到此标题。">¶</a></h3>
-<p>在计算机辅助药物设计中，用药效团描述药物-靶标相互作用是一种流行的相互作用筛选方法。IUPAC 将药效团定义为”空间和电子特征的集合，这些特征是确保与特定生物靶标结构实现最佳超分子相互作用并触发（或阻断）其生物学响应所必需的”。换句话说，药效团模型包含了配体有效结合生物靶标并触发生物学效应所需的所有特征（例如，氢键供体、氢键受体、疏水接触或芳环）。此外，这些特征在空间上是排列的；因此药效团模型不仅是特征类型的集合，也是特征的三维排列。</p>
+<p>在计算机辅助药物设计中，用药效团描述药物-靶标相互作用是一种成熟的方法。1998 年，IUPAC 的一个工作组将药效团这一术语定义为： “药效团是确保与特定生物靶标结构实现最佳超分子相互作用，并触发（或阻断）其生物学响应所必需的立体和电子特征的集合。” （<a class="reference external" href="https://www.degruyter.com/view/journals/pac/70/5/article-p1129.xml">Pure &amp; Appl. Chem. (1998), 70, 1129-43</a>）</p>
+<p>换句话说，<em>药效团</em> 由若干个 <em>药效团特征</em> 组成，这些特征描述了已观察到能与所研究靶标结合的配体的重要立体和物理化学性质。 此类 <em>物理化学性质</em>（也称为特征类型）可以是氢键供体/受体、疏水/芳香相互作用，或带正电/带负电的基团；而 <em>立体性质</em> 则由这些特征的 3D 排列所定义。</p>
 </section>
 <section id="基于结构和基于配体的药效团建模">
 <h3 id="基于结构和基于配体的药效团建模">基于结构和基于配体的药效团建模<a class="headerlink" href="#基于结构和基于配体的药效团建模" title="链接到此标题。">¶</a></h3>
-<p>在药效团建模中，根据可用信息使用两种主要方法：</p>
-<ul class="simple">
-<li><p><strong>基于结构</strong>的药效团模型：使用蛋白质的 3D 结构来研究可能的配体相互作用，并推导出可被给定配体填充的”有利”特征位置。</p></li>
-<li><p><strong>基于配体</strong>的药效团模型：如果蛋白质的 3D 结构未知，而是使用了一组已知结合该蛋白质的配体，则可以使用该配体集推导出药效团模型。</p></li>
-</ul>
-<p>一种特殊情况（用于本教程）是从一组已知结合特定靶标的配体中推导药效团模型，从而产生基于配体的药效团模型。在我们的教程中，我们将生成一个_整合_药效团：通过聚类方法（如 k-means）从一组配体中推导出药效团模型。</p>
+<p>在药效团建模中，根据生物学问题和可用的数据来源，主要使用两种方法，即基于结构的药效团建模和基于配体的药效团建模。</p>
+<p><em>基于结构的药效团模型</em> 来源于蛋白质-配体复合物。特征由观察到的蛋白质与配体之间的相互作用来定义，从而确保只有那些已证明参与配体结合的配体部分才被用于虚拟筛选。 然而，并非所有靶标都有可用的蛋白质-配体复合物结构。 在这种情况下，可以通过将配体建模到靶标结合位点中（例如通过分子对接）来生成复合物结构，或者可以采用仅使用靶标结合位点来检测潜在蛋白质-配体相互作用位点的药效团建模方法。</p>
+<p><em>基于配体的药效团模型</em> 则基于一组已知能结合所研究靶标的配体。这些配体的共同化学特征构成了药效团模型。该方法适用于具有多个已知配体的靶标，以及缺少蛋白质-配体复合物结构的情况。在本教程中，我们将使用一组已知的 EGFR 配体进行基于配体的药效团建模。</p>
+<p>有关药效团建模的更多信息，我们推荐 <a class="reference external" href="https://onlinelibrary.wiley.com/doi/10.1002/9783527806539.ch6f">Pharmacophore Perception and Applications: Applied Chemoinformatics, Wiley-VCH Verlag GmbH &amp; Co. KGaA, Weinheim, (2018), 1, 259-82</a> 以及 <a class="reference external" href="https://pubs.acs.org/doi/10.1021/ci049885e">J. Chem. Inf. Model. (2005), 45, 160-9</a>。</p>
+<p><img alt="基于结构的药效团，展示蛋白质-配体相互作用（图由 Dominique Sydow 绘制）" src="../_images/target%2Bligand%2Bpharma_3x_feather.png"/></p>
+<p><em>图 1</em>：基于结构的药效团，展示蛋白质-配体相互作用。图由 Dominique Sydow 绘制。</p>
 </section>
 <section id="使用药效团进行虚拟筛选">
 <h3 id="使用药效团进行虚拟筛选">使用药效团进行虚拟筛选<a class="headerlink" href="#使用药效团进行虚拟筛选" title="链接到此标题。">¶</a></h3>
-<p>如<strong>教程 4</strong>中所述，虚拟筛选（VS）描述了使用计算模型自动筛选大型化合物数据库，以寻找新的药物候选物（即命中化合物）。药效团可用于虚拟筛选：筛选候选化合物中的药效团特征是否与我们预测的药效团模型匹配（3D 匹配）。匹配度以 RMSD 值衡量（RMSD 值越低，匹配度越高）。</p>
+<p>正如 <strong>教程 4</strong> 前面所述，虚拟筛选（VS）是指用一个查询对象（例如药效团模型（T009）或查询化合物（T004））筛选大型化合物库，以识别库中最有可能结合所研究靶标（由查询对象代表）的小分子。在基于药效团的虚拟筛选中，化合物库中的化合物会逐一与药效团模型进行匹配，并根据最佳匹配结果进行排序（<a class="reference external" href="https://onlinelibrary.wiley.com/doi/10.1002/9783527806539.ch6h">Structure-Based Virtual Screening: Applied Chemoinformatics, Wiley-VCH Verlag GmbH &amp; Co. KGaA, Weinheim, (2018), 1, 313-31</a>）。</p>
 </section>
 <section id="聚类：k-means">
 <h3 id="聚类：k-means">聚类：k-means<a class="headerlink" href="#聚类：k-means" title="链接到此标题。">¶</a></h3>
-<p>在本教程中，我们将通过结合配体集中每类药效团特征的特征点（例如，所有配体的所有供体特征）进行聚类，并使用 k-means 聚类推导出特征中心，从而生成整合药效团。</p>
-<p>k-means 聚类是一种无监督的机器学习算法，旨在将数据划分为 k 个簇，其中每个数据点属于具有最近均值（也称为质心）的簇。有关 k-means 更详细的说明，请参阅 <a class="reference external" href="https://scikit-learn.org/stable/modules/clustering.html#k-means">k-means 聚类文档</a>。</p>
-<p>一个主要问题是_如何选择 k_（即簇的数量）。虽然没有通用的选择 k 的方法，但我们可以使用一些因子来指导我们的决定：</p>
-<ul class="simple">
-<li><p>数据点的数量（我们有多少个供体/受体/疏水特征）和特征类型（供体、受体、疏水接触）</p></li>
-<li><p>预期的簇大小</p></li>
-<li><p>簇的数量</p></li>
-</ul>
-<p>在实用部分中，我们将设置参数 <code class="docutils literal notranslate"><span class="pre">kq</span></code>，它将根据数据点的数量确定 k：</p>
-<div class="math notranslate nohighlight">
-\[k = \frac{\text{number of data points}}{kq}\]</div>
+<p>在本教程中，我们将通过对若干个基于配体的药效团的特征点进行聚类，生成一个整合药效团。聚类算法采用 k-means 聚类，其目标是将数据集划分为 k 个簇：</p>
+<ol class="arabic simple">
+<li><p>选择 k 个不同的质心，并将数据集中的每个点分配给离它最近的质心。</p></li>
+<li><p>根据当前的簇计算新的质心，并重新将数据集中的每个点分配给离它最近的质心。</p></li>
+<li><p>重复这一过程，直到质心稳定。</p></li>
+</ol>
+<p>有关 <a class="reference external" href="https://de.wikipedia.org/wiki/K-Means-Algorithmus">Wikipedia 上的 k-means</a> 的更多信息。</p>
 </section>
 </section>
 <section id="实践">
@@ -676,7 +687,8 @@
 </div>
 <section id="从上一个教程获取预对齐的配体">
 <h3 id="从上一个教程获取预对齐的配体">从上一个教程获取预对齐的配体<a class="headerlink" href="#从上一个教程获取预对齐的配体" title="链接到此标题。">¶</a></h3>
-<p>我们检索在<strong>教程 T008</strong>中对齐的所有配体。预对齐很重要，因为我们将在这些配体上提取特征：只有预对齐的配体才能做到这一点，否则 3D 坐标将不具有可比性。</p>
+<p>我们检索在上一个教程中对齐的所有配体。</p>
+<p>首先，我们获取所有配体 PDB 文件的路径。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
@@ -764,7 +776,8 @@ Number of molecules: 4
 <img alt="../_images/talktorials_T009_compound_ensemble_pharmacophores_23_0.png" src="../_images/talktorials_T009_compound_ensemble_pharmacophores_23_0.png"/>
 </div>
 </div>
-<p>在检查结构时，我们注意到这里遇到了一个问题：当从 PDB 文件加载配体时，RDKit 无法正确分配键序。我们可以通过使用配体的 SMILES 模式来修正这一点，即我们通过 SMILES 模式分配正确的键序，同时从 PDB 文件保留 3D 坐标。</p>
+<p>在检查结构时，我们注意到这里遇到了一个问题：从 PDB 文件加载配体时，RDKit 无法正确地为芳香环等结构中的键分配键级。我们使用 RDKit 函数 <code class="docutils literal notranslate"><span class="pre">AssignBondOrdersFromTemplate</span></code>，它根据参考分子为分子分配键，例如在本例中根据分子的 SMILES 模式。</p>
+<p>更多信息请查看：<a class="reference external" href="https://github.com/rdkit/rdkit/issues/1031">RDKit 关于 PDB 中未检测到非蛋白质分子的芳香性 的讨论</a> 以及关于 <code class="docutils literal notranslate"><span class="pre">AssignBondOrdersFromTemplate</span></code> 的 <a class="reference external" href="http://rdkit.org/docs/source/rdkit.Chem.AllChem.html#AssignBondOrdersFromTemplate">RDKit 文档</a>。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
@@ -819,7 +832,7 @@ Number of molecules: 4
 <img alt="../_images/talktorials_T009_compound_ensemble_pharmacophores_26_0.png" src="../_images/talktorials_T009_compound_ensemble_pharmacophores_26_0.png"/>
 </div>
 </div>
-<p>现在包含了正确的键。我们还可以在 2D 中查看分子。为了保留原始坐标，我们将创建分子的副本（没有 3D 坐标的分子）。</p>
+<p>现在包含了正确的键。 我们还可以在 2D 中查看这些分子。为了保留原始坐标，我们为 2D 表示创建一个副本。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
@@ -848,7 +861,7 @@ Number of molecules: 4
 </section>
 <section id="使用-nglview-可视化">
 <h3 id="使用-nglview-可视化">使用 <code class="docutils literal notranslate"><span class="pre">nglview</span></code> 可视化<a class="headerlink" href="#使用-nglview-可视化" title="链接到此标题。">¶</a></h3>
-<p>在下一步中，我们使用以下函数通过 nglview 可视化配体分子。分子将以线条表示形式绘制，碳原子以不同的颜色着色。</p>
+<p>在下一步中，我们使用以下函数通过 nglview 可视化配体分子。 分子将在单个视图中相互叠加绘制。这样我们就能直观地比较配体之间的结构差异。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
 </pre></div>
@@ -916,7 +929,8 @@ Number of molecules: 4
 </section>
 <section id="提取药效团特征">
 <h3 id="提取药效团特征">提取药效团特征<a class="headerlink" href="#提取药效团特征" title="链接到此标题。">¶</a></h3>
-<p>如上所述，本教程的目标是生成基于配体的整合药效团。为此，我们首先需要提取配体集中所有分子的药效团特征。请注意，正确分配键序对此步骤非常重要；否则将无法提取药效团特征。</p>
+<p>如上所述，本教程的目标是从一组配体生成基于配体的整合药效团。 首先，我们需要提取每个配体的药效团特征。 因此，我们加载一个特征工厂（feature factory）。我们使用默认的特征定义。</p>
+<p>另请参阅 <a class="reference external" href="https://rdkit.readthedocs.io/en/latest/GettingStartedInPython.html#chemical-features-and-pharmacophores">RDKit 关于化学特征和药效团的文档</a>。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
@@ -1024,7 +1038,7 @@ Number of features found: 16
 'Donor'
 </pre></div></div>
 </div>
-<p>首先获取示例分子的特征类型频率。</p>
+<p>首先，我们获取示例分子的特征类型频率。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
@@ -1048,7 +1062,7 @@ Counter({'Acceptor': 5,
          'LumpedHydrophobe': 1})
 </pre></div></div>
 </div>
-<p>现在将上述函数应用于配体集中所有分子。我们计算每个分子的特征类型频率，同时也收集每个分子的特征类型坐标。</p>
+<p>现在，将上述函数应用于配体集中的所有分子。 我们计算每个分子的特征类型频率，然后在 DataFrame 中展示。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
@@ -1147,7 +1161,8 @@ Counter({'Acceptor': 5,
 </table>
 </div></div>
 </div>
-<p>进一步，本教程仅关注以下特征类型：氢键受体、氢键供体和疏水接触。</p>
+<p>进一步，本教程只关注以下特征类型：氢键受体（acceptors）、氢键供体（donors）和疏水接触（hydrophobics）。</p>
+<p>我们按特征类型和分子检索特征的 RDKit 对象。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
 </pre></div>
@@ -1172,7 +1187,7 @@ Counter({'Acceptor': 5,
 </section>
 <section id="显示所有配体的药效团特征">
 <h3 id="显示所有配体的药效团特征">显示所有配体的药效团特征<a class="headerlink" href="#显示所有配体的药效团特征" title="链接到此标题。">¶</a></h3>
-<p>药效团特征类型通常以定义的颜色显示。在下表中，列出了本教程中使用的颜色方案（符合常见的着色标准）。</p>
+<p>药效团特征类型通常以定义好的颜色显示，例如，氢键供体、氢键受体和疏水接触通常分别着色为绿色、红色和黄色。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
@@ -1398,7 +1413,7 @@ Number of hydrophobics in all ligands: 5
 </section>
 <section id="按特征类型收集特征的坐标">
 <h3 id="按特征类型收集特征的坐标">按特征类型收集特征的坐标<a class="headerlink" href="#按特征类型收集特征的坐标" title="链接到此标题。">¶</a></h3>
-<p>我们希望按特征类型对特征进行聚类。为此，我们收集每种特征类型的特征坐标。</p>
+<p>我们希望按特征类型对特征进行聚类。为此，我们收集所有特征的坐标，并按特征类型存储。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
 </pre></div>
@@ -1458,12 +1473,15 @@ Number of hydrophobics in all ligands: 5
 </section>
 <section id="生成整合药效团">
 <h3 id="生成整合药效团">生成整合药效团<a class="headerlink" href="#生成整合药效团" title="链接到此标题。">¶</a></h3>
-<p>为了生成整合药效团，我们使用 k-means 聚类对每种特征类型的特征点进行聚类，从最大的簇中选择簇中心，并将其用作整合药效团特征。</p>
+<p>为了生成整合药效团，我们使用 k-means 聚类对每种特征类型的特征进行聚类。</p>
 <section id="设置-k-means-聚类的静态参数">
 <h4 id="设置-k-means-聚类的静态参数">设置 k-means 聚类的静态参数<a class="headerlink" href="#设置-k-means-聚类的静态参数" title="链接到此标题。">¶</a></h4>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">kq</span></code>：使用此参数，我们根据数据点的数量确定簇的数量 <code class="docutils literal notranslate"><span class="pre">k</span></code>：<span class="math notranslate nohighlight">\(k = \frac{\text{number of data points}}{kq}\)</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kq</span></code>：通过此参数，我们根据特征点的数量确定每种特征类型的簇数量 <code class="docutils literal notranslate"><span class="pre">k</span></code>，即每种特征类型</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">k</span></code> = number_of_features / <code class="docutils literal notranslate"><span class="pre">kq</span></code></p></li>
+<li><p>应选择 <code class="docutils literal notranslate"><span class="pre">kq</span></code>，使得 <code class="docutils literal notranslate"><span class="pre">k</span></code>（特征簇）对于所有簇至少为 1，且不超过 4-5 个簇</p></li>
 </ul>
+<p>我们如下设置用于确定 k-means 中 <code class="docutils literal notranslate"><span class="pre">k</span></code> 的 <code class="docutils literal notranslate"><span class="pre">kq</span></code>：</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[36]:
 </pre></div>
@@ -1476,7 +1494,8 @@ Number of hydrophobics in all ligands: 5
 <section id="设置聚类选择的静态参数">
 <h4 id="设置聚类选择的静态参数">设置聚类选择的静态参数<a class="headerlink" href="#设置聚类选择的静态参数" title="链接到此标题。">¶</a></h4>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">min_cluster_size</span></code>：我们只想保留可能代表药效团特征的簇。因此，我们允许指定一个最小簇大小，作为数据点总数的百分比。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">min_cluster_size</span></code>：我们只想保留可能包含配体集合中大多数分子的特征的簇。因此，我们将该变量设置为配体集合中分子数量的 75%。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">top_cluster_number</span></code>：通过此参数，我们只选择最大的簇。</p></li>
 </ul>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
@@ -1490,7 +1509,7 @@ Number of hydrophobics in all ligands: 5
 </section>
 <section id="定义-k-means-聚类和聚类选择函数">
 <h4 id="定义-k-means-聚类和聚类选择函数">定义 k-means 聚类和聚类选择函数<a class="headerlink" href="#定义-k-means-聚类和聚类选择函数" title="链接到此标题。">¶</a></h4>
-<p>我们定义一个函数，计算每种特征类型的特征点簇中心。</p>
+<p>我们定义一个函数，用于计算通过 k-means 聚类得到的簇中心。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[38]:
 </pre></div>
@@ -1524,7 +1543,7 @@ Number of hydrophobics in all ligands: 5
 </pre></div>
 </div>
 </div>
-<p>我们定义一个函数，按大小排序簇，并输出最大簇的索引列表。</p>
+<p>我们定义一个函数，按大小对簇进行排序，并输出最大簇的索引列表。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[39]:
 </pre></div>
@@ -1770,9 +1789,9 @@ Cluster indices of selected clusters:
 </div>
 </section>
 </section>
-<section id="显示聚类结果">
-<h3 id="显示聚类结果">显示聚类结果<a class="headerlink" href="#显示聚类结果" title="链接到此标题。">¶</a></h3>
-<p>对于每种特征类型，我们可视化簇中心以及所有分子和所有特征点。</p>
+<section id="显示聚类">
+<h3 id="显示聚类">显示聚类<a class="headerlink" href="#显示聚类" title="链接到此标题。">¶</a></h3>
+<p>对于每种特征类型，我们将簇中心与所有分子和所有特征点一起可视化。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[48]:
 </pre></div>
@@ -1996,7 +2015,7 @@ Number of hydrophobics in all ligands: 5
 </section>
 <section id="显示整合药效团">
 <h3 id="显示整合药效团">显示整合药效团<a class="headerlink" href="#显示整合药效团" title="链接到此标题。">¶</a></h3>
-<p>在最后一步中，我们将聚集的药效团特征（即氢键供体、氢键受体和疏水接触）合并到一个整合药效团中。</p>
+<p>在最后一步中，我们将聚类后的药效团特征（即氢键供体、氢键受体和疏水接触）合并为一个整合药效团，它代表了四个所选配体的药效团性质。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[59]:
 </pre></div>
@@ -2048,8 +2067,18 @@ Number of hydrophobics in all ligands: 5
 </section>
 <section id="讨论">
 <h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
-<p>在本教程中，我们使用了一组已知结合 EGFR 的预对齐配体来生成一个整合药效团。我们通过提取（供体、受体和疏水接触的）特征、按特征类型使用 k-means 进行聚类，并选择最大的簇作为最终药效团特征来推导出药效团。现在，这个整合药效团可用于虚拟筛选，以识别可能结合 EGFR 的新分子。</p>
-<p>在下一个教程（<strong>T010</strong>）中，我们将利用结构相似性来预测配体的可能脱靶效应。</p>
+<p>在本教程中，我们使用了一组已知能结合 EGFR 的预对齐配体，生成了一个整合药效团模型。该模型现在可用于针对大型小分子库的虚拟筛选，以发现具有所观察到的立体和物理化学性质、并因此可能结合 EGFR 结合位点的新型小分子。</p>
+<p>在筛选之前，药效团模型通常会进一步优化。例如，可以基于生物学知识（某些相互作用可能被报道为重要，而其他则不是）或基于化学专业知识省略某些特征，以减少用于筛选的特征数量。</p>
+<p>本教程未涵盖虚拟筛选，但推荐 Nik Stiefl 的出色教程，其中演示了使用 RDKit 进行药效团建模和虚拟筛选（<a class="reference external" href="https://github.com/rdkit/UGM_2016/blob/master/Notebooks/Stiefl_RDKitPh4FullPublication.ipynb">GitHub 上的 RDKit UGM 2016</a>）。</p>
+<p>我们使用 k-means 聚类对药效团特征进行聚类。这种聚类方法的缺点在于用户需要事先定义簇的数量，这通常基于聚类前（或簇优化过程中）对点分布的目视检查，因此不利于自动化的药效团生成。基于密度的聚类方法（也可以与 k-means 聚类结合使用）可以解决这一问题。进一步阅读，我们推荐 <a class="reference external" href="https://blog.dominodatalab.com/topology-and-density-based-clustering/">Domino Data Lab 的基于密度的聚类介绍</a>。</p>
+</section>
+<section id="课后思考">
+<h2 id="课后思考">课后思考<a class="headerlink" href="#课后思考" title="链接到此标题。">¶</a></h2>
+<ol class="arabic simple">
+<li><p>解释药效团特征和药效团这两个术语。</p></li>
+<li><p>解释基于结构及基于配体的药效团建模之间的区别。</p></li>
+<li><p>解释我们是如何推导出整合药效团的。</p></li>
+</ol>
 </section>
 </section>
 

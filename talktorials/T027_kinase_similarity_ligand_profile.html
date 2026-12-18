@@ -8,10 +8,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://projects.volkamerlab.org/teachopencadd/talktorials/T027_kinase_similarity_ligand_profile.html" />
 <meta property="og:site_name" content="TeachOpenCADD" />
-<meta property="og:description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Talia B. Kimber, 2021, Volkamer 实验室, Charité, Dominique Sydow, 2021, Volkamer 实验室, Charité, Andrea Volkamer, 2021, Volkamer 实验室, Charité. 本教程的目标: 本教程的目标是通过配体分析数据（ChEMBL29）研究激酶相似性。在药物设计领域，通常有以下假设：如果两种激酶与相似的化合物结合，那么新设计..." />
+<meta property="og:description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。 作者： Talia B. Kimber, 2021, Volkamer 实验室, Charité, Dominique Sydow, 2021, Volkamer 实验室, Charité, Andrea Volkamer, 2021, Volkamer 实验室, Charité. 本教程的目标: 本教程的目标是通过配体谱数据（ChEMBL29）研究激酶相似性。在药物设计背景下，通常会作如下假设：如果某个化合物被测试为对两种不同的激酶具有活性，那么可以推测这两种激酶可..." />
 <meta property="og:image" content="https://raw.githubusercontent.com/volkamerlab/teachopencadd/master/docs/_static/images/TeachOpenCADD_topics.png" />
 <meta property="og:image:alt" content="TeachOpenCADD" />
-<meta name="description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Talia B. Kimber, 2021, Volkamer 实验室, Charité, Dominique Sydow, 2021, Volkamer 实验室, Charité, Andrea Volkamer, 2021, Volkamer 实验室, Charité. 本教程的目标: 本教程的目标是通过配体分析数据（ChEMBL29）研究激酶相似性。在药物设计领域，通常有以下假设：如果两种激酶与相似的化合物结合，那么新设计..." />
+<meta name="description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。 作者： Talia B. Kimber, 2021, Volkamer 实验室, Charité, Dominique Sydow, 2021, Volkamer 实验室, Charité, Andrea Volkamer, 2021, Volkamer 实验室, Charité. 本教程的目标: 本教程的目标是通过配体谱数据（ChEMBL29）研究激酶相似性。在药物设计背景下，通常会作如下假设：如果某个化合物被测试为对两种不同的激酶具有活性，那么可以推测这两种激酶可..." />
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -456,19 +456,19 @@
         </li>
         <li class="md-nav__item"><a href="#实践" class="md-nav__link">实践</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#定义目标激酶" class="md-nav__link">定义目标激酶</a>
+        <li class="md-nav__item"><a href="#定义感兴趣的激酶" class="md-nav__link">定义感兴趣的激酶</a>
         </li>
         <li class="md-nav__item"><a href="#检索数据" class="md-nav__link">检索数据</a>
         </li>
         <li class="md-nav__item"><a href="#预处理数据" class="md-nav__link">预处理数据</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#Hit-或非-hit" class="md-nav__link">Hit 或非 hit</a>
+        <li class="md-nav__item"><a href="#命中或非命中" class="md-nav__link">命中或非命中</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id16" class="md-nav__link">激酶混杂性</a>
+        <li class="md-nav__item"><a href="#id17" class="md-nav__link">激酶混杂性</a>
         </li>
-        <li class="md-nav__item"><a href="#id17" class="md-nav__link">激酶相似性</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id18" class="md-nav__link">激酶相似性</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#将相似性可视化为激酶矩阵" class="md-nav__link">将相似性可视化为激酶矩阵</a>
         </li>
@@ -506,7 +506,7 @@
             
   <section id="T027-·-激酶相似性：配体谱">
 <h1 id="talktorials-t027-kinase-similarity-ligand-profile--page-root">T027 · 激酶相似性：配体谱<a class="headerlink" href="#talktorials-t027-kinase-similarity-ligand-profile--page-root" title="链接到此标题。">¶</a></h1>
-<p><strong>注：</strong> 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。</p>
+<p><strong>注意：</strong> 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。</p>
 <p>作者：</p>
 <ul class="simple">
 <li><p>Talia B. Kimber, 2021, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室, Charité</a></p></li>
@@ -515,7 +515,7 @@
 </ul>
 <section id="本教程的目标">
 <h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="链接到此标题。">¶</a></h2>
-<p>本教程的目标是通过配体分析数据（ChEMBL29）研究激酶相似性。在药物设计领域，通常有以下假设：如果两种激酶与相似的化合物结合，那么新设计的化合物也可能会与这两种激酶结合。因此，如果两种激酶共享相似的配体谱，那么它们在配体结合方面可被认为是相似的。</p>
+<p>本教程的目标是通过配体谱数据（ChEMBL29）研究激酶相似性。在药物设计背景下，通常会作如下假设：如果某个化合物被测试为对两种不同的激酶具有活性，那么可以推测这两种激酶可能具有一定程度的相似性。我们将在本教程中使用这一假设。教程还涉及激酶混杂性（promiscuity）的概念。</p>
 <section id="理论-部分内容">
 <h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
@@ -533,11 +533,11 @@
 <section id="实践-部分内容">
 <h3 id="实践-部分内容"><em>实践</em> 部分内容<a class="headerlink" href="#实践-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
-<li><p>定义目标激酶</p></li>
+<li><p>定义感兴趣的激酶</p></li>
 <li><p>检索数据</p></li>
 <li><p>预处理数据</p>
 <ul>
-<li><p>Hit 或非 hit</p></li>
+<li><p>命中或非命中</p></li>
 </ul>
 </li>
 <li><p>激酶混杂性</p></li>
@@ -561,13 +561,13 @@
 <li><p>ChEMBL 数据库</p>
 <ul>
 <li><p>网站：<a class="reference external" href="https://www.ebi.ac.uk/chembl/">https://www.ebi.ac.uk/chembl/</a></p></li>
-<li><p>论文：<a class="reference external" href="https://doi.org/10.1093/nar/gky1075">Nucleic Acid Res. (2019), 47(D1), D930-D940</a></p></li>
+<li><p>论文：<a class="reference external" href="https://doi.org/10.1093/nar/gkw1074">Nucleic Acid Research (2017), 45(D1), D945-D954</a></p></li>
 </ul>
 </li>
-<li><p>kinodata（OpenKinome 项目）</p>
+<li><p>KinMap</p>
 <ul>
-<li><p>GitHub：<a class="reference external" href="https://github.com/openkinome/kinodata">https://github.com/openkinome/kinodata</a></p></li>
-<li><p>ChEMBL29 发布版本：<a class="reference external" href="https://github.com/openkinome/kinodata/releases/tag/v0.3">https://github.com/openkinome/kinodata/releases/tag/v0.3</a></p></li>
+<li><p>网站：<a class="reference external" href="http://www.kinhub.org/kinmap/">http://www.kinhub.org/kinmap/</a></p></li>
+<li><p>论文：<a class="reference external" href="https://doi.org/10.1186/s12859-016-1433-7">BMC Bioinformatics (2017), 18(1), 16</a></p></li>
 </ul>
 </li>
 </ul>
@@ -591,32 +591,34 @@
 <h2 id="理论">理论<a class="headerlink" href="#理论" title="链接到此标题。">¶</a></h2>
 <section id="激酶数据集">
 <h3 id="激酶数据集">激酶数据集<a class="headerlink" href="#激酶数据集" title="链接到此标题。">¶</a></h3>
-<p>我们使用 <strong>教程 T023</strong> 中定义的激酶选择。</p>
+<p>我们使用在 <strong>教程 T023</strong> 中定义的激酶选择。</p>
 </section>
 <section id="生物活性数据">
 <h3 id="生物活性数据">生物活性数据<a class="headerlink" href="#生物活性数据" title="链接到此标题。">¶</a></h3>
-<p>为了通过配体分析数据测量激酶相似性，我们从著名的 <a class="reference external" href="https://www.ebi.ac.uk/chembl/">ChEMBL</a> 数据库中检索生物活性数据，查询重点关注人类激酶。</p>
-<p>在药物设计中，通常将化合物对目标靶标的活性二值化为”hit”或”non-hit”。实际上，这是通过使用测量活性的截断值来完成的。</p>
+<p>为了通过配体谱数据衡量激酶相似性，我们从著名的 <a class="reference external" href="https://www.ebi.ac.uk/chembl/">ChEMBL</a> 数据库中检索生物活性数据，查询聚焦于人类激酶。幸运的是，Openkinome 组织已经免费提供了经过整理的 ChEMBL29 版本，参见 <a class="reference external" href="https://github.com/openkinome/kinodata">https://github.com/openkinome/kinodata</a>. 有关查询 ChEMBL 数据库的更多细节，请参考 <strong>教程 T001</strong>。</p>
+<p>在药物设计中，通常将化合物对目标靶标的活性二值化为“命中”（hit）或“非命中”（non-hit）。具体而言，这是通过为测得的活性设定一个截断值来实现的。如果活性大于截断值，则该化合物被标记为有活性（命中）；否则标记为无活性（非命中）。</p>
+<p><img alt="Manning tree with number of ChEMBL activities per kinase (KinMap)" src="../_images/kinmap_n_activities_per_kinase.png"/></p>
+<p><em>图 1：</em> 每个激酶的 ChEMBL29 生物活性数量——如 <a class="reference external" href="https://github.com/openkinome/kinodata">kinodata</a> 中所收集——使用 <a class="reference external" href="http://www.kinhub.org/kinmap/">KinMap</a> 映射到 Manning 激酶组树上。该图在 <strong>教程 T023</strong> 中生成。</p>
 </section>
 <section id="激酶相似性描述符：配体谱">
 <h3 id="激酶相似性描述符：配体谱">激酶相似性描述符：配体谱<a class="headerlink" href="#激酶相似性描述符：配体谱" title="链接到此标题。">¶</a></h3>
-<p>作为相似性的度量，我们在本教程中使用配体分析数据。</p>
+<p>作为相似性的度量，我们在本教程中使用配体谱数据。</p>
 <section id="激酶相似性">
 <h4 id="激酶相似性">激酶相似性<a class="headerlink" href="#激酶相似性" title="链接到此标题。">¶</a></h4>
 <p>我们使用以下度量作为两个激酶 <span class="math notranslate nohighlight">\(K_i\)</span> 和 <span class="math notranslate nohighlight">\(K_j\)</span> 之间的相似性：</p>
 <div class="math notranslate nohighlight">
-\[\text{similarity}(K_i, K_j) = \frac{\#\text{ 对两者均为活性的化合物}}{\#\text{ 对两者均进行过测试的化合物}}\]</div>
-<p>这是 Jaccard/Tanimoto 系数的特殊情况（参见 <strong>教程 T004</strong>）。</p>
+\[\text{similarity}(K_i, K_j) = \frac{\#\text{ of compounds that were tested active on both } K_i \text{ and } K_j}
+{\#\text{ of compounds that were tested on both } K_i \text{ and } K_j}.\]</div>
+<p>假设只有一个化合物在两种激酶上进行了测试，并且该化合物对其中一种激酶有活性，对另一种无活性，那么这两种激酶之间的相似性将为零。</p>
 </section>
 <section id="激酶混杂性">
 <h4 id="激酶混杂性">激酶混杂性<a class="headerlink" href="#激酶混杂性" title="链接到此标题。">¶</a></h4>
-<p>计算激酶与自身的相似性可解释为激酶混杂性，其中上述相似性表示该激酶中活性化合物占测试化合物的比例。</p>
-<p>如果激酶是高度混杂的，即它能够结合许多不同的配体，则与该激酶的自身相似性很高。如果激酶是选择性的，即只与少数配体结合，则自身相似性很低。</p>
+<p>计算一个激酶与自身的相似性可以解释为激酶混杂性；因此，上述相似性将代表活性化合物占所有受测化合物的比例。</p>
 </section>
 </section>
 <section id="从相似性矩阵到距离矩阵">
 <h3 id="从相似性矩阵到距离矩阵">从相似性矩阵到距离矩阵<a class="headerlink" href="#从相似性矩阵到距离矩阵" title="链接到此标题。">¶</a></h3>
-<p>如 <strong>教程 T024</strong> 所述，我们将相似性矩阵转换为距离矩阵。</p>
+<p>如 <strong>教程 T024</strong> 中所述，我们将相似性矩阵转换为距离矩阵。</p>
 </section>
 </section>
 <section id="实践">
@@ -668,9 +670,9 @@
 Run in demo mode: True
 </pre></div></div>
 </div>
-<section id="定义目标激酶">
-<h3 id="定义目标激酶">定义目标激酶<a class="headerlink" href="#定义目标激酶" title="链接到此标题。">¶</a></h3>
-<p>加载 <strong>教程 T023</strong> 中定义的激酶选择。</p>
+<section id="定义感兴趣的激酶">
+<h3 id="定义感兴趣的激酶">定义感兴趣的激酶<a class="headerlink" href="#定义感兴趣的激酶" title="链接到此标题。">¶</a></h3>
+<p>让我们加载在 <strong>教程 T023</strong> 中定义的激酶选择。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
@@ -791,7 +793,7 @@ Run in demo mode: True
 </section>
 <section id="检索数据">
 <h3 id="检索数据">检索数据<a class="headerlink" href="#检索数据" title="链接到此标题。">¶</a></h3>
-<p>我们检索 Openkinome 免费提供的 ChEMBL29 激酶子集的预整理版本，参见 <a class="reference external" href="https://github.com/openkinome/kinodata/releases/tag/v0.3">https://github.com/openkinome/kinodata/releases/tag/v0.3</a>。</p>
+<p>我们检索由 Openkinome 免费提供的 ChEMBL29 激酶子集的预整理版本，参见 <a class="reference external" href="https://github.com/openkinome/kinodata/releases/tag/v0.3">https://github.com/openkinome/kinodata/releases/tag/v0.3</a>.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
@@ -958,7 +960,7 @@ Current shape of data: (190634, 16)
 </section>
 <section id="预处理数据">
 <h3 id="预处理数据">预处理数据<a class="headerlink" href="#预处理数据" title="链接到此标题。">¶</a></h3>
-<p>我们查看活性类型和关联的单位。</p>
+<p>我们查看活性的类型以及与之相关的单位。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
@@ -979,7 +981,7 @@ Activities: ['pIC50', 'pKd', 'pKi']
 Units: {'nM'}
 </pre></div></div>
 </div>
-<p>我们仅保留具有 pIC50 值的条目。</p>
+<p>我们只保留仅具有 pIC50 值的条目。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
@@ -1014,7 +1016,7 @@ Index(['activities.activity_id', 'assays.chembl_id',
       dtype='str')
 </pre></div></div>
 </div>
-<p>DataFrame 包含许多对本 notebook 后续部分不必要的列，因此将其删除。只保留相关信息，即化合物的规范 SMILES（<code class="docutils literal notranslate"><span class="pre">canonical_smiles</span></code>）、靶标基因名（<code class="docutils literal notranslate"><span class="pre">target_genesymbol</span></code>）、标准类型（<code class="docutils literal notranslate"><span class="pre">standard_type</span></code>）和标准值（<code class="docutils literal notranslate"><span class="pre">standard_value</span></code>）。</p>
+<p>该 DataFrame 包含许多在本 notebook 余下部分不再需要的列，因此这些列被移除。 只保留相关信息，即化合物的规范 SMILES（<code class="docutils literal notranslate"><span class="pre">compound_structures.canonical_smiles</span></code>）、测得的活性（<code class="docutils literal notranslate"><span class="pre">activities.standard_value</span></code>）以及激酶的 UniProt ID（<code class="docutils literal notranslate"><span class="pre">UniprotID</span></code>）。为了便于阅读，这些列被重命名。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
@@ -1110,7 +1112,7 @@ Current shape of data: (160857, 3)
 </table>
 </div></div>
 </div>
-<p>丢弃 NA 值。</p>
+<p>NA 值被丢弃。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
@@ -1129,7 +1131,7 @@ Current shape of data: (160857, 3)
 Current shape of data: (160703, 3)
 </pre></div></div>
 </div>
-<p>我们只保留查询激酶的数据：</p>
+<p>我们仅保留查询激酶的数据：</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
@@ -1234,7 +1236,7 @@ Current shape of data: (33427, 3)
 Example kinase: EGFR
 </pre></div></div>
 </div>
-<p>某些化合物已对同一靶标进行了多次测试，如下所示。</p>
+<p>某些化合物已经针对同一靶标被测试过多次，如下所示。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
@@ -1282,8 +1284,8 @@ Example kinase: EGFR
 <img alt="../_images/talktorials_T027_kinase_similarity_ligand_profile_45_0.png" src="../_images/talktorials_T027_kinase_similarity_ligand_profile_45_0.png"/>
 </div>
 </div>
-<p>在此示例（演示模式）中，第一个分子是吉非替尼（gefitinib），一种已知的 FDA 批准的 EGFR 靶向药物。</p>
-<p>作为简单的解决方案——因为我们更倾向于每个化合物-激酶对有一个活性值——我们保留该化合物活性值最好的值，即最高的 pIC50 值。</p>
+<p>在本示例（演示模式）中，第一个分子是吉非替尼（gefitinib），一种已知的获 FDA 批准的 EGFR 靶向药物。</p>
+<p>作为一种简单的变通方法——因为我们更希望每个化合物-激酶对只有一个活性值——我们保留化合物活性最好的那个值，即最高的 pIC50 值。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
@@ -1357,10 +1359,9 @@ Example kinase: EGFR
 </table>
 </div></div>
 </div>
-<section id="Hit-或非-hit">
-<h4 id="Hit-或非-hit">Hit 或非 hit<a class="headerlink" href="#Hit-或非-hit" title="链接到此标题。">¶</a></h4>
-<p>最后，我们使用截断值将 pIC50 值二值化为 hit 或 non-hit。我们使用 pIC50 截断值 6.3，与 <a class="reference external" href="https://www.mdpi.com/1420-3049/26/3/629">Molecules (2021), 26(3), 629</a> 中使用的截断值类似。</p>
-<p>最后，我们使用一个阈值将 pIC50 值二值化，以得到命中（hit）或非命中（non-hit）。我们采用 pIC50 阈值 <span class="math notranslate nohighlight">\(6.3\)</span>，与 <a class="reference external" href="https://www.mdpi.com/1420-3049/26/3/629">Molecules (2021), 26(3), 629</a> 中使用的阈值相同。</p>
+<section id="命中或非命中">
+<h4 id="命中或非命中">命中或非命中<a class="headerlink" href="#命中或非命中" title="链接到此标题。">¶</a></h4>
+<p>最后，我们使用截断值将 pIC50 值二值化，得到命中或非命中。我们采用 pIC50 截断值 <span class="math notranslate nohighlight">\(6.3\)</span>，与 <a class="reference external" href="https://www.mdpi.com/1420-3049/26/3/629">Molecules (2021), 26(3), 629</a> 中使用的截断值类似。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
@@ -1494,21 +1495,14 @@ Current shape of data: (32916, 4)
 </div>
 </section>
 </section>
-<section id="id16">
-<h3 id="id16">激酶混杂性<a class="headerlink" href="#id16" title="链接到此标题。">¶</a></h3>
-<p>现在我们来查看激酶的混杂性。</p>
-<p>对于给定的激酶，计算三个值：</p>
-<ol class="arabic simple">
-<li><p>对该激酶进行过测试的化合物总数，</p></li>
-<li><p>对该激酶有活性的化合物数量，</p></li>
-<li><p>前两个值的比值：激酶混杂性。</p></li>
-</ol>
-<p>现在我们来看激酶的多底物性（promiscuity）。</p>
+<section id="id17">
+<h3 id="id17">激酶混杂性<a class="headerlink" href="#id17" title="链接到此标题。">¶</a></h3>
+<p>我们现在来看激酶混杂性。</p>
 <p>对于给定的激酶，会计算三个值：</p>
 <ol class="arabic simple">
-<li><p>针对该激酶测得的化合物总数，</p></li>
-<li><p>对该激酶具有活性的化合物数量，以及</p></li>
-<li><p>活性化合物的比例，即每个激酶的活性化合物数与测得化合物总数之比。</p></li>
+<li><p>针对该给定激酶测得的化合物总数，</p></li>
+<li><p>对该激酶有活性的化合物数，以及</p></li>
+<li><p>活性化合物的比例，即每个激酶的活性化合物数除以测得的化合物总数。</p></li>
 </ol>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
@@ -1545,7 +1539,7 @@ Current shape of data: (32916, 4)
 </pre></div>
 </div>
 </div>
-<p>让我们看看数据集中第一个激酶获得了哪些信息：</p>
+<p>让我们看看数据集中第一个激酶能得到什么信息：</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
@@ -1710,7 +1704,7 @@ Fraction of active compounds:           0.61
 </table>
 </div></div>
 </div>
-<p>美化表格：</p>
+<p>让我们美化一下表格：</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
 </pre></div>
@@ -1835,12 +1829,11 @@ Fraction of active compounds:           0.61
 </tbody>
 </table></div>
 </div>
-<p>从表格中可以看出，CDK2 是混杂性最低的激酶（黄色），而 BRAF 是混杂性最高的激酶（红色）。</p>
-<p><em>注意</em>：如果某个激酶只测试了很少的化合物，混杂性分数可能会产生偏差。</p>
+<p>从表中可以看出，CDK2 是混杂性最低的激酶（黄色），而 BRAF 是混杂性最高的激酶（红色）。</p>
 </section>
-<section id="id17">
-<h3 id="id17">激酶相似性<a class="headerlink" href="#id17" title="链接到此标题。">¶</a></h3>
-<p>现在我们研究如何使用_理论_部分讨论的相似性度量来比较激酶。</p>
+<section id="id18">
+<h3 id="id18">激酶相似性<a class="headerlink" href="#id18" title="链接到此标题。">¶</a></h3>
+<p>现在，我们研究如何使用_理论_部分讨论的相似性度量来比较激酶。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
 </pre></div>
@@ -1900,7 +1893,7 @@ Fraction of active compounds:           0.61
 </pre></div>
 </div>
 </div>
-<p>让我们查看两个激酶之间的值和相似性。</p>
+<p>让我们查看两个激酶之间的数值和相似性。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
 </pre></div>
@@ -1947,7 +1940,7 @@ ligand profile similarity:                        0.23
 </div>
 <section id="将相似性可视化为激酶矩阵">
 <h4 id="将相似性可视化为激酶矩阵">将相似性可视化为激酶矩阵<a class="headerlink" href="#将相似性可视化为激酶矩阵" title="链接到此标题。">¶</a></h4>
-<p>让我们首先查看非约简的比率（活性化合物数占活跃化合物总数的比例），以了解计数情况。</p>
+<p>让我们首先查看未约简的活性化合物数量与化合物总数之比，以对计数有个概念。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
 </pre></div>
@@ -2128,13 +2121,13 @@ No compounds were measured on both kinases, namely P42336 and P04626.
 </table>
 </div></div>
 </div>
-<p>请注意，对两种激酶进行过测试的化合物总数以及活性化合物数量存在很大差异。</p>
+<p>请注意，两种激酶共同测试的化合物总数以及活性化合物数量差异很大。</p>
 <ul class="simple">
-<li><p>对于 p110a-ErbB2 对，没有共同测试的化合物。</p></li>
-<li><p>对于 p110a 和 [BRAF, CDK2, LCK, MET, KDR] 对，只有很少的共同测试化合物。</p></li>
-<li><p>对于密切相关的激酶（例如 EGFR 和 ErbB2、CDK2 和 CDK4、IGF1R 和 INSR），有许多共同测试的化合物。</p></li>
+<li><p>对于 p110a-ErbB2 对，两者没有共同测试的化合物。</p></li>
+<li><p>对于 p110a 和 [BRAF, CDK2, LCK, MET 和 p38a] 各对，共同测试的化合物少于 <span class="math notranslate nohighlight">\(13\)</span> 个。</p></li>
+<li><p>相比之下，EGFR-ErbB2 对有 <span class="math notranslate nohighlight">\(1170\)</span> 个共同测试的化合物，其中 <span class="math notranslate nohighlight">\(662\)</span> 个对两者均有活性。</p></li>
 </ul>
-<p>现在让我们来看相似性，即约简后的比率：</p>
+<p>现在让我们来看相似性，即约简后的分数：</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
 </pre></div>
@@ -2664,8 +2657,9 @@ No compounds were measured on both kinases, namely P42336 and P04626.
 </tbody>
 </table></div>
 </div>
-<p>注意，对角线包含之前讨论过的混杂性值。</p>
-<p>如上所述，ErbB2 和 p110a 之间没有共同测试的化合物，因此产生了一个 <code class="docutils literal notranslate"><span class="pre">np.nan</span></code> 条目，在后续分析中可以忽略。</p>
+<p>注意，对角线包含前面讨论过的混杂性值。</p>
+<p>如上所述，没有任何化合物同时在 ErbB2 和 p110a 上被测量，因此产生了一个 <code class="docutils literal notranslate"><span class="pre">np.nan</span></code> 条目，这可能因算法原因带来问题。</p>
+<p>作为一种简单的变通方法，我们将用零填充 NA 值。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
 </pre></div>
@@ -3029,7 +3023,7 @@ No compounds were measured on both kinases, namely P42336 and P04626.
 </section>
 <section id="激酶距离矩阵">
 <h3 id="激酶距离矩阵">激酶距离矩阵<a class="headerlink" href="#激酶距离矩阵" title="链接到此标题。">¶</a></h3>
-<p>相似性矩阵 <span class="math notranslate nohighlight">\(SM\)</span> 被转换为伪距离矩阵（相似性矩阵的所有条目都在 0 和 1 之间）：</p>
+<p>相似性矩阵 <span class="math notranslate nohighlight">\(SM\)</span> 被转换为伪距离矩阵（相似性矩阵的所有条目都在 <span class="math notranslate nohighlight">\(0\)</span> 和 <span class="math notranslate nohighlight">\(1\)</span> 之间）：</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
 </pre></div>
@@ -3059,7 +3053,7 @@ The values of the similarity matrix lie between: 0.00 and 0.81
 </pre></div>
 </div>
 </div>
-<p>最后，我们将对角线值设为 0，得到激酶距离矩阵：</p>
+<p>最后，我们将对角线值设为 <span class="math notranslate nohighlight">\(0\)</span>，得到激酶距离矩阵：</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
 </pre></div>
@@ -3424,15 +3418,16 @@ The values of the similarity matrix lie between: 0.00 and 0.81
 </section>
 <section id="讨论">
 <h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
-<p>在本教程中，我们研究了如何将活性数据用作激酶之间相似性的度量。在对两种激酶进行过测试的化合物中活性化合物的比例被用作相似性得分。该相似性矩阵将在 <strong>教程 T028</strong> 中进一步讨论。</p>
-<p>一个重要的警告：由于缺少共同测试的化合物，某些激酶对无法进行比较。这可能发生在属于不同激酶家族的激酶上。在这种情况下，可以考虑使用其他激酶相似性度量。</p>
+<p>在本教程中，我们研究了如何将活性数据用作激酶之间相似性的度量。活性化合物数占受测化合物总数的比例是一种衡量相似性的方式。此外，利用同样的原理，激酶的混杂性可以用活性化合物数与受测化合物数之比来量化。</p>
+<p>在处理这些数据时，我们必须记住，某些激酶在针对它们的受测化合物数量方面覆盖度要高得多，这会导致信息量的不平衡。 这无法从计算出的比例中推断出来。例如，EGFR-KDR 和 EGFR-p38a 两对的谱相似性均为 <span class="math notranslate nohighlight">\(0.35\)</span>。然而，前者是基于 <span class="math notranslate nohighlight">\(893\)</span> 个受测化合物计算得出的，而后者仅基于 <span class="math notranslate nohighlight">\(52\)</span> 个。</p>
+<p>上面的激酶距离矩阵将在 <strong>教程 T028</strong> 中重新加载；在那篇教程中，我们将从不同视角比较激酶相似性，包括本教程讨论的配体谱视角。</p>
 </section>
 <section id="测验">
 <h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>
 <ol class="arabic simple">
-<li><p>处理多次激酶-配体测量有最佳方法吗？</p></li>
-<li><p>如果一种激酶已针对许多化合物进行了测试，而另一种激酶仅针对少量化合物进行了测试，它们的混杂性是否可以公平地比较？</p></li>
-<li><p>在哪些情况下，基于配体谱的激酶相似性比基于序列的激酶相似性更可取？</p></li>
+<li><p>是否有处理多次激酶-配体测量的最佳方式？</p></li>
+<li><p>如果一种激酶针对许多化合物进行了测试，而另一种仅针对极少数化合物进行了测试，那么它们的混杂性能被公平地比较吗？</p></li>
+<li><p>使用本教程中描述的相似性，两种激酶的相似性为 <span class="math notranslate nohighlight">\(0\)</span>（例如 p110a 和 LCK 的情况）意味着什么？</p></li>
 </ol>
 </section>
 </section>

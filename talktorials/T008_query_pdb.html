@@ -8,10 +8,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://projects.volkamerlab.org/teachopencadd/talktorials/T008_query_pdb.html" />
 <meta property="og:site_name" content="TeachOpenCADD" />
-<meta property="og:description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供管道模板作为起点。 作者： Calvinna Caswara, CADD seminar, 2017, Charité/FU Berlin, Dora Vuckovic, CADD seminar, 2018, Charité/FU Berlin, Dominique Sydow, 2019-2020, Volkamer lab, Charité, Andrea Volkamer, 2020, Volkamer lab, Charité, Yonghui Chen, 2020, Volka..." />
+<meta property="og:description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供管道模板作为起点。 作者： Anja Georgi, CADD seminar, 2017, Charité/FU Berlin, Majid Vafadar, CADD seminar, 2018, Charité/FU Berlin, Jaime Rodríguez-Guerra, Volkamer lab, Charité, Dominique Sydow, Volkamer lab, Charité. 教程 T008 ：本教程是首篇 TeachOpenCADD 出版物（ J. Ch..." />
 <meta property="og:image" content="https://raw.githubusercontent.com/volkamerlab/teachopencadd/master/docs/_static/images/TeachOpenCADD_topics.png" />
 <meta property="og:image:alt" content="TeachOpenCADD" />
-<meta name="description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供管道模板作为起点。 作者： Calvinna Caswara, CADD seminar, 2017, Charité/FU Berlin, Dora Vuckovic, CADD seminar, 2018, Charité/FU Berlin, Dominique Sydow, 2019-2020, Volkamer lab, Charité, Andrea Volkamer, 2020, Volkamer lab, Charité, Yonghui Chen, 2020, Volka..." />
+<meta name="description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供管道模板作为起点。 作者： Anja Georgi, CADD seminar, 2017, Charité/FU Berlin, Majid Vafadar, CADD seminar, 2018, Charité/FU Berlin, Jaime Rodríguez-Guerra, Volkamer lab, Charité, Dominique Sydow, Volkamer lab, Charité. 教程 T008 ：本教程是首篇 TeachOpenCADD 出版物（ J. Ch..." />
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -452,7 +452,7 @@
         </li>
         <li class="md-nav__item"><a href="#查找满足特定条件的-PDB-条目" class="md-nav__link">查找满足特定条件的 PDB 条目</a>
         </li>
-        <li class="md-nav__item"><a href="#选择最高分辨率的-PDB-条目" class="md-nav__link">选择最高分辨率的 PDB 条目</a>
+        <li class="md-nav__item"><a href="#选择分辨率最高的-PDB-条目" class="md-nav__link">选择分辨率最高的 PDB 条目</a>
         </li>
         <li class="md-nav__item"><a href="#从顶部结构中获取配体的元数据" class="md-nav__link">从顶部结构中获取配体的元数据</a>
         </li>
@@ -499,16 +499,21 @@
 <p><strong>注意：</strong> 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供管道模板作为起点。</p>
 <p>作者：</p>
 <ul class="simple">
-<li><p>Calvinna Caswara, CADD seminar, 2017, Charité/FU Berlin</p></li>
-<li><p>Dora Vuckovic, CADD seminar, 2018, Charité/FU Berlin</p></li>
-<li><p>Dominique Sydow, 2019-2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer lab, Charité</a></p></li>
-<li><p>Andrea Volkamer, 2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer lab, Charité</a></p></li>
-<li><p>Yonghui Chen, 2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer lab, Charité</a></p></li>
+<li><p>Anja Georgi, CADD seminar, 2017, Charité/FU Berlin</p></li>
+<li><p>Majid Vafadar, CADD seminar, 2018, Charité/FU Berlin</p></li>
+<li><p>Jaime Rodríguez-Guerra, <a class="reference external" href="https://volkamerlab.org/">Volkamer lab, Charité</a></p></li>
+<li><p>Dominique Sydow, <a class="reference external" href="https://volkamerlab.org/">Volkamer lab, Charité</a></p></li>
 </ul>
-<p><strong>教程 T008</strong>：本教程是首篇 TeachOpenCADD 出版物中描述的 TeachOpenCADD 流程的一部分，包括 T001-T010 教程。</p>
+<p><strong>教程 T008</strong>：本教程是首篇 TeachOpenCADD 出版物（<a class="reference external" href="https://jcheminf.biomedcentral.com/articles/10.1186/s13321-019-0351-x">J. Cheminform. (2019), 11, 1-7</a>）中描述的 TeachOpenCADD 流程的一部分，包括教程 T001-T010。</p>
 <section id="本教程目标">
 <h2 id="本教程目标">本教程目标<a class="headerlink" href="#本教程目标" title="链接到此标题。">¶</a></h2>
-<p>在本教程中，我们将为下一个教程做基础工作——在下一个教程中，我们将生成基于配体的药效团。为此，我们将从 PDB 中查询蛋白质-配体复合物，以提取感兴趣的配体。</p>
+<p>在本教程中，我们为下一个教程进行基础准备工作，届时我们将为 EGFR 生成一个基于配体的整合药效团。为此，我们将</p>
+<ol class="lowerroman simple">
+<li><p>从 PDB 数据库中获取所有满足特定标准（例如高分辨率的配体结合结构）的 EGFR 的 PDB ID，</p></li>
+<li><p>检索结构质量最佳的蛋白质-配体结构，</p></li>
+<li><p>对齐所有结构，以及</p></li>
+<li><p>提取并保存配体，供下一个教程使用。</p></li>
+</ol>
 <section id="理论内容">
 <h3 id="理论内容">理论内容<a class="headerlink" href="#理论内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
@@ -522,7 +527,7 @@
 <li><p>选择一个查询蛋白质</p></li>
 <li><p>获取查询蛋白质的 PDB 条目数量</p></li>
 <li><p>查找满足特定条件的 PDB 条目</p></li>
-<li><p>选择最高分辨率的 PDB 条目</p></li>
+<li><p>选择分辨率最高的 PDB 条目</p></li>
 <li><p>从顶部结构中获取配体的元数据</p></li>
 <li><p>绘制顶部配体分子</p></li>
 <li><p>创建蛋白质-配体 ID 对</p></li>
@@ -532,11 +537,10 @@
 <section id="参考文献">
 <h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
-<li><p>蛋白质数据库（<a class="reference external" href="http://www.rcsb.org/">PDB website</a>）</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">pypdb</span></code> Python 包（<a class="reference external" href="https://academic.oup.com/bioinformatics/article-lookup/doi/10.1093/bioinformatics/btv543">Bioinformatics (2016), 32, 159-60</a>）</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">biotite</span></code> Python 包（<a class="reference external" href="https://www.biotite-python.org/examples/index.html">documentation</a>）</p></li>
-<li><p>PDB 中的蛋白质结构（<a class="reference external" href="http://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/introduction">PDB101</a>）</p></li>
-<li><p>关于 PDB 文件格式的信息（<a class="reference external" href="http://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/dealing-with-coordinates">PDB101</a>）</p></li>
+<li><p>蛋白质数据库 （<a class="reference external" href="http://www.rcsb.org/">PDB 网站</a>）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pypdb</span></code> Python 包 （<a class="reference external" href="https://academic.oup.com/bioinformatics/article-lookup/doi/10.1093/bioinformatics/btv543">Bioinformatics (2016), 1, 159-60</a>；<a class="reference external" href="http://www.wgilpin.com/pypdb_docs/html/">文档</a>）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">biotite</span></code> Python 包（<a class="reference external" href="https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-018-2367-z">BMC Bioinformatics (2018), 19</a>；<a class="reference external" href="https://www.biotite-python.org/">文档</a>）</p></li>
+<li><p>使用 Python 包 <code class="docutils literal notranslate"><span class="pre">opencadd</span></code> 进行分子叠合（<a class="reference external" href="https://github.com/volkamerlab/opencadd">代码仓库</a>）</p></li>
 </ul>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
@@ -558,23 +562,19 @@
 <h2 id="理论">理论<a class="headerlink" href="#理论" title="链接到此标题。">¶</a></h2>
 <section id="蛋白质数据库（PDB）">
 <h3 id="蛋白质数据库（PDB）">蛋白质数据库（PDB）<a class="headerlink" href="#蛋白质数据库（PDB）" title="链接到此标题。">¶</a></h3>
-<p>RCSB 蛋白质数据库（PDB）是一个全面的结构生物学信息数据库。蛋白质、蛋白质-配体、蛋白质-蛋白质、蛋白质-DNA/RNA 复合物等原子级大分子结构储存在该数据库中。PDB 中所有结构均已通过实验测定，主要方法包括 <a class="reference external" href="https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/methods-for-determining-structure#xray">X 射线晶体学</a>、<a class="reference external" href="https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/methods-for-determining-structure#nmr">核磁共振波谱</a> 以及最近发展起来的
-<a class="reference external" href="https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/methods-for-determining-structure#cryo">低温电子显微镜</a>。</p>
+<p>RCSB 蛋白质数据库（PDB）是一个全面的结构生物学信息数据库，也是结构生物学领域（例如结构基因组学和药物设计）的一项关键资源（<a class="reference external" href="http://www.rcsb.org/">PDB 网站</a>）。</p>
+<p>结构数据由结构测定方法生成，例如 X 射线晶体学（最常用的方法）、核磁共振（NMR）和冷冻电子显微镜（cryo-EM）。 对于每个条目，数据库包含：(i) 蛋白质、配体、辅因子、水分子和离子的原子 3D 坐标以及连接这些原子的键，以及 (ii) 结构数据的元信息，例如 PDB ID、作者、提交日期、所使用的结构测定方法和结构分辨率。 结构分辨率是所收集数据质量的一种度量，单位为 Å（埃）；该值越低，结构质量越高。</p>
+<p>PDB 网站提供蛋白质结构的 3D 可视化（若有配体相互作用，也会显示）以及结构质量指标，例如 PDB ID 为 <a class="reference external" href="https://www.rcsb.org/structure/3UG5">3UG5</a> 的表皮生长因子受体（EGFR）示例条目。</p>
+<p><img alt="蛋白质-配体复合物" src="../_images/protein-ligand-complex.png"/></p>
+<p><em>图 1</em>：图中展示了 PDB ID 为 3UG5 的表皮生长因子受体（EGFR）示例的蛋白质结构（灰色）以及与之相互作用的配体（绿色）。</p>
 </section>
 <section id="使用-Python-包-biotite-和-pypdb-查询-PDB">
 <h3 id="使用-Python-包-biotite-和-pypdb-查询-PDB">使用 Python 包 <code class="docutils literal notranslate"><span class="pre">biotite</span></code> 和 <code class="docutils literal notranslate"><span class="pre">pypdb</span></code> 查询 PDB<a class="headerlink" href="#使用-Python-包-biotite-和-pypdb-查询-PDB" title="链接到此标题。">¶</a></h3>
-<p>PDB 数据库中的每个结构都链接到许多不同的字段以保存元信息。查看<a class="reference external" href="https://search.rcsb.org/structure-search-attributes.html">PDB 中可用字段的完整列表</a>。</p>
-<p>在本教程中，我们将使用两个 Python 包来搜索和获取来自 PDB 的数据。</p>
-<ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">biotite</span></code>：与 PDB 接口交互，搜索满足我们要求的条目</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">pypdb</span></code>：获取所选 PDB 条目列表的元信息以及 PDB 结构文件</p></li>
-</ol>
-<p><code class="docutils literal notranslate"><span class="pre">biotite</span></code> 和 <code class="docutils literal notranslate"><span class="pre">pypdb</span></code> 都只是 Python 包，它们在后台使用 PDB <a class="reference external" href="http://www.rcsb.org/pdb/software/rest.do">REST API</a>，根据官方 PDB 文档。</p>
-<p>PDB 数据库中的每个结构都链接到许多不同的字段以保存元信息。查看 RCSB 网站上<a class="reference external" href="https://search.rcsb.org/chemical-search-attributes.html">化学物质</a>/<a class="reference external" href="https://search.rcsb.org/structure-search-attributes.html">结构</a>可用字段和支持运算符的完整列表。Python 包 <code class="docutils literal notranslate"><span class="pre">biotite</span></code> 提供了便捷的模块
-<code class="docutils literal notranslate"><span class="pre">databases.rcsb</span></code>（参见<a class="reference external" href="https://www.biotite-python.org/apidoc/biotite.database.rcsb.html">文档</a>），允许我们查询其中一个（<code class="docutils literal notranslate"><span class="pre">FieldQuery</span></code>，参见<a class="reference external" href="https://www.biotite-python.org/apidoc/biotite.database.rcsb.FieldQuery.html#biotite.database.rcsb.FieldQuery">文档</a>）或多个（<code class="docutils literal notranslate"><span class="pre">CompositeQuery</span></code>，参见<a class="reference external" href="https://www.biotite-python.org/apidoc/biotite.database.rcsb.CompositeQuery.html#biotite.database.rcsb.CompositeQuery">文档</a>）字段，以检索匹配我们条件的 PDB ID
-的计数（<code class="docutils literal notranslate"><span class="pre">count</span></code>）或列表（<code class="docutils literal notranslate"><span class="pre">search</span></code>）。</p>
+<p>PDB 数据库中的每个结构都链接到许多不同的字段，用于保存元信息。请查看 RCSB 网站上<a class="reference external" href="https://search.rcsb.org/chemical-search-attributes.html">化学物质</a>/<a class="reference external" href="https://search.rcsb.org/structure-search-attributes.html">结构</a>的可用字段完整列表以及支持的运算符。Python 包 <code class="docutils literal notranslate"><span class="pre">biotite</span></code> 提供了便捷的模块
+<code class="docutils literal notranslate"><span class="pre">databases.rcsb</span></code>（参见<a class="reference external" href="https://www.biotite-python.org/apidoc/biotite.database.rcsb.html">文档</a>），允许我们查询这些字段中的一个（<code class="docutils literal notranslate"><span class="pre">FieldQuery</span></code>，参见<a class="reference external" href="https://www.biotite-python.org/apidoc/biotite.database.rcsb.FieldQuery.html#biotite.database.rcsb.FieldQuery">文档</a>）或多个（<code class="docutils literal notranslate"><span class="pre">CompositeQuery</span></code>，参见<a class="reference external" href="https://www.biotite-python.org/apidoc/biotite.database.rcsb.CompositeQuery.html#biotite.database.rcsb.CompositeQuery">文档</a>），以检索匹配我们条件的 PDB ID
+的数量（<code class="docutils literal notranslate"><span class="pre">count</span></code>）或列表（<code class="docutils literal notranslate"><span class="pre">search</span></code>）。</p>
 <p>Python 包 <code class="docutils literal notranslate"><span class="pre">pypdb</span></code> 为 PDB 提供了一个接口，不仅可以查询 PDB ID，还可以下载相关的元数据和结构文件（<a class="reference external" href="https://academic.oup.com/bioinformatics/article-lookup/doi/10.1093/bioinformatics/btv543">Bioinformatics (2016), 1, 159-60</a>，<a class="reference external" href="http://www.wgilpin.com/pypdb_docs/html/">文档</a>）。请查看介绍 <code class="docutils literal notranslate"><span class="pre">pypdb</span></code> API 的<a class="reference external" href="https://github.com/williamgilpin/pypdb/blob/master/demos/demos.ipynb">演示</a> notebook。</p>
-<p>我们将在本 notebook 中使用这两个包：<code class="docutils literal notranslate"><span class="pre">biotite</span></code> 用于根据特定条件快速筛选 PDB 中的众多结构，<code class="docutils literal notranslate"><span class="pre">pypdb</span></code> 用于下载感兴趣的特定 PDB 条目的元数据和结构文件。</p>
+<p>我们将在本 notebook 中使用这两个包：<code class="docutils literal notranslate"><span class="pre">biotite</span></code> 用于根据特定条件快速筛选 PDB 中的大量结构，<code class="docutils literal notranslate"><span class="pre">pypdb</span></code> 则用于下载感兴趣的特定 PDB 条目的元数据和结构文件。</p>
 </section>
 </section>
 <section id="实践">
@@ -634,7 +634,7 @@
 </div>
 <section id="选择一个查询蛋白质">
 <h3 id="选择一个查询蛋白质">选择一个查询蛋白质<a class="headerlink" href="#选择一个查询蛋白质" title="链接到此标题。">¶</a></h3>
-<p>我们使用 EGFR 作为本教程的查询蛋白质。EGFR 的 UniProt ID 是 <code class="docutils literal notranslate"><span class="pre">P00533</span></code>，对应于基因名称 <code class="docutils literal notranslate"><span class="pre">EGFR</span></code>。这可以从 <a class="reference external" href="https://www.uniprot.org/uniprot/P00533">UniProt 网站</a> 获取。</p>
+<p>我们使用 EGFR 作为本教程的查询蛋白质。EGFR 的 UniProt ID 为 <code class="docutils literal notranslate"><span class="pre">P00533</span></code>，下文将用它来查询 PDB 数据库。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
@@ -646,7 +646,7 @@
 </section>
 <section id="获取查询蛋白质的-PDB-条目数量">
 <h3 id="获取查询蛋白质的-PDB-条目数量">获取查询蛋白质的 PDB 条目数量<a class="headerlink" href="#获取查询蛋白质的-PDB-条目数量" title="链接到此标题。">¶</a></h3>
-<p>PDB 中有多少 EGFR 结构可用（在本 notebook 最后一次运行时）？</p>
+<p>在本 notebook 最后一次运行时，PDB 中有多少 EGFR 结构可用？</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
@@ -670,7 +670,7 @@
 Number of structures on 2026-4-21: 385
 </pre></div></div>
 </div>
-<p>自 <a class="reference external" href="https://www.rcsb.org/pages/about-us/history">1971 年 PDB 建立</a>以来，每年有多少结构可用？</p>
+<p>自 <a class="reference external" href="https://www.rcsb.org/pages/about-us/history">PDB 于 1971 年建立</a>以来，每年有多少结构可用？</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
@@ -720,8 +720,16 @@ Number of structures on 2026-4-21: 385
 </section>
 <section id="查找满足特定条件的-PDB-条目">
 <h3 id="查找满足特定条件的-PDB-条目">查找满足特定条件的 PDB 条目<a class="headerlink" href="#查找满足特定条件的-PDB-条目" title="链接到此标题。">¶</a></h3>
-<p>我们将搜索 PDB 中描述满足以下条件的结构的 PDB ID：EGFR 与配体复合，通过 X 射线晶体学解析，分辨率 ≤ 3.0 Å。由于我们希望蛋白质在结构上与结合口袋尽可能相似，我们还将选择包含一条链的蛋白质，以避免由同源或异源多聚体引起的构象变化。</p>
-<p>我们再次使用 <code class="docutils literal notranslate"><span class="pre">biotite</span></code> 包，基于以下组合查询搜索 PDB ID：</p>
+<p>我们将在 PDB 中搜索描述满足以下条件的结构的 PDB ID：</p>
+<ul class="simple">
+<li><p><strong>UniProt ID 为 P00533 的结构</strong>：这是我们感兴趣的靶标，EGFR！</p></li>
+<li><p><strong>2020 年之前提交的结构</strong>：这一步是出于 TeachOpenCADD 内部维护的目的。我们只考虑 2020 年之前提交的结构。这样，本 notebook 的结果将不随时间改变，使我们能够通过持续集成（CI）检查本 notebook 是否仍可正常运行。</p></li>
+<li><p><strong>通过 X 射线晶体学解析的结构</strong>：我们也可以包含所有方法，但让我们查看一下 API 如何选择实验方法。</p></li>
+<li><p><strong>分辨率小于或等于 3.0 的结构</strong>：分辨率数值越低，结构质量越高，即所分配的原子 3D 坐标正确的确定性越高。原子取向可在 3 Å 以下确定。因此，该阈值通常用于与基于结构的药物设计相关的结构。</p></li>
+<li><p><strong>仅有一条链的结构</strong>：我们这样做是为了让后续工作更轻松。</p></li>
+<li><p><strong>含有分子量大于 100.0 Da 的配体的结构</strong>：PDB 标注的配体可以是配体，也可以是溶剂和离子。为了只筛选配体结合的结构，我们只保留标注配体至少为 100.0 Da 的结构（许多溶剂和离子的质量更小）。注意：这是一种简单但并不全面的溶剂和离子排除方法。</p></li>
+</ul>
+<p>我们再次使用 <code class="docutils literal notranslate"><span class="pre">biotite</span></code> 包，基于以下组合查询来检索 PDB ID：</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>字段</p></th>
@@ -732,23 +740,27 @@ Number of structures on 2026-4-21: 385
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">exact_match</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">P00533</span></code></p></td>
+<td><p>P00533</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_name</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">exact_match</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">UniProt</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rcsb_accession_info.deposit_date</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">less</span></code></p></td>
+<td><p>2020-01-01</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">exptl.method</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">exact_match</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">X-RAY</span> <span class="pre">DIFFRACTION</span></code></p></td>
+<td><p>X-RAY DIFFRACTION</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rcsb_entry_info.resolution_combined</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">less_or_equal</span></code></p></td>
-<td><p>3.0</p></td>
+<td><p><span class="math notranslate nohighlight">\(3.0\)</span></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rcsb_entry_info.deposited_polymer_entity_instance_count</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">equals</span></code></p></td>
-<td><p>1</p></td>
+<td><p><span class="math notranslate nohighlight">\(1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">chem_comp.formula_weight</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">greater</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(100.0\)</span></p></td>
 </tr>
 </tbody>
 </table>
@@ -791,7 +803,7 @@ Number of structures on 2026-4-21: 385
 </pre></div>
 </div>
 </div>
-<p>我们单独执行每个查询并检查每个条件的匹配数。</p>
+<p>我们分别执行每个查询，并检查每个条件的匹配数。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
@@ -865,10 +877,14 @@ Selected PDB IDs:
 </pre></div></div>
 </div>
 </section>
-<section id="选择最高分辨率的-PDB-条目">
-<h3 id="选择最高分辨率的-PDB-条目">选择最高分辨率的 PDB 条目<a class="headerlink" href="#选择最高分辨率的-PDB-条目" title="链接到此标题。">¶</a></h3>
-<p>到目前为止，我们已经使用特定的搜索条件找到感兴趣的 PDB 条目。</p>
-<p>目前，我们无法直接从 <code class="docutils literal notranslate"><span class="pre">biotite</span></code> 获取结构信息（如分辨率），因此我们使用 <code class="docutils literal notranslate"><span class="pre">pypdb</span></code> 包获取 PDB 元数据。此外，我们将从中提取分辨率信息，以选择最高分辨率的 PDB 条目。</p>
+<section id="选择分辨率最高的-PDB-条目">
+<h3 id="选择分辨率最高的-PDB-条目">选择分辨率最高的 PDB 条目<a class="headerlink" href="#选择分辨率最高的-PDB-条目" title="链接到此标题。">¶</a></h3>
+<p>到目前为止，我们已经使用特定的搜索条件来查找感兴趣的 PDB 条目。</p>
+<p>目前，我们无法直接通过 <code class="docutils literal notranslate"><span class="pre">biotite</span></code> 访问结构的分辨率；借助 <code class="docutils literal notranslate"><span class="pre">biotite</span></code>，我们只能检查分辨率是否满足某一条件。因此，我们下载所选 PDB ID 的完整元数据。为此，我们使用 <code class="docutils literal notranslate"><span class="pre">pypdb</span></code> 包中的 <code class="docutils literal notranslate"><span class="pre">describe_pdb</span></code> 方法。每个结构的元数据都会以字典的形式返回。</p>
+<p>注意：我们在这里只获取 PDB 结构的元信息，尚未获取结构（3D 坐标）。</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">redo.retriable</span></code> 这一行是一个_装饰器_。它包装了该函数并提供额外功能。在本例中，它会自动重试失败的查询（最多 10 次）。</p>
+</div></blockquote>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
@@ -898,7 +914,7 @@ Selected PDB IDs:
 <div class="output_area docutils container">
 <script type="application/vnd.jupyter.widget-view+json">{"model_id": "03974ea361024a3fb8a0bb8943421b1f", "version_major": 2, "version_minor": 0}</script></div>
 </div>
-<p>让我们看看前几个 PDB ID 的元数据（仅键名，因为字典包含大量信息）。</p>
+<p>让我们查看前几个 PDB ID 的元数据（仅查看键名，因为字典包含大量信息，我们不想在此打印出来）。有关 PDB 元数据的更多信息，请参阅 <a class="reference external" href="https://pdb101.rcsb.org/learn/guide-to-understanding-pdb-data/beginner’s-guide-to-pdbx-mmcif">PDB 结构入门指南与 PDBx/mmCIF 格式</a>。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
@@ -951,7 +967,7 @@ symmetry
 rcsb_id
 </pre></div></div>
 </div>
-<p>让我们更仔细地查看两个我们将感兴趣的键：包含 PDB ID 的 <code class="docutils literal notranslate"><span class="pre">"entry"</span></code> 键（<code class="docutils literal notranslate"><span class="pre">"id"</span></code>）和包含分辨率的 <code class="docutils literal notranslate"><span class="pre">"rcsb_entry_info"</span></code> 键（<code class="docutils literal notranslate"><span class="pre">"resolution_combined"</span></code>）。</p>
+<p>让我们更仔细地查看两个我们感兴趣的键：包含 PDB ID（<code class="docutils literal notranslate"><span class="pre">"id"</span></code>）的 <code class="docutils literal notranslate"><span class="pre">"entry"</span></code> 键，以及除其他信息外还包含结构分辨率（<code class="docutils literal notranslate"><span class="pre">"resolution_combined"</span></code>）的 <code class="docutils literal notranslate"><span class="pre">"rcsb_entry_info"</span></code> 键。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
@@ -1033,7 +1049,7 @@ rcsb_id
   'value': 2.8}}
 </pre></div></div>
 </div>
-<p>现在我们将每个 PDB ID 的分辨率保存为 <code class="docutils literal notranslate"><span class="pre">pandas</span></code> DataFrame，按分辨率升序排序。</p>
+<p>现在，我们将每个 PDB ID 的分辨率保存为 <code class="docutils literal notranslate"><span class="pre">pandas</span></code> DataFrame，并按分辨率升序排序。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
@@ -1148,7 +1164,7 @@ rcsb_id
 </pre></div>
 </div>
 </div>
-<p>在下一个教程中，我们将从具有最高分辨率和原子组成配体的前 <code class="docutils literal notranslate"><span class="pre">top_num</span></code> 个结构中构建基于配体的药效团。因此，我们需要获取这些配体的元数据。</p>
+<p>在下一个教程中，我们将从分辨率最高的前 <code class="docutils literal notranslate"><span class="pre">top_num</span></code> 个结构构建基于配体的整合药效团。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
@@ -1166,7 +1182,7 @@ rcsb_id
 Selected PDB IDs: ['5UG9', '5HG8', '5UG8', '3POZ', '5HG5', '5UGC']
 </pre></div></div>
 </div>
-<p>选定的最高分辨率 PDB 条目可能包含靶向不同结合位点的配体，例如变构和正构结合位点。为了本教程的目的，我们通过仅选择 EGFR 的共晶化配体来缩小我们的选择范围，这些配体呈现_正构_结合位点，即结合口袋主要由残基 Met769（与 ATP 的腺嘌呤部分形成氢键）定义。由于该残基在不同激酶中是保守的，配体与 Met769 的接近程度对识别共晶化配体是高度区分性的。</p>
+<p>选定的最高分辨率 PDB 条目可能包含靶向不同结合位点的配体，例如变构配体和正构配体，这会妨碍基于配体的药效团生成。因此，我们将重点关注以下 4 个结构，它们含有位于正构结合口袋中的配体。本 notebook 中后面提供的代码可用于验证这一点。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
@@ -1184,7 +1200,8 @@ Selected PDB IDs: ['5UG9', '5HG8', '5UG8', '3POZ', '5HG5', '5UGC']
 Selected PDB IDs (frozen set): ['5UG9', '5HG8', '5UG8', '5UGC']
 </pre></div></div>
 </div>
-<p>我们使用 <code class="docutils literal notranslate"><span class="pre">get_ligands</span></code> 获取前 <code class="docutils literal notranslate"><span class="pre">top_num</span></code> 个配体的 PDB 信息，并将其存储为 <em>csv</em> 文件（作为字典）。</p>
+<p>我们使用 <code class="docutils literal notranslate"><span class="pre">get_ligands</span></code> 获取前 <code class="docutils literal notranslate"><span class="pre">top_num</span></code> 个配体的 PDB 信息，并将其存储为 <em>csv</em> 文件（每个配体对应一个字典）。</p>
+<p>如果一个结构含有多个配体，我们选择最大的配体。注意：这是一种简单但并不全面的选择蛋白质结合位点中配体的方法。这种方法也可能选中与蛋白质结合的辅因子。因此，在使用之前，请目视检查自动选出的顶部配体。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
@@ -1482,10 +1499,12 @@ OrderedDict([('5UG9', '8AM'),
 </section>
 <section id="对齐-PDB-结构并提取配体">
 <h3 id="对齐-PDB-结构并提取配体">对齐 PDB 结构并提取配体<a class="headerlink" href="#对齐-PDB-结构并提取配体" title="链接到此标题。">¶</a></h3>
-<p>由于我们想在下一个教程中构建基于配体的药效团，我们需要提取配体的 3D 坐标，以便它们在相同的坐标空间中。为此，我们获取 PDB 结构文件，提取蛋白质和配体，在所有结构上对齐蛋白质，并提取（现在对齐的）配体。</p>
+<p>由于我们想在下一个教程中构建基于配体的整合药效团，因此有必要在 3D 中对齐所有结构。</p>
+<p>我们将使用 Python 包 <code class="docutils literal notranslate"><span class="pre">opencadd</span></code>（<a class="reference external" href="https://github.com/volkamerlab/opencadd">代码仓库</a>），它包含一个 3D 叠合子包，用于指导蛋白质的结构对齐。该方法基于由所提供匹配残基的序列比对所引导的叠合。该包中还有其他方法，但对于当前任务来说，这一简单方法已经足够。</p>
 <section id="获取-PDB-结构文件">
 <h4 id="获取-PDB-结构文件">获取 PDB 结构文件<a class="headerlink" href="#获取-PDB-结构文件" title="链接到此标题。">¶</a></h4>
-<p>我们现在获取 PDB 结构文件，即蛋白质、配体（以及其他伪影，如水分子和离子）的 3D 坐标。</p>
+<p>我们现在使用 <code class="docutils literal notranslate"><span class="pre">opencadd.structure.superposition</span></code> 从 PDB 获取 PDB 结构文件，即蛋白质、配体（以及可用的其他原子或分子实体，如辅因子、水分子和离子）的 3D 坐标。</p>
+<p>可用的文件格式为 <em>pdb</em> 和 <em>cif</em>，它们存储蛋白质（以及配体、辅因子、水分子和离子）原子的 3D 坐标，以及原子间键的信息。这里我们使用 <em>pdb</em> 文件。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
 </pre></div>
@@ -1511,7 +1530,7 @@ OrderedDict([('5UG9', '8AM'),
 </section>
 <section id="提取蛋白质和配体">
 <h4 id="提取蛋白质和配体">提取蛋白质和配体<a class="headerlink" href="#提取蛋白质和配体" title="链接到此标题。">¶</a></h4>
-<p>从结构中提取蛋白质和配体，以去除溶剂和其他伪影。</p>
+<p>从结构中提取蛋白质和配体，以去除溶剂和其他晶体学伪影。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
 </pre></div>
@@ -1549,7 +1568,7 @@ OrderedDict([('5UG9', '8AM'),
 </section>
 <section id="对齐蛋白质">
 <h4 id="对齐蛋白质">对齐蛋白质<a class="headerlink" href="#对齐蛋白质" title="链接到此标题。">¶</a></h4>
-<p>（基于蛋白质原子）对齐复合物。</p>
+<p>对齐复合物（基于蛋白质原子）。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
 </pre></div>
@@ -1558,7 +1577,7 @@ OrderedDict([('5UG9', '8AM'),
 </pre></div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">nglview</span></code> 可用于在 Jupyter notebook 中可视化分子数据。通过下一个单元格，我们将可视化我们对齐的蛋白质。</p>
+<p><code class="docutils literal notranslate"><span class="pre">nglview</span></code> 可用于在 Jupyter notebook 中可视化分子数据。在下一个单元格中，我们将可视化对齐后的蛋白质-配体复合物。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
 </pre></div>
@@ -1657,7 +1676,7 @@ OrderedDict([('5UG9', '8AM'),
 ['5HG8_lig.pdb', '5UG8_lig.pdb', '5UG9_lig.pdb', '5UGC_lig.pdb']
 </pre></div></div>
 </div>
-<p>我们也可以使用 <code class="docutils literal notranslate"><span class="pre">nglview</span></code> 来单独描述共晶化配体。正如我们所看到的，选定的复合物包含与 Met793 相互作用（至少接近）的配体，这代表了 EGFR 的正构保守铰链残基（与 Met769 同义）。</p>
+<p>我们也可以使用 <code class="docutils literal notranslate"><span class="pre">nglview</span></code> 单独描绘共晶化配体。正如我们所看到的，所选复合物包含占据同一结合口袋的配体，因此可用于下一个教程中的基于配体的药效团生成。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
 </pre></div>
@@ -1706,14 +1725,16 @@ OrderedDict([('5UG9', '8AM'),
 </section>
 <section id="讨论">
 <h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
-<p>在本教程中，我们学习了如何使用 Python API 从 PDB 中检索蛋白质和配体元信息以及结构信息。PDB 不仅限于此处使用的搜索字段；我们鼓励您查看 <a class="reference external" href="http://search.rcsb.org/">RCSB PDB 搜索 API</a> 页面以了解更多信息。在接下来的教程中，我们将使用这些蛋白质-配体复合物来生成药效团模型，并在我们的 EGFR 化合物数据集上筛选它们。</p>
+<p>在本教程中，我们学习了如何从 PDB 检索蛋白质和配体的元信息以及结构信息。我们只保留了 EGFR 的 X 射线结构，并按分辨率和配体可用性筛选数据。最终，我们旨在获得一组对齐的配体，用于下一个教程中基于配体的整合药效团的生成。</p>
+<p>为了丰富用于药效团建模的配体信息，建议不仅按 PDB 结构分辨率进行筛选，还应检查配体的多样性（参见关于按相似性对分子进行聚类的 <strong>教程 T005</strong>），并检查配体的活性（即只纳入强效配体）。</p>
+<p>从技术角度来说：我们看到 PDB 中存储的不同信息（结构元数据、坐标、配体元数据）目前无法从单个 Python 包中获取，但综合使用 <code class="docutils literal notranslate"><span class="pre">biotite</span></code> 和 <code class="docutils literal notranslate"><span class="pre">pypdb</span></code>——再加上一点用于提取配体信息的网页抓取——我们能够收集齐所需的全部信息。鉴于 PDB 最近才<a class="reference external" href="https://www.rcsb.org/news?year=2020&amp;article=5eb18ccfd62245129947212a&amp;feature=true">完全改用新的 API（2020 年 11 月）</a>，相关的开源 Python 包在跟上之后，未来可能会提供更多功能。</p>
 </section>
 <section id="课后思考">
 <h2 id="课后思考">课后思考<a class="headerlink" href="#课后思考" title="链接到此标题。">¶</a></h2>
 <ol class="arabic simple">
-<li><p>总结蛋白质数据库所包含的数据类型。</p></li>
-<li><p>解释 PDB 中结构的分辨率是什么意思。</p></li>
-<li><p>我们使用哪些搜索条件来查找感兴趣的结构？</p></li>
+<li><p>总结蛋白质数据库（PDB）所包含的数据类型。</p></li>
+<li><p>解释结构的分辨率代表什么，并说明在本教程中我们如何以及为何对其进行筛选。</p></li>
+<li><p>解释结构对齐的含义，并讨论本教程中所执行的对齐。</p></li>
 </ol>
 </section>
 </section>

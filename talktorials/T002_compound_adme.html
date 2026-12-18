@@ -8,10 +8,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://projects.volkamerlab.org/teachopencadd/talktorials/T002_compound_adme.html" />
 <meta property="og:site_name" content="TeachOpenCADD" />
-<meta property="og:description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供管道模板作为起点。 作者： Michele Wichmann, CADD seminar, 2017, Charité/FU Berlin, Mathias Wajnberg, CADD seminar, 2018, Charité/FU Berlin, Dominique Sydow, 2019-2020, Volkamer lab, Charité, Andrea Volkamer, 2020, Volkamer lab, Charité, Yonghui Chen, 2020, Vo..." />
+<meta property="og:description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供管道模板作为起点。 作者： Michele Wichmann, CADD 研讨课 2017, Charité/FU Berlin, Mathias Wajnberg, CADD 研讨课 2018, Charité/FU Berlin, Dominique Sydow, 2018-2020, Volkamer 实验室 ，Charité, Andrea Volkamer, 2018-2020, Volkamer 实验室 ，Charité. 教程 T002 ：本教程是 首篇 TeachOpenC..." />
 <meta property="og:image" content="https://raw.githubusercontent.com/volkamerlab/teachopencadd/master/docs/_static/images/TeachOpenCADD_topics.png" />
 <meta property="og:image:alt" content="TeachOpenCADD" />
-<meta name="description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供管道模板作为起点。 作者： Michele Wichmann, CADD seminar, 2017, Charité/FU Berlin, Mathias Wajnberg, CADD seminar, 2018, Charité/FU Berlin, Dominique Sydow, 2019-2020, Volkamer lab, Charité, Andrea Volkamer, 2020, Volkamer lab, Charité, Yonghui Chen, 2020, Vo..." />
+<meta name="description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供管道模板作为起点。 作者： Michele Wichmann, CADD 研讨课 2017, Charité/FU Berlin, Mathias Wajnberg, CADD 研讨课 2018, Charité/FU Berlin, Dominique Sydow, 2018-2020, Volkamer 实验室 ，Charité, Andrea Volkamer, 2018-2020, Volkamer 实验室 ，Charité. 教程 T002 ：本教程是 首篇 TeachOpenC..." />
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -493,16 +493,15 @@
 <p><strong>注意：</strong> 本教程是 TeachOpenCADD 的一部分，该平台旨在教授特定领域技能，并为研究项目提供管道模板作为起点。</p>
 <p>作者：</p>
 <ul class="simple">
-<li><p>Michele Wichmann, CADD seminar, 2017, Charité/FU Berlin</p></li>
-<li><p>Mathias Wajnberg, CADD seminar, 2018, Charité/FU Berlin</p></li>
-<li><p>Dominique Sydow, 2019-2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer lab, Charité</a></p></li>
-<li><p>Andrea Volkamer, 2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer lab, Charité</a></p></li>
-<li><p>Yonghui Chen, 2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer lab, Charité</a></p></li>
+<li><p>Michele Wichmann, CADD 研讨课 2017, Charité/FU Berlin</p></li>
+<li><p>Mathias Wajnberg, CADD 研讨课 2018, Charité/FU Berlin</p></li>
+<li><p>Dominique Sydow, 2018-2020, <a class="reference external" href="https://volkamerlab.org">Volkamer 实验室</a>，Charité</p></li>
+<li><p>Andrea Volkamer, 2018-2020, <a class="reference external" href="https://volkamerlab.org">Volkamer 实验室</a>，Charité</p></li>
 </ul>
 <p><strong>教程 T002</strong>：本教程是 <a class="reference external" href="https://jcheminf.biomedcentral.com/articles/10.1186/s13321-019-0351-x">首篇 TeachOpenCADD 论文</a> 中描述的 TeachOpenCADD 流程的一部分，包括 T001-T010 教程。</p>
 <section id="本教程目标">
 <h2 id="本教程目标">本教程目标<a class="headerlink" href="#本教程目标" title="链接到此标题。">¶</a></h2>
-<p>在药物设计背景下，根据物理化学性质筛选候选分子非常重要。在本教程中，从 ChEMBL 获取的化合物（<strong>教程 T001</strong>）将根据 Lipinski 的”五规则”进行筛选，以仅保留口服生物可利用的化合物。此外，我们将创建雷达图来以可视化方式显示化合物满足各个标准的程度。</p>
+<p>在药物设计背景下，根据（例如）物理化学性质筛选候选分子非常重要。在本教程中，从 ChEMBL 获取的化合物（<strong>教程 T001</strong>）将根据 Lipinski 的”五规则”进行筛选，以仅保留口服生物利用度良好的化合物。</p>
 <section id="理论内容">
 <h3 id="理论内容">理论内容<a class="headerlink" href="#理论内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
@@ -518,16 +517,18 @@
 <li><p>计算和绘制 Ro5 相关的分子性质</p></li>
 <li><p>检查是否符合 Ro5</p></li>
 <li><p>将 Ro5 应用于 EGFR 数据集</p></li>
-<li><p>使用雷达图可视化 Ro5 性质</p></li>
+<li><p>可视化 Ro5 性质（雷达图）</p></li>
 </ul>
 </section>
 <section id="参考文献">
 <h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>ADME 标准（<a class="reference external" href="https://en.wikipedia.org/wiki/ADME">Wikipedia</a> 和 <a class="reference external" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3025274/">Mol Pharm. (2010), 7(5), 1388-1405</a>）</p></li>
-<li><p><a class="reference external" href="https://www.nature.com/articles/srep42717">SwissADME</a>：免费网络工具，可评估大量 ADME 相关参数</p></li>
-<li><p>基于 RDKit 的 ADME 过滤器（<a class="reference external" href="https://github.com/rdkit/rdkit/tree/master/Contrib/IFP">repository</a>）</p></li>
-<li><p>类先导化合物标准：<a class="reference external" href="https://www.sciencedirect.com/science/article/abs/pii/S0169409X96004231">Lipinski et al., Adv. Drug. Deliv. Rev. (1997), 23, 3-25</a></p></li>
+<li><p><a class="reference external" href="https://www.nature.com/articles/srep42717">SwissADME</a> 网络服务器</p></li>
+<li><p>什么是先导化合物？（<a class="reference external" href="https://en.wikipedia.org/wiki/Lead_compound">Wikipedia</a>）</p></li>
+<li><p>什么是 LogP 值？（<a class="reference external" href="https://en.wikipedia.org/wiki/Partition_coefficient">Wikipedia</a>）</p></li>
+<li><p>Lipinski 等人 “Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings.”（<a class="reference external" href="https://www.sciencedirect.com/science/article/pii/S0169409X96004231">Adv. Drug Deliv. Rev. (1997), 23, 3-25</a>）</p></li>
+<li><p>Ritchie 等人 “Graphical representation of ADME-related molecule properties for medicinal chemists”（<a class="reference external" href="https://www.ncbi.nlm.nih.gov/pubmed/21074634">Drug. Discov. Today (2011), 16, 65-72</a>）</p></li>
 </ul>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
@@ -547,24 +548,40 @@
 </section>
 <section id="理论">
 <h2 id="理论">理论<a class="headerlink" href="#理论" title="链接到此标题。">¶</a></h2>
-<p>在虚拟筛选中，我们旨在预测化合物是否可能与特定靶标结合并相互作用。然而，如果我们想鉴定一种新药，该化合物在人体中的行为也很重要，即其药代动力学概貌。为此，ADME（吸收、分布、代谢和排泄）描述符被广泛使用。如果一种化合物不符合这些要求，该化合物很可能无法成为先导化合物，即可能无法被开发为药物。在这种情况下，筛选相关的物理化学性质有助于减少待测试化合物的数量，从而减少药物开发过程中的费用和精力。</p>
+<p>在虚拟筛选中，我们旨在预测某个化合物是否可能与特定靶标结合并发生相互作用。然而，如果我们想鉴定一种新药，该化合物是否能够到达靶标并最终以有利的方式从体内排出也很重要。因此，我们还应当考虑化合物是否真正被人体摄取，以及它是否能够穿过某些屏障以到达其靶标。它在代谢上是否稳定？当它不再作用于靶标时，又将如何被排泄？这些过程属于药代动力学的研究范畴。与药效学（<em>“药物对我们的身体做了什么？”</em>）不同，药代动力学关注的是 <em>“药物在我们体内发生了什么？”</em>。</p>
 <section id="ADME---吸收、分布、代谢和排泄">
 <h3 id="ADME---吸收、分布、代谢和排泄">ADME - 吸收、分布、代谢和排泄<a class="headerlink" href="#ADME---吸收、分布、代谢和排泄" title="链接到此标题。">¶</a></h3>
-<p>药代动力学主要分为四个步骤： A吸收（Absorption）、 D分布（Distribution）、 M代谢（Metabolism）和 E排泄（Excretion）。 这些步骤共同决定了该化合物是否适用于作为药物。</p>
-<p><strong>吸收</strong>：药物进入体内的数量和时间取决于多个因素，这些因素可能因个体及其状况而异，也取决于物质的性质。吸收的主要因素包括溶解度、渗透性、稳定性和适当的生物利用度。</p>
-<p><strong>分布</strong>：被吸收物质的分布，即在体内、血液和不同组织之间以及穿过血脑屏障，受区域血流量、分子大小和极性以及与血清蛋白结合的影响。仔细分析一个分子的分布概况很重要，因为代谢物可能在预期靶标区域之外分布，并引起副作用。</p>
-<p><strong>代谢</strong>：进入体内后，化合物将被代谢。这意味着只有部分化合物会真正到达其靶标。主要是肝脏和肾脏酶负责这一过程。在寻找药物时，重要的是确保这些代谢物不被激活为毒性或反应性物质。</p>
-<p><strong>排泄</strong>：化合物及其代谢物需要通过排泄从体内清除，通常通过肾脏（尿液）或粪便排出。不完全排泄可能导致外来物质在体内蓄积，对身体造成长期损害。</p>
-<p><img alt="ADME processes in the human body" src="../_images/adme.png"/></p>
+<p>药代动力学主要分为四个步骤： A吸收（Absorption）、 D分布（Distribution）、 M代谢（Metabolism）和 E排泄（Excretion）。 这些步骤统称为 ADME。 通常，ADME 还包括 Toxicology（毒理学），因此也被称为 ADMET 或 ADMETox。 下面将更详细地讨论 ADME 的各步骤（<a class="reference external" href="https://en.wikipedia.org/wiki/ADME">Wikipedia</a> 和 <a class="reference external" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3025274/">Mol Pharm. (2010), 7(5), 1388-1405</a>）。</p>
+<p><strong>吸收</strong>：药物进入体内的量和时间取决于多种因素，这些因素可能因个体及其状况而异，也取决于物质的性质。诸如（较差的）化合物溶解度、胃排空时间、肠道转运时间、胃中的化学（不）稳定性，以及（无法）渗透肠壁的能力等因素，都会影响药物在例如口服给药、吸入或接触皮肤后被吸收的程度。</p>
+<p><strong>分布</strong>：被吸收物质的分布，即在体内、血液与不同组织之间的分布，以及穿过血脑屏障的情况，受区域血流量、化合物的分子大小和极性，以及与血清蛋白和转运酶结合的影响。毒理学中的关键效应可能是高度非极性物质在脂肪组织中的蓄积，或穿过血脑屏障。</p>
+<p><strong>代谢</strong>：进入体内后，化合物将被代谢。这意味着只有一部分化合物会真正到达其靶标。主要是肝脏和肾脏酶负责外源物质（即人体之外的物质）的降解。</p>
+<p><strong>排泄</strong>：化合物及其代谢物需要通过排泄从体内清除，通常经由肾脏（尿液）或随粪便排出。不完全的排泄可能导致外源物质蓄积，或对正常代谢造成不良干扰。</p>
+<p><img alt="人体中的 ADME 过程" src="../_images/adme.png"/></p>
 <p><em>图 1</em>：人体中的 ADME 过程（图取自 <a class="reference external" href="https://openclipart.org/">Openclipart</a> 并修改）。</p>
 </section>
 <section id="类先导化合物和-Lipinski-的%22五规则%22（Ro5）">
 <h3 id="类先导化合物和-Lipinski-的%22五规则%22（Ro5）">类先导化合物和 Lipinski 的”五规则”（Ro5）<a class="headerlink" href="#类先导化合物和-Lipinski-的%22五规则%22（Ro5）" title="链接到此标题。">¶</a></h3>
-<p><a class="reference external" href="https://en.wikipedia.org/wiki/Lead_compound">先导化合物</a> 是具有前景特性的开发中候选药物。它们在成为药物之前，通常会在开发过程中进行优化。在先导化合物的优化过程中，重要的是保持有利的物理化学性质，以提高药物在人体内的成功几率。为此，开发了基于 ADME 的筛选标准。这些标准中最著名、最广泛使用的是 Lipinski 的”五规则”（Ro5），由 Christopher Lipinski 及其同事在 1997 年提出，用于估计口服给药后化合物的生物利用度。</p>
+<p><a class="reference external" href="https://en.wikipedia.org/wiki/Lead_compound">先导化合物</a> 是具有前景特性的开发中候选药物。它们被用作起始结构，并通过修饰来开发有效的药物。除了生物活性（<em>化合物与感兴趣的靶标结合</em>）之外，良好的 ADME 性质也是设计高效药物的重要标准。</p>
+<p>化合物的生物利用度是一项重要的 ADME 性质。Lipinski 的”五规则”（Ro5，<a class="reference external" href="https://www.sciencedirect.com/science/article/pii/S0169409X96004231">Adv. Drug Deliv. Rev. (1997), 23, 3-25</a>）的提出，是为了仅根据化学结构来估计化合物的生物利用度。 Ro5 指出，如果化学结构违反了以下规则中的一条以上，则化合物发生吸收或渗透不良的可能性更大：</p>
+<ul class="simple">
+<li><p>分子量（MWT）&lt;= 500 Da</p></li>
+<li><p>氢键受体（HBA）数量 &lt;= 10</p></li>
+<li><p>氢键供体（HBD）数量 &lt;= 5</p></li>
+<li><p>计算得到的 LogP（辛醇-水分配系数）&lt;= 5</p></li>
+</ul>
+<p>注意：Ro5 中的所有数字都是 5 的倍数；这也是该规则名称的由来。</p>
+<p>补充说明：</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://en.wikipedia.org/wiki/Partition_coefficient">LogP</a> 也称为分配系数或辛醇-水分配系数。它衡量化合物（通常）在疏水相（例如 1-辛醇）和亲水相（例如水）之间的分布。</p></li>
+<li><p>疏水性分子在水中的溶解度可能较低，而亲水性更强的分子（例如氢键受体和供体数量较多）或大分子（分子量高）在通过磷脂膜时可能面临更多困难。</p></li>
+</ul>
 </section>
 <section id="类先导化合物背景下的雷达图">
 <h3 id="类先导化合物背景下的雷达图">类先导化合物背景下的雷达图<a class="headerlink" href="#类先导化合物背景下的雷达图" title="链接到此标题。">¶</a></h3>
-<p>分子性质（如 Ro5 性质）可以通过多种方式可视化（例如 Craig 图、花图或黄金三角），以支持针对多参数优化问题的化合物比较和选择。在本教程中，我们使用<a class="reference external" href="https://en.wikipedia.org/wiki/Radar_chart">雷达图</a>，其中物理化学性质轴从中心点径向排列，使得中心点代表最低值，外圈代表最高值。这样，可以可视化不同分子或不同数据集在分子性质多样性方面的差异。</p>
+<p>分子性质（如 Ro5 性质）可以通过多种方式可视化（例如 Craig 图、花图或黄金三角），以帮助药物化学家进行解读（<a class="reference external" href="https://www.ncbi.nlm.nih.gov/pubmed/21074634">Drug. Discov. Today (2011), 16(1-2), 65-72</a>）。</p>
+<p>由于外观上的原因，<a class="reference external" href="https://en.wikipedia.org/wiki/Radar_chart">雷达图</a> 有时也被称为”蜘蛛图”或”蛛网图”。 它们以 360 度圆形排列，每个条件对应一条从中心开始的轴。每个参数的值绘制在各自的轴上，并用线连接起来。 阴影区域可以表示参数满足条件的区域。</p>
+<p><img alt="物理化学性质的雷达图" src="../_images/radarplot.png"/></p>
+<p><em>图 2</em>：显示化合物数据集物理化学性质的雷达图</p>
 </section>
 </section>
 <section id="实践">
@@ -598,7 +615,7 @@
 </div>
 <section id="定义和可视化示例分子">
 <h3 id="定义和可视化示例分子">定义和可视化示例分子<a class="headerlink" href="#定义和可视化示例分子" title="链接到此标题。">¶</a></h3>
-<p>在处理从 ChEMBL 获取的整个数据集之前，我们选取四个示例化合物来研究它们的化学性质。我们通过 SMILES 绘制四个示例分子。</p>
+<p>在处理从 ChEMBL 获取的整个数据集之前，我们选取四个示例化合物来研究它们的化学性质。 我们根据四个示例分子的 SMILES 绘制它们。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
@@ -685,7 +702,7 @@
 <section id="计算和绘制-Ro5-相关的分子性质">
 <h3 id="计算和绘制-Ro5-相关的分子性质">计算和绘制 Ro5 相关的分子性质<a class="headerlink" href="#计算和绘制-Ro5-相关的分子性质" title="链接到此标题。">¶</a></h3>
 <ol class="arabic simple">
-<li><p>使用一些 <a class="reference external" href="http://www.rdkit.org/docs/GettingStartedInPython.html#list-of-available-descriptors">descriptors</a> 计算分子量、氢键受体的数量、氢键供体的数量和 logP。</p></li>
+<li><p>使用 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 中可用的一些<a class="reference external" href="http://www.rdkit.org/docs/GettingStartedInPython.html#descriptor-calculation">描述符</a>计算分子量、氢键受体和氢键供体的数量以及 logP。</p></li>
 </ol>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
@@ -907,7 +924,7 @@
 <img alt="../_images/talktorials_T002_compound_adme_28_0.png" src="../_images/talktorials_T002_compound_adme_28_0.png"/>
 </div>
 </div>
-<p>在条形图中，我们比较了四种具有不同性质的示例分子的 Ro5 性质。在接下来的步骤中，我们将检查每个化合物是否违反 Ro5。</p>
+<p>在条形图中，我们比较了四种具有不同性质的示例分子的 Ro5 性质。在接下来的步骤中，我们将针对每个化合物研究其是否违反 Ro5。</p>
 </section>
 <section id="检查是否符合-Ro5">
 <h3 id="检查是否符合-Ro5">检查是否符合 Ro5<a class="headerlink" href="#检查是否符合-Ro5" title="链接到此标题。">¶</a></h3>
@@ -969,7 +986,7 @@ Ro5 fulfilled for beta-carotene: False
 Ro5 fulfilled for cannabidiol: True
 </pre></div></div>
 </div>
-<p>根据 Ro5，环孢素和β-胡萝卜素预计具有较差的口服生物利用度。然而，由于它们都是已获批药物，它们是说明 Ro5 可如何作为警示信号但不能作为严格排除标准的好例子。我们注意到 Ro5 定义中还包括另一条规则（不适用于上述分子），即化合物的 logP 不应大于 5。我们将在下面的雷达图中可视化 Ro5 性质。</p>
+<p>根据 Ro5，环孢素（cyclosporin）和β-胡萝卜素（betacarotene）预计具有较差的口服生物利用度。然而，由于它们都是已获批药物，它们是说明 Ro5 如何可作为警示信号、而不一定应被用作过滤标准的好例子。</p>
 </section>
 <section id="将-Ro5-应用于-EGFR-数据集">
 <h3 id="将-Ro5-应用于-EGFR-数据集">将 Ro5 应用于 EGFR 数据集<a class="headerlink" href="#将-Ro5-应用于-EGFR-数据集" title="链接到此标题。">¶</a></h3>
@@ -1067,7 +1084,7 @@ Ro5 fulfilled for cannabidiol: True
 </table>
 </div></div>
 </div>
-<p>将 Ro5 应用于所有分子。</p>
+<p>对所有分子应用 Ro5。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
@@ -1577,7 +1594,16 @@ Ro5 fulfilled for cannabidiol: True
 <section id="定义准备雷达图数据的辅助函数">
 <h4 id="定义准备雷达图数据的辅助函数">定义准备雷达图数据的辅助函数<a class="headerlink" href="#定义准备雷达图数据的辅助函数" title="链接到此标题。">¶</a></h4>
 <p>在接下来的内容中，我们将定义几个仅用于雷达图绘制的辅助函数。</p>
-<p><strong>准备 y 值</strong>： 用于 Ro5 标准的性质具有不同的数量级。 MWT 的__阈值为 500__，而 HBA 和 HBD 的数量以及 LogP 的__阈值分别为 10、5 和 5__。 为了将这些性质显示在相同的坐标轴上，需要进行缩放。</p>
+<p><strong>准备 y 值</strong>： 用于 Ro5 标准的性质具有不同的数量级。 MWT 的__阈值为 500__，而 HBA 和 HBD 的数量以及 LogP 的__阈值分别为 10、5 和 5__。为了尽可能简单地将这些不同的尺度可视化，我们将所有性质值缩放到__缩放阈值为 5__：</p>
+<p><code class="docutils literal notranslate"><span class="pre">scaled</span> <span class="pre">property</span> <span class="pre">value</span></code> = <code class="docutils literal notranslate"><span class="pre">property</span> <span class="pre">value</span></code> / <code class="docutils literal notranslate"><span class="pre">property</span> <span class="pre">threshold</span></code> * <code class="docutils literal notranslate"><span class="pre">scaled</span> <span class="pre">property</span> <span class="pre">threshold</span></code></p>
+<ul class="simple">
+<li><p>缩放后的 MWT = MWT / 500 * 5 = MWT / 100</p></li>
+<li><p>缩放后的 HBA = HBA / 10 * 5 = HBA / 2</p></li>
+<li><p>缩放后的 HBD = HBD / 5 * 5 = HBD</p></li>
+<li><p>缩放后的 LogP = LogP / 5 * 5 = LogP</p></li>
+</ul>
+<p>这使 MWT 缩小 100 倍、HBA 缩小 2 倍，而 HBD 和 LogP 保持不变。</p>
+<p>以下辅助函数执行这样的缩放，稍后在绘制雷达图时将会使用。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
@@ -1610,7 +1636,7 @@ Ro5 fulfilled for cannabidiol: True
 </pre></div>
 </div>
 </div>
-<p><strong>准备 x 值：</strong> 以下辅助函数返回雷达图的__物理化学性质轴的角度__。例如，如果我们想为 4 个性质生成雷达图，我们想设置 4 个角度，其中一个角度为 0°，一个为 90°，一个为 180°，一个为 270°。如果我们想为 6 个性质生成雷达图，角度将为 0°、60°、120°、180°、240°、300°。</p>
+<p><strong>准备 x 值：</strong> 以下辅助函数返回雷达图的__物理化学性质轴的角度__。例如，如果我们想为 4 个性质生成雷达图，我们希望将轴设置在 0°、90°、180° 和 270°。该辅助函数以弧度返回这些角度。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
@@ -1627,7 +1653,7 @@ Ro5 fulfilled for cannabidiol: True
 </section>
 <section id="最终生成雷达图！">
 <h4 id="最终生成雷达图！">最终生成雷达图！<a class="headerlink" href="#最终生成雷达图！" title="链接到此标题。">¶</a></h4>
-<p>现在，我们定义一个函数，以雷达图的形式可视化化合物的化学性质。 我们遵循了 <a class="reference external" href="https://stackoverflow.com/questions/42227409/tutorial-for-python-radar-chart-intro">stackoverflow 上的这些说明</a>。</p>
+<p>现在，我们定义一个函数，以雷达图的形式可视化化合物的化学性质。 我们遵循了 <a class="reference external" href="https://stackoverflow.com/questions/42227409/tutorial-for-python-radar-chart-plot">stackoverflow 上的这些说明</a>。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
 </pre></div>
@@ -1735,7 +1761,7 @@ Ro5 fulfilled for cannabidiol: True
 <li><p>符合 Ro5 的化合物</p></li>
 <li><p>违反 Ro5 的化合物</p></li>
 </ol>
-<p>定义对两个图保持不变的输入参数。</p>
+<p>定义对两个雷达图保持不变的输入参数：</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
@@ -1776,7 +1802,7 @@ Ro5 fulfilled for cannabidiol: True
 <img alt="../_images/talktorials_T002_compound_adme_63_0.png" src="../_images/talktorials_T002_compound_adme_63_0.png"/>
 </div>
 </div>
-<p>蓝色方块显示的是分子的物理化学性质符合 Ro5 的区域。 蓝线突出显示均值，而橙色虚线显示标准偏差。我们可以看到，均值和标准偏差始终保持在 Ro5 符合区域（蓝色方块）内。</p>
+<p>蓝色方块显示的是分子的物理化学性质符合 Ro5 的区域。 蓝线突出显示均值，而橙色虚线显示标准偏差。 我们可以看到，均值从未违反 Lipinski 的任何一条规则。 然而，根据标准偏差，某些性质的值大于 Ro5 阈值。 这是可以接受的，因为根据 Ro5，四条规则中的一条可以被违反。</p>
 <ol class="arabic simple" start="2">
 <li><p>我们为__违反 Ro5__的化合物数据集绘制雷达图。</p></li>
 </ol>
@@ -1807,14 +1833,15 @@ Ro5 fulfilled for cannabidiol: True
 </section>
 <section id="讨论">
 <h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
-<p>在本教程中，我们了解了 Lipinski 的 Ro5 作为评估化合物口服生物利用度的指标，并使用 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 将该规则应用于数据集。 请注意，药物发现中有更广泛的 ADME 相关性质筛选标准。例如，一个常见的扩展是 Ghose 过滤器（Ghose <em>et al.</em>, J. Comb. Chem. (1999), 1, 55-68），它在 Ro5 的基础上增加了更多约束。此外，SwissADME 网络工具提供了一个包括 Ro5 在内的大型 ADME 相关性质集合。</p>
+<p>在本教程中，我们了解了 Lipinski 的 Ro5 作为评估化合物口服生物利用度的指标，并使用 <code class="docutils literal notranslate"><span class="pre">rdkit</span></code> 将该规则应用于数据集。 请注意，药物也可以通过其他途径给药，即吸入、皮肤渗透和注射。</p>
+<p>在本教程中，我们只考察了众多 ADME 性质中的一种。诸如 <a class="reference external" href="https://www.nature.com/articles/srep42717">SwissADME</a> 这样的网络服务器可提供关于化合物性质的更全面视图。</p>
 </section>
 <section id="课后思考">
 <h2 id="课后思考">课后思考<a class="headerlink" href="#课后思考" title="链接到此标题。">¶</a></h2>
 <ul class="simple">
 <li><p>Ro5 描述的化学性质如何影响 ADME？</p></li>
 <li><p>寻找或设计一个违反三条或四条规则的分子。</p></li>
-<li><p>如何在雷达图中绘制额外分子的信息？</p></li>
+<li><p>如何在我们在本教程中创建的雷达图中额外绘制一个分子的信息？</p></li>
 </ul>
 </section>
 </section>

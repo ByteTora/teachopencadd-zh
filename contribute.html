@@ -8,10 +8,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://projects.volkamerlab.org/teachopencadd/contribute.html" />
 <meta property="og:site_name" content="TeachOpenCADD" />
-<meta property="og:description" content="欢迎通过请求新主题、提出想法或参与开发来为本项目做贡献！ 在我们的 GitHub 讨论区 与管理员和其他 TeachOpenCADD 用户互动！, 提交新 talktorials（参见 提交新 talktorials ）。, 通过修复 bug 或扩展内容来更新现有 talktorials（参见 更新 talktorials ）。, 帮助我们维护 TeachOpenCADD（参见 维护 talktorials ）。. 提交新 talktorials: 这是一份如何提交新 talktorials 的分步指南。 Fork 仓库： https://docs.github.com/en/get-s..." />
+<meta property="og:description" content="欢迎通过请求新主题、提出想法或参与开发来为本项目做贡献！ 在本仓库的 GitHub Issues 中提问、报告问题或提出建议, 提交新 talktorials（参见 提交新 talktorials ）, 通过修复 bug 或扩展内容来更新现有 talktorials（参见 更新 talktorials ）, 帮助我们维护中文版教程（参见 维护 talktorials ）. 本指南基于上游 TeachOpenCADD 的贡献流程改写，路径与命令均针对本中文仓库。 提交新 talktorials: 这是一份如何提交新 talktorials 的分步指南。 Fork 仓库： https://g..." />
 <meta property="og:image" content="https://raw.githubusercontent.com/volkamerlab/teachopencadd/master/docs/_static/images/TeachOpenCADD_topics.png" />
 <meta property="og:image:alt" content="TeachOpenCADD" />
-<meta name="description" content="欢迎通过请求新主题、提出想法或参与开发来为本项目做贡献！ 在我们的 GitHub 讨论区 与管理员和其他 TeachOpenCADD 用户互动！, 提交新 talktorials（参见 提交新 talktorials ）。, 通过修复 bug 或扩展内容来更新现有 talktorials（参见 更新 talktorials ）。, 帮助我们维护 TeachOpenCADD（参见 维护 talktorials ）。. 提交新 talktorials: 这是一份如何提交新 talktorials 的分步指南。 Fork 仓库： https://docs.github.com/en/get-s..." />
+<meta name="description" content="欢迎通过请求新主题、提出想法或参与开发来为本项目做贡献！ 在本仓库的 GitHub Issues 中提问、报告问题或提出建议, 提交新 talktorials（参见 提交新 talktorials ）, 通过修复 bug 或扩展内容来更新现有 talktorials（参见 更新 talktorials ）, 帮助我们维护中文版教程（参见 维护 talktorials ）. 本指南基于上游 TeachOpenCADD 的贡献流程改写，路径与命令均针对本中文仓库。 提交新 talktorials: 这是一份如何提交新 talktorials 的分步指南。 Fork 仓库： https://g..." />
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -443,106 +443,97 @@
 <h1 id="contribute--page-root">面向贡献者<a class="headerlink" href="#contribute--page-root" title="链接到此标题。">¶</a></h1>
 <p>欢迎通过请求新主题、提出想法或参与开发来为本项目做贡献！</p>
 <ul class="simple">
-<li><p>在我们的 <a class="reference external" href="https://github.com/volkamerlab/teachopencadd/discussions">GitHub 讨论区</a> 与管理员和其他 TeachOpenCADD 用户互动！</p></li>
-<li><p>提交新 talktorials（参见 <a class="reference internal" href="#talktorials">提交新 talktorials</a>）。</p></li>
-<li><p>通过修复 bug 或扩展内容来更新现有 talktorials（参见 <a class="reference internal" href="#id3">更新 talktorials</a>）。</p></li>
-<li><p>帮助我们维护 TeachOpenCADD（参见 <a class="reference internal" href="#id4">维护 talktorials</a>）。</p></li>
+<li><p>在本仓库的 <a class="reference external" href="https://github.com/ByteTora/teachopencadd-zh/issues">GitHub Issues</a> 中提问、报告问题或提出建议</p></li>
+<li><p>提交新 talktorials（参见 <a class="reference internal" href="#talktorials">提交新 talktorials</a>）</p></li>
+<li><p>通过修复 bug 或扩展内容来更新现有 talktorials（参见 <a class="reference internal" href="#id3">更新 talktorials</a>）</p></li>
+<li><p>帮助我们维护中文版教程（参见 <a class="reference internal" href="#id4">维护 talktorials</a>）</p></li>
 </ul>
+<p>本指南基于上游 TeachOpenCADD 的贡献流程改写，路径与命令均针对本中文仓库。</p>
 <section id="talktorials">
 <h2 id="talktorials">提交新 talktorials<a class="headerlink" href="#talktorials" title="链接到此标题。">¶</a></h2>
 <p>这是一份如何提交新 talktorials 的分步指南。</p>
 <ol class="arabic">
-<li><p>Fork 仓库：<a class="reference external" href="https://docs.github.com/en/get-started/quickstart/fork-a-repo">https://docs.github.com/en/get-started/quickstart/fork-a-repo</a></p></li>
-<li><p>向我们询问你的 talktorial 索引（我们的 notebook 以 T001、T002、… 编号）。</p></li>
+<li><p>Fork 仓库：<a class="reference external" href="https://github.com/ByteTora/teachopencadd-zh">https://github.com/ByteTora/teachopencadd-zh</a></p></li>
+<li><p>在本仓库的 issue 中告知我们你计划编写的 talktorial 索引（我们的 notebook 以 T001、T002、… 编号，当前新编号可从 T039 起）。</p></li>
 <li><p>Clone 你的 fork:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>git clone git@github.com:your-github-name/teachopencadd.git
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>git clone git@github.com:your-github-name/teachopencadd-zh.git
 </pre></div>
 </div>
 </li>
-<li><p>进入 clone/下载后的 <code class="docutils literal notranslate"><span class="pre">teachopencadd</span></code> 文件夹:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>cd teachopencadd
+<li><p>进入 clone/下载后的 <code class="docutils literal notranslate"><span class="pre">teachopencadd-zh</span></code> 文件夹:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>cd teachopencadd-zh
 </pre></div>
 </div>
 </li>
-<li><p>检出一个新分支，用你的姓名缩写、talktorial 索引和简短标题命名（例如 <code class="docutils literal notranslate"><span class="pre">ab-t099-fingerprints</span></code>）:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>git checkout -b ab-t099-fingerprints
+<li><p>检出一个新分支，用你的姓名缩写、talktorial 索引和简短标题命名（例如 <code class="docutils literal notranslate"><span class="pre">ab-t099-molecular-fingerprints</span></code>）:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>git checkout -b ab-t099-molecular-fingerprints
 </pre></div>
 </div>
 </li>
-<li><p>创建 <code class="docutils literal notranslate"><span class="pre">toc-dev</span></code> 环境:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># Create environment with dependencies
+<li><p>安装依赖并验证环境:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># 创建开发环境（可选）
 mamba env create -f devtools/test_env.yml -n toc-dev
-# On MacOS with M1 chip you may need
-CONDA_SUBDIR=osx-64 mamba env create -f devtools/test_env.yml -n toc-dev
-
-# Activate enviroment
 conda activate toc-dev
 
-# Pip install teachopencadd in editable mode
-cd ..
-pip install -e teachopencadd
-cd teachopencadd
+# 以可编辑模式安装仓库
+python -m pip install -e .
 
-# Interact with the talktorials via e.g. Jupyter Lab
+# 可选：启动 JupyterLab 查看教程
 jupyter lab
 </pre></div>
 </div>
-<p>如果你向 <code class="docutils literal notranslate"><span class="pre">devtools/test_env.yml</span></code> 添加了新依赖，需要重做**第 6 步**。</p>
 </li>
-<li><p>使用你的 talktorial 索引和短名复制以下模板文件夹（此处示例为 <code class="docutils literal notranslate"><span class="pre">T099_fingerprints</span></code>:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>cp -r teachopencadd/talktorials/T000_template/ teachopencadd/talktorials/T099_fingerprints
+<li><p>使用你的 talktorial 索引和短名复制模板文件夹（此处以 <code class="docutils literal notranslate"><span class="pre">T099_分子指纹</span></code> 为例）:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>cp -r teachopencadd/教程/T000_template/ teachopencadd/教程/T099_分子指纹
 </pre></div>
 </div>
 </li>
-<li><p>将所有 <code class="docutils literal notranslate"><span class="pre">T000_template</span></code> 或 "T000 · Talktorial topic title" 实例替换为你的 talktorial 索引和标题。</p>
+<li><p>将所有 <code class="docutils literal notranslate"><span class="pre">T000_template</span></code> 或 "T000 · 教程主题标题" 实例替换为你的 talktorial 索引和标题。</p>
 <ol class="loweralpha simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">T099_fingerprints/talktorial.ipynb</span></code> 是 talktorial 模板（<a class="reference external" href="https://github.com/volkamerlab/teachopencadd/blob/master/teachopencadd/talktorials/T000_template/talktorial.ipynb">参见此处示例</a>），你在其中开发你的新 talktorial。开始前请通读该模板，因为它包含大量关于内容和风格要求的信息。</p></li>
-<li><p>你无需担心更新 <code class="docutils literal notranslate"><span class="pre">T099_fingerprints/README.md</span></code>，因为我们会用 notebook 的前几个部分自动生成这些 README（更多细节见 <a class="reference internal" href="#id4">维护 talktorials</a>）。</p></li>
-<li><p>顾名思义，文件夹 <code class="docutils literal notranslate"><span class="pre">T099_fingerprints/data/</span></code> 和 <code class="docutils literal notranslate"><span class="pre">T099_fingerprints/images/</span></code> 可用于存储输入/输出数据和图片。只要可能，请避免添加文件，改为通过 URL 获取数据/图片。有疑问时请询问我们。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">T099_分子指纹/talktorial_zh.ipynb</span></code> 是中文 talktorial 模板（<a class="reference external" href="https://github.com/ByteTora/teachopencadd-zh/blob/main/teachopencadd/教程/T000_template/talktorial_zh.ipynb">参见此处</a>），你在其中开发你的新 talktorial。开始前请通读该模板，因为它包含大量关于内容和风格要求的信息。</p></li>
+<li><p>请同步更新 <code class="docutils literal notranslate"><span class="pre">T099_分子指纹/README.md</span></code>，说明教程目标、内容列表和参考文献。可参考其他教程 README 的写法。</p></li>
+<li><p>顾名思义，文件夹 <code class="docutils literal notranslate"><span class="pre">T099_分子指纹/data/</span></code> 和 <code class="docutils literal notranslate"><span class="pre">T099_分子指纹/images/</span></code> 可用于存储输入/输出数据和图片。只要可能，请避免添加文件，改为通过 URL 获取数据/图片。有疑问时请询问我们。</p></li>
+<li><p>请在 <code class="docutils literal notranslate"><span class="pre">T099_分子指纹/requirements.txt</span></code> 中列出该教程的 Python 依赖（用 <code class="docutils literal notranslate"><span class="pre">#python=3.12</span></code> 指定 Python 版本；含 conda 依赖时在行尾加 <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">conda</span></code>）。CLI 会据此为教程创建独立环境。</p></li>
 </ol>
 </li>
-<li><p>将你的新 talktorial 文件夹骨架推送（push）到你的 GitHub 仓库（将 <code class="docutils literal notranslate"><span class="pre">T099_fingerprints</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ab-t099-fingerprints</span></code> 替换为你自己的）:</p>
+<li><p>将你的新 talktorial 文件夹骨架推送（push）到你的 GitHub 仓库（将 <code class="docutils literal notranslate"><span class="pre">T099_分子指纹</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ab-t099-molecular-fingerprints</span></code> 替换为你自己的）:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span># Add folder
-git add teachopencadd/talktorials/T099_fingerprints/
+git add teachopencadd/教程/T099_分子指纹/
 # Commit changes
 git commit -m "T099: Add talktorial folder skeleton"
 # Push changes
-git push origin ab-t099-fingerprints
+git push origin ab-t099-molecular-fingerprints
 </pre></div>
 </div>
 </li>
-<li><p>用我们的 PR 模板创建拉取请求（PR）：</p>
+<li><p>创建拉取请求（PR）：</p>
 <ol class="loweralpha simple">
-<li><p>前往你的 fork <code class="docutils literal notranslate"><span class="pre">https://github.com/your-github-name/teachopencadd/pulls</span></code> 并点击 "New pull request"。</p></li>
+<li><p>前往你的 fork <code class="docutils literal notranslate"><span class="pre">https://github.com/your-github-name/teachopencadd-zh/pulls</span></code> 并点击 "New pull request"。</p></li>
 <li><p>选择以下内容：</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">base</span> <span class="pre">repository:</span> <span class="pre">volkamberlab/teachopencadd</span></code> 且 <code class="docutils literal notranslate"><span class="pre">base:</span> <span class="pre">master</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">repository:</span> <span class="pre">your-github-name/teachopencadd</span></code> 且 <code class="docutils literal notranslate"><span class="pre">compare:</span> <span class="pre">ab-t099-fingerprints</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">base</span> <span class="pre">repository:</span> <span class="pre">ByteTora/teachopencadd-zh</span></code> 且 <code class="docutils literal notranslate"><span class="pre">base:</span> <span class="pre">main</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">repository:</span> <span class="pre">your-github-name/teachopencadd-zh</span></code> 且 <code class="docutils literal notranslate"><span class="pre">compare:</span> <span class="pre">ab-t099-molecular-fingerprints</span></code></p></li>
 </ul>
 </li>
 <li><p>点击 "Create pull request"。</p></li>
-<li><p>当 PR 描述窗口打开时，请将 <a class="reference external" href="https://github.com/volkamerlab/teachopencadd/blob/master/.github/PULL_REQUEST_TEMPLATE/talktorial_review.md">本 PR 模板的内容</a> 复制粘贴进去。</p></li>
+<li><p>当 PR 描述窗口打开时，请参考 <a class="reference external" href="https://github.com/ByteTora/teachopencadd-zh/blob/main/.github/PULL_REQUEST_TEMPLATE.md">.github/PULL_REQUEST_TEMPLATE 下的模板</a>。</p></li>
 </ol>
 </li>
 <li><p>通读 PR 描述中的待办事项，如有疑问请与我们沟通。注意：许多条目与我们的维护工作有关（更多细节见 <a class="reference internal" href="#id4">维护 talktorials</a>）。</p></li>
 <li><p>开始开发你的 talktorials。按照**第 9 步**的流程将你的改动添加到 PR 中。</p></li>
-<li><p>如需帮助或准备好进行 PR 评审时，请 ping 我们。谢谢！</p></li>
+<li><p>如需帮助或准备好进行 PR 评审时，请在 PR 中 @ 我们。谢谢！</p></li>
 </ol>
 </section>
 <section id="id3">
 <h2 id="id3">更新 talktorials<a class="headerlink" href="#id3" title="链接到此标题。">¶</a></h2>
 <p>这是一份如何更新现有 talktorials 的分步指南。</p>
-<p>如果你在某个 talktorial 中发现错误，或希望扩展其中某个 talktorial 的内容，请遵循以下步骤（示例：更新 talktorial <code class="docutils literal notranslate"><span class="pre">T002_compound_adme</span></code>）：</p>
-<ol class="arabic simple">
-<li><p>按照 <a class="reference internal" href="#talktorials">提交新 talktorials</a> 中的**第 1-5 步**，fork 并 clone <code class="docutils literal notranslate"><span class="pre">teachopencadd</span></code> 仓库，并检出一个新分支，其中**第 2 步**指的是你希望更新的 talktorial 的索引（例如 <code class="docutils literal notranslate"><span class="pre">T002_compound_adme</span></code>），而你的新分支应取一个描述性名称（例如 <code class="docutils literal notranslate"><span class="pre">ab-t002-extend-adme-theory</span></code>）。</p></li>
-</ol>
-<ol class="arabic simple" start="3">
+<p>如果你在某个 talktorial 中发现错误，或希望扩展其中某个 talktorial 的内容，请遵循以下步骤（示例：更新 talktorial <code class="docutils literal notranslate"><span class="pre">T002_化合物ADME</span></code>）：</p>
+<ol class="arabic">
+<li><p>按照 <a class="reference internal" href="#talktorials">提交新 talktorials</a> 中的**第 1-5 步**，fork 并 clone <code class="docutils literal notranslate"><span class="pre">teachopencadd-zh</span></code> 仓库，并检出一个新分支。其中**第 2 步**指的是你希望更新的 talktorial 的索引（例如 <code class="docutils literal notranslate"><span class="pre">T002_化合物ADME</span></code>），而你的新分支应取一个描述性名称（例如 <code class="docutils literal notranslate"><span class="pre">ab-t002-extend-adme-theory</span></code>）。</p></li>
 <li><p>按照 <a class="reference internal" href="#talktorials">提交新 talktorials</a> 中的**第 6 步**设置环境。</p></li>
-</ol>
-<ol class="arabic" start="2">
-<li><p>将你的新分支推送到你的 GitHub 仓库（将 <code class="docutils literal notranslate"><span class="pre">T002_compound_adme</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ab-t002-extend-adme-theory</span></code> 替换为你自己的）:</p>
+<li><p>将你的新分支推送到你的 GitHub 仓库（将 <code class="docutils literal notranslate"><span class="pre">T002_化合物ADME</span></code> 和 <code class="docutils literal notranslate"><span class="pre">ab-t002-extend-adme-theory</span></code> 替换为你自己的）:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span># Add folder
-git add teachopencadd/talktorials/T002_compound_adme/
+git add teachopencadd/教程/T002_化合物ADME/
 # Commit changes
 git commit -m "T002: Extend ADME theory"
 # Push changes
@@ -551,46 +542,29 @@ git push origin ab-t002-extend-adme-theory
 </div>
 </li>
 <li><p>按照 <a class="reference internal" href="#talktorials">提交新 talktorials</a> 中的**第 10 和第 11 步**创建 PR。某些 PR 条目可能不适用于你的情况，请使用 <code class="docutils literal notranslate"><span class="pre">~``（例如</span> <span class="pre">``~some</span> <span class="pre">bullet</span> <span class="pre">point~</span></code>）将其删除线标出。</p></li>
-<li><p>如需帮助或准备好进行 PR 评审时，请 ping 我们。谢谢！</p></li>
+<li><p>如需帮助或准备好进行 PR 评审时，请在 PR 中 @ 我们。谢谢！</p></li>
 </ol>
 </section>
 <section id="id4">
 <h2 id="id4">维护 talktorials<a class="headerlink" href="#id4" title="链接到此标题。">¶</a></h2>
-<p>这是关于我们 TeachOpenCADD 维护工作的一份概览。</p>
-<ul>
-<li><p>我们的`环境文件 &lt;<a class="reference external" href="https://github.com/volkamerlab/teachopencadd/tree/master/devtools">https://github.com/volkamerlab/teachopencadd/tree/master/devtools</a>&gt;`_ 满足所有 TeachOpenCADD talktorials 的依赖。此格式可能会如`此处 &lt;<a class="reference external" href="https://github.com/volkamerlab/teachopencadd/discussions/277">https://github.com/volkamerlab/teachopencadd/discussions/277</a>&gt;`_ 讨论的那样在未来改变。</p></li>
-<li><p>我们的 <a class="reference external" href="https://github.com/volkamerlab/teachopencadd/blob/master/.github/workflows/ci.yml">GitHub Actions CI 配置文件</a> 包含：</p>
-<ul>
-<li><p>Notebook 测试（<code class="docutils literal notranslate"><span class="pre">pytest</span></code>），检查 notebook 是否能无错运行，以及被 <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">NBVAL_CHECK_OUTPUT</span></code> 标记的单元格在 CI 运行中产生的输出是否与保存在 <code class="docutils literal notranslate"><span class="pre">talktorial.ipynb</span></code> 文件中的输出一致。在 <code class="docutils literal notranslate"><span class="pre">jobs.test</span></code> 下查看被测的操作系统和 Python 版本。</p></li>
-<li><p>Notebook 格式化（<code class="docutils literal notranslate"><span class="pre">black-nb</span></code>），在 <code class="docutils literal notranslate"><span class="pre">jobs.format</span></code> 下查看:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># Apply formatting to all talktorials
-black-nb -l 99 teachopencadd/talktorials/T*/talktorial.ipynb
-</pre></div>
-</div>
-</li>
-<li><p>自动生成的 README，在 <code class="docutils literal notranslate"><span class="pre">jobs.readmes</span></code> 下查看:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># Autogenerate all talktorials' README
-for path in teachopencadd/talktorials/T*/talktorial.ipynb; do
-    python devtools/regenerate_readmes.py --output README.md $path
-done
-</pre></div>
-</div>
-</li>
-</ul>
-</li>
-<li><p>我们的 <a class="reference external" href="https://projects.volkamerlab.org/teachopencadd/">TeachOpenCADD 网站</a>：</p>
+<p>这是关于本中文仓库维护工作的一份概览。</p>
 <ul class="simple">
-<li><p>你可以如`我们的文档 README &lt;<a class="reference external" href="https://github.com/volkamerlab/teachopencadd/blob/master/docs/README.md">https://github.com/volkamerlab/teachopencadd/blob/master/docs/README.md</a>&gt;`_ 所述在本地渲染网站（包括你的改动）。</p></li>
-<li><p>如果你希望添加新内容，请遵循`这些步骤 &lt;<a class="reference external" href="https://github.com/volkamerlab/teachopencadd/blob/master/.github/PULL_REQUEST_TEMPLATE/talktorial_review.md#website">https://github.com/volkamerlab/teachopencadd/blob/master/.github/PULL_REQUEST_TEMPLATE/talktorial_review.md#website</a>&gt;`_。</p></li>
+<li><p>每个教程的依赖都写在各自目录的 <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> 中；<code class="docutils literal notranslate"><span class="pre">teachopencadd</span></code> 命令会按需为教程创建独立环境。</p></li>
+<li><p>我们的 CI 配置位于 <a class="reference external" href="https://github.com/ByteTora/teachopencadd-zh/blob/main/.github/workflows/ci.yml">.github/workflows/ci.yml</a>：</p>
+<ul>
+<li><p>运行 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pytest</span> <span class="pre">teachopencadd/tests/</span> <span class="pre">-v</span></code>，检查 CLI、教程布局、Markdown 图片、数据引用以及 docs 的 nblink 目标；</p></li>
+<li><p>检查 <code class="docutils literal notranslate"><span class="pre">teachopencadd</span> <span class="pre">-h</span></code> 与 <code class="docutils literal notranslate"><span class="pre">teachopencadd</span> <span class="pre">-l</span></code> 是否可用。</p></li>
 </ul>
 </li>
-<li><p>我们如本 <a class="reference external" href="https://github.com/volkamerlab/teachopencadd/discussions/197">讨论帖</a> 所述发布新的版本。</p></li>
-<li><p>我们的 <code class="docutils literal notranslate"><span class="pre">teachopencadd</span></code> 包托管在 <code class="docutils literal notranslate"><span class="pre">conda-forge</span></code>：<a class="reference external" href="https://anaconda.org/conda-forge/teachopencadd">https://anaconda.org/conda-forge/teachopencadd</a></p>
-<ul class="simple">
-<li><p>每次我们发布一个新的 GitHub release 时，也需要发布一个新的 <code class="docutils literal notranslate"><span class="pre">conda</span></code> release。</p></li>
-<li><p>关于如何操作的说明，请参考《<a class="reference external" href="https://conda-forge.org/docs/maintainer/updating_pkgs.html">"Maintaining packages"</a>》和`这些笔记 &lt;<a class="reference external" href="https://github.com/volkamerlab/teachopencadd/discussions/184">https://github.com/volkamerlab/teachopencadd/discussions/184</a>&gt;`_，并可向 @dominiquesydow 求助。要发布一个新的 <code class="docutils literal notranslate"><span class="pre">conda</span></code> release，你需要更新我们 <a class="reference external" href="https://github.com/conda-forge/teachopencadd-feedstock">teachopencadd feedstock</a> 中的配方（recipe）。</p></li>
+<li><p>文档工作流位于 <a class="reference external" href="https://github.com/ByteTora/teachopencadd-zh/blob/main/.github/workflows/docs.yml">.github/workflows/docs.yml</a>：</p>
+<ul>
+<li><p>安装 Sphinx 依赖并执行 <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">html</span></code>；</p></li>
+<li><p>构建成功后把文档部署到 <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> 分支（需要仓库启用 GitHub Pages 才能对外访问）。</p></li>
 </ul>
 </li>
+<li><p>翻译时请保留原有的 Markdown 结构（标题层级、列表、公式、图片、链接）。修改 notebook 后请运行测试并检查链接。</p></li>
+<li><p>如果翻译内容基于上游英文版本的更新，请注明对应的上游提交或版本，便于后续同步。</p></li>
+<li><p>上游邮件列表、讨论和 conda 发布流程仍可参考 <a class="reference external" href="https://github.com/volkamerlab/teachopencadd">上游 TeachOpenCADD 仓库</a> 的说明；本中文仓库不作为上游 conda 包的发布源。</p></li>
 </ul>
 </section>
 </section>

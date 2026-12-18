@@ -4,14 +4,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta property="og:title" content="T019 · 分子动力学模拟注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。作者：- Pietro Gerletti, CADD 研讨会 2020, Charité/FU Berlin- Mareike Leja, 2020/21, 实习于 Volkamer Lab, Charité- Jeffrey R Wagner, 2020, Open Force Field Consortium- David Schaller, 2020/21, Volkamer Lab, Charité- Andrea Volkamer, 2020/21, Volkamer Lab, Charité" />
+<meta property="og:title" content="T019 · 分子动力学模拟" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://projects.volkamerlab.org/teachopencadd/talktorials/T019_md_simulation.html" />
 <meta property="og:site_name" content="TeachOpenCADD" />
-<meta property="og:description" content="__注意__本教程设计用于 Google Colab 。也可以在本地计算机上使用。但如果没有 GPU，执行分子动力学模拟可能需要相当长的时间。另外，请注意本教程 目前无法在 Windows 上运行 （请关注 此问题进展 ）。 本教程目标: 在本教程中，我们将学习为什么分子动力学（MD）模拟对药物设计很重要，以及执行蛋白质与配体复合物的 MD 模拟需要哪些步骤。激酶 EGFR 将作为模拟的示例系统。 理论 章节内容- 分子动力学- 力场- 边界条件- MD 模拟与药物设计- EGFR 激酶: 实践 章节内容- Google Colab 安装- 调整本地安装环境（Linux 或 MacOS）..." />
+<meta property="og:description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。 作者： Pietro Gerletti, CADD 研讨会 2020, Charité/FU Berlin, Mareike Leja, 2020/21, 实习于 Volkamer Lab, Charité, Jeffrey R Wagner, 2020, Open Force Field Consortium, David Schaller, 2020/21, Volkamer Lab, Charité, Andrea Volkamer, 2020/21, Volk..." />
 <meta property="og:image" content="https://raw.githubusercontent.com/volkamerlab/teachopencadd/master/docs/_static/images/TeachOpenCADD_topics.png" />
 <meta property="og:image:alt" content="TeachOpenCADD" />
-<meta name="description" content="__注意__本教程设计用于 Google Colab 。也可以在本地计算机上使用。但如果没有 GPU，执行分子动力学模拟可能需要相当长的时间。另外，请注意本教程 目前无法在 Windows 上运行 （请关注 此问题进展 ）。 本教程目标: 在本教程中，我们将学习为什么分子动力学（MD）模拟对药物设计很重要，以及执行蛋白质与配体复合物的 MD 模拟需要哪些步骤。激酶 EGFR 将作为模拟的示例系统。 理论 章节内容- 分子动力学- 力场- 边界条件- MD 模拟与药物设计- EGFR 激酶: 实践 章节内容- Google Colab 安装- 调整本地安装环境（Linux 或 MacOS）..." />
+<meta name="description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。 作者： Pietro Gerletti, CADD 研讨会 2020, Charité/FU Berlin, Mareike Leja, 2020/21, 实习于 Volkamer Lab, Charité, Jeffrey R Wagner, 2020, Open Force Field Consortium, David Schaller, 2020/21, Volkamer Lab, Charité, Andrea Volkamer, 2020/21, Volk..." />
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -82,7 +82,7 @@
     <link rel="apple-touch-icon" href="../_static/images/apple-icon-152x152.png"/>
   
   
-    <title>T019 · 分子动力学模拟注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。作者：- Pietro Gerletti, CADD 研讨会 2020, Charité/FU Berlin- Mareike Leja, 2020/21, 实习于 Volkamer Lab, Charité- Jeffrey R Wagner, 2020, Open Force Field Consortium- David Schaller, 2020/21, Volkamer Lab, Charité- Andrea Volkamer, 2020/21, Volkamer Lab, Charité &#8212; TeachOpenCADD 0.0.post1 文档</title>
+    <title>T019 · 分子动力学模拟 &#8212; TeachOpenCADD 0.0.post1 文档</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -140,7 +140,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">TeachOpenCADD</span>
-          <span class="md-header-nav__topic"> T019 · 分子动力学模拟注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。作者：- Pietro Gerletti, CADD 研讨会 2020, Charité/FU Berlin- Mareike Leja, 2020/21, 实习于 Volkamer Lab, Charité- Jeffrey R Wagner, 2020, Open Force Field Consortium- David Schaller, 2020/21, Volkamer Lab, Charité- Andrea Volkamer, 2020/21, Volkamer Lab, Charité </span>
+          <span class="md-header-nav__topic"> T019 · 分子动力学模拟 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -424,15 +424,15 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#talktorials-t019-md-simulation--page-root" class="md-nav__link">T019 · 分子动力学模拟<strong>注意：</strong> 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。作者：- Pietro Gerletti, CADD 研讨会 2020, Charité/FU Berlin- Mareike Leja, 2020/21, 实习于 Volkamer Lab, Charité- Jeffrey R Wagner, 2020, Open Force Field Consortium- David Schaller, 2020/21, Volkamer Lab, Charité- Andrea Volkamer, 2020/21, Volkamer Lab, Charité</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#talktorials-t019-md-simulation--page-root" class="md-nav__link">T019 · 分子动力学模拟</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#本教程目标" class="md-nav__link">本教程目标</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#理论-章节内容--分子动力学--力场--边界条件--MD-模拟与药物设计--EGFR-激酶" class="md-nav__link"><em>理论</em> 章节内容- 分子动力学- 力场- 边界条件- MD 模拟与药物设计- EGFR 激酶</a>
+        <li class="md-nav__item"><a href="#理论-章节内容" class="md-nav__link"><em>理论</em> 章节内容</a>
         </li>
-        <li class="md-nav__item"><a href="#实践-章节内容--Google-Colab-安装--调整本地安装环境（Linux-或-MacOS）--导入依赖--下载-PDB-文件--准备蛋白质-配体复合物---蛋白质准备---配体准备---合并蛋白质与配体--MD-模拟设置---力场---系统--执行-MD-模拟--下载结果" class="md-nav__link"><em>实践</em> 章节内容- Google Colab 安装- 调整本地安装环境（Linux 或 MacOS）- 导入依赖- 下载 PDB 文件- 准备蛋白质-配体复合物 - 蛋白质准备 - 配体准备 - 合并蛋白质与配体- MD 模拟设置 - 力场 - 系统- 执行 MD 模拟- 下载结果</a>
+        <li class="md-nav__item"><a href="#实践-章节内容" class="md-nav__link"><em>实践</em> 章节内容</a>
         </li>
-        <li class="md-nav__item"><a href="#参考文献--MD-模拟在药物发现中影响的综述-(J-Med-Chem-(2016),-59(9),-4035‐4061)--MD-模拟背后物理学和最佳实践综述-(Living-J-Comp-Mol-Sci-(2019),-1(1),-5957)--力场综述-(J-Chem-Inf-Model-(2018),-58(3),-565-578)--EGFR-在癌症中作用的综述-(Cancers-(Basel)-(2017),-9(5),-52)--来自-Pierre-Simon-Laplace-的统计知识总结-(Théorie-Analytique-des-Probabilités-Gauthier-Villars-(1820),-3)--灵感来自-Jaime-Rodríguez-Guerra-的笔记本-(github)--OpenMM-和-OpenMM-Forcefields、RDKit、PyPDB、MDTraj、PDBFixer-的仓库--关于-MD-模拟、AMBER-和-力场-的维基百科文章" class="md-nav__link">参考文献- MD 模拟在药物发现中影响的综述 (J Med Chem (2016), 59(9), 4035‐4061)- MD 模拟背后物理学和最佳实践综述 (Living J Comp Mol Sci (2019), 1(1), 5957)- 力场综述 (J Chem Inf Model (2018), 58(3), 565-578)- EGFR 在癌症中作用的综述 (Cancers (Basel) (2017), 9(5), 52)- 来自 Pierre-Simon Laplace 的统计知识总结 (Théorie Analytique des Probabilités Gauthier-Villars (1820), 3)- 灵感来自 Jaime Rodríguez-Guerra 的笔记本 (github)- OpenMM 和 OpenMM Forcefields、RDKit、PyPDB、MDTraj、PDBFixer 的仓库- 关于 MD 模拟、AMBER 和 力场 的维基百科文章</a>
+        <li class="md-nav__item"><a href="#参考文献" class="md-nav__link">参考文献</a>
         </li></ul>
             </nav>
         </li>
@@ -442,51 +442,51 @@
         </li>
         <li class="md-nav__item"><a href="#力场" class="md-nav__link">力场</a>
         </li>
-        <li class="md-nav__item"><a href="#边界条件通常，分子系统在填充有溶剂（如水）的盒子中进行模拟。这些盒子尺寸有限，这会导致盒子边界处或附近的分子出现问题。它们应该与哪些分子相互作用？周期性边界条件可以通过模拟理论上无限的系统来避免此类边界伪影。盒子一个边界处的分子与盒子另一侧边界处的分子相互作用。这模拟了一种情况，即模拟盒被自身的副本包围。在可视化此类-MD-模拟时，我们经常观察到粒子从一侧离开盒子（图-3）。然而，它们同时以相同的速度重新出现在盒子的另一侧。对于周期性边界条件下的模拟，建议使用足够大的模拟盒，使得被模拟的大分子不会与其相邻镜像接触。" class="md-nav__link">边界条件通常，分子系统在填充有溶剂（如水）的盒子中进行模拟。这些盒子尺寸有限，这会导致盒子边界处或附近的分子出现问题。它们应该与哪些分子相互作用？周期性边界条件可以通过模拟理论上无限的系统来避免此类边界伪影。盒子一个边界处的分子与盒子另一侧边界处的分子相互作用。这模拟了一种情况，即模拟盒被自身的副本包围。在可视化此类 MD 模拟时，我们经常观察到粒子从一侧离开盒子（图 3）。然而，它们同时以相同的速度重新出现在盒子的另一侧。对于周期性边界条件下的模拟，建议使用足够大的模拟盒，使得被模拟的大分子不会与其相邻镜像接触。</a>
+        <li class="md-nav__item"><a href="#边界条件" class="md-nav__link">边界条件</a>
         </li>
-        <li class="md-nav__item"><a href="#MD-模拟与药物设计MD-模拟为配体与其靶标结合的高度动态过程提供了宝贵的见解。当配体（或药物）在溶液中接近大分子（蛋白质）时，它遇到的是一个处于不断运动状态的结构。此外，配体可能诱导大分子发生构象变化，以最佳方式容纳小分子。这种构象可能无法通过静态方法发现。因此，在静态无配体结构中未观察到，但可以通过-MD-模拟发现的结合位点有时被称为隐性结合位点（J-Med-Chem-(2016),-59(9),-4035‐4061）。使用-MD-模拟识别这些结合位点可以启动新的药物发现活动。在药物发现过程的后期，MD-模拟也可用于在执行更昂贵和耗时的体外测试之前评估计算识别的小分子的质量。总的来说，MD-模拟是计算药物设计中的宝贵资产。" class="md-nav__link">MD 模拟与药物设计MD 模拟为配体与其靶标结合的高度动态过程提供了宝贵的见解。当配体（或药物）在溶液中接近大分子（蛋白质）时，它遇到的是一个处于不断运动状态的结构。此外，配体可能诱导大分子发生构象变化，以最佳方式容纳小分子。这种构象可能无法通过静态方法发现。因此，在静态无配体结构中未观察到，但可以通过 MD 模拟发现的结合位点有时被称为<em>隐性结合位点</em>（J Med Chem (2016), 59(9), 4035‐4061）。使用 MD 模拟识别这些结合位点可以启动新的药物发现活动。在药物发现过程的后期，MD 模拟也可用于在执行更昂贵和耗时的<em>体外</em>测试之前评估计算识别的小分子的质量。总的来说，MD 模拟是计算药物设计中的宝贵资产。</a>
+        <li class="md-nav__item"><a href="#MD-模拟与药物设计" class="md-nav__link">MD 模拟与药物设计</a>
         </li>
-        <li class="md-nav__item"><a href="#EGFR-激酶表皮生长因子受体（EGFR）是一个重要的药物靶点，与癌症和炎症有关（Wikipedia）。它是一种跨膜蛋白，具有细胞外受体结构域和细胞内激酶结构域。内源性配体表皮生长因子的结合通过二聚化和自磷酸化激活激酶结构域。激活的激酶结构域随后可以磷酸化下游信号蛋白，触发-DNA-合成和细胞增殖（Cancers-(Basel)-(2017),-9(5),-52）。抑制这种激酶是几种已获批癌症药物的作用机制基础（DrugBank）。在本教程中，我们使用该激酶的-PDB-结构-3POZ，其与小分子抑制剂-03P-形成复合物，以执行-MD-模拟（PDB:-3POZ）。" class="md-nav__link">EGFR 激酶<strong>表</strong>皮<strong>生</strong>长<strong>因</strong>子<strong>受</strong>体（EGFR）是一个重要的药物靶点，与癌症和炎症有关（Wikipedia）。它是一种跨膜蛋白，具有细胞外受体结构域和细胞内激酶结构域。内源性配体表皮生长因子的结合通过二聚化和自磷酸化激活激酶结构域。激活的激酶结构域随后可以磷酸化下游信号蛋白，触发 DNA 合成和细胞增殖（Cancers (Basel) (2017), 9(5), 52）。抑制这种激酶是几种已获批癌症药物的作用机制基础（DrugBank）。在本教程中，我们使用该激酶的 PDB 结构 <strong>3POZ</strong>，其与小分子抑制剂 <strong>03P</strong> 形成复合物，以执行 MD 模拟（PDB: 3POZ）。</a>
+        <li class="md-nav__item"><a href="#EGFR-激酶" class="md-nav__link">EGFR 激酶</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#实践现在我们将使用分子动力学引擎-OpenMM-来执行-MD-模拟，这是一个用于分子模拟的高性能工具包。它是开源的，可以用作应用程序或库。我们将把它用作-Python-库。" class="md-nav__link">实践现在我们将使用分子动力学引擎 OpenMM 来执行 MD 模拟，这是一个用于分子模拟的高性能工具包。它是开源的，可以用作应用程序或库。我们将把它用作 Python 库。</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#实践" class="md-nav__link">实践</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#导入依赖" class="md-nav__link">导入依赖</a>
         </li>
-        <li class="md-nav__item"><a href="#下载-PDB-文件蛋白质数据库（PDB）允许通过-URL-轻松下载文件。" class="md-nav__link">下载 PDB 文件蛋白质数据库（PDB）允许通过 URL 轻松下载文件。</a>
+        <li class="md-nav__item"><a href="#下载-PDB-文件" class="md-nav__link">下载 PDB 文件</a>
         </li>
         <li class="md-nav__item"><a href="#准备蛋白质-配体复合物" class="md-nav__link">准备蛋白质-配体复合物</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#蛋白质准备成功模拟的关键部分是正确且完整的系统。从蛋白质数据库检索的晶体结构通常缺少原子（主要是氢），并且可能包含非标准残基。在本教程中，我们将使用-Python-包-PDBFixer-来准备蛋白质结构。然而，共结晶的配体不能由-PDBFixer-很好地处理，因此将单独准备。" class="md-nav__link">蛋白质准备成功模拟的关键部分是正确且完整的系统。从蛋白质数据库检索的晶体结构通常缺少原子（主要是氢），并且可能包含非标准残基。在本教程中，我们将使用 Python 包 PDBFixer 来准备蛋白质结构。然而，共结晶的配体不能由 PDBFixer 很好地处理，因此将单独准备。</a>
+        <li class="md-nav__item"><a href="#蛋白质准备" class="md-nav__link">蛋白质准备</a>
         </li>
         <li class="md-nav__item"><a href="#配体准备" class="md-nav__link">配体准备</a>
         </li>
-        <li class="md-nav__item"><a href="#合并蛋白质与配体下一步，我们想要使用-Python-包-MDTraj-合并准备好的蛋白质和配体结构。MDTraj-可以处理准备好的蛋白质，它当前是一个-PDBFixer-分子，这种格式具有与-OpenMM-Modeller-拓扑和位置类似且通常可互换的拓扑和原子位置。然而，对于配体，我们需要进行多次转换，因为它当前是一个-RDKit-分子。" class="md-nav__link">合并蛋白质与配体下一步，我们想要使用 Python 包 MDTraj 合并准备好的蛋白质和配体结构。MDTraj 可以处理准备好的蛋白质，它当前是一个 PDBFixer 分子，这种格式具有与 OpenMM Modeller 拓扑和位置类似且通常可互换的拓扑和原子位置。然而，对于配体，我们需要进行多次转换，因为它当前是一个 RDKit 分子。</a>
+        <li class="md-nav__item"><a href="#合并蛋白质与配体" class="md-nav__link">合并蛋白质与配体</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#MD-模拟设置现在我们可以使用准备好的复合物来设置-MD-模拟。" class="md-nav__link">MD 模拟设置现在我们可以使用准备好的复合物来设置 MD 模拟。</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#MD-模拟设置" class="md-nav__link">MD 模拟设置</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#力场常见的力场如-AMBER-具有氨基酸、核酸、水和离子的参数，通常提供多种选项供根据目标选择。我们使用随-OpenMM-提供的-amber14-all.xml-力场文件，其中包含蛋白质、DNA、RNA-和脂质的参数。对于溶剂化，我们使用标准的三位点水模型-TIP3P。然而，配体的参数不包括在内。为了生成这些参数，我们可以使用通用-AMBER-力场-（GAFF），它在-Python-包-OpenMM-Forcefields-中实现。以下函数生成一个包含标准-AMBER-参数的力场对象，并在需要时额外包含一个小分子的参数。" class="md-nav__link">力场常见的力场如 AMBER 具有氨基酸、核酸、水和离子的参数，通常提供多种选项供根据目标选择。我们使用随 OpenMM 提供的 <code class="docutils literal notranslate"><span class="pre">amber14-all.xml</span></code> 力场文件，其中包含蛋白质、DNA、RNA 和脂质的参数。对于溶剂化，我们使用标准的三位点水模型 TIP3P。然而，配体的参数不包括在内。为了生成这些参数，我们可以使用<strong>通</strong>用 <strong>AMBER</strong> <strong>力</strong>场 （GAFF），它在 Python 包 OpenMM Forcefields 中实现。以下函数生成一个包含标准 AMBER 参数的力场对象，并在需要时额外包含一个小分子的参数。</a>
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">力场</a>
         </li>
         <li class="md-nav__item"><a href="#系统" class="md-nav__link">系统</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#执行-MD-模拟现在一切都已设置好，我们可以执行模拟了。我们需要设置起始位置并最小化系统的能量，以获得低能量的起始构象，这对于减少因严重原子碰撞而导致模拟失败的可能性很重要。能量最小化的系统将被保存。" class="md-nav__link">执行 MD 模拟现在一切都已设置好，我们可以执行模拟了。我们需要设置起始位置并最小化系统的能量，以获得低能量的起始构象，这对于减少因严重原子碰撞而导致模拟失败的可能性很重要。能量最小化的系统将被保存。</a>
+        <li class="md-nav__item"><a href="#执行-MD-模拟" class="md-nav__link">执行 MD 模拟</a>
         </li>
-        <li class="md-nav__item"><a href="#下载结果如果您在-Google-Colab-上运行，可以执行以下单元格来下载-MD-模拟结果。" class="md-nav__link">下载结果如果您在 Google Colab 上运行，可以执行以下单元格来下载 MD 模拟结果。</a>
+        <li class="md-nav__item"><a href="#下载结果" class="md-nav__link">下载结果</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#讨论我们已成功执行了蛋白质-配体复合物的-MD-模拟。然而，我们仅模拟了相当短的时间，以保持教程的执行时间较短。要解决药物设计中的关键问题，通常需要更长的模拟。MD-模拟的计算成本仍然过高，无法用于此目的。因此，人们开发了所谓的增强采样方法，旨在加速构象采样。一些最常用的方法在下面的延伸阅读部分讨论。此外，我们没有包括平衡步骤，该步骤通常用于在开始模拟前将系统从-0-K-缓慢加热到-300-K，并且在模拟包括脂质双层的更敏感系统时可能很重要。配体和蛋白质的质子化是分开进行的，这是次优的，因为蛋白质残基和配体的质子化状态相互影响。然而，我们没有找到满足所有要求的免费开源解决方案。非常欢迎建议！如果您想学习如何可视化和分析轨迹，可以参考本仓库中的教程-T020。" class="md-nav__link">讨论我们已成功执行了蛋白质-配体复合物的 MD 模拟。然而，我们仅模拟了相当短的时间，以保持教程的执行时间较短。要解决药物设计中的关键问题，通常需要更长的模拟。MD 模拟的计算成本仍然过高，无法用于此目的。因此，人们开发了所谓的增强采样方法，旨在加速构象采样。一些最常用的方法在下面的<strong>延伸阅读</strong>部分讨论。此外，我们没有包括平衡步骤，该步骤通常用于在开始模拟前将系统从 0 K 缓慢加热到 300 K，并且在模拟包括脂质双层的更敏感系统时可能很重要。配体和蛋白质的质子化是分开进行的，这是次优的，因为蛋白质残基和配体的质子化状态相互影响。然而，我们没有找到满足所有要求的免费开源解决方案。非常欢迎建议！如果您想学习如何可视化和分析轨迹，可以参考本仓库中的<strong>教程 T020</strong>。</a>
+        <li class="md-nav__item"><a href="#讨论" class="md-nav__link">讨论</a>
         </li>
-        <li class="md-nav__item"><a href="#测验*-AMBER-力场考虑了哪些分子间和分子内力？您能想到哪些力没有被考虑吗？*-使用相同参数运行本教程两次，您会期望看到完全相同的模拟结果吗？*-尝试对一个没有配体的蛋白质进行短时间（10ps，每-1ps-快照）的模拟。您可以在-PDB-上找到各种结构，或者使用-EGFR-激酶并移除配体。" class="md-nav__link">测验* AMBER 力场考虑了哪些分子间和分子内力？您能想到哪些力没有被考虑吗？* 使用相同参数运行本教程两次，您会期望看到完全相同的模拟结果吗？* 尝试对一个没有配体的蛋白质进行短时间（10ps，每 1ps 快照）的模拟。您可以在 PDB 上找到各种结构，或者使用 EGFR 激酶并移除配体。</a>
+        <li class="md-nav__item"><a href="#测验" class="md-nav__link">测验</a>
         </li>
         <li class="md-nav__item"><a href="#延伸阅读" class="md-nav__link">延伸阅读</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#增强采样方法理论上，无偏的-MD-模拟应该能够模拟药物分子及其大分子靶标的结合和解离事件。然而，结合和解离事件的时间尺度在毫秒到秒的范围内。增强采样方法旨在加速构象采样（J-Med-Chem.-2016,-59(9),-4035-61）。其中一种是自由能微扰（FEP）（也称为炼金术自由能计算），它计算从状态-A-到另一个状态-B-时的自由能差。它通常用于先导化合物优化中，以评估配体的微小修改，这些修改可能会增强对目标靶标的结合亲和力。通过模拟几个中间（%22炼金术%22）状态，状态-A-的配体逐渐转变为状态-B-的配体（alchemistry）。另一种自由能计算技术是伞形采样（US）。US-通过使用能量偏倚执行分阶段模拟，强制沿集体变量（CV）进行采样。偏倚通常采用谐振势的形式，因此称为%22伞形%22。其目标是对沿-CV-的高能区域进行采样。然而，在药物设计中的应用受到高计算成本的限制。相比之下，受控-MD（SMD）采用不同的方法：它对系统施加外力。这些力是时间依赖性的，并促进配体从靶标上解离。SMD-计算施加在系统上的最终力。然后可以使用解离力谱来筛选对接计算得到的命中化合物，并区分活性分子和非活性分子。" class="md-nav__link">增强采样方法理论上，无偏的 MD 模拟应该能够模拟药物分子及其大分子靶标的结合和解离事件。然而，结合和解离事件的时间尺度在毫秒到秒的范围内。增强采样方法旨在加速构象采样（J Med Chem. 2016, 59(9), 4035-61）。其中一种是<strong>自由能微扰（FEP）</strong>（也称为炼金术自由能计算），它计算从状态 A 到另一个状态 B 时的自由能差。它通常用于先导化合物优化中，以评估配体的微小修改，这些修改可能会增强对目标靶标的结合亲和力。通过模拟几个中间（”炼金术”）状态，状态 A 的配体逐渐转变为状态 B 的配体（alchemistry）。另一种自由能计算技术是<strong>伞形采样（US）</strong>。US 通过使用能量偏倚执行分阶段模拟，强制沿集体变量（CV）进行采样。偏倚通常采用谐振势的形式，因此称为”伞形”。其目标是对沿 CV 的高能区域进行采样。然而，在药物设计中的应用受到高计算成本的限制。相比之下，<strong>受控 MD（SMD）</strong>采用不同的方法：它对系统施加外力。这些力是时间依赖性的，并促进配体从靶标上解离。SMD 计算施加在系统上的最终力。然后可以使用解离力谱来筛选对接计算得到的命中化合物，并区分活性分子和非活性分子。</a>
+        <li class="md-nav__item"><a href="#增强采样方法" class="md-nav__link">增强采样方法</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -506,20 +506,69 @@
         <div class="md-content">
           <article class="md-content__inner md-typeset" role="main">
             
-  <section id="T019-·-分子动力学模拟注意：-本教程是-TeachOpenCADD-的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。作者：--Pietro-Gerletti,-CADD-研讨会-2020,-Charité/FU-Berlin--Mareike-Leja,-2020/21,-实习于-Volkamer-Lab,-Charité--Jeffrey-R-Wagner,-2020,-Open-Force-Field-Consortium--David-Schaller,-2020/21,-Volkamer-Lab,-Charité--Andrea-Volkamer,-2020/21,-Volkamer-Lab,-Charité">
-<h1 id="talktorials-t019-md-simulation--page-root">T019 · 分子动力学模拟<strong>注意：</strong> 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。作者：- Pietro Gerletti, CADD 研讨会 2020, Charité/FU Berlin- Mareike Leja, 2020/21, 实习于 <a class="reference external" href="#talktorials-t019-md-simulation--page-root">Volkamer Lab, Charité</a>- Jeffrey R Wagner, 2020, <a class="reference external" href="#talktorials-t019-md-simulation--page-root">Open Force Field Consortium</a>- David Schaller, 2020/21, <a class="reference external" href="#talktorials-t019-md-simulation--page-root">Volkamer Lab, Charité</a>- Andrea Volkamer, 2020/21, <a class="reference external" href="#talktorials-t019-md-simulation--page-root">Volkamer Lab, Charité</a><a class="headerlink" href="#talktorials-t019-md-simulation--page-root" title="链接到此标题。">¶</a></h1>
-<p>__注意__本教程设计用于 <a class="reference external" href="https://colab.research.google.com/github/volkamerlab/teachopencadd/blob/1bd7cb0c9f6379aebc0c1a0b1c7413685910cffa/teachopencadd/talktorials/019_md_simulation/talktorial.ipynb">Google Colab</a>。也可以在本地计算机上使用。但如果没有 GPU，执行分子动力学模拟可能需要相当长的时间。另外，请注意本教程<strong>目前无法在 Windows 上运行</strong>（请关注<a class="reference external" href="https://github.com/volkamerlab/teachopencadd/issues/136">此问题进展</a>）。</p>
+  <section id="T019-·-分子动力学模拟">
+<h1 id="talktorials-t019-md-simulation--page-root">T019 · 分子动力学模拟<a class="headerlink" href="#talktorials-t019-md-simulation--page-root" title="链接到此标题。">¶</a></h1>
+<p><strong>注意：</strong> 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。</p>
+<p>作者：</p>
+<ul class="simple">
+<li><p>Pietro Gerletti, CADD 研讨会 2020, Charité/FU Berlin</p></li>
+<li><p>Mareike Leja, 2020/21, 实习于 <a class="reference external" href="https://volkamerlab.org/">Volkamer Lab, Charité</a></p></li>
+<li><p>Jeffrey R Wagner, 2020, <a class="reference external" href="https://openforcefield.org/">Open Force Field Consortium</a></p></li>
+<li><p>David Schaller, 2020/21, <a class="reference external" href="https://volkamerlab.org/">Volkamer Lab, Charité</a></p></li>
+<li><p>Andrea Volkamer, 2020/21, <a class="reference external" href="https://volkamerlab.org/">Volkamer Lab, Charité</a></p></li>
+</ul>
+<p><strong>注意</strong></p>
+<p>本教程设计用于 <a class="reference external" href="https://colab.research.google.com/github/volkamerlab/teachopencadd/blob/1bd7cb0c9f6379aebc0c1a0b1c7413685910cffa/teachopencadd/talktorials/019_md_simulation/talktorial.ipynb">Google Colab</a>。也可以在本地计算机上使用。但如果没有 GPU，执行分子动力学模拟可能需要相当长的时间。</p>
+<p>另外，请注意本教程<strong>目前无法在 Windows 上运行</strong>（请关注<a class="reference external" href="https://github.com/volkamerlab/teachopencadd/issues/136">此问题进展</a>）。</p>
 <section id="本教程目标">
 <h2 id="本教程目标">本教程目标<a class="headerlink" href="#本教程目标" title="链接到此标题。">¶</a></h2>
 <p>在本教程中，我们将学习为什么分子动力学（MD）模拟对药物设计很重要，以及执行蛋白质与配体复合物的 MD 模拟需要哪些步骤。激酶 EGFR 将作为模拟的示例系统。</p>
-<section id="理论-章节内容--分子动力学--力场--边界条件--MD-模拟与药物设计--EGFR-激酶">
-<h3 id="理论-章节内容--分子动力学--力场--边界条件--MD-模拟与药物设计--EGFR-激酶"><em>理论</em> 章节内容- 分子动力学- 力场- 边界条件- MD 模拟与药物设计- EGFR 激酶<a class="headerlink" href="#理论-章节内容--分子动力学--力场--边界条件--MD-模拟与药物设计--EGFR-激酶" title="链接到此标题。">¶</a></h3>
+<section id="理论-章节内容">
+<h3 id="理论-章节内容"><em>理论</em> 章节内容<a class="headerlink" href="#理论-章节内容" title="链接到此标题。">¶</a></h3>
+<ul class="simple">
+<li><p>分子动力学</p></li>
+<li><p>力场</p></li>
+<li><p>边界条件</p></li>
+<li><p>MD 模拟与药物设计</p></li>
+<li><p>EGFR 激酶</p></li>
+</ul>
 </section>
-<section id="实践-章节内容--Google-Colab-安装--调整本地安装环境（Linux-或-MacOS）--导入依赖--下载-PDB-文件--准备蛋白质-配体复合物---蛋白质准备---配体准备---合并蛋白质与配体--MD-模拟设置---力场---系统--执行-MD-模拟--下载结果">
-<h3 id="实践-章节内容--Google-Colab-安装--调整本地安装环境（Linux-或-MacOS）--导入依赖--下载-PDB-文件--准备蛋白质-配体复合物---蛋白质准备---配体准备---合并蛋白质与配体--MD-模拟设置---力场---系统--执行-MD-模拟--下载结果"><em>实践</em> 章节内容- Google Colab 安装- 调整本地安装环境（Linux 或 MacOS）- 导入依赖- 下载 PDB 文件- 准备蛋白质-配体复合物 - 蛋白质准备 - 配体准备 - 合并蛋白质与配体- MD 模拟设置 - 力场 - 系统- 执行 MD 模拟- 下载结果<a class="headerlink" href="#实践-章节内容--Google-Colab-安装--调整本地安装环境（Linux-或-MacOS）--导入依赖--下载-PDB-文件--准备蛋白质-配体复合物---蛋白质准备---配体准备---合并蛋白质与配体--MD-模拟设置---力场---系统--执行-MD-模拟--下载结果" title="链接到此标题。">¶</a></h3>
+<section id="实践-章节内容">
+<h3 id="实践-章节内容"><em>实践</em> 章节内容<a class="headerlink" href="#实践-章节内容" title="链接到此标题。">¶</a></h3>
+<ul class="simple">
+<li><p>Google Colab 安装</p></li>
+<li><p>调整本地安装环境（Linux 或 MacOS）</p></li>
+<li><p>导入依赖</p></li>
+<li><p>下载 PDB 文件</p></li>
+<li><p>准备蛋白质-配体复合物</p>
+<ul>
+<li><p>蛋白质准备</p></li>
+<li><p>配体准备</p></li>
+<li><p>合并蛋白质与配体</p></li>
+</ul>
+</li>
+<li><p>MD 模拟设置</p>
+<ul>
+<li><p>力场</p></li>
+<li><p>系统</p></li>
+</ul>
+</li>
+<li><p>执行 MD 模拟</p></li>
+<li><p>下载结果</p></li>
+</ul>
 </section>
-<section id="参考文献--MD-模拟在药物发现中影响的综述-(J-Med-Chem-(2016),-59(9),-4035‐4061)--MD-模拟背后物理学和最佳实践综述-(Living-J-Comp-Mol-Sci-(2019),-1(1),-5957)--力场综述-(J-Chem-Inf-Model-(2018),-58(3),-565-578)--EGFR-在癌症中作用的综述-(Cancers-(Basel)-(2017),-9(5),-52)--来自-Pierre-Simon-Laplace-的统计知识总结-(Théorie-Analytique-des-Probabilités-Gauthier-Villars-(1820),-3)--灵感来自-Jaime-Rodríguez-Guerra-的笔记本-(github)--OpenMM-和-OpenMM-Forcefields、RDKit、PyPDB、MDTraj、PDBFixer-的仓库--关于-MD-模拟、AMBER-和-力场-的维基百科文章">
-<h3 id="参考文献--MD-模拟在药物发现中影响的综述-(J-Med-Chem-(2016),-59(9),-4035‐4061)--MD-模拟背后物理学和最佳实践综述-(Living-J-Comp-Mol-Sci-(2019),-1(1),-5957)--力场综述-(J-Chem-Inf-Model-(2018),-58(3),-565-578)--EGFR-在癌症中作用的综述-(Cancers-(Basel)-(2017),-9(5),-52)--来自-Pierre-Simon-Laplace-的统计知识总结-(Théorie-Analytique-des-Probabilités-Gauthier-Villars-(1820),-3)--灵感来自-Jaime-Rodríguez-Guerra-的笔记本-(github)--OpenMM-和-OpenMM-Forcefields、RDKit、PyPDB、MDTraj、PDBFixer-的仓库--关于-MD-模拟、AMBER-和-力场-的维基百科文章">参考文献- MD 模拟在药物发现中影响的综述 (<a class="reference external" href="https://doi.org/10.1021/acs.jmedchem.5b01684">J Med Chem (2016), 59(9), 4035‐4061</a>)- MD 模拟背后物理学和最佳实践综述 (<a class="reference external" href="https://doi.org/10.33011/livecoms.1.1.5957">Living J Comp Mol Sci (2019), 1(1), 5957</a>)- 力场综述 (<a class="reference external" href="https://doi.org/10.1021/acs.jcim.8b00042">J Chem Inf Model (2018), 58(3), 565-578</a>)- EGFR 在癌症中作用的综述 (<a class="reference external" href="https://dx.doi.org/10.3390%2Fcancers9050052">Cancers (Basel) (2017), 9(5), 52</a>)- 来自 Pierre-Simon Laplace 的统计知识总结 (<a class="reference external" href="https://archive.org/details/uvrescompltesde31fragoog/page/n15/mode/2up">Théorie Analytique des Probabilités Gauthier-Villars (1820), 3)</a>- 灵感来自 Jaime Rodríguez-Guerra 的笔记本 (<a class="reference external" href="https://github.com/jaimergp/uab-msc-bioinf/blob/master/MD%20Simulation%20and%20Analysis%20in%20a%20Notebook.ipynb">github</a>)- <a class="reference external" href="https://github.com/openmm/openmm">OpenMM</a> 和 <a class="reference external" href="https://github.com/openmm/openmmforcefields">OpenMM Forcefields</a>、<a class="reference external" href="https://github.com/rdkit/rdkit">RDKit</a>、<a class="reference external" href="https://github.com/williamgilpin/pypdb">PyPDB</a>、<a class="reference external" href="https://github.com/mdtraj/mdtraj">MDTraj</a>、<a class="reference external" href="https://github.com/openmm/pdbfixer">PDBFixer</a> 的仓库- 关于 <a class="reference external" href="https://en.wikipedia.org/wiki/Molecular_dynamics">MD 模拟</a>、<a class="reference external" href="https://en.wikipedia.org/wiki/AMBER">AMBER</a> 和 <a class="reference external" href="https://en.wikipedia.org/wiki/Force_field_(chemistry)">力场</a> 的维基百科文章<a class="headerlink" href="#参考文献--MD-模拟在药物发现中影响的综述-(J-Med-Chem-(2016),-59(9),-4035‐4061)--MD-模拟背后物理学和最佳实践综述-(Living-J-Comp-Mol-Sci-(2019),-1(1),-5957)--力场综述-(J-Chem-Inf-Model-(2018),-58(3),-565-578)--EGFR-在癌症中作用的综述-(Cancers-(Basel)-(2017),-9(5),-52)--来自-Pierre-Simon-Laplace-的统计知识总结-(Théorie-Analytique-des-Probabilités-Gauthier-Villars-(1820),-3)--灵感来自-Jaime-Rodríguez-Guerra-的笔记本-(github)--OpenMM-和-OpenMM-Forcefields、RDKit、PyPDB、MDTraj、PDBFixer-的仓库--关于-MD-模拟、AMBER-和-力场-的维基百科文章" title="链接到此标题。">¶</a></h3>
+<section id="参考文献">
+<h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="链接到此标题。">¶</a></h3>
+<ul class="simple">
+<li><p>MD 模拟在药物发现中影响的综述 (<a class="reference external" href="https://doi.org/10.1021/acs.jmedchem.5b01684">J Med Chem (2016), 59(9), 4035‐4061</a>)</p></li>
+<li><p>MD 模拟背后物理学和最佳实践综述 (<a class="reference external" href="https://doi.org/10.33011/livecoms.1.1.5957">Living J Comp Mol Sci (2019), 1(1), 5957</a>)</p></li>
+<li><p>力场综述 (<a class="reference external" href="https://doi.org/10.1021/acs.jcim.8b00042">J Chem Inf Model (2018), 58(3), 565-578</a>)</p></li>
+<li><p>EGFR 在癌症中作用的综述 (<a class="reference external" href="https://dx.doi.org/10.3390%2Fcancers9050052">Cancers (Basel) (2017), 9(5), 52</a>)</p></li>
+<li><p>来自 Pierre-Simon Laplace 的统计知识总结 (<a class="reference external" href="https://archive.org/details/uvrescompltesde31fragoog/page/n15/mode/2up">Théorie Analytique des Probabilités Gauthier-Villars (1820), 3</a>)</p></li>
+<li><p>灵感来自 Jaime Rodríguez-Guerra 的 notebook (<a class="reference external" href="https://github.com/jaimergp/uab-msc-bioinf/blob/master/MD%20Simulation%20and%20Analysis%20in%20a%20Notebook.ipynb">github</a>)</p></li>
+<li><p><a class="reference external" href="https://github.com/openmm/openmm">OpenMM</a> 和 <a class="reference external" href="https://github.com/openmm/openmmforcefields">OpenMM Forcefields</a>、<a class="reference external" href="https://github.com/rdkit/rdkit">RDKit</a>、<a class="reference external" href="https://github.com/williamgilpin/pypdb">PyPDB</a>、<a class="reference external" href="https://github.com/mdtraj/mdtraj">MDTraj</a>、<a class="reference external" href="https://github.com/openmm/pdbfixer">PDBFixer</a> 的代码仓库</p></li>
+<li><p>关于 <a class="reference external" href="https://en.wikipedia.org/wiki/Molecular_dynamics">MD 模拟</a>、<a class="reference external" href="https://en.wikipedia.org/wiki/AMBER">AMBER</a> 和<a class="reference external" href="https://en.wikipedia.org/wiki/Force_field_(chemistry)">力场</a>的维基百科文章</p></li>
+</ul>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
@@ -542,37 +591,51 @@
 <h2 id="理论">理论<a class="headerlink" href="#理论" title="链接到此标题。">¶</a></h2>
 <section id="分子动力学">
 <h3 id="分子动力学">分子动力学<a class="headerlink" href="#分子动力学" title="链接到此标题。">¶</a></h3>
-<p>分子动力学是一种分析定义系统中原子和分子运动及相互作用的计算方法。该方法源于理论物理学，于 1950 年代发展起来（Alder 和 Wainwright，<a class="reference external" href="https://doi.org/10.1063/1.1730376">J Chem Phys (1959), 31(2), 459</a>），但其背后的思想可以追溯到更早：&gt;
-一个智慧体，如果能够在任何时刻理解赋予自然活力的所有力以及组成自然的所有存在物各自的位置，并且如果这个智慧体足够深远，能够对这些数据进行分析，那么它将在一个公式中同时包含宇宙中最大物体的运动和最轻原子的运动：对它而言，没有什么是确定的，未来和过去都将呈现在它眼前。人类智慧在天文学中所达到的完美，为我们提供了这种智慧的一个微弱草图。（Pierre-Simon Laplace，1820）</p>
-<p>让我们将 Laplace 的这段话视为分子动力学模拟的思想基础。换句话说，我们可以通过了解系统各组成部分的特征并应用牛顿运动定律来近似系统的行为。通过求解运动方程，我们可以获得系统的分子轨迹，这是一系列包含所有粒子位置、速度以及势能的快照。为此，我们定义称为力场的函数，它们提供了对系统中每个粒子所受所有力的近似描述。然后我们使用数值积分器求解系统的初值问题并获得轨迹。正如听起来那样，这个过程需要相当多的计算能力，直到几年前 MD 才开始得到更广泛的应用，特别是在计算化学和生物学领域，以及药物发现中（<a class="reference external" href="https://doi.org/10.1021/acs.jmedchem.5b01684">J Med
-Chem (2016), 59(9), 4035‐4061</a>）。</p>
-<p><img alt="MD_rotor_250K_1ns.gif" src="https://github.com/volkamerlab/teachopencadd/raw/d1ded86bb2c82ef088cc5145d0bcb997f6eab7dd/teachopencadd/talktorials/018_md_simulation/images/MD_rotor_250K_1ns.gif"/><strong>图 1</strong>：受限纳米孔中三个分子组成的超分子旋转的分子动力学模拟（Palma 等人，via <a class="reference external" href="https://commons.wikimedia.org/w/index.php?curid=34866205">Wikimedia</a>）。</p>
+<p>分子动力学是一种分析定义系统中原子和分子运动及相互作用的计算方法。该方法源于理论物理学，于 1950 年代发展起来（Alder 和 Wainwright，<a class="reference external" href="https://doi.org/10.1063/1.1730376">J Chem Phys (1959), 31(2), 459</a>），但其背后的思想可以追溯到更早：</p>
+<blockquote>
+<div><p>一个智慧体，如果它能在任何时刻理解赋予自然运行的全部力，以及组成自然的每一个存在物各自的位置；而且，如果这个智慧体足够博大，能够将这些数据加以分析，那么它就能用同一个公式囊括宇宙中最大物体的运动与最轻原子的运动：对它而言，没有什么会是不确定的，未来和过去都将呈现在它的眼前。人类心智在赋予天文学的完善之中，为我们提供了这种智慧的一幅朦胧草图。（Pierre-Simon Laplace，1820）</p>
+</div></blockquote>
+<p>让我们把 Laplace 的这段话视为分子动力学模拟背后的思想基础。换句话说，我们可以通过了解系统各组分的特征并应用牛顿运动定律来近似物理系统的行为。通过求解运动方程，我们可以获得系统的分子轨迹；它是一系列快照，包含系统所有粒子的位置和速度，以及系统的势能。为此，我们定义称为力场的函数，它们对系统中每个粒子所受的所有力给出近似描述。然后，我们使用数值积分器求解该系统的初值问题并获得轨迹。正如听起来那样，这一过程需要相当多的计算能力；直到几年前，MD
+才开始得到更广泛的应用，尤其是在计算化学与生物学领域，以及药物发现中（<a class="reference external" href="https://doi.org/10.1021/acs.jmedchem.5b01684">J Med Chem (2016), 59(9), 4035‐4061</a>）。</p>
+<p><img alt="MD_rotor_250K_1ns.gif" src="https://github.com/volkamerlab/teachopencadd/raw/d1ded86bb2c82ef088cc5145d0bcb997f6eab7dd/teachopencadd/talktorials/018_md_simulation/images/MD_rotor_250K_1ns.gif"/></p>
+<p><strong>图 1</strong>：受限纳米孔中由三个分子组成的超分子旋转的分子动力学模拟（Palma 等人，via <a class="reference external" href="https://commons.wikimedia.org/w/index.php?curid=34866205">Wikimedia</a>）。</p>
 </section>
 <section id="力场">
 <h3 id="力场">力场<a class="headerlink" href="#力场" title="链接到此标题。">¶</a></h3>
-<p>力场描述了原子内部以及分子之间相互作用的力。它们是参数化方程，包含不同力的组成部分（键伸缩、范德华力等）。参数值通常通过实验推导，并根据所涉及的分子和模拟设置，针对每个 MD 场景而变化。结果是系统能量景观的数学描述，其中作用于每个粒子的力来自于势能相对于原子坐标的梯度。有几种可用的力场，各有其特点（<a class="reference external" href="https://doi.org/10.1021/acs.jcim.8b00042">J Chem Inf Model (2018), 58(3), 565-578</a>）。在本教程中，我们将使用 AMBER 力场家族的成员，该家族被广泛用于蛋白质的 MD 模拟。其函数形式为：</p>
+<p>力场描述原子内部以及原子之间的力。它们是参数化方程，包含不同力的组成项（键伸缩、范德华力等）。参数值通常由实验得出，并且会因所涉及的分子和模拟设置不同，而针对每个 MD 场景发生变化。其结果是对系统能量景观的数学描述，其中作用于每个粒子的力来自势能相对于原子坐标的梯度。</p>
+<p>有若干种力场可供使用，每种都有其自身特点（<a class="reference external" href="https://doi.org/10.1021/acs.jcim.8b00042">J Chem Inf Model (2018), 58(3), 565-578</a>）。在本教程中，我们将使用 AMBER 力场家族中的一员，该家族被广泛用于蛋白质的 MD 模拟。其函数形式为：</p>
 <div class="math notranslate nohighlight">
 \[V(r^N) = \sum_{i \in  bonds}k_{bi} (l_i-l^0_i)^2 + \sum_{i \in  angles}k_{ai}(\theta_i - \theta^0_i)^2 + \sum_{i\in torsions} \sum_n \frac{1}{2} V_i^n[1+cos(nw_i-\gamma_i)]\]</div>
-<p></p>
 <div class="math notranslate nohighlight">
 \[+ \sum_{j=1}^{N-1}\sum_{I=j+1}^{N} f_{ij}\in ij [(\frac{r^0_{ij}}{r_{ij}})^{12}-2(\frac{r^0_{ij}}{r_{ij}})^{6}]+\frac{q_iq_j}{4\pi \in_0 r_{ij}}\]</div>
-<p>该公式由不同组成部分的总和组成。前三个组成部分包含键长、键角和扭转角的信息（分子内力）。最后一个组成部分描述了分子间的非键合力，如范德华力和静电相互作用。各个参数（用上标 0 表示）取决于所使用的力场，并在 AMBER 力场家族的所有成员之间变化。请注意，这些力场假设粒子具有固定电荷，不允许极化，也不考虑局部电荷如何影响其周围环境。下面的力场组成部分的可视化表示以更直观的方式展示了相同的概念。</p>
-<p><img alt="MM_PEF.png" src="https://github.com/volkamerlab/teachopencadd/raw/d1ded86bb2c82ef088cc5145d0bcb997f6eab7dd/teachopencadd/talktorials/018_md_simulation/images/MM_PEF.png"/><strong>图 2</strong>：分子力学力场的组成部分（Edboas via <a class="reference external" href="https://commons.wikimedia.org/w/index.php?curid=4194424">Wikimedia</a>）。</p>
+<p>该公式由若干不同组成部分求和构成。前三个组成部分包含键长、键角和扭转角的信息（分子内作用力）。最后一个组成部分描述分子间非键合作用力，如范德华力和静电相互作用。以 0 为上标表示的各种参数取决于所使用的力场，并且在 AMBER 力场家族的各成员之间有所不同。请注意，这些力场假设粒子带有固定电荷，不允许极化，也没有考虑局部电荷如何影响其周围环境。</p>
+<p>下面力场组成部分的可视化展示以更直观的方式呈现了相同的概念。</p>
+<p><img alt="MM_PEF.png" src="https://github.com/volkamerlab/teachopencadd/raw/d1ded86bb2c82ef088cc5145d0bcb997f6eab7dd/teachopencadd/talktorials/018_md_simulation/images/MM_PEF.png"/></p>
+<p><strong>图 2</strong>：分子力学力场的组成部分（Edboas via <a class="reference external" href="https://commons.wikimedia.org/w/index.php?curid=4194424">Wikimedia</a>）。</p>
 </section>
-<section id="边界条件通常，分子系统在填充有溶剂（如水）的盒子中进行模拟。这些盒子尺寸有限，这会导致盒子边界处或附近的分子出现问题。它们应该与哪些分子相互作用？周期性边界条件可以通过模拟理论上无限的系统来避免此类边界伪影。盒子一个边界处的分子与盒子另一侧边界处的分子相互作用。这模拟了一种情况，即模拟盒被自身的副本包围。在可视化此类-MD-模拟时，我们经常观察到粒子从一侧离开盒子（图-3）。然而，它们同时以相同的速度重新出现在盒子的另一侧。对于周期性边界条件下的模拟，建议使用足够大的模拟盒，使得被模拟的大分子不会与其相邻镜像接触。">
-<h3 id="边界条件通常，分子系统在填充有溶剂（如水）的盒子中进行模拟。这些盒子尺寸有限，这会导致盒子边界处或附近的分子出现问题。它们应该与哪些分子相互作用？周期性边界条件可以通过模拟理论上无限的系统来避免此类边界伪影。盒子一个边界处的分子与盒子另一侧边界处的分子相互作用。这模拟了一种情况，即模拟盒被自身的副本包围。在可视化此类-MD-模拟时，我们经常观察到粒子从一侧离开盒子（图-3）。然而，它们同时以相同的速度重新出现在盒子的另一侧。对于周期性边界条件下的模拟，建议使用足够大的模拟盒，使得被模拟的大分子不会与其相邻镜像接触。">边界条件通常，分子系统在填充有溶剂（如水）的盒子中进行模拟。这些盒子尺寸有限，这会导致盒子边界处或附近的分子出现问题。它们应该与哪些分子相互作用？周期性边界条件可以通过模拟理论上无限的系统来避免此类边界伪影。盒子一个边界处的分子与盒子另一侧边界处的分子相互作用。这模拟了一种情况，即模拟盒被自身的副本包围。在可视化此类 MD 模拟时，我们经常观察到粒子从一侧离开盒子（图 3）。然而，它们同时以相同的速度重新出现在盒子的另一侧。对于周期性边界条件下的模拟，建议使用足够大的模拟盒，使得被模拟的大分子不会与其相邻镜像接触。<a class="headerlink" href="#边界条件通常，分子系统在填充有溶剂（如水）的盒子中进行模拟。这些盒子尺寸有限，这会导致盒子边界处或附近的分子出现问题。它们应该与哪些分子相互作用？周期性边界条件可以通过模拟理论上无限的系统来避免此类边界伪影。盒子一个边界处的分子与盒子另一侧边界处的分子相互作用。这模拟了一种情况，即模拟盒被自身的副本包围。在可视化此类-MD-模拟时，我们经常观察到粒子从一侧离开盒子（图-3）。然而，它们同时以相同的速度重新出现在盒子的另一侧。对于周期性边界条件下的模拟，建议使用足够大的模拟盒，使得被模拟的大分子不会与其相邻镜像接触。" title="链接到此标题。">¶</a></h3>
-<p><img alt="MD_water.gif" src="https://github.com/volkamerlab/teachopencadd/raw/d1ded86bb2c82ef088cc5145d0bcb997f6eab7dd/teachopencadd/talktorials/018_md_simulation/images/MD_water.gif"/><strong>图 3</strong>：周期性边界条件下水分子的分子动力学模拟（Kmckiern via <a class="reference external" href="https://commons.wikimedia.org/wiki/File:MD_water.gif">Wikimedia</a>）。</p>
+<section id="边界条件">
+<h3 id="边界条件">边界条件<a class="headerlink" href="#边界条件" title="链接到此标题。">¶</a></h3>
+<p>通常，分子系统会在充满水等溶剂的盒子中进行模拟。这些盒子的尺寸有限，这会给位于盒子边界处或附近的分子带来问题：它们应当与哪些分子相互作用？周期性边界条件可以通过模拟一个理论上无限的系统来避免这类边界伪影。于是，盒子一侧边界处的分子会与盒子另一侧边界处的分子发生相互作用。这模拟的是模拟盒被其自身副本包围的情形。在可视化此类 MD 模拟时，人们常常会观察到粒子从一侧离开盒子（图
+3）。然而，它们会同时以相同的速度重新出现在盒子的另一侧。对于周期性边界条件下的模拟，建议使用足够大的模拟盒，使被模拟的大分子不会与其相邻的自身镜像发生接触。</p>
+<p><img alt="MD_water.gif" src="https://github.com/volkamerlab/teachopencadd/raw/d1ded86bb2c82ef088cc5145d0bcb997f6eab7dd/teachopencadd/talktorials/018_md_simulation/images/MD_water.gif"/></p>
+<p><strong>图 3</strong>：周期性边界条件下水分子的分子动力学模拟（Kmckiern via <a class="reference external" href="https://commons.wikimedia.org/wiki/File:MD_water.gif">Wikimedia</a>）。</p>
 </section>
-<section id="MD-模拟与药物设计MD-模拟为配体与其靶标结合的高度动态过程提供了宝贵的见解。当配体（或药物）在溶液中接近大分子（蛋白质）时，它遇到的是一个处于不断运动状态的结构。此外，配体可能诱导大分子发生构象变化，以最佳方式容纳小分子。这种构象可能无法通过静态方法发现。因此，在静态无配体结构中未观察到，但可以通过-MD-模拟发现的结合位点有时被称为隐性结合位点（J-Med-Chem-(2016),-59(9),-4035‐4061）。使用-MD-模拟识别这些结合位点可以启动新的药物发现活动。在药物发现过程的后期，MD-模拟也可用于在执行更昂贵和耗时的体外测试之前评估计算识别的小分子的质量。总的来说，MD-模拟是计算药物设计中的宝贵资产。">
-<h3 id="MD-模拟与药物设计MD-模拟为配体与其靶标结合的高度动态过程提供了宝贵的见解。当配体（或药物）在溶液中接近大分子（蛋白质）时，它遇到的是一个处于不断运动状态的结构。此外，配体可能诱导大分子发生构象变化，以最佳方式容纳小分子。这种构象可能无法通过静态方法发现。因此，在静态无配体结构中未观察到，但可以通过-MD-模拟发现的结合位点有时被称为隐性结合位点（J-Med-Chem-(2016),-59(9),-4035‐4061）。使用-MD-模拟识别这些结合位点可以启动新的药物发现活动。在药物发现过程的后期，MD-模拟也可用于在执行更昂贵和耗时的体外测试之前评估计算识别的小分子的质量。总的来说，MD-模拟是计算药物设计中的宝贵资产。">MD 模拟与药物设计MD 模拟为配体与其靶标结合的高度动态过程提供了宝贵的见解。当配体（或药物）在溶液中接近大分子（蛋白质）时，它遇到的是一个处于不断运动状态的结构。此外，配体可能诱导大分子发生构象变化，以最佳方式容纳小分子。这种构象可能无法通过静态方法发现。因此，在静态无配体结构中未观察到，但可以通过 MD 模拟发现的结合位点有时被称为<em>隐性结合位点</em>（<a class="reference external" href="https://doi.org/10.1021/acs.jmedchem.5b01684">J Med Chem (2016), 59(9), 4035‐4061</a>）。使用 MD 模拟识别这些结合位点可以启动新的药物发现活动。在药物发现过程的后期，MD 模拟也可用于在执行更昂贵和耗时的<em>体外</em>测试之前评估计算识别的小分子的质量。总的来说，MD 模拟是计算药物设计中的宝贵资产。<a class="headerlink" href="#MD-模拟与药物设计MD-模拟为配体与其靶标结合的高度动态过程提供了宝贵的见解。当配体（或药物）在溶液中接近大分子（蛋白质）时，它遇到的是一个处于不断运动状态的结构。此外，配体可能诱导大分子发生构象变化，以最佳方式容纳小分子。这种构象可能无法通过静态方法发现。因此，在静态无配体结构中未观察到，但可以通过-MD-模拟发现的结合位点有时被称为隐性结合位点（J-Med-Chem-(2016),-59(9),-4035‐4061）。使用-MD-模拟识别这些结合位点可以启动新的药物发现活动。在药物发现过程的后期，MD-模拟也可用于在执行更昂贵和耗时的体外测试之前评估计算识别的小分子的质量。总的来说，MD-模拟是计算药物设计中的宝贵资产。" title="链接到此标题。">¶</a></h3>
+<section id="MD-模拟与药物设计">
+<h3 id="MD-模拟与药物设计">MD 模拟与药物设计<a class="headerlink" href="#MD-模拟与药物设计" title="链接到此标题。">¶</a></h3>
+<p>MD 模拟为配体与其靶标结合这一高度动态的过程提供了宝贵的洞见。当配体（或药物）在溶液中接近大分子（蛋白质）时，它遇到的是一个不断运动的结构。此外，配体还可能诱导大分子发生构象变化，使其能够最好地容纳该小分子。这类构象可能无法用静态方法发现。因此，有些结合位点在静态无配体结构中观察不到，却可以通过 MD 模拟发现，它们有时被称为<em>隐性结合位点</em>（<a class="reference external" href="https://doi.org/10.1021/acs.jmedchem.5b01684">J Med Chem (2016), 59(9), 4035‐4061</a>）。通过 MD
+模拟识别这类结合位点，可以为新的药物发现活动提供起点。在药物发现过程的后期，MD 模拟还可用于在开展更昂贵、更耗时的<em>体外</em>试验之前，评估计算所识别的小分子的质量。总而言之，MD 模拟是计算药物设计中一项宝贵的资产。</p>
 </section>
-<section id="EGFR-激酶表皮生长因子受体（EGFR）是一个重要的药物靶点，与癌症和炎症有关（Wikipedia）。它是一种跨膜蛋白，具有细胞外受体结构域和细胞内激酶结构域。内源性配体表皮生长因子的结合通过二聚化和自磷酸化激活激酶结构域。激活的激酶结构域随后可以磷酸化下游信号蛋白，触发-DNA-合成和细胞增殖（Cancers-(Basel)-(2017),-9(5),-52）。抑制这种激酶是几种已获批癌症药物的作用机制基础（DrugBank）。在本教程中，我们使用该激酶的-PDB-结构-3POZ，其与小分子抑制剂-03P-形成复合物，以执行-MD-模拟（PDB:-3POZ）。">
-<h3 id="EGFR-激酶表皮生长因子受体（EGFR）是一个重要的药物靶点，与癌症和炎症有关（Wikipedia）。它是一种跨膜蛋白，具有细胞外受体结构域和细胞内激酶结构域。内源性配体表皮生长因子的结合通过二聚化和自磷酸化激活激酶结构域。激活的激酶结构域随后可以磷酸化下游信号蛋白，触发-DNA-合成和细胞增殖（Cancers-(Basel)-(2017),-9(5),-52）。抑制这种激酶是几种已获批癌症药物的作用机制基础（DrugBank）。在本教程中，我们使用该激酶的-PDB-结构-3POZ，其与小分子抑制剂-03P-形成复合物，以执行-MD-模拟（PDB:-3POZ）。">EGFR 激酶<strong>表</strong>皮<strong>生</strong>长<strong>因</strong>子<strong>受</strong>体（EGFR）是一个重要的药物靶点，与癌症和炎症有关（<a class="reference external" href="https://en.wikipedia.org/wiki/Epidermal_growth_factor_receptor">Wikipedia</a>）。它是一种跨膜蛋白，具有细胞外受体结构域和细胞内激酶结构域。内源性配体表皮生长因子的结合通过二聚化和自磷酸化激活激酶结构域。激活的激酶结构域随后可以磷酸化下游信号蛋白，触发 DNA 合成和细胞增殖（<a class="reference external" href="https://dx.doi.org/10.3390%2Fcancers9050052">Cancers (Basel) (2017), 9(5), 52</a>）。抑制这种激酶是几种已获批癌症药物的作用机制基础（<a class="reference external" href="https://go.drugbank.com/bio_entities/BE0000767">DrugBank</a>）。在本教程中，我们使用该激酶的 PDB 结构 <strong>3POZ</strong>，其与小分子抑制剂 <strong>03P</strong> 形成复合物，以执行 MD 模拟（<a class="reference external" href="https://www.rcsb.org/structure/3poz">PDB: 3POZ</a>）。<a class="headerlink" href="#EGFR-激酶表皮生长因子受体（EGFR）是一个重要的药物靶点，与癌症和炎症有关（Wikipedia）。它是一种跨膜蛋白，具有细胞外受体结构域和细胞内激酶结构域。内源性配体表皮生长因子的结合通过二聚化和自磷酸化激活激酶结构域。激活的激酶结构域随后可以磷酸化下游信号蛋白，触发-DNA-合成和细胞增殖（Cancers-(Basel)-(2017),-9(5),-52）。抑制这种激酶是几种已获批癌症药物的作用机制基础（DrugBank）。在本教程中，我们使用该激酶的-PDB-结构-3POZ，其与小分子抑制剂-03P-形成复合物，以执行-MD-模拟（PDB:-3POZ）。" title="链接到此标题。">¶</a></h3>
-<p><img alt="3poz_assembly-1.jpeg" src="https://github.com/volkamerlab/teachopencadd/raw/ed3b2b6b655589d71355295af4c89363a63558b9/teachopencadd/talktorials/018_md_simulation/images/3poz_assembly-1.jpeg"/><strong>图 4</strong>：EGFR 激酶结构域与抑制剂 03P 结合的 3POZ 结构（<a class="reference external" href="https://www.rcsb.org/structure/3poz">PDB: 3POZ</a>）。</p>
+<section id="EGFR-激酶">
+<h3 id="EGFR-激酶">EGFR 激酶<a class="headerlink" href="#EGFR-激酶" title="链接到此标题。">¶</a></h3>
+<p><strong>表</strong>皮<strong>生</strong>长<strong>因</strong>子<strong>受</strong>体（EGFR）是一个重要的药物靶点，与癌症和炎症有关（<a class="reference external" href="https://en.wikipedia.org/wiki/Epidermal_growth_factor_receptor">Wikipedia</a>）。它是一种跨膜蛋白，具有细胞外受体结构域和细胞内激酶结构域。内源性配体表皮生长因子的结合会通过二聚化和自磷酸化激活激酶结构域。随后，激活的激酶结构域可以磷酸化下游信号蛋白，从而触发 DNA 合成和细胞增殖（<a class="reference external" href="https://dx.doi.org/10.3390%2Fcancers9050052">Cancers (Basel) (2017), 9(5),
+52</a>）。抑制这种激酶是数种已获批抗癌药物的作用机制基础（<a class="reference external" href="https://go.drugbank.com/bio_entities/BE0000767">DrugBank</a>）。在本教程中，我们使用该激酶的 PDB 结构 <strong>3POZ</strong>，其与小分子抑制剂 <strong>03P</strong> 形成复合物，以执行 MD 模拟（<a class="reference external" href="https://www.rcsb.org/structure/3poz">PDB: 3POZ</a>）。</p>
+<p><img alt="3poz_assembly-1.jpeg" src="https://github.com/volkamerlab/teachopencadd/raw/ed3b2b6b655589d71355295af4c89363a63558b9/teachopencadd/talktorials/018_md_simulation/images/3poz_assembly-1.jpeg"/></p>
+<p><strong>图 4</strong>：EGFR 激酶结构域与抑制剂 03P 结合的 3POZ 结构（<a class="reference external" href="https://www.rcsb.org/structure/3poz">PDB: 3POZ</a>）。</p>
 </section>
 </section>
-<section id="实践现在我们将使用分子动力学引擎-OpenMM-来执行-MD-模拟，这是一个用于分子模拟的高性能工具包。它是开源的，可以用作应用程序或库。我们将把它用作-Python-库。">
-<h2 id="实践现在我们将使用分子动力学引擎-OpenMM-来执行-MD-模拟，这是一个用于分子模拟的高性能工具包。它是开源的，可以用作应用程序或库。我们将把它用作-Python-库。">实践现在我们将使用分子动力学引擎 <a class="reference external" href="https://github.com/openmm/openmm">OpenMM</a> 来执行 MD 模拟，这是一个用于分子模拟的高性能工具包。它是开源的，可以用作应用程序或库。我们将把它用作 Python 库。<a class="headerlink" href="#实践现在我们将使用分子动力学引擎-OpenMM-来执行-MD-模拟，这是一个用于分子模拟的高性能工具包。它是开源的，可以用作应用程序或库。我们将把它用作-Python-库。" title="链接到此标题。">¶</a></h2>
+<section id="实践">
+<h2 id="实践">实践<a class="headerlink" href="#实践" title="链接到此标题。">¶</a></h2>
+<p>现在，我们将使用分子动力学引擎 <a class="reference external" href="https://github.com/openmm/openmm">OpenMM</a> 来进行 MD 模拟，这是一个用于分子模拟的高性能工具包。它是开源的，既可作为应用程序使用，也可作为库使用。我们将把它用作 Python 库。</p>
 <section id="导入依赖">
 <h3 id="导入依赖">导入依赖<a class="headerlink" href="#导入依赖" title="链接到此标题。">¶</a></h3>
 <div class="nbinput nblast docutils container">
@@ -610,8 +673,9 @@ Chem (2016), 59(9), 4035‐4061</a>）。</p>
 </div>
 </div>
 </section>
-<section id="下载-PDB-文件蛋白质数据库（PDB）允许通过-URL-轻松下载文件。">
-<h3 id="下载-PDB-文件蛋白质数据库（PDB）允许通过-URL-轻松下载文件。">下载 PDB 文件蛋白质数据库（<a class="reference external" href="https://www.rcsb.org/">PDB</a>）允许通过 URL 轻松下载文件。<a class="headerlink" href="#下载-PDB-文件蛋白质数据库（PDB）允许通过-URL-轻松下载文件。" title="链接到此标题。">¶</a></h3>
+<section id="下载-PDB-文件">
+<h3 id="下载-PDB-文件">下载 PDB 文件<a class="headerlink" href="#下载-PDB-文件" title="链接到此标题。">¶</a></h3>
+<p>蛋白质数据库（<a class="reference external" href="https://www.rcsb.org/">PDB</a>）允许通过 URL 轻松下载文件。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
@@ -637,8 +701,9 @@ Chem (2016), 59(9), 4035‐4061</a>）。</p>
 </section>
 <section id="准备蛋白质-配体复合物">
 <h3 id="准备蛋白质-配体复合物">准备蛋白质-配体复合物<a class="headerlink" href="#准备蛋白质-配体复合物" title="链接到此标题。">¶</a></h3>
-<section id="蛋白质准备成功模拟的关键部分是正确且完整的系统。从蛋白质数据库检索的晶体结构通常缺少原子（主要是氢），并且可能包含非标准残基。在本教程中，我们将使用-Python-包-PDBFixer-来准备蛋白质结构。然而，共结晶的配体不能由-PDBFixer-很好地处理，因此将单独准备。">
-<h4 id="蛋白质准备成功模拟的关键部分是正确且完整的系统。从蛋白质数据库检索的晶体结构通常缺少原子（主要是氢），并且可能包含非标准残基。在本教程中，我们将使用-Python-包-PDBFixer-来准备蛋白质结构。然而，共结晶的配体不能由-PDBFixer-很好地处理，因此将单独准备。">蛋白质准备成功模拟的关键部分是正确且完整的系统。从蛋白质数据库检索的晶体结构通常缺少原子（主要是氢），并且可能包含非标准残基。在本教程中，我们将使用 Python 包 <a class="reference external" href="https://github.com/openmm/pdbfixer">PDBFixer</a> 来准备蛋白质结构。然而，共结晶的配体不能由 <a class="reference external" href="https://github.com/openmm/pdbfixer">PDBFixer</a> 很好地处理，因此将单独准备。<a class="headerlink" href="#蛋白质准备成功模拟的关键部分是正确且完整的系统。从蛋白质数据库检索的晶体结构通常缺少原子（主要是氢），并且可能包含非标准残基。在本教程中，我们将使用-Python-包-PDBFixer-来准备蛋白质结构。然而，共结晶的配体不能由-PDBFixer-很好地处理，因此将单独准备。" title="链接到此标题。">¶</a></h4>
+<section id="蛋白质准备">
+<h4 id="蛋白质准备">蛋白质准备<a class="headerlink" href="#蛋白质准备" title="链接到此标题。">¶</a></h4>
+<p>成功模拟的关键之一是获得正确且完整的系统。从蛋白质数据库检索到的晶体结构常常缺失原子（主要是氢原子），还可能包含非标准残基。在本教程中，我们将使用 Python 包 <a class="reference external" href="https://github.com/openmm/pdbfixer">PDBFixer</a> 来准备蛋白质结构。然而，共结晶的配体不能被 <a class="reference external" href="https://github.com/openmm/pdbfixer">PDBFixer</a> 很好地处理，因此将单独准备。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
@@ -704,8 +769,8 @@ Chem (2016), 59(9), 4035‐4061</a>）。</p>
 </section>
 <section id="配体准备">
 <h4 id="配体准备">配体准备<a class="headerlink" href="#配体准备" title="链接到此标题。">¶</a></h4>
-<p>准备完蛋白质后，我们将注意力转向配体。同样，我们需要添加氢原子，但还需要确保键级正确分配，因为某些 PDB 条目可能包含错误。我们使用 Python 包 <a class="reference external" href="https://github.com/rdkit/rdkit">RDKit</a>，一个开源化学信息学库。我们将通过 SMILES 字符串向 <a class="reference external" href="https://github.com/rdkit/rdkit">RDKit</a> 提供正确的质子化状态和键级。每个共结晶配体的未带电异构 SMILES 字符串可以在其各自的 <a class="reference external" href="https://www.rcsb.org">PDB</a> 条目中找到。PDB 条目 <a class="reference external" href="https://www.rcsb.org/structure/3poz">3POZ</a> 的配体名称是
-<a class="reference external" href="https://www.rcsb.org/ligand/03P">03P</a>。如果配体可能以其带电形式或特定互变异构体结合，则这些特征需要合并到 SMILES 字符串中。</p>
+<p>准备完蛋白质后，我们将注意力转向配体。同样，我们需要添加氢原子，但还需要确保键级被正确指定，因为某些 PDB 条目可能包含错误。我们使用 Python 包 <a class="reference external" href="https://github.com/rdkit/rdkit">RDKit</a>，这是一个开源的化学信息学库。 我们将通过 SMILES 字符串向 <a class="reference external" href="https://github.com/rdkit/rdkit">RDKit</a> 提供正确的质子化状态和键级。每个共结晶配体的未带电异构 SMILES 字符串可以在其各自的 <a class="reference external" href="https://www.rcsb.org">PDB</a> 条目中找到。PDB 条目 <a class="reference external" href="https://www.rcsb.org/structure/3poz">3POZ</a> 的配体名称是
+<a class="reference external" href="https://www.rcsb.org/ligand/03P">03P</a>。如果配体可能以其带电形式或特定的互变异构体结合，则这些特征需要纳入 SMILES 字符串中。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
@@ -766,7 +831,7 @@ Chem (2016), 59(9), 4035‐4061</a>）。</p>
 </pre></div>
 </div>
 </div>
-<p>调用此函数并使用从 PDB 条目 <a class="reference external" href="https://www.rcsb.org/ligand/03P">03P</a> 获取的异构 SMILES 字符串，将返回正确准备的配体。打印出原始配体和准备后配体的 2D 表示以供检查。</p>
+<p>调用该函数并传入从 PDB 条目 <a class="reference external" href="https://www.rcsb.org/ligand/03P">03P</a> 获取的异构 SMILES 字符串，将返回正确制备的配体。同时会打印出原始配体和制备后配体的 2D 表示供检查。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
@@ -793,8 +858,10 @@ Chem (2016), 59(9), 4035‐4061</a>）。</p>
 </div>
 </div>
 </section>
-<section id="合并蛋白质与配体下一步，我们想要使用-Python-包-MDTraj-合并准备好的蛋白质和配体结构。MDTraj-可以处理准备好的蛋白质，它当前是一个-PDBFixer-分子，这种格式具有与-OpenMM-Modeller-拓扑和位置类似且通常可互换的拓扑和原子位置。然而，对于配体，我们需要进行多次转换，因为它当前是一个-RDKit-分子。">
-<h4 id="合并蛋白质与配体下一步，我们想要使用-Python-包-MDTraj-合并准备好的蛋白质和配体结构。MDTraj-可以处理准备好的蛋白质，它当前是一个-PDBFixer-分子，这种格式具有与-OpenMM-Modeller-拓扑和位置类似且通常可互换的拓扑和原子位置。然而，对于配体，我们需要进行多次转换，因为它当前是一个-RDKit-分子。">合并蛋白质与配体下一步，我们想要使用 Python 包 <a class="reference external" href="https://github.com/mdtraj/mdtraj">MDTraj</a> 合并准备好的蛋白质和配体结构。<a class="reference external" href="https://github.com/mdtraj/mdtraj">MDTraj</a> 可以处理准备好的蛋白质，它当前是一个 <a class="reference external" href="https://github.com/openmm/pdbfixer">PDBFixer</a> 分子，这种格式具有与 <a class="reference external" href="http://docs.openmm.org/latest/userguide/application.html#model-building-and-editing">OpenMM Modeller</a> 拓扑和位置类似且通常可互换的拓扑和原子位置。然而，对于配体，我们需要进行多次转换，因为它当前是一个 <a class="reference external" href="https://github.com/rdkit/rdkit">RDKit</a> 分子。<a class="headerlink" href="#合并蛋白质与配体下一步，我们想要使用-Python-包-MDTraj-合并准备好的蛋白质和配体结构。MDTraj-可以处理准备好的蛋白质，它当前是一个-PDBFixer-分子，这种格式具有与-OpenMM-Modeller-拓扑和位置类似且通常可互换的拓扑和原子位置。然而，对于配体，我们需要进行多次转换，因为它当前是一个-RDKit-分子。" title="链接到此标题。">¶</a></h4>
+<section id="合并蛋白质与配体">
+<h4 id="合并蛋白质与配体">合并蛋白质与配体<a class="headerlink" href="#合并蛋白质与配体" title="链接到此标题。">¶</a></h4>
+<p>下一步，我们希望使用 Python 包 <a class="reference external" href="https://github.com/mdtraj/mdtraj">MDTraj</a> 合并制备好的蛋白质和配体结构。<a class="reference external" href="https://github.com/mdtraj/mdtraj">MDTraj</a> 可以处理制备后的蛋白质；它目前是一个 <a class="reference external" href="https://github.com/openmm/pdbfixer">PDBFixer</a> 分子，这种格式的拓扑和原子位置与 <a class="reference external" href="http://docs.openmm.org/latest/userguide/application.html#model-building-and-editing">OpenMM Modeller</a> 的拓扑和位置相似，通常可以互换。然而，对于配体，我们需要进行数次转换，因为它目前是一个
+<a class="reference external" href="https://github.com/rdkit/rdkit">RDKit</a> 分子。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
@@ -856,7 +923,7 @@ Chem (2016), 59(9), 4035‐4061</a>）。</p>
 </pre></div>
 </div>
 </div>
-<p>现在蛋白质和配体都处于 <a class="reference external" href="https://github.com/openmm/openmm">OpenMM</a> 类似格式，可以通过 <a class="reference external" href="https://github.com/mdtraj/mdtraj">MDTraj</a> 合并。</p>
+<p>现在，蛋白质和配体都处于类 <a class="reference external" href="https://github.com/openmm/openmm">OpenMM</a> 格式，可以用 <a class="reference external" href="https://github.com/mdtraj/mdtraj">MDTraj</a> 合并了。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
 </pre></div>
@@ -934,10 +1001,13 @@ Complex topology has 5561 atoms.
 </div>
 </section>
 </section>
-<section id="MD-模拟设置现在我们可以使用准备好的复合物来设置-MD-模拟。">
-<h3 id="MD-模拟设置现在我们可以使用准备好的复合物来设置-MD-模拟。">MD 模拟设置现在我们可以使用准备好的复合物来设置 MD 模拟。<a class="headerlink" href="#MD-模拟设置现在我们可以使用准备好的复合物来设置-MD-模拟。" title="链接到此标题。">¶</a></h3>
-<section id="力场常见的力场如-AMBER-具有氨基酸、核酸、水和离子的参数，通常提供多种选项供根据目标选择。我们使用随-OpenMM-提供的-amber14-all.xml-力场文件，其中包含蛋白质、DNA、RNA-和脂质的参数。对于溶剂化，我们使用标准的三位点水模型-TIP3P。然而，配体的参数不包括在内。为了生成这些参数，我们可以使用通用-AMBER-力场-（GAFF），它在-Python-包-OpenMM-Forcefields-中实现。以下函数生成一个包含标准-AMBER-参数的力场对象，并在需要时额外包含一个小分子的参数。">
-<h4 id="力场常见的力场如-AMBER-具有氨基酸、核酸、水和离子的参数，通常提供多种选项供根据目标选择。我们使用随-OpenMM-提供的-amber14-all.xml-力场文件，其中包含蛋白质、DNA、RNA-和脂质的参数。对于溶剂化，我们使用标准的三位点水模型-TIP3P。然而，配体的参数不包括在内。为了生成这些参数，我们可以使用通用-AMBER-力场-（GAFF），它在-Python-包-OpenMM-Forcefields-中实现。以下函数生成一个包含标准-AMBER-参数的力场对象，并在需要时额外包含一个小分子的参数。">力场常见的力场如 AMBER 具有氨基酸、核酸、水和离子的参数，通常提供多种选项供根据目标选择。我们使用随 OpenMM 提供的 <code class="docutils literal notranslate"><span class="pre">amber14-all.xml</span></code> 力场文件，其中包含蛋白质、DNA、RNA 和脂质的参数。对于溶剂化，我们使用标准的三位点<a class="reference external" href="https://en.wikipedia.org/wiki/Water_model">水模型</a> <a class="reference external" href="https://aip.scitation.org/doi/10.1063/1.445869">TIP3P</a>。然而，配体的参数不包括在内。为了生成这些参数，我们可以使用<strong>通</strong>用 <strong>AMBER</strong> <strong>力</strong>场 （<a class="reference external" href="http://ambermd.org/antechamber/gaff.html">GAFF</a>），它在 Python 包 <a class="reference external" href="https://github.com/openmm/openmmforcefields">OpenMM Forcefields</a> 中实现。以下函数生成一个包含标准 AMBER 参数的力场对象，并在需要时额外包含一个小分子的参数。<a class="headerlink" href="#力场常见的力场如-AMBER-具有氨基酸、核酸、水和离子的参数，通常提供多种选项供根据目标选择。我们使用随-OpenMM-提供的-amber14-all.xml-力场文件，其中包含蛋白质、DNA、RNA-和脂质的参数。对于溶剂化，我们使用标准的三位点水模型-TIP3P。然而，配体的参数不包括在内。为了生成这些参数，我们可以使用通用-AMBER-力场-（GAFF），它在-Python-包-OpenMM-Forcefields-中实现。以下函数生成一个包含标准-AMBER-参数的力场对象，并在需要时额外包含一个小分子的参数。" title="链接到此标题。">¶</a></h4>
+<section id="MD-模拟设置">
+<h3 id="MD-模拟设置">MD 模拟设置<a class="headerlink" href="#MD-模拟设置" title="链接到此标题。">¶</a></h3>
+<p>现在我们可以使用准备好的复合物来设置 MD 模拟。</p>
+<section id="id16">
+<h4 id="id16">力场<a class="headerlink" href="#id16" title="链接到此标题。">¶</a></h4>
+<p>AMBER 等常见力场包含氨基酸、核酸、水和离子的参数，通常会根据您的目标提供若干可选项。我们使用随 OpenMM 提供的 <code class="docutils literal notranslate"><span class="pre">amber14-all.xml</span></code> 力场文件，其中包含蛋白质、DNA、RNA 和脂质的参数。对于溶剂化，我们使用标准的三位点<a class="reference external" href="https://en.wikipedia.org/wiki/Water_model">水模型</a> <a class="reference external" href="https://aip.scitation.org/doi/10.1063/1.445869">TIP3P</a>。</p>
+<p>然而，配体的参数并未包含在内。为了生成这些参数，我们可以使用<strong>通</strong>用 <strong>AMBER</strong> <strong>力</strong>场（<a class="reference external" href="http://ambermd.org/antechamber/gaff.html">GAFF</a>），它在 Python 包 <a class="reference external" href="https://github.com/openmm/openmmforcefields">OpenMM Forcefields</a> 中实现。下面的函数会生成一个包含标准 AMBER 参数的力场对象，并在需要时额外包含小分子的参数。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
 </pre></div>
@@ -986,7 +1056,10 @@ Complex topology has 5561 atoms.
 </section>
 <section id="系统">
 <h4 id="系统">系统<a class="headerlink" href="#系统" title="链接到此标题。">¶</a></h4>
-<p>使用我们配置好的力场，我们现在可以使用 <a class="reference external" href="http://docs.openmm.org/latest/userguide/application.html#model-building-and-editing">OpenMM Modeller</a> 类创建 MD 环境，即一个包含复合物并填充溶剂的模拟盒。标准溶剂是含有指定量离子的水。盒子的尺寸可以通过多种方式确定。我们使用 padding 来定义它，这会产生一个立方体盒子，其尺寸取决于复合物的最大维度。&gt; 注意：此步骤可能需要很长时间（数分钟），具体取决于您的硬件。</p>
+<p>使用配置好的力场，我们现在可以用 <a class="reference external" href="http://docs.openmm.org/latest/userguide/application.html#model-building-and-editing">OpenMM Modeller</a> 类创建 MD 环境，即一个包含复合物并填充了溶剂的模拟盒。标准溶剂是含有一定量离子的水。盒子的尺寸可以通过多种方式确定。我们通过 padding 来定义它，这会生成一个立方体盒子，其尺寸取决于复合物的最大边长。</p>
+<blockquote>
+<div><p>注意：这一步可能需要很长时间，视硬件不同，可能要数分钟。</p>
+</div></blockquote>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
@@ -996,8 +1069,8 @@ Complex topology has 5561 atoms.
 </pre></div>
 </div>
 </div>
-<p>有了我们的溶剂化系统和力场，我们最终可以创建一个 <a class="reference external" href="http://docs.openmm.org/development/api-python/generated/openmm.openmm.System.html#openmm.openmm.System">OpenMM System</a> 并设置模拟。除了系统之外，模拟还需要一个积分器。<a class="reference external" href="http://docs.openmm.org/development/api-python/library.html#integrators">OpenMM Integrator</a> 定义了通过积分运动方程来模拟系统的方法。所选的 <strong>Langevin 积分器</strong> 使用 Langevin 方程。所有不同类型积分器的列表可以在 <a class="reference external" href="http://docs.openmm.org/development/api-python/library.html#integrators">OpenMM
-文档</a> 中找到。要深入了解 <strong>Langevin 积分器</strong>，我们建议阅读关于 Langevin 方程的内容，例如在 <a class="reference external" href="https://en.wikipedia.org/wiki/Langevin_equation">Wikipedia</a> 上。</p>
+<p>有了溶剂化系统和力场，我们最终可以创建一个 <a class="reference external" href="http://docs.openmm.org/development/api-python/generated/openmm.openmm.System.html#openmm.openmm.System">OpenMM System</a> 并设置模拟。 除系统之外，模拟还需要一个积分器。<a class="reference external" href="http://docs.openmm.org/development/api-python/library.html#integrators">OpenMM Integrator</a> 定义了通过积分运动方程来模拟系统的方法。我们选择的 <strong>Langevin 积分器</strong> 使用 Langevin 方程。所有不同类型积分器的列表可在 <a class="reference external" href="http://docs.openmm.org/development/api-python/library.html#integrators">OpenMM
+文档</a> 中找到。若想进一步了解 <strong>Langevin 积分器</strong>，我们建议阅读关于 Langevin 方程的资料，例如 <a class="reference external" href="https://en.wikipedia.org/wiki/Langevin_equation">Wikipedia</a>。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
@@ -1013,8 +1086,9 @@ Complex topology has 5561 atoms.
 </div>
 </section>
 </section>
-<section id="执行-MD-模拟现在一切都已设置好，我们可以执行模拟了。我们需要设置起始位置并最小化系统的能量，以获得低能量的起始构象，这对于减少因严重原子碰撞而导致模拟失败的可能性很重要。能量最小化的系统将被保存。">
-<h3 id="执行-MD-模拟现在一切都已设置好，我们可以执行模拟了。我们需要设置起始位置并最小化系统的能量，以获得低能量的起始构象，这对于减少因严重原子碰撞而导致模拟失败的可能性很重要。能量最小化的系统将被保存。">执行 MD 模拟现在一切都已设置好，我们可以执行模拟了。我们需要设置起始位置并最小化系统的能量，以获得低能量的起始构象，这对于减少因严重原子碰撞而导致模拟失败的可能性很重要。能量最小化的系统将被保存。<a class="headerlink" href="#执行-MD-模拟现在一切都已设置好，我们可以执行模拟了。我们需要设置起始位置并最小化系统的能量，以获得低能量的起始构象，这对于减少因严重原子碰撞而导致模拟失败的可能性很重要。能量最小化的系统将被保存。" title="链接到此标题。">¶</a></h3>
+<section id="执行-MD-模拟">
+<h3 id="执行-MD-模拟">执行 MD 模拟<a class="headerlink" href="#执行-MD-模拟" title="链接到此标题。">¶</a></h3>
+<p>现在一切就绪，我们可以执行模拟了。我们需要设置起始位置并最小化系统的能量，以获得低能量的起始构型，这对于降低因严重原子碰撞而导致模拟失败的可能性很重要。能量最小化后的系统会被保存。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
@@ -1030,7 +1104,8 @@ Complex topology has 5561 atoms.
 </pre></div>
 </div>
 </div>
-<p>一旦最小化完成，我们就可以执行 MD 模拟。在本教程中，我们将进行一个简短的模拟以作说明。用于研究目的的模拟跨越数纳秒，甚至达到微秒。我们将仅模拟 100 ps 的分子动力学，对应每步 2 fs 的 50k 步。我们每 10 ps（5000 步）保存分子”快照”，总共 10 帧。结果保存在 .xtc 文件中，其中包含所有原子在给定时间点的坐标。结合之前写入的能量最小化系统的 PDB 文件，它为我们提供了后续分析所需的所有信息。<strong>注意</strong>：如果不在 Google Colab 上运行，本教程将仅生成 20 fs 的轨迹。但是，如果您有可用的 GPU，也可以增加模拟时间。</p>
+<p>最小化完成后，我们就可以执行 MD 模拟了。在本教程中，我们将进行一段简短的模拟用于演示。用于研究目的的模拟会持续数纳秒，甚至达微秒。我们将仅模拟 100 ps 的分子动力学，对应 50k 步、每步 2 fs。我们每 10 ps（5000 步）保存一次分子“快照”，共 10 帧。结果保存在 .xtc 文件中，该文件包含给定时间点所有原子的坐标。再结合之前写入的能量最小化系统的 PDB 文件，便提供了后续分析所需的全部信息。</p>
+<p><strong>注意</strong>：如果不在 Google Colab 上运行，本教程只会生成 20 fs 的轨迹。不过，如果您有性能良好的 GPU，也可以增加模拟时间。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
@@ -1064,7 +1139,8 @@ Complex topology has 5561 atoms.
 </pre></div>
 </div>
 </div>
-<p>系统中所有粒子的速度从给定温度下的分布中随机选择。我们选择 300 开尔文，这比室温高出几度。生成一个随机种子，但也可以明确指定以重现结果。然后通过执行之前定义的步数来进行模拟。</p>
+<p>系统中所有粒子的速度均从给定温度下的分布中随机选取。我们选择 300 开尔文，比室温高出几度。 会生成一个随机种子，但也可以显式指定以重现结果。</p>
+<p>然后，按照前面定义的步数执行模拟。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
@@ -1112,8 +1188,9 @@ True
 </pre></div></div>
 </div>
 </section>
-<section id="下载结果如果您在-Google-Colab-上运行，可以执行以下单元格来下载-MD-模拟结果。">
-<h3 id="下载结果如果您在-Google-Colab-上运行，可以执行以下单元格来下载-MD-模拟结果。">下载结果如果您在 Google Colab 上运行，可以执行以下单元格来下载 MD 模拟结果。<a class="headerlink" href="#下载结果如果您在-Google-Colab-上运行，可以执行以下单元格来下载-MD-模拟结果。" title="链接到此标题。">¶</a></h3>
+<section id="下载结果">
+<h3 id="下载结果">下载结果<a class="headerlink" href="#下载结果" title="链接到此标题。">¶</a></h3>
+<p>如果您在 Google Colab 上运行，可以执行以下单元格来下载 MD 模拟结果。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
@@ -1126,16 +1203,31 @@ True
 </div>
 </section>
 </section>
-<section id="讨论我们已成功执行了蛋白质-配体复合物的-MD-模拟。然而，我们仅模拟了相当短的时间，以保持教程的执行时间较短。要解决药物设计中的关键问题，通常需要更长的模拟。MD-模拟的计算成本仍然过高，无法用于此目的。因此，人们开发了所谓的增强采样方法，旨在加速构象采样。一些最常用的方法在下面的延伸阅读部分讨论。此外，我们没有包括平衡步骤，该步骤通常用于在开始模拟前将系统从-0-K-缓慢加热到-300-K，并且在模拟包括脂质双层的更敏感系统时可能很重要。配体和蛋白质的质子化是分开进行的，这是次优的，因为蛋白质残基和配体的质子化状态相互影响。然而，我们没有找到满足所有要求的免费开源解决方案。非常欢迎建议！如果您想学习如何可视化和分析轨迹，可以参考本仓库中的教程-T020。">
-<h2 id="讨论我们已成功执行了蛋白质-配体复合物的-MD-模拟。然而，我们仅模拟了相当短的时间，以保持教程的执行时间较短。要解决药物设计中的关键问题，通常需要更长的模拟。MD-模拟的计算成本仍然过高，无法用于此目的。因此，人们开发了所谓的增强采样方法，旨在加速构象采样。一些最常用的方法在下面的延伸阅读部分讨论。此外，我们没有包括平衡步骤，该步骤通常用于在开始模拟前将系统从-0-K-缓慢加热到-300-K，并且在模拟包括脂质双层的更敏感系统时可能很重要。配体和蛋白质的质子化是分开进行的，这是次优的，因为蛋白质残基和配体的质子化状态相互影响。然而，我们没有找到满足所有要求的免费开源解决方案。非常欢迎建议！如果您想学习如何可视化和分析轨迹，可以参考本仓库中的教程-T020。">讨论我们已成功执行了蛋白质-配体复合物的 MD 模拟。然而，我们仅模拟了相当短的时间，以保持教程的执行时间较短。要解决药物设计中的关键问题，通常需要更长的模拟。MD 模拟的计算成本仍然过高，无法用于此目的。因此，人们开发了所谓的增强采样方法，旨在加速构象采样。一些最常用的方法在下面的<strong>延伸阅读</strong>部分讨论。此外，我们没有包括平衡步骤，该步骤通常用于在开始模拟前将系统从 0 K 缓慢加热到 300 K，并且在模拟包括脂质双层的更敏感系统时可能很重要。配体和蛋白质的质子化是分开进行的，这是次优的，因为蛋白质残基和配体的质子化状态相互影响。然而，我们没有找到满足所有要求的免费开源解决方案。非常欢迎建议！如果您想学习如何可视化和分析轨迹，可以参考本仓库中的<strong>教程 T020</strong>。<a class="headerlink" href="#讨论我们已成功执行了蛋白质-配体复合物的-MD-模拟。然而，我们仅模拟了相当短的时间，以保持教程的执行时间较短。要解决药物设计中的关键问题，通常需要更长的模拟。MD-模拟的计算成本仍然过高，无法用于此目的。因此，人们开发了所谓的增强采样方法，旨在加速构象采样。一些最常用的方法在下面的延伸阅读部分讨论。此外，我们没有包括平衡步骤，该步骤通常用于在开始模拟前将系统从-0-K-缓慢加热到-300-K，并且在模拟包括脂质双层的更敏感系统时可能很重要。配体和蛋白质的质子化是分开进行的，这是次优的，因为蛋白质残基和配体的质子化状态相互影响。然而，我们没有找到满足所有要求的免费开源解决方案。非常欢迎建议！如果您想学习如何可视化和分析轨迹，可以参考本仓库中的教程-T020。" title="链接到此标题。">¶</a></h2>
+<section id="讨论">
+<h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
+<div class="line-block">
+<div class="line">我们已经成功对蛋白质-配体复合物执行了 MD 模拟。然而，我们只模拟了相当短的时间，以保持本教程的执行时间较短。要解决药物设计中的关键问题，通常需要更长的模拟。</div>
+<div class="line">MD 模拟的计算成本仍然太高，无法用于这一目的。因此，人们开发了所谓的增强采样方法，旨在加速构象采样。下面<strong>延伸阅读</strong>部分讨论了一些最常见的方法。</div>
+<div class="line">此外，我们没有包含平衡步骤；该步骤通常用于在开始模拟前将系统从 0 K 缓慢加热到 300 K，并且在模拟包括脂质双分子层在内的更敏感系统时可能很重要。配体和蛋白质的质子化是分别进行的，这并不理想，因为蛋白质残基和配体的质子化状态会相互影响。然而，我们没有找到满足所有要求的免费开源解决方案。非常欢迎提出建议！</div>
+<div class="line">如果您想学习如何对轨迹进行可视化和分析，可以参考本仓库中的<strong>教程 T020</strong>。</div>
+</div>
 </section>
-<section id="测验*-AMBER-力场考虑了哪些分子间和分子内力？您能想到哪些力没有被考虑吗？*-使用相同参数运行本教程两次，您会期望看到完全相同的模拟结果吗？*-尝试对一个没有配体的蛋白质进行短时间（10ps，每-1ps-快照）的模拟。您可以在-PDB-上找到各种结构，或者使用-EGFR-激酶并移除配体。">
-<h2 id="测验*-AMBER-力场考虑了哪些分子间和分子内力？您能想到哪些力没有被考虑吗？*-使用相同参数运行本教程两次，您会期望看到完全相同的模拟结果吗？*-尝试对一个没有配体的蛋白质进行短时间（10ps，每-1ps-快照）的模拟。您可以在-PDB-上找到各种结构，或者使用-EGFR-激酶并移除配体。">测验* AMBER 力场考虑了哪些分子间和分子内力？您能想到哪些力没有被考虑吗？* 使用相同参数运行本教程两次，您会期望看到完全相同的模拟结果吗？* 尝试对一个没有配体的蛋白质进行短时间（10ps，每 1ps 快照）的模拟。您可以在 <a class="reference external" href="https://www.rcsb.org/">PDB</a> 上找到各种结构，或者使用 EGFR 激酶并移除配体。<a class="headerlink" href="#测验*-AMBER-力场考虑了哪些分子间和分子内力？您能想到哪些力没有被考虑吗？*-使用相同参数运行本教程两次，您会期望看到完全相同的模拟结果吗？*-尝试对一个没有配体的蛋白质进行短时间（10ps，每-1ps-快照）的模拟。您可以在-PDB-上找到各种结构，或者使用-EGFR-激酶并移除配体。" title="链接到此标题。">¶</a></h2>
+<section id="测验">
+<h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>
+<ul class="simple">
+<li><p>AMBER 力场考虑了哪些分子间和分子内力？您能想到哪些未被考虑的力吗？</p></li>
+<li><p>如果用相同的参数运行本教程两次，您期望得到完全相同的模拟结果吗？</p></li>
+<li><p>尝试对一个没有配体的蛋白质进行短时间模拟（10 ps，每 1 ps 保存一个快照）。您可以在 <a class="reference external" href="https://www.rcsb.org/">PDB</a> 上找到各种各样的结构，或者使用 EGFR 激酶并移除配体。</p></li>
+</ul>
 </section>
 <section id="延伸阅读">
 <h2 id="延伸阅读">延伸阅读<a class="headerlink" href="#延伸阅读" title="链接到此标题。">¶</a></h2>
-<section id="增强采样方法理论上，无偏的-MD-模拟应该能够模拟药物分子及其大分子靶标的结合和解离事件。然而，结合和解离事件的时间尺度在毫秒到秒的范围内。增强采样方法旨在加速构象采样（J-Med-Chem.-2016,-59(9),-4035-61）。其中一种是自由能微扰（FEP）（也称为炼金术自由能计算），它计算从状态-A-到另一个状态-B-时的自由能差。它通常用于先导化合物优化中，以评估配体的微小修改，这些修改可能会增强对目标靶标的结合亲和力。通过模拟几个中间（%22炼金术%22）状态，状态-A-的配体逐渐转变为状态-B-的配体（alchemistry）。另一种自由能计算技术是伞形采样（US）。US-通过使用能量偏倚执行分阶段模拟，强制沿集体变量（CV）进行采样。偏倚通常采用谐振势的形式，因此称为%22伞形%22。其目标是对沿-CV-的高能区域进行采样。然而，在药物设计中的应用受到高计算成本的限制。相比之下，受控-MD（SMD）采用不同的方法：它对系统施加外力。这些力是时间依赖性的，并促进配体从靶标上解离。SMD-计算施加在系统上的最终力。然后可以使用解离力谱来筛选对接计算得到的命中化合物，并区分活性分子和非活性分子。">
-<h3 id="增强采样方法理论上，无偏的-MD-模拟应该能够模拟药物分子及其大分子靶标的结合和解离事件。然而，结合和解离事件的时间尺度在毫秒到秒的范围内。增强采样方法旨在加速构象采样（J-Med-Chem.-2016,-59(9),-4035-61）。其中一种是自由能微扰（FEP）（也称为炼金术自由能计算），它计算从状态-A-到另一个状态-B-时的自由能差。它通常用于先导化合物优化中，以评估配体的微小修改，这些修改可能会增强对目标靶标的结合亲和力。通过模拟几个中间（%22炼金术%22）状态，状态-A-的配体逐渐转变为状态-B-的配体（alchemistry）。另一种自由能计算技术是伞形采样（US）。US-通过使用能量偏倚执行分阶段模拟，强制沿集体变量（CV）进行采样。偏倚通常采用谐振势的形式，因此称为%22伞形%22。其目标是对沿-CV-的高能区域进行采样。然而，在药物设计中的应用受到高计算成本的限制。相比之下，受控-MD（SMD）采用不同的方法：它对系统施加外力。这些力是时间依赖性的，并促进配体从靶标上解离。SMD-计算施加在系统上的最终力。然后可以使用解离力谱来筛选对接计算得到的命中化合物，并区分活性分子和非活性分子。">增强采样方法理论上，无偏的 MD 模拟应该能够模拟药物分子及其大分子靶标的结合和解离事件。然而，结合和解离事件的时间尺度在毫秒到秒的范围内。增强采样方法旨在加速构象采样（<a class="reference external" href="https://doi.org/10.1021/acs.jmedchem.5b01684">J Med Chem. 2016, 59(9), 4035-61</a>）。其中一种是<strong>自由能微扰（FEP）</strong>（也称为炼金术自由能计算），它计算从状态 A 到另一个状态 B 时的自由能差。它通常用于先导化合物优化中，以评估配体的微小修改，这些修改可能会增强对目标靶标的结合亲和力。通过模拟几个中间（”炼金术”）状态，状态 A 的配体逐渐转变为状态 B 的配体（<a class="reference external" href="http://www.alchemistry.org/wiki/Main_Page">alchemistry</a>）。另一种自由能计算技术是<strong>伞形采样（US）</strong>。US 通过使用能量偏倚执行分阶段模拟，强制沿集体变量（CV）进行采样。偏倚通常采用谐振势的形式，因此称为”伞形”。其目标是对沿 CV 的高能区域进行采样。然而，在药物设计中的应用受到高计算成本的限制。相比之下，<strong>受控 MD（SMD）</strong>采用不同的方法：它对系统施加外力。这些力是时间依赖性的，并促进配体从靶标上解离。SMD 计算施加在系统上的最终力。然后可以使用解离力谱来筛选对接计算得到的命中化合物，并区分活性分子和非活性分子。<a class="headerlink" href="#增强采样方法理论上，无偏的-MD-模拟应该能够模拟药物分子及其大分子靶标的结合和解离事件。然而，结合和解离事件的时间尺度在毫秒到秒的范围内。增强采样方法旨在加速构象采样（J-Med-Chem.-2016,-59(9),-4035-61）。其中一种是自由能微扰（FEP）（也称为炼金术自由能计算），它计算从状态-A-到另一个状态-B-时的自由能差。它通常用于先导化合物优化中，以评估配体的微小修改，这些修改可能会增强对目标靶标的结合亲和力。通过模拟几个中间（%22炼金术%22）状态，状态-A-的配体逐渐转变为状态-B-的配体（alchemistry）。另一种自由能计算技术是伞形采样（US）。US-通过使用能量偏倚执行分阶段模拟，强制沿集体变量（CV）进行采样。偏倚通常采用谐振势的形式，因此称为%22伞形%22。其目标是对沿-CV-的高能区域进行采样。然而，在药物设计中的应用受到高计算成本的限制。相比之下，受控-MD（SMD）采用不同的方法：它对系统施加外力。这些力是时间依赖性的，并促进配体从靶标上解离。SMD-计算施加在系统上的最终力。然后可以使用解离力谱来筛选对接计算得到的命中化合物，并区分活性分子和非活性分子。" title="链接到此标题。">¶</a></h3>
+<section id="增强采样方法">
+<h3 id="增强采样方法">增强采样方法<a class="headerlink" href="#增强采样方法" title="链接到此标题。">¶</a></h3>
+<p>理论上，无偏的 MD 模拟应当能够模拟药物分子与其大分子靶标的结合与解离事件。然而，结合与解离事件的时间尺度处于毫秒到秒的范围内。增强采样方法旨在加速构象采样（<a class="reference external" href="https://doi.org/10.1021/acs.jmedchem.5b01684">J Med Chem. 2016, 59(9), 4035-61</a>）。</p>
+<p>其中之一是<strong>自由能微扰（FEP）</strong>（也称为炼金术自由能计算），它计算从状态 A 到状态 B 时的自由能差。它常被用于先导化合物优化，以评估配体上的微小修饰——这些修饰可能提高对目标靶标的结合亲和力。状态 A 的配体通过模拟若干中间（“炼金术”）状态，逐步转化为状态 B 的配体（<a class="reference external" href="http://www.alchemistry.org/wiki/Main_Page">alchemistry</a>）。</p>
+<p>另一种自由能计算技术是<strong>伞形采样（US）</strong>。US 通过执行带有能量偏置的分阶段模拟，强制沿集体变量（CV）进行采样。偏置通常采用谐振势的形式，因此有“伞形”之称。其目标是采样沿 CV 的高能区域。然而，由于计算成本高昂，它在药物设计中的应用受到限制。</p>
+<p>相比之下，<strong>受控 MD（SMD）</strong>采用不同的方法：它对系统施加外力。这些力是时间依赖性的，有助于配体从靶标上解离。SMD 计算施加在系统上的最终力。随后，解离力谱可用于筛选对接计算得到的命中化合物，并区分活性分子和非活性分子。</p>
 </section>
 </section>
 </section>

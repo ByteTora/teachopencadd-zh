@@ -8,10 +8,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://projects.volkamerlab.org/teachopencadd/talktorials/T020_md_analysis.html" />
 <meta property="og:site_name" content="TeachOpenCADD" />
-<meta property="og:description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Franziska Fritz, CADD 研讨课 2018, Charité/FU Berlin, Fiorella Ruggiu, 2019, Volkamer 实验室, Charité, Jaime Rodríguez-Guerra, 2020, Volkamer 实验室, Charité, Talia B. Kimber, 2021, Volkamer 实验室, Charité, Dominique Sydow, 202..." />
+<meta property="og:description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。 作者： Mareike Leja, 2020/21, 实习于 Volkamer 实验室, Charité, David Schaller, 2020/21, Volkamer 实验室, Charité, Andrea Volkamer, 2021, Volkamer 实验室, Charité. 本教程目标: 在本教程中，我们将介绍分子动力学（MD）模拟的分析方法。所介绍的方法包括动画可视化、结构比对、RMSD 计算以及选定的原子距离和氢键分析。 请注意，我们将使用在 ..." />
 <meta property="og:image" content="https://raw.githubusercontent.com/volkamerlab/teachopencadd/master/docs/_static/images/TeachOpenCADD_topics.png" />
 <meta property="og:image:alt" content="TeachOpenCADD" />
-<meta name="description" content="注： 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。 作者： Franziska Fritz, CADD 研讨课 2018, Charité/FU Berlin, Fiorella Ruggiu, 2019, Volkamer 实验室, Charité, Jaime Rodríguez-Guerra, 2020, Volkamer 实验室, Charité, Talia B. Kimber, 2021, Volkamer 实验室, Charité, Dominique Sydow, 202..." />
+<meta name="description" content="注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。 作者： Mareike Leja, 2020/21, 实习于 Volkamer 实验室, Charité, David Schaller, 2020/21, Volkamer 实验室, Charité, Andrea Volkamer, 2021, Volkamer 实验室, Charité. 本教程目标: 在本教程中，我们将介绍分子动力学（MD）模拟的分析方法。所介绍的方法包括动画可视化、结构比对、RMSD 计算以及选定的原子距离和氢键分析。 请注意，我们将使用在 ..." />
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -101,7 +101,7 @@
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="T021 · 独热编码（One-Hot Encoding）" href="T021_one_hot_encoding.html" />
-    <link rel="prev" title="T019 · 分子动力学模拟注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。作者：- Pietro Gerletti, CADD 研讨会 2020, Charité/FU Berlin- Mareike Leja, 2020/21, 实习于 Volkamer Lab, Charité- Jeffrey R Wagner, 2020, Open Force Field Consortium- David Schaller, 2020/21, Volkamer Lab, Charité- Andrea Volkamer, 2020/21, Volkamer Lab, Charité" href="T019_md_simulation.html" />
+    <link rel="prev" title="T019 · 分子动力学模拟" href="T019_md_simulation.html" />
   
     <link rel="apple-touch-icon" href="../_static/images/apple-icon-152x152.png"/>
   
@@ -426,7 +426,7 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#talktorials-t020-md-analysis--page-root" class="md-nav__link">T020 · 分子动力学模拟分析</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#本教程的目标" class="md-nav__link">本教程的目标</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#本教程目标" class="md-nav__link">本教程目标</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#理论-部分内容" class="md-nav__link"><em>理论</em> 部分内容</a>
         </li>
@@ -442,7 +442,7 @@
         </li>
         <li class="md-nav__item"><a href="#在药物发现过程中的应用" class="md-nav__link">在药物发现过程中的应用</a>
         </li>
-        <li class="md-nav__item"><a href="#柔性-vs.-静态结构" class="md-nav__link">柔性 vs. 静态结构</a>
+        <li class="md-nav__item"><a href="#柔性结构与静态结构" class="md-nav__link">柔性结构与静态结构</a>
         </li>
         <li class="md-nav__item"><a href="#分析-MD-模拟" class="md-nav__link">分析 MD 模拟</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -460,7 +460,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#加载并可视化系统" class="md-nav__link">加载并可视化系统</a>
         </li>
-        <li class="md-nav__item"><a href="#比对（Alignment）" class="md-nav__link">比对（Alignment）</a>
+        <li class="md-nav__item"><a href="#比对" class="md-nav__link">比对</a>
         </li>
         <li class="md-nav__item"><a href="#蛋白质和配体的-RMSD" class="md-nav__link">蛋白质和配体的 RMSD</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -474,7 +474,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#原子距离" class="md-nav__link">原子距离</a>
         </li>
-        <li class="md-nav__item"><a href="#id17" class="md-nav__link">氢键分析</a>
+        <li class="md-nav__item"><a href="#id19" class="md-nav__link">氢键分析</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -502,26 +502,23 @@
             
   <section id="T020-·-分子动力学模拟分析">
 <h1 id="talktorials-t020-md-analysis--page-root">T020 · 分子动力学模拟分析<a class="headerlink" href="#talktorials-t020-md-analysis--page-root" title="链接到此标题。">¶</a></h1>
-<p><strong>注：</strong> 本教程是 TeachOpenCADD 的一部分。TeachOpenCADD 是一个旨在教授领域专用技能，并提供可作为研究项目起点的流程模板的平台。</p>
+<p><strong>注意：</strong> 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。</p>
 <p>作者：</p>
 <ul class="simple">
-<li><p>Franziska Fritz, CADD 研讨课 2018, Charité/FU Berlin</p></li>
-<li><p>Fiorella Ruggiu, 2019, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室, Charité</a></p></li>
-<li><p>Jaime Rodríguez-Guerra, 2020, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室, Charité</a></p></li>
-<li><p>Talia B. Kimber, 2021, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室, Charité</a></p></li>
-<li><p>Dominique Sydow, 2021, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室, Charité</a></p></li>
+<li><p>Mareike Leja, 2020/21, 实习于 <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室, Charité</a></p></li>
+<li><p>David Schaller, 2020/21, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室, Charité</a></p></li>
+<li><p>Andrea Volkamer, 2021, <a class="reference external" href="https://volkamerlab.org/">Volkamer 实验室, Charité</a></p></li>
 </ul>
-<section id="本教程的目标">
-<h2 id="本教程的目标">本教程的目标<a class="headerlink" href="#本教程的目标" title="链接到此标题。">¶</a></h2>
-<p>在本教程中，我们将介绍分子动力学（MD）模拟的分析方法。所介绍的方法包括动画可视化、结构比对（alignment）、均方根偏差（RMSD）计算以及相互作用分析（特定原子间距离和氢键模式）。</p>
-<p>本教程中分析的 MD 模拟使用的是 <strong>教程 T019</strong> 中的模拟。</p>
+<section id="本教程目标">
+<h2 id="本教程目标">本教程目标<a class="headerlink" href="#本教程目标" title="链接到此标题。">¶</a></h2>
+<p>在本教程中，我们将介绍分子动力学（MD）模拟的分析方法。所介绍的方法包括动画可视化、结构比对、RMSD 计算以及选定的原子距离和氢键分析。 请注意，我们将使用在 <strong>教程 T019</strong> 中针对与抑制剂 <a class="reference external" href="https://www.rcsb.org/ligand/03P">03P</a> 结合的 EGFR 激酶（<a class="reference external" href="https://www.rcsb.org/structure/3poz">PDB: 3POZ</a>）生成的模拟结果（1 ns，100 帧）。</p>
 <section id="理论-部分内容">
 <h3 id="理论-部分内容"><em>理论</em> 部分内容<a class="headerlink" href="#理论-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>MD 模拟</p>
 <ul>
 <li><p>在药物发现过程中的应用</p></li>
-<li><p>柔性 vs. 静态结构</p></li>
+<li><p>柔性结构与静态结构</p></li>
 </ul>
 </li>
 <li><p>分析 MD 模拟</p>
@@ -537,7 +534,7 @@
 <h3 id="实践-部分内容"><em>实践</em> 部分内容<a class="headerlink" href="#实践-部分内容" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>加载并可视化系统</p></li>
-<li><p>比对（Alignment）</p></li>
+<li><p>比对</p></li>
 <li><p>蛋白质和配体的 RMSD</p>
 <ul>
 <li><p>RMSD 随时间变化</p></li>
@@ -556,17 +553,12 @@
 <h3 id="参考文献">参考文献<a class="headerlink" href="#参考文献" title="链接到此标题。">¶</a></h3>
 <p>理论背景：</p>
 <ul class="simple">
-<li><p>MD 模拟在药物发现中影响的综述（<a class="reference external" href="https://doi.org/10.1021/acs.jmedchem.5b01684">J Med Chem (2016), 59(9), 4035-4061</a>）</p></li>
-<li><p>关于 MD 模拟的综述文章（<a class="reference external" href="https://doi.org/10.33011/livecoms.1.1.5959">Living J Comp Mol Sci (2019), 1(1), 5959</a>）</p></li>
-<li><p>MD 模拟分析教程（<a class="reference external" href="https://doi.org/10.33011/livecoms.1.1.10336">Living J Comp Mol Sci (2019), 1(1), 10336</a>）</p></li>
-<li><p>RMSD 计算（<a class="reference external" href="https://doi.org/10.1002/wcms.54">Wiley Interdiscip Rev Comput Mol Sci (2011), 1(5), 826-843</a>）</p></li>
-<li><p>氢键分析（<a class="reference external" href="https://doi.org/10.1371/journal.pone.0012029">PLoS One (2010), 5(8), e12029</a>）</p></li>
-</ul>
-<p>软件：</p>
-<ul class="simple">
-<li><p>MDAnalysis（<a class="reference external" href="https://github.com/MDAnalysis">MDAnalysis</a>）</p></li>
-<li><p>MDTraj（<a class="reference external" href="https://github.com/mdtraj/mdtraj">MDTraj</a>）</p></li>
-<li><p>NGLView（<a class="reference external" href="https://doi.org/10.1093/bioinformatics/btx789">Bioinformatics (2018), 34(7), 1241-1242</a>）</p></li>
+<li><p>MD 模拟在药物发现中影响的综述（<a class="reference external" href="https://doi.org/10.1021/acs.jmedchem.5b01684">J Med Chem (2016), 59(9), 4035‐4061</a>）</p></li>
+<li><p>力场综述（<a class="reference external" href="https://doi.org/10.1021/acs.jcim.8b00042">J Chem Inf Model (2018), 58(3), 565-578</a>）</p></li>
+<li><p>氢键综述（<a class="reference external" href="https://doi.org/10.1371%2Fjournal.pone.0012029">PLoS One. (2010), 5(8), e12029</a>）</p></li>
+<li><p>分子相互作用指南（<a class="reference external" href="https://doi.org/10.1021/jm100112j">J. Med. Chem. 2010, 53(14), 5061-84</a>）</p></li>
+<li><p>关于<a class="reference external" href="https://en.wikipedia.org/wiki/Root-mean-square_deviation">均方根偏差</a>的维基百科文章</p></li>
+<li><p><a class="reference external" href="https://www.mdanalysis.org/">MDAnalysis</a> 和 <a class="reference external" href="https://github.com/arose/nglview">NGL View</a> 的代码仓库</p></li>
 </ul>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[38]:
@@ -591,48 +583,54 @@
 </section>
 <section id="在药物发现过程中的应用">
 <h3 id="在药物发现过程中的应用">在药物发现过程中的应用<a class="headerlink" href="#在药物发现过程中的应用" title="链接到此标题。">¶</a></h3>
-<p>在过去的几十年里，对基于结构的药物设计的兴趣日益增长。采用 GPU 加速的更快速算法和架构的发展，使得模拟生物分子的长度和时间尺度不断增加。MD 模拟在药物发现中的应用包括：</p>
-<ul class="simple">
-<li><p>通过提供配体结合前的自由态（apo）和结合后的结合态（holo）构象，考虑蛋白质的柔性。</p></li>
-<li><p>MD 模拟可用于细化对接结果，例如通过考虑侧链在结合过程中的灵活性对对接姿势进行评分。</p></li>
-<li><p>生成构象系综以用于虚拟筛选方法。</p></li>
-<li><p>研究结合/去结合动力学。</p></li>
-<li><p>解决由于结晶条件导致结构中缺失的环区。</p></li>
-</ul>
+<p>在过去的几十年里，人们对基于结构的药物设计的兴趣日益增长。采用 GPU 的更快速算法与架构的发展，为分子动力学（MD）模拟成为药物发现过程中常规使用的计算工具铺平了道路。MD 模拟的主要优势之一，是能更准确地估计药物-靶标的识别与结合过程。如今，多种多样的计算方法建立在 MD 模拟之上，为设计、选择和优化新候选药物过程中遇到的诸多挑战提供了工具（<a class="reference external" href="https://doi.org/10.1021/acs.jmedchem.5b01684">J Med Chem. 2016, 59(9), 4035-61</a>）。</p>
+<p>有关如何对蛋白质-配体复合物执行 MD 模拟的更多细节，也请参考<strong>教程 T019</strong>。</p>
 </section>
-<section id="柔性-vs.-静态结构">
-<h3 id="柔性-vs.-静态结构">柔性 vs. 静态结构<a class="headerlink" href="#柔性-vs.-静态结构" title="链接到此标题。">¶</a></h3>
-<p>蛋白质-配体复合物的静态模型（如 X 射线结构）允许评估先导候选物的结合模式，这可用于系统性地提出基于结构的修饰建议，以优化结合。然而，这个过程依赖于由单个静态结构推导出的信息。但蛋白质是动态的实体，其侧链和环区在溶液中不断运动。此外，结合事件本身可能由构象选择或诱导契合驱动。MD 模拟可以用来探索这些其他可能的构象状态。</p>
+<section id="柔性结构与静态结构">
+<h3 id="柔性结构与静态结构">柔性结构与静态结构<a class="headerlink" href="#柔性结构与静态结构" title="链接到此标题。">¶</a></h3>
+<p>蛋白质-配体复合物的静态模型（如 X 射线结构）可以评估先导候选物的结合模式，并可用于系统性地提出合成新类似物的建议，以改善亲和力和理化性质。然而，静态结构无法解释药物-靶标结合的所有现象，因为配体、靶标与周围环境（例如溶剂和/或膜）之间观察到的大量相互作用，不能仅仅由系统在当前平衡态下的焓来描述。</p>
+<p>相比之下，基于力场的 MD 模拟能够考虑蛋白质和配体的结构柔性，以及药物结合的熵贡献。因此，它们可以更准确地估计结合亲和力、检测构象变化、分析相互作用几何构型随时间的演变，等等（<a class="reference external" href="https://doi.org/10.1021/acs.jmedchem.5b01684">J Med Chem. 2016, 59(9), 4035-61</a>）。</p>
 </section>
 <section id="分析-MD-模拟">
 <h3 id="分析-MD-模拟">分析 MD 模拟<a class="headerlink" href="#分析-MD-模拟" title="链接到此标题。">¶</a></h3>
-<p>由于本教程旨在作为 MD 模拟分析的入门介绍，我们将执行基本的分析步骤，以初步了解该领域。</p>
-<p>在本教程中描述的分析结果可以用于：</p>
+<p>由于本教程旨在作为 MD 模拟分析的入门介绍，我们将执行一些基本分析步骤，以初步了解这一领域。</p>
+<p>标准 MD 模拟的结果通常以两种文件类型保存。</p>
 <ul class="simple">
-<li><p>验证模拟是否稳定（在 RMSD 到达平台期时，表明系统已平衡）。</p></li>
-<li><p>分析蛋白质配体相互作用的时间演变（哪些相互作用是持久的？）。</p></li>
-<li><p>评估配体的结合姿势（结合模式是否发生变化？）。</p></li>
+<li><p><em>系统的拓扑</em>，它说明模拟系统的情况，即一组由键连接的定义明确的原子。</p></li>
+<li><p>原子随时间的<em>位置</em></p></li>
 </ul>
+<p>将这两种文件加载到分子可视化工具中，可以创建所模拟系统的一个实例。在下文使用的 MD 分析库（<code class="docutils literal notranslate"><span class="pre">MDAnalysis</span></code>）中，这个系统被称为 <em>universe</em>。</p>
 <section id="可视化">
 <h4 id="可视化">可视化<a class="headerlink" href="#可视化" title="链接到此标题。">¶</a></h4>
-<p>包含 MD 模拟的 ensemble 可以整体可视化，通常包括动画。它们允许观察构象变化、波动和结合/去结合事件。通过可视化，科学家已经可以很好地了解模拟和系统在模拟过程中的稳定性。</p>
-<p>在本教程中，可视化将使用 <code class="docutils literal notranslate"><span class="pre">NGLView</span></code> 小部件进行。有关 <code class="docutils literal notranslate"><span class="pre">NGLView</span></code> 的更多信息，请参阅 <strong>教程 T017</strong>。</p>
+<p>包含 MD 模拟的 universe 可以作为一个整体进行可视化，通常还会包含动画。借助动画，可以用肉眼观察构象变化、涨落以及结合/解离过程。</p>
+<p><img alt="Model" src="../_images/model.gif"/></p>
+<p>图 1：腺苷酸激酶（AdK）的一个示例 MD 模拟的可视化，取自 <a class="reference external" href="https://github.com/arose/nglview/blob/master/examples/mdanalysis.md">NGL View 示例</a>。</p>
 </section>
 <section id="RMSD">
 <h4 id="RMSD">RMSD<a class="headerlink" href="#RMSD" title="链接到此标题。">¶</a></h4>
-<p>追踪构象变化的一种更复杂的方法是计算均方根偏差（RMSD，<a class="reference external" href="https://en.wikipedia.org/wiki/Root-mean-square_deviation_of_atomic_positions">Wikipedia</a>）。RMSD 衡量一组原子在特定时间点的位置与参考构象（例如模拟的第一个帧）相比的平均偏差。该量度用于评估模拟中系统的稳定性（初始陡峭上升，然后是达到平衡时的平台期）以及蛋白质柔性。</p>
+<p>追踪构象变化的一种更精密的方法是计算均方根偏差（RMSD，<a class="reference external" href="https://en.wikipedia.org/wiki/Root-mean-square_deviation_of_atomic_positions">wikipedia</a>）。该方法衡量原子位置相对于一组参考原子位置的偏差。RMSD 图可用于描绘整个蛋白质或其结构域在折叠或药物结合过程中的相对运动。此外，RMSD 计算还可用于将计算得到的对接构型与已知（即晶体学）结合姿势进行比较，从而验证对接流程 <strong>（！注：需要为对接教程补充合适的参考文献！）</strong>。</p>
+<p>对于两组通常已叠加、各有 n 个元素的原子坐标 v 和 w，RMSD 定义如下：</p>
+<div class="math notranslate nohighlight">
+\[RMSD(v,w) = \sqrt{ \frac{1}{n} \sum_{i=1}^n \|v_i - w_i\|² }\]</div>
+<p>为了在模拟中区分蛋白质的柔性和稳定部分，可以改用均方根波动（RMSF）计算，它能够可视化残基相对于其平均结构的波动。</p>
 </section>
 <section id="氢键分析">
 <h4 id="氢键分析">氢键分析<a class="headerlink" href="#氢键分析" title="链接到此标题。">¶</a></h4>
-<p>非共价相互作用如氢键是配体-蛋白质复合物形成的关键因素（<a class="reference external" href="https://doi.org/10.1371/journal.pone.0012029">PLoS One. (2010), 5(8), e12029</a>）。当供体和受体原子处于一定的距离和角度阈值内时，就会形成氢键。</p>
-<p>在本教程中，我们将使用 <code class="docutils literal notranslate"><span class="pre">MDAnalysis</span></code> 的 <code class="docutils literal notranslate"><span class="pre">Wakasugi</span> <span class="pre">Hydrogen</span> <span class="pre">Bond</span> <span class="pre">Analysis</span></code> 来研究氢键的形成。</p>
+<p>氢键等非共价相互作用是配体-蛋白质复合物形成的关键因素（<a class="reference external" href="https://doi.org/10.1371%2Fjournal.pone.0012029">PLoS One. (2010), 5(8), e12029</a>，<a class="reference external" href="https://doi.org/10.1021/jm100112j">J. Med. Chem. 2010, 53(14), 5061-84</a>）。它们的吸引势来自带部分正电荷的氢指向带部分负电荷的氢键受体原子（例如氧或氮）。氢键分析可以为配体-蛋白质复合物的稳定性提供宝贵见解，并指导对先导分子的修饰以提高其活性。氢键的强度可以通过分析供体、氢和受体原子之间的角度与距离来估计。较小的距离和接近 180°
+的角度表示强氢键，而较大的距离和较小的角度则表明氢键较弱（图 2）。</p>
+<div class="line-block">
+<div class="line"><img alt="H-Bonds" src="../_images/CADD_Hbonds.png"/></div>
+<div class="line">图 2：供体（红色）和受体（蓝色）氧原子之间氢键示例，展示了不同的键角与距离（箭头），由 <em>Mareike Leja, CADD Seminar 2020</em> 制作</div>
+</div>
+<p>在计算分析中，通常会采用几何阈值来确定哪些相互作用可以视为氢键：受体与氢之间的距离必须小于或等于某一距离阈值，供体、氢与受体之间的角度必须大于或等于某一角度阈值。例如，我们将用于分析的 Python 包 <a class="reference external" href="https://docs.mdanalysis.org/2.0.0/documentation_pages/analysis/hydrogenbonds.html">MDAnalysis</a>，其默认最大距离设为 3 Å，最小角度设为 120°。</p>
 </section>
 </section>
 </section>
 <section id="实践">
 <h2 id="实践">实践<a class="headerlink" href="#实践" title="链接到此标题。">¶</a></h2>
-<p>接下来，我们将加载一个 MD 模拟并分析配体和蛋白质随时间的变化。</p>
-<p>我们分析的 MD 模拟是在 <strong>教程 T019</strong> 中执行的模拟，其中 EGFR 激酶域（PDB：3W32）与配体共结晶，在水中进行模拟。</p>
+<p>在下文中，我们将加载一个 MD 模拟，并分析配体和蛋白质随时间的变化。</p>
+<p>我们分析的 MD 模拟是在 <strong>教程 T019</strong> 中执行的模拟，该教程模拟了表皮生长因子受体（EGFR）激酶（<a class="reference external" href="https://www.rcsb.org/structure/3poz">PDB:3POZ</a>）与抑制剂 <a class="reference external" href="https://www.rcsb.org/ligand/03P">03P</a> 形成的复合物。该系统总共模拟了 100 ps，并保存了 100 个快照（帧）（为方便起见，文件可在本教程的 <code class="docutils literal notranslate"><span class="pre">data</span></code> 文件夹中找到）。</p>
+<p>我们将可视化该模拟，然后进行 RMSD 计算和（氢）键分析。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[39]:
 </pre></div>
@@ -661,8 +659,8 @@
 </div>
 <section id="加载并可视化系统">
 <h3 id="加载并可视化系统">加载并可视化系统<a class="headerlink" href="#加载并可视化系统" title="链接到此标题。">¶</a></h3>
-<p>第一步，我们加载拓扑（<code class="docutils literal notranslate"><span class="pre">.pdb</span></code>）和轨迹（<code class="docutils literal notranslate"><span class="pre">.xtc</span></code>）文件，以创建一个代表模拟系统的 MDAnalysis <code class="docutils literal notranslate"><span class="pre">universe</span></code>。 该 universe 配备了 <code class="docutils literal notranslate"><span class="pre">NGLView</span></code> 的包装器（wrapper），可以立即显示轨迹并播放动画。</p>
-<p><strong>注意</strong>，在静态 HTML 渲染中，动画将不会/无法播放。如果你正在静态页面上阅读此内容，请确保在本地的 Jupyter 中打开此 notebook。</p>
+<p>第一步，我们加载拓扑（<code class="docutils literal notranslate"><span class="pre">.pdb</span></code>）和轨迹（<code class="docutils literal notranslate"><span class="pre">.xtc</span></code>）文件，以创建一个代表所模拟系统的 MDAnalysis <code class="docutils literal notranslate"><span class="pre">universe</span></code>。 该 universe 可以轻松地整体可视化，包括轨迹的动画。</p>
+<p><a class="reference external" href="http://nglviewer.org/">NGL Viewer</a> 提供了预构建的函数，可用于可视化加载到 MD Analysis 等常见库中的模拟。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[41]:
 </pre></div>
@@ -704,10 +702,11 @@
 </div>
 </div>
 </section>
-<section id="比对（Alignment）">
-<h3 id="比对（Alignment）">比对（Alignment）<a class="headerlink" href="#比对（Alignment）" title="链接到此标题。">¶</a></h3>
-<p>尽管在这个较短的轨迹的可视化中几乎注意不到，但根据所使用的模拟包/设置，蛋白质在模拟过程中可能发生旋转和平移。为了消除蛋白质的整体运动，通常在 RMSD 计算之前执行比对。使用根均方偏差最小化的最小二乘拟合法，我们将轨迹叠加到参考结构的骨架原子上。</p>
-<p><strong>注意</strong>：在实际操作中，MD 分析库（如 MDAnalysis）会在 RMSD 计算期间自动执行比对。我们可以简单地设置 <code class="docutils literal notranslate"><span class="pre">AlignTraj</span></code> 参数并使用 <code class="docutils literal notranslate"><span class="pre">run</span></code> 方法执行：</p>
+<section id="比对">
+<h3 id="比对">比对<a class="headerlink" href="#比对" title="链接到此标题。">¶</a></h3>
+<p>尽管在这段相当短的轨迹可视化中几乎注意不到，但根据所使用的模拟软件包/设置，蛋白质在模拟过程中可能会旋转和平移。这会使轨迹的目视检查变得复杂，通常需要在分析前先进行比对。比对轨迹时常用的选择是蛋白质。这样，蛋白质就不会偏离中心，也不会旋转，从而可以观察解离事件或构象变化。</p>
+<p><a class="reference external" href="https://docs.mdanalysis.org/stable/index.html">MDAnalysis</a> 框架允许使用字符串方便地对原子选择进行比对，并内置了简单的选择关键词，例如 “protein”，它通常会选择属于蛋白质的所有残基。</p>
+<p>下一步，我们将把轨迹（mobile）的结构比对到参考结构上。比对将使用参考结构中当前活动的帧。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[44]:
 </pre></div>
@@ -775,7 +774,7 @@
 </section>
 <section id="蛋白质和配体的-RMSD">
 <h3 id="蛋白质和配体的-RMSD">蛋白质和配体的 RMSD<a class="headerlink" href="#蛋白质和配体的-RMSD" title="链接到此标题。">¶</a></h3>
-<p>在动画中，蛋白质和配体是清晰可辨的。然而，很难评估配体或蛋白质是否实际上显著改变了它们的位置/构象。RMSD 是一种可以用数学方法评估这一点的度量。</p>
+<p>在动画中，蛋白质和配体清晰可辨。然而，很难判断配体或蛋白质是否真的显著改变了它们的位置/构象。因此，我们将使用一种更精密的方法——RMSD 计算——来评估相对运动。为此，我们将关注系统的不同部分（骨架、蛋白质和配体）。配体最好通过其独特的残基名称来选择。在本例中，我们知道它是抑制剂 <code class="docutils literal notranslate"><span class="pre">03P</span></code>；不过，也可以通过检查拓扑文件，或将光标悬停在上方动画中的配体原子上来找到该名称。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[48]:
 </pre></div>
@@ -786,7 +785,7 @@
 </div>
 <section id="RMSD-随时间变化">
 <h4 id="RMSD-随时间变化">RMSD 随时间变化<a class="headerlink" href="#RMSD-随时间变化" title="链接到此标题。">¶</a></h4>
-<p>为了绘制 RMSD，我们编写一个函数，该函数计算所选原子组相对于参考结构（本示例为第一帧）的 RMSD，并返回一个 pandas <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>。</p>
+<p>为了绘制 RMSD，我们编写一个函数，对 universe 中选定的原子组进行 RMSD 计算，并返回一个 pandas <code class="docutils literal notranslate"><span class="pre">Dataframe</span></code>。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[49]:
 </pre></div>
@@ -826,7 +825,7 @@
 <li><p>蛋白质骨架原子</p></li>
 <li><p>配体</p></li>
 </ul>
-<p>在计算过程中，分子将被叠加到参考结构的骨架原子上以去除整体运动。</p>
+<p>在计算过程中，分子将沿蛋白质骨架叠加到第一帧（参考帧）上。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[50]:
 </pre></div>
@@ -922,17 +921,16 @@
 <img alt="../_images/talktorials_T020_md_analysis_33_0.png" src="../_images/talktorials_T020_md_analysis_33_0.png"/>
 </div>
 </div>
-<p>我们在图中可以看到什么：</p>
+<p>我们在图中能看到什么：</p>
 <ul class="simple">
-<li><p>模拟过程中骨架的构象变化很小，这并不奇怪，因为蛋白质是相对于骨架进行叠加的。</p></li>
-<li><p>与初始状态相比，配体在模拟过程中发生了更大的变化。</p></li>
-<li><p>所有 RMSD 值都在 8 Å 以下，因此总体上配体并没有离开结合口袋。</p></li>
-<li><p>RMSD 曲线在初始上升后似乎趋于平稳，表明系统在模拟过程中是平衡的。</p></li>
+<li><p>模拟过程中骨架只有轻微的构象变化，这并不奇怪，因为蛋白质是相对于骨架进行叠加的。</p></li>
+<li><p>与仅使用蛋白质骨架相比，在 RMSD 计算中纳入蛋白质侧链会导致更大的运动。</p></li>
+<li><p>在我们的模拟中，配体的运动幅度与蛋白质侧链处于同一范围。然而，情况并非总是如此，因为配体可以更自由地运动；并且，除了任何构象变化之外，还可能存在方向性运动。如果配体的 RMSD 值异常高，很可能就是这种情况。</p></li>
 </ul>
 </section>
 <section id="帧间-RMSD">
 <h4 id="帧间-RMSD">帧间 RMSD<a class="headerlink" href="#帧间-RMSD" title="链接到此标题。">¶</a></h4>
-<p>之前的图表显示了给定时间点与初始状态相比的偏差。现在，我们计算所有帧之间的差异（成对比较），并将其可视化为热图。</p>
+<p>之前的图显示了给定时间点与初始状态相比的距离。 现在，我们计算所有帧之间的差异（两两比较），并将其可视化为热图。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[52]:
 </pre></div>
@@ -958,7 +956,7 @@
 </pre></div>
 </div>
 </div>
-<p>首先，我们使用上述函数计算蛋白质和配体的距离矩阵。然后，将它们并排绘制为热图。</p>
+<p>首先，我们使用上面的函数计算蛋白质和配体的距离矩阵。 然后，将它们并排绘制为热图。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[53]:
 </pre></div>
@@ -968,7 +966,7 @@
 </pre></div>
 </div>
 </div>
-<p>为了获得可比较的热图，将两个图中的最小值和最大值设置为相同的值非常重要。我们将最小值设置为 0，并从配体的距离矩阵中导出上限：</p>
+<p>为了得到可以比较的热图，将两个图中的最小值和最大值设为相同数值非常重要。 我们将最小值设为 0，并由距离矩阵推导出上限。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[54]:
 </pre></div>
@@ -1007,12 +1005,12 @@
 <img alt="../_images/talktorials_T020_md_analysis_42_0.png" src="../_images/talktorials_T020_md_analysis_42_0.png"/>
 </div>
 </div>
-<p>从热图中我们可以得出结论：蛋白质在各个状态之间的运动持续且均匀。配体则在不同状态之间<em>跳跃</em>。有时它可以反复达到相似的构象（图下方），但不同的状态通常不同（深色区域）。</p>
+<p>从热图可以得出结论：蛋白质在各个状态之间持续而均匀地运动。配体则在不同的状态之间<em>跳跃</em>。有时它可以反复达到相似的构象。</p>
 </section>
 </section>
 <section id="相互作用分析">
 <h3 id="相互作用分析">相互作用分析<a class="headerlink" href="#相互作用分析" title="链接到此标题。">¶</a></h3>
-<p>现在，我们将关注蛋白质和配体之间的相互作用。让我们再次可视化系统，在结合口袋中加入更多细节。选择配体 5 Å 范围内的所有残基。</p>
+<p>现在，我们将考察蛋白质和配体之间的相互作用。让我们再次可视化系统，并在结合口袋中展示更多细节。配体周围 5 Å 半径内的所有残基都会显示原子和化学键。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[56]:
 </pre></div>
@@ -1062,7 +1060,7 @@
 </div>
 <section id="原子距离">
 <h4 id="原子距离">原子距离<a class="headerlink" href="#原子距离" title="链接到此标题。">¶</a></h4>
-<p>现在我们放大并寻找可能对当前项目有意义的相互作用。在本示例中，我们关注的是甲硫氨酸 793（methionine 793）的骨架氮原子与配体中的一个芳香环碳原子之间的近距离接触。</p>
+<p>现在我们放大观察，寻找可能与手头项目相关的相互作用。在本例中，我们希望观察甲硫氨酸 793（methionine 793）的骨架氮原子与配体的一个芳香环之间的近距离接触。理论上，只要每组原子数目相同，就可以计算原子组之间的距离；但我们想要观察单个原子之间的距离。 单个原子的选择可以通过残基编号和该残基内原子名称的组合来明确完成。残基名称并不唯一，因此这里不使用。 原子名称及其对应的残基编号，可以在将光标悬停在上方详细视图中的所选原子上时获取。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[59]:
 </pre></div>
@@ -1074,7 +1072,7 @@
 </pre></div>
 </div>
 </div>
-<p>我们选择用于分析的原子组，在本示例中每组各包含一个原子。</p>
+<p>我们选择用于分析的原子组；在本例中，每组各包含一个原子。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[60]:
 </pre></div>
@@ -1086,7 +1084,7 @@
 </pre></div>
 </div>
 </div>
-<p>现在，我们可以计算当前帧中原子之间的距离（使用 <code class="docutils literal notranslate"><span class="pre">MDAnalysis</span></code> 的 <code class="docutils literal notranslate"><span class="pre">dist</span></code> 函数）。该函数返回一个数组的数组：前两个元素是距离和所涉及原子对的数量，我们只对距离感兴趣。</p>
+<p>现在，我们可以计算 universe 当前帧中这些原子之间的距离（使用 <code class="docutils literal notranslate"><span class="pre">MDAnalysis</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">dist</span></code> 函数）。 该函数返回一个数组的数组：前两个元素是残基编号，但我们只对第三项，即距离，感兴趣。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[61]:
 </pre></div>
@@ -1106,7 +1104,8 @@
 The distance between residues 793 and 1 is 3.52 Å
 </pre></div></div>
 </div>
-<p>在 3.5 Å 处，该距离足够近，在介导配体结合方面可能发挥作用，值得进一步关注。我们之前在教程 T019 中假设的铰链区（hinge region）中的配体和甲硫氨酸 793 骨架氮之间的相互作用在这里被证实。</p>
+<p>在 3.5 Å 处，该距离已经足够近，可能在介导配体结合中发挥作用，值得进一步关注。我们刚刚测量的配体与甲硫氨酸 793 骨架氮之间的相互作用，实际上是许多激酶中与铰链区（hinge region）形成的一个著名键。</p>
+<p>为了收集更多信息，我们希望观察距离随时间的变化。我们可以遍历各帧，并计算每一帧中的距离。universe 的 trajectory 属性就像一个指针，只保存一个时间步的信息。该指针沿轨迹文件移动，沿途所有选择都会自动更新。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[62]:
 </pre></div>
@@ -1139,11 +1138,12 @@ The distance between residues 793 and 1 is 3.52 Å
 <img alt="../_images/talktorials_T020_md_analysis_57_0.png" src="../_images/talktorials_T020_md_analysis_57_0.png"/>
 </div>
 </div>
-<p>从图中我们可以看到，在相互作用期间，距离变得比第一帧中最初观察到的 3.52 Å 更短。这意味着相互作用首先变强，然后尽管有波动，仍然保持在较短的距离。总体而言，这种相互作用被证实了。</p>
+<p>从图中可以看出，在相互作用期间，距离变得比第一帧中最初观察到的 3.52 Å 更短。这意味着相互作用起初变强，并且尽管存在波动，仍会在较长时间内保持相对稳定。</p>
 </section>
-<section id="id17">
-<h4 id="id17">氢键分析<a class="headerlink" href="#id17" title="链接到此标题。">¶</a></h4>
-<p>碰巧的是，我们正在分析的与铰链区的相互作用形成了一个氢键。甲硫氨酸骨架的氮作为供体，配体的氮作为受体。因此，这是使用氢键分析进一步研究这一相互作用的绝佳机会。</p>
+<section id="id19">
+<h4 id="id19">氢键分析<a class="headerlink" href="#id19" title="链接到此标题。">¶</a></h4>
+<p>碰巧的是，我们正在分析的与铰链区的相互作用形成了一个氢键。甲硫氨酸骨架的氮作为供体，配体芳香环中的氮是受体。</p>
+<p>我们回到可视化中，获取形成该键的氢原子的唯一名称。然后，我们可以利用 <a class="reference external" href="https://docs.mdanalysis.org/1.0.0/documentation_pages/analysis/hydrogenbonds.html">MDAnalysis</a> 的氢键分析功能，确定该氢键的特征距离和角度。氢键分析涵盖所有帧，无需手动迭代，且便于绘图。</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[64]:
 </pre></div>
@@ -1227,7 +1227,7 @@ The distance between residues 793 and 1 is 3.52 Å
 </pre></div>
 </div>
 </div>
-<p>我们使用函数运行氢键分析，该函数返回一个 DataFrame。</p>
+<p>我们使用自己的函数运行氢键分析，该函数返回一个数据帧。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[66]:
 </pre></div>
@@ -1333,8 +1333,9 @@ The distance between residues 793 and 1 is 3.52 Å
 </table>
 </div></div>
 </div>
-<p>在该表中，我们可以看到该键仅在模拟过程中的某些帧中被识别出来。</p>
-<p>所使用的模块使用严格预定义的约束条件搜索氢键。使用默认设置意味着氢键有时可能满足约束条件，有时则不满足。一般来说，在较长时间的运行中，模式可能变得可见，但在这个短模拟中，我们更近地观察一个代表性氢键。</p>
+<p>在表中，我们可以看到该键仅在模拟过程中的某些帧中被识别出来。</p>
+<p>所用模块以严格预定义的约束搜索氢键。在默认设置下，只有当供体与受体之间的距离大于 3 Å、供体与氢之间的距离小于 1.2 Å，且角度大于 120° 时，才会检测到该键（见图 1）。不满足约束的帧不会包含该键。</p>
+<p>为了在整个模拟过程中追踪该键，我们可以修改这些阈值，以检测其“较弱”状态下的键。 从上表来看，角度似乎足够大，而距离更接近 3 Å 的截断值。因此，我们再次进行分析，将供体-受体距离的截断值提高到 5 Å。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[67]:
 </pre></div>
@@ -1491,7 +1492,7 @@ The distance between residues 793 and 1 is 3.52 Å
 <img alt="../_images/talktorials_T020_md_analysis_68_0.png" src="../_images/talktorials_T020_md_analysis_68_0.png"/>
 </div>
 </div>
-<p>虽然氢键分析中的距离值与我们在纯距离图中看到的相同，但与键角结合起来提升了信息的价值。如前所述，氢键的形成不仅取决于供体和受体之间的距离，还取决于角度。在低角度值下，我们可能看不到氢键的形成，尽管距离值表明可能是这样。</p>
+<p>虽然氢键分析中的距离值与我们在上面的纯距离图中看到的一致，但结合键角后，信息价值得到了提升。如前所述，在整个模拟过程中，距离处于氢键长度的上限附近，但键角始终接近 180°，从而使该键更加稳定。根据分析，我们可以认为激酶铰链区骨架甲硫氨酸的相互作用确实是配体结合的关键因素。</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[70]:
 </pre></div>
@@ -1533,8 +1534,8 @@ The distance between residues 793 and 1 is 3.52 Å
 </section>
 <section id="讨论">
 <h2 id="讨论">讨论<a class="headerlink" href="#讨论" title="链接到此标题。">¶</a></h2>
-<p>有多种方法可以分析 MD 模拟。在本教程中，我们只探索了可用方法的一小部分，以便给用户提供初步的了解。一些方法更直接，而其他方法则需要投入更多的学习时间。</p>
-<p>所提供的代码是专门为分析由 <strong>教程 T019</strong> 创建的 MD 模拟而设计的。您可以通过修改输入文件名来使用其他系统，前提是您的分子名称保持不变（<code class="docutils literal notranslate"><span class="pre">LIG</span></code>）。但请注意，可视化是专门针对该模拟设置的，所以您可能需要根据自己的系统调整代码。</p>
+<p>分析 MD 模拟的方法多种多样。在本教程中，我们只探索了现有方法中的一小部分，以让用户获得初步认识。有些方法较为直接，例如系统可视化或 RMSD 计算，而另一些方法则需要更多技巧。尤其是氢键分析，目前仍依赖于手动输入和调整。不过，随着该领域的进一步发展，我们可以期待这些框架变得越来越完善。</p>
+<p>分析中使用的 MD 模拟实际上太短，无法提供关于结合与解离事件、甚至蛋白质或配体构象变化的具有统计显著性的数据。要充分利用 MD 模拟的能力，需要能够使用高性能集群。<a class="reference external" href="https://foldingathome.org/">Folding@home</a> 联盟的网页上提供了从 MD 模拟中获得洞见的绝佳范例；该联盟连接全球的计算机，以应对紧迫的科学挑战。</p>
 </section>
 <section id="测验">
 <h2 id="测验">测验<a class="headerlink" href="#测验" title="链接到此标题。">¶</a></h2>
@@ -1542,12 +1543,13 @@ The distance between residues 793 and 1 is 3.52 Å
 <li><p>你认为哪个氢键最强？</p>
 <ul>
 <li><p>A：供体-受体距离 = 3.5 Å，供体-氢-受体角度 = 180°</p></li>
-<li><p>B：供体-受体距离 = 2.7 Å，供体-氢-受体角度 = 95°</p></li>
-<li><p>提示：参见氢键几何学（<a class="reference external" href="https://doi.org/10.1371/journal.pone.0012029">PLoS One. (2010), 5(8), e12029</a>）</p></li>
+<li><p>B：供体-受体距离 = 2.7 Å，供体-氢-受体角度 = 170°</p></li>
+<li><p>C：供体-受体距离 = 3.2 Å，供体-氢-受体角度 = 150°</p></li>
 </ul>
 </li>
-<li><p>在分子动力学模拟中如何衡量构象变化？</p></li>
-<li><p>分子动力学模拟在药物发现中的典型应用有哪些？</p></li>
+<li><p>尝试将轨迹比对到配体上。这会如何影响 RMSD 图？</p></li>
+<li><p>再选择一对原子，并分析其相互作用。</p></li>
+<li><p>你能否实现一个函数，计算蛋白质残基的均方根波动（RMSF）？</p></li>
 </ul>
 </section>
 </section>
@@ -1562,7 +1564,7 @@ The distance between residues 793 and 1 is 3.52 Å
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="T019_md_simulation.html" title="T019 · 分子动力学模拟注意： 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。作者：- Pietro Gerletti, CADD 研讨会 2020, Charité/FU Berlin- Mareike Leja, 2020/21, 实习于 Volkamer Lab, Charité- Jeffrey R Wagner, 2020, Open Force Field Consortium- David Schaller, 2020/21, Volkamer Lab, Charité- Andrea Volkamer, 2020/21, Volkamer Lab, Charité"
+            <a href="T019_md_simulation.html" title="T019 · 分子动力学模拟"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -1571,7 +1573,7 @@ The distance between residues 793 and 1 is 3.52 Å
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> T019 · 分子动力学模拟<strong>注意：</strong> 本教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定的技能，并为研究项目提供流程模板作为起点。作者：- Pietro Gerletti, CADD 研讨会 2020, Charité/FU Berlin- Mareike Leja, 2020/21, 实习于 Volkamer Lab, Charité- Jeffrey R Wagner, 2020, Open Force Field Consortium- David Schaller, 2020/21, Volkamer Lab, Charité- Andrea Volkamer, 2020/21, Volkamer Lab, Charité </span>
+                      class="md-footer-nav__direction"> "Previous" </span> T019 · 分子动力学模拟 </span>
               </div>
             </a>
           
