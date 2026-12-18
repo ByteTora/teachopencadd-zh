@@ -9,7 +9,7 @@
 
 ## 本教程的目标
 
-通过SMILES字符串表示分子，为将自然语言处理技术应用于广泛的分子相关任务铺平了道路。在本教程中，我们将深入探讨其中一种技术：循环神经网络（RNN）。首先，我们将描述不同的RNN架构，然后将其应用于使用QM9数据集的回归任务。
+通过SMILES字符串表示分子，为将自然语言处理技术应用于广泛的分子相关任务铺平了道路。在本教程中，你将学习循环神经网络（RNN）如何处理序列数据，以及如何将其应用于分子性质预测。我们将介绍不同的RNN架构，讨论它们的优势和局限性，并演示如何使用QM9数据集在回归任务上实现、训练和评估这些模型。
 
 ### _理论_ 部分内容
 
@@ -34,7 +34,7 @@
 * __教程 T021__： One-Hot Encoding
 * __教程 T022__： Ligand-based screening: neural networks
 * __教程 T033__： Molecular Representations
-* __教程 T034__： GNN based property prediction
+* __教程 T035__： GNN based property prediction
 
 
 #### Theoretical background

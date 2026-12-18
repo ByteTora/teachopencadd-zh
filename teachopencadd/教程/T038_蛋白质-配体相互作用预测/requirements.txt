@@ -1,5 +1,5 @@
 #python=3.12
-pandas==3.0.1
+pandas
 rdkit==2025.9.3
 torch
 torch_geometric
@@ -7,7 +7,7 @@ pypdb
 biotite
 chembl_webresource_client
 tqdm
-numpy<2
+numpy
 matplotlib
 #ipynb pkgs
 notebook

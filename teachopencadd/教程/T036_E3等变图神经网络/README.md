@@ -1,4 +1,4 @@
-# T036 · E(3)等变图神经网络导论
+# T036 · E(3)-不变图神经网络入门
 
 **注：**此教程是 TeachOpenCADD 的一部分，该平台旨在教授领域特定技能，并提供可作为研究项目起点的流程模板。
 
@@ -29,11 +29,11 @@
 * 模型实现
   * 普通"朴素欧几里得"GNN
   * 演示：普通GNN不是E(3)-不变的
-  * EGNN模型
-  * 演示：我们的EGNN是E(3)-不变的
+  * E(3)-不变 GNN 模型
+  * 演示：我们构建的 GNN 是 E(3)-不变的
 * 训练和评估
   * 设置
-  * 训练EGNN
+  * 训练 E(3)-不变 GNN
   * 训练普通GNN
   * 比较评估
 
@@ -49,3 +49,9 @@
 
 #### Practical
 * [Pytorch Geometric QM9 version](https://pytorch-geometric.readthedocs.io/en/latest/modules/datasets.html#torch_geometric.datasets.QM9)
+
+
+### 设备选择
+
+本 notebook 中的代码既可以在 CPU 上运行，也可以在支持 CUDA 的 GPU 上运行。
+你可以通过设置下方的变量来指定设备。
