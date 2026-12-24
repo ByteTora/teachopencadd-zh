@@ -1,0 +1,481 @@
+/* Print styles for the 动手学CADD PDF editions.
+ *
+ * This stylesheet is adapted from the approach used by Happy-LLM:
+ * a fixed A4 layout, running header/footer, page breaks per chapter and
+ * code-friendly print typography.  __BOOK_HEADER__ is replaced by the
+ * build script with the current volume title.
+ */
+
+@page {
+  size: A4;
+  margin: 19mm 18mm 19mm;
+  @top-left {
+    content: "动手学CADD  /  __BOOK_HEADER__";
+    color: #53708b;
+    font: 600 8pt Arial, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    letter-spacing: 0.4px;
+  }
+  @bottom-left {
+    content: "TeachOpenCADD 中文版  ·  CC BY 4.0";
+    color: #7b93a7;
+    font: 7pt Arial, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  }
+  @bottom-right {
+    content: counter(page);
+    color: #305675;
+    font: 600 9pt Arial, "PingFang SC", sans-serif;
+  }
+}
+
+@page:first {
+  @top-left { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+}
+
+body {
+  color: #18314a;
+  font: 10pt/1.72 "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  overflow-wrap: anywhere;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Hide the parts of the Sphinx basic page that are only useful on screen. */
+div.related,
+div.sphinxsidebar,
+div.footer,
+div.clearer,
+a.headerlink,
+div.prompt {
+  display: none !important;
+}
+
+div.document,
+div.documentwrapper,
+div.bodywrapper,
+div.body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+
+div.body {
+  color: #18314a;
+  font-size: 10pt;
+  line-height: 1.72;
+}
+
+div.body p,
+div.body dd,
+div.body li,
+div.body blockquote {
+  font-size: inherit;
+  line-height: inherit;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+a,
+a:visited {
+  color: #09638f;
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   Front matter: cover and table of contents
+   -------------------------------------------------------------------------- */
+
+.book-cover {
+  box-sizing: border-box;
+  min-height: 245mm;
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+  color: #18314a;
+}
+
+.book-cover-band {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1.5pt solid #16a0a2;
+  padding-bottom: 3mm;
+  color: #076e81;
+  font: 700 10pt Arial, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  letter-spacing: 0.6px;
+}
+
+.book-cover-band .book-cover-edition {
+  color: #53708b;
+  font-weight: 600;
+}
+
+.book-cover-kicker {
+  margin-top: 25mm;
+  color: #53708b;
+  font-size: 12pt;
+  letter-spacing: 1.6px;
+}
+
+.book-cover-title {
+  margin: 2mm 0 2mm;
+  color: #102e50;
+  font-size: 44pt;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 2px;
+}
+
+.book-cover-volume {
+  margin: 0 0 3mm;
+  color: #076e81;
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.book-cover-subtitle {
+  margin: 0;
+  color: #53708b;
+  font-size: 12pt;
+}
+
+.book-cover-art {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 7mm 0 4mm;
+}
+
+.book-cover-art img {
+  display: block;
+  max-width: 100%;
+  max-height: 106mm;
+  object-fit: contain;
+}
+
+.book-cover-meta {
+  border-top: 0.6pt solid #c7d7df;
+  padding-top: 4mm;
+  color: #53708b;
+  font-size: 9.5pt;
+  line-height: 1.85;
+}
+
+.book-cover-meta strong {
+  color: #18314a;
+}
+
+.book-cover-meta .book-cover-credit {
+  margin: 0 0 1mm;
+}
+
+.book-cover-meta .book-cover-links {
+  margin: 0;
+  font-size: 8.5pt;
+}
+
+.book-toc {
+  break-before: page;
+  padding-top: 8mm;
+}
+
+.book-toc-kicker {
+  margin: 0 0 2mm;
+  color: #076e81;
+  font: 600 10pt Arial, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  letter-spacing: 1.2px;
+}
+
+.book-toc-title {
+  margin: 0 0 9mm;
+  color: #102e50;
+  font-size: 32pt;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.book-toc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-toc-list li {
+  margin: 0;
+  padding: 0;
+}
+
+.book-toc-list a {
+  display: flex;
+  align-items: baseline;
+  border-bottom: 1px solid #d6e1e7;
+  padding: 5mm 0;
+  color: #173550;
+  font-size: 14pt;
+  line-height: 1.4;
+}
+
+.book-toc-code {
+  flex: 0 0 21mm;
+  color: #087f8e;
+  font: 600 11pt Arial, "PingFang SC", sans-serif;
+  letter-spacing: 0.3px;
+}
+
+.book-toc-chapter-title {
+  flex: 1 1 auto;
+}
+
+.book-toc-page {
+  flex: 0 0 14mm;
+  color: #205573;
+  font: 600 11pt Arial, "PingFang SC", sans-serif;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.book-toc-note {
+  margin-top: 10mm;
+  color: #53708b;
+  font-size: 9pt;
+  line-height: 1.7;
+}
+
+.book-toc-hint {
+  display: inline-block;
+  margin-top: 2mm;
+  color: #7b93a7;
+  font-size: 8pt;
+  line-height: 1.65;
+}
+
+/* --------------------------------------------------------------------------
+   Chapters and body typography
+   -------------------------------------------------------------------------- */
+
+.book-chapter {
+  break-before: page;
+}
+
+div.body section.book-chapter > h2:first-child {
+  margin: 0 0 6mm;
+  padding-bottom: 3mm;
+  border-bottom: 1.5pt solid #16a0a2;
+  color: #102e50;
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+div.body h2,
+div.body h3,
+div.body h4,
+div.body h5,
+div.body h6 {
+  break-after: avoid;
+  color: #102e50;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+div.body h3 {
+  margin: 1.25em 0 0.45em;
+  color: #076e81;
+  font-size: 16pt;
+}
+
+div.body h4 {
+  margin: 1.25em 0 0.45em;
+  font-size: 13pt;
+}
+
+div.body h5,
+div.body h6 {
+  margin: 1.1em 0 0.4em;
+  font-size: 11pt;
+}
+
+div.body h2 a,
+div.body h3 a,
+div.body h4 a,
+div.body h5 a,
+div.body h6 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p,
+ol,
+ul {
+  margin: 0.7em 0;
+  widows: 2;
+  orphans: 2;
+}
+
+ol,
+ul {
+  padding-left: 1.6em;
+}
+
+blockquote {
+  margin: 3mm 0;
+  padding: 1mm 4mm;
+  background: #eff8fa;
+  border-left: 2pt solid #2a9eaa;
+}
+
+hr {
+  border: 0;
+  border-top: 0.6pt solid #c7d7df;
+  margin: 5mm 0;
+}
+
+/* Tables (including rendered pandas DataFrames) */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 3mm 0;
+  font-size: 8.4pt;
+  line-height: 1.5;
+}
+
+th,
+td {
+  padding: 1.2mm;
+  border: 1px solid #c7d7df;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #e3f1f5;
+}
+
+table caption {
+  color: #53708b;
+  font-size: 9pt;
+}
+
+tr,
+figure,
+.figure,
+.katex-display {
+  break-inside: avoid;
+}
+
+/* Code blocks and notebook output */
+pre {
+  margin: 3mm 0;
+  padding: 2.5mm 3mm;
+  overflow: visible !important;
+  white-space: pre-wrap !important;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+  line-height: 1.4;
+  font: 8.2pt/1.4 Menlo, "SF Mono", Consolas, "Noto Sans Mono CJK SC", monospace;
+  color: #182f44;
+  background: #f2f6f9;
+  border-left: 2px solid #a5becf;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+code,
+tt,
+kbd,
+samp {
+  font-family: Menlo, "SF Mono", Consolas, "Noto Sans Mono CJK SC", monospace;
+  font-size: 0.9em;
+  color: #155c78;
+  overflow-wrap: anywhere;
+}
+
+pre code {
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  background: transparent;
+  white-space: inherit;
+}
+
+div.highlight {
+  background: transparent !important;
+}
+
+div.nbinput.container,
+div.nboutput.container {
+  display: block !important;
+  width: auto !important;
+  margin: 0 !important;
+}
+
+div.nbinput.container {
+  margin-top: 3mm !important;
+}
+
+div.nboutput.container {
+  margin-bottom: 3mm !important;
+}
+
+div.nbinput.container div.input_area,
+div.nboutput.container div.output_area {
+  width: auto !important;
+  overflow: visible !important;
+}
+
+div.nboutput.container div.output_area pre {
+  background: #fbfcfd;
+  border-left-color: #c7d7df;
+}
+
+div.output_area {
+  break-inside: auto;
+}
+
+/* Images and figures */
+img {
+  max-width: 100%;
+  max-height: 137mm;
+  object-fit: contain;
+}
+
+figure,
+.figure,
+div.output_area img {
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+div.output_area img {
+  display: block;
+}
+
+/* MathJax output */
+mjx-container {
+  max-width: 100%;
+}
+
+mjx-container[display="true"] {
+  margin: 2.5mm auto;
+}
+
+/* Links in printed content are kept as readable links. */
+.book-cover a,
+.book-toc a,
+div.body a {
+  overflow-wrap: anywhere;
+}

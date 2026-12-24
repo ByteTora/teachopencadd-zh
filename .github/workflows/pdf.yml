@@ -1,0 +1,42 @@
+name: PDF Books
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+jobs:
+  build-pdf:
+    name: Build PDF books
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install system fonts and PDF browser dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+
+      - name: Install Python dependencies
+        run: uv sync --group docs --group pdf
+
+      - name: Install Chromium for Playwright
+        run: uv run --group pdf playwright install --with-deps chromium
+
+      - name: Build all PDF volumes
+        run: uv run --group docs --group pdf python tools/pdf/build.py --all
+
+      - name: Upload PDF books
+        uses: actions/upload-artifact@v4
+        with:
+          name: teachopencadd-pdf-books
+          path: build/pdf/*/*.pdf
+          if-no-files-found: error

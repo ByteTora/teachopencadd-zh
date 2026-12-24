@@ -45,6 +45,14 @@ docs = [
   "docutils<0.21",
 ]
 
+pdf = [
+  "beautifulsoup4",
+  "lxml",
+  "playwright",
+  "pymupdf",
+  "pyyaml",
+]
+
 [project.scripts]
 teachopencadd = "teachopencadd.cli:main"
 

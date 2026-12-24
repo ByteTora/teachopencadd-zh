@@ -1,0 +1,60 @@
+# Canonical chapter manifest for the printable editions of 动手学CADD.
+# Every tutorial must appear exactly once across all volumes.
+
+book_title: 动手学CADD
+subtitle: 计算机辅助药物设计的开源教学平台
+tagline: TeachOpenCADD 中文版
+online_url: https://bytetora.github.io/teachopencadd-zh/
+repository_url: https://github.com/ByteTora/teachopencadd-zh
+
+volumes:
+  - id: ligand-based
+    title: 第 1 册 · 基于配体的化学信息学
+    filename: 动手学CADD_第1册_基于配体的化学信息学.pdf
+    chapters:
+      - T001
+      - T002
+      - T003
+      - T004
+      - T005
+      - T006
+      - T007
+      - T013
+      - T021
+      - T022
+  - id: structural-biology
+    title: 第 2 册 · 结构生物学
+    filename: 动手学CADD_第2册_结构生物学.pdf
+    chapters:
+      - T008
+      - T009
+      - T010
+      - T011
+      - T012
+      - T014
+      - T015
+      - T016
+      - T017
+      - T018
+      - T019
+      - T020
+  - id: kinase-similarity
+    title: 第 3 册 · 激酶相似性
+    filename: 动手学CADD_第3册_激酶相似性.pdf
+    chapters:
+      - T023
+      - T024
+      - T025
+      - T026
+      - T027
+      - T028
+  - id: deep-learning
+    title: 第 4 册 · 深度学习
+    filename: 动手学CADD_第4册_深度学习.pdf
+    chapters:
+      - T033
+      - T034
+      - T035
+      - T036
+      - T037
+      - T038

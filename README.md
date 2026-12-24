@@ -46,6 +46,18 @@
 
 您可以选择在云端快速开始，或在本地进行完整开发。
 
+### 生成 PDF 分册
+
+除了在线文档，本仓库还提供把 Notebook 排版成印刷版 PDF 的脚本。目前按主题分为四册：
+基于配体的化学信息学、结构生物学、激酶相似性、深度学习。PDF 包含封面、目录、
+页码和 PDF 书签，使用 Chromium 从 HTML 打印生成，详细说明和依赖安装见
+[tools/pdf/README.md](tools/pdf/README.md)。
+
+```bash
+uv sync --group docs --group pdf
+uv run --group docs --group pdf python tools/pdf/build.py --volume kinase-similarity
+```
+
 ### 在 Google Colab 中在线运行
 
 最快的方式是通过 **Google Colab**，无需安装。点击下方表格中的标题链接，即可在浏览器中打开并运行对应的中文 Notebook。
