@@ -445,6 +445,16 @@ div.output_area {
   break-inside: auto;
 }
 
+.book-media-note {
+  margin: 3mm 0;
+  padding: 2.5mm 3mm;
+  color: #53708b;
+  background: #f8fafb;
+  border: 1pt dashed #c7d7df;
+  font-size: 9pt;
+  line-height: 1.65;
+}
+
 /* Images and figures */
 img {
   max-width: 100%;

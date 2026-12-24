@@ -79,8 +79,9 @@ uv run --group docs --group pdf python tools/pdf/build.py --all
 - Notebook 中的 **NGLView 等 Jupyter widget** 是交互式运行时输出，静态 PDF 中
   不会显示；TOC 页面已有提示。若需要完整图像，可后续把关键 widget 替换成静态截图。
 - Notebook 中的 `<video>` 和 `<iframe>` 不会出现在静态 PDF 中。
-- MathJax 公式需要等待网络加载（本脚本会等待 `MathJax.startup.promise`）。
-  如果离线构建，需要先额外缓存/vendor MathJax。
+- 构建阶段需要网络：MathJax 从 CDN 加载（本脚本会等待 `MathJax.startup.promise`），
+  少数 Notebook 还引用了 GitHub 上的外部图片。脚本会检查浏览器中是否有加载失败的
+  图片并中止构建；如果离线构建，需要先缓存/vendor 这些资源。
 
 ## 手动检查建议
 

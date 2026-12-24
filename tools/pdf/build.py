@@ -7,8 +7,9 @@ The pipeline mirrors the Happy-LLM PDF export approach:
 
 Each volume is rendered from the existing Jupyter notebooks with nbsphinx.
 Saved notebook outputs are used (``nbsphinx_execute = "never"``), so the
-book build does not execute the tutorials or require network access to the
-services used by the notebooks.
+book build does not execute the tutorials or call the data services used
+by the notebooks.  Rendering still fetches MathJax from its CDN and a few
+external image URLs (see tools/pdf/README.md).
 
 Usage:
 
@@ -73,12 +74,21 @@ def load_manifest() -> dict:
         manifest = yaml.safe_load(handle)
 
     tutorials = find_tutorials()
+    volumes = manifest.get("volumes") or []
+    if not volumes:
+        raise ValueError("Manifest has no volumes")
     seen = []
-    for volume in manifest.get("volumes", []):
+    for volume in volumes:
         for field in ("id", "title", "filename", "chapters"):
             if not volume.get(field):
                 raise ValueError(f"Manifest volume is missing {field}: {volume}")
         seen.extend(volume["chapters"])
+
+    for field in ("id", "filename"):
+        values = [volume[field] for volume in volumes]
+        repeated = [value for value, count in Counter(values).items() if count > 1]
+        if repeated:
+            raise ValueError(f"Duplicate volume {field}: {repeated}")
 
     duplicates = [tid for tid, count in Counter(seen).items() if count > 1]
     missing = sorted(set(tutorials) - set(seen))
@@ -157,6 +167,7 @@ def write_sphinx_source(
     )
     (src / "conf.py").write_text(conf, encoding="utf-8")
 
+    media_destinations = {}
     for chapter in chapters:
         notebook = tutorials[chapter]
         nblink = {
@@ -166,6 +177,26 @@ def write_sphinx_source(
         images = notebook.parent / "images"
         if images.exists():
             nblink["extra-media"].append(os.path.relpath(images, src))
+            for media_file in images.rglob("*"):
+                if not media_file.is_file():
+                    continue
+                if media_file.suffix.lower() not in {
+                    ".png",
+                    ".jpg",
+                    ".jpeg",
+                    ".gif",
+                    ".webp",
+                    ".svg",
+                }:
+                    continue
+                destination = media_file.relative_to(notebook.parent)
+                previous = media_destinations.get(destination)
+                if previous is not None and previous.read_bytes() != media_file.read_bytes():
+                    raise RuntimeError(
+                        f"Extra-media collision with different content: {destination} "
+                        f"({previous} vs {media_file})"
+                    )
+                media_destinations[destination] = media_file
         (src / f"{chapter}.nblink").write_text(
             json.dumps(nblink, ensure_ascii=False), encoding="utf-8"
         )
@@ -200,8 +231,8 @@ def _heading_text(heading) -> str:
     return _normalize(heading.get_text(" ", strip=True))
 
 
-def _prefix_chapter_ids(section, chapter: str) -> str:
-    """Namespace all IDs inside a chapter and return the new section ID."""
+def _prefix_chapter_ids(section, chapter: str) -> tuple[str, dict[str, str]]:
+    """Namespace all IDs inside a chapter and return its section ID and mapping."""
     elements = [section] + section.find_all(id=True)
     id_map = {}
     duplicates = Counter(element.get("id") for element in elements)
@@ -227,7 +258,7 @@ def _prefix_chapter_ids(section, chapter: str) -> str:
             link["href"] = "#" + target
 
     section["data-tutorial"] = chapter
-    return section["id"]
+    return section["id"], id_map
 
 
 def _cover_image_data_uri() -> str:
@@ -326,6 +357,46 @@ def transform_html(
     body_main = soup.find("div", class_="body", attrs={"role": "main"})
     if body_main is None:
         raise RuntimeError("Could not find the Sphinx body container")
+
+    # Remove empty code cells (the notebooks contain a few trailing empty
+    # cells).  They otherwise produce an empty code box that can even create
+    # a nearly blank page before the next chapter.
+    for block in list(body_main.find_all("div", class_="nbinput")):
+        input_area = block.select_one(".input_area")
+        if input_area is not None and not input_area.get_text(strip=True):
+            block.decompose()
+
+    # Saved NGLView/Jupyter widget outputs carry no usable widget state in
+    # the notebooks.  Leaving them in produces empty boxes and can even
+    # leave a nearly blank page.  The TOC already explains the static limit.
+    for script in list(
+        body_main.find_all(
+            "script", attrs={"type": "application/vnd.jupyter.widget-view+json"}
+        )
+    ):
+        block = script.find_parent("div", class_="nboutput")
+        if block is not None:
+            block.decompose()
+        else:
+            script.decompose()
+
+    # Some upstream notebooks contain zero-byte image/png outputs from
+    # NGLView's _display_image().  They render as broken images; replace them
+    # with a short note instead of embedding broken image links.
+    empty_images = 0
+    for image in list(body_main.find_all("img")):
+        src = image.get("src", "")
+        if not src or src.startswith(("data:", "http://", "https://")):
+            continue
+        local_path = singlehtml.parent / unquote(src.split("?", 1)[0].split("#", 1)[0])
+        if local_path.is_file() and local_path.stat().st_size == 0:
+            note = soup.new_tag("p", attrs={"class": "book-media-note"})
+            note.string = "此处为交互式 3D 视图输出；静态 PDF 不包含该视图，请访问在线版查看。"
+            image.replace_with(note)
+            empty_images += 1
+    if empty_images:
+        print(f"[{volume['id']}] replaced {empty_images} empty image outputs")
+
     chapter_sections = {}
     for chapter in volume["chapters"]:
         marker = soup.find("span", id=f"document-{chapter}")
@@ -337,7 +408,15 @@ def transform_html(
         section["class"] = list(section.get("class", [])) + ["book-chapter"]
         chapter_sections[chapter] = section
 
+    original_id_counts = Counter()
+    for section in chapter_sections.values():
+        for element in [section] + section.find_all(id=True):
+            original_id = element.get("id")
+            if original_id:
+                original_id_counts[original_id] += 1
+
     chapters = []
+    globally_unique_ids = {}
     for chapter in volume["chapters"]:
         section = chapter_sections[chapter]
         heading = section.find(["h1", "h2", "h3"])
@@ -350,7 +429,10 @@ def transform_html(
             code, chapter_title = match.group(1), match.group(2).strip()
         else:
             code, chapter_title = chapter, title
-        anchor = _prefix_chapter_ids(section, chapter)
+        anchor, id_map = _prefix_chapter_ids(section, chapter)
+        for old_id, new_id in id_map.items():
+            if original_id_counts[old_id] == 1:
+                globally_unique_ids[old_id] = new_id
         chapters.append(
             {
                 "id": chapter,
@@ -384,13 +466,17 @@ def transform_html(
         href = link["href"]
         if href.startswith("#") and len(href) > 1:
             fragment = unquote(href[1:])
-            if fragment not in ids:
+            if fragment in ids:
+                continue
+            target = globally_unique_ids.get(fragment)
+            if target:
+                link["href"] = "#" + target
+            else:
                 unresolved.append(fragment)
     if unresolved:
-        print(
-            "WARNING: unresolved internal links after HTML transform: "
-            + ", ".join(sorted(set(unresolved))[:10]),
-            file=sys.stderr,
+        raise RuntimeError(
+            "Unresolved internal links after HTML transform: "
+            + ", ".join(sorted(set(unresolved))[:10])
         )
 
     output.write_text(str(soup), encoding="utf-8")
@@ -424,6 +510,16 @@ def print_html_to_pdf(html_path: Path, pdf_path: Path) -> list[str]:
                 "async () => { await document.fonts.ready; "
                 "await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); }"
             )
+            broken_images = page.evaluate(
+                "() => [...document.images]"
+                ".filter(i => !i.complete || !i.naturalWidth)"
+                ".map(i => i.currentSrc || i.src)"
+            )
+            if broken_images:
+                raise RuntimeError(
+                    "Failed to load images in Chromium: "
+                    + ", ".join(broken_images[:5])
+                )
             print("  layout check ...", flush=True)
             page.emulate_media(media="print")
             overflow = page.evaluate(
@@ -484,38 +580,58 @@ def chapter_page_numbers(
     doc = pymupdf.open(pdf_path)
     try:
         outline_entries = doc.get_toc(simple=True)
-        by_title = {}
-        for _level, title, page in outline_entries:
-            by_title.setdefault(_normalize(title), []).append(page)
+        top_level_entries = [
+            (title, page) for level, title, page in outline_entries if level == 1
+        ]
         result = {}
-        for chapter in chapters:
-            pages = by_title.get(_normalize(chapter.get("full_title", chapter["title"])))
-            if pages:
-                result[chapter["id"]] = pages[0]
+        if len(top_level_entries) == len(chapters):
+            for chapter, (title, page) in zip(chapters, top_level_entries):
+                expected = _normalize(chapter.get("full_title", chapter["title"]))
+                if _normalize(title) == expected:
+                    result[chapter["id"]] = page
 
         if len(result) != len(chapters):
-            # Fallback: search page text, ignoring TOC-like pages that contain
-            # several chapter titles at once.
-            title_set = {
+            # Fallback for a browser that does not emit usable bookmarks.
+            # The cover is page 1 and the generated TOC starts on page 2;
+            # further TOC pages can be recognised by containing several
+            # chapter titles.  Search chapter titles in manifest order and
+            # never go back to an earlier page.
+            titles = {
                 chapter["id"]: _normalize(chapter.get("full_title", chapter["title"]))
                 for chapter in chapters
             }
-            for page_number in range(2, doc.page_count + 1):
-                text = _normalized_page_text(doc, page_number)
-                matches = [
-                    chapter_id
-                    for chapter_id, title in title_set.items()
-                    if title and title in text
-                ]
-                if len(matches) == len(chapters):
-                    continue
-                for chapter_id in matches:
-                    result.setdefault(chapter_id, page_number)
-                if len(result) == len(chapters):
-                    break
+            page_texts = [
+                _normalized_page_text(doc, page_number)
+                for page_number in range(1, doc.page_count + 1)
+            ]
+            toc_pages = {2}
+            toc_pages.update(
+                page_number
+                for page_number, text in enumerate(page_texts, start=1)
+                if sum(1 for title in titles.values() if title and title in text) >= 2
+            )
+            result = {}
+            cursor = 1
+            for chapter in chapters:
+                title = titles[chapter["id"]]
+                found = None
+                for page_number in range(cursor + 1, doc.page_count + 1):
+                    if page_number in toc_pages:
+                        continue
+                    if title and title in page_texts[page_number - 1]:
+                        found = page_number
+                        break
+                if found is None:
+                    raise RuntimeError(
+                        f"Could not find chapter title in PDF text: {chapter['full_title']}"
+                    )
+                result[chapter["id"]] = found
+                cursor = found
         if len(result) != len(chapters):
             missing = [chapter["id"] for chapter in chapters if chapter["id"] not in result]
             raise RuntimeError(f"Could not determine page numbers for: {missing}")
+        if list(result.values()) != sorted(result.values()):
+            raise RuntimeError("Chapter page numbers are not in manifest order")
         return result
     finally:
         doc.close()

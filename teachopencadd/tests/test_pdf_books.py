@@ -14,7 +14,10 @@ def _tutorial_ids():
         for path in TUTORIALS_DIR.glob("T*")
         if path.is_dir()
         and path.name[:4] != "T000"
-        and (path / "talktorial_zh.ipynb").is_file()
+        and (
+            (path / "talktorial_zh.ipynb").is_file()
+            or (path / "talktorial.ipynb").is_file()
+        )
     )
 
 
