@@ -340,6 +340,16 @@ a:visited {
   padding-top: 8mm;
 }
 
+/* The structural-biology volume has 12 chapters; a slightly tighter contents
+   list keeps all entries and the online-edition note on one page. */
+.book-toc--dense {
+  padding-top: 5mm;
+}
+
+.book-toc--dense .book-toc-list a {
+  padding: 4.2mm 0;
+}
+
 .book-toc-kicker {
   margin: 0 0 2mm;
   color: #076e81;

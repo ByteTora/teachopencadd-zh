@@ -394,8 +394,9 @@ def _build_toc(volume: dict, chapters: list[dict], manifest: dict) -> str:
             + html.escape(chapter["title"])
             + '</span><span class="book-toc-page"></span></a></li>'
         )
+    toc_class = "book-toc book-toc--dense" if len(chapters) > 10 else "book-toc"
     return f"""
-    <nav class="book-toc" id="book-toc" aria-label="目录">
+    <nav class="{toc_class}" id="book-toc" aria-label="目录">
       <p class="book-toc-kicker">{html.escape(volume['title'])}</p>
       <p class="book-toc-title">目录</p>
       <ol class="book-toc-list">
@@ -473,6 +474,26 @@ def transform_html(
             empty_images += 1
     if empty_images:
         print(f"[{volume['id']}] replaced {empty_images} empty image outputs")
+
+    # Embedded iframes/videos (e.g. the Google Docs supplement in T016 and
+    # the MD movie in T011) cannot be printed.  They also kept their fixed
+    # pixel width (900 px), silently making Chromium shrink EVERY page of the
+    # volume to fit the paper.  Replace the output block with a note so the
+    # static PDF stays at its intended A4 scale.
+    embedded_media = 0
+    for element in list(body_main.find_all(["iframe", "video", "object", "embed"])):
+        block = element.find_parent("div", class_="nboutput")
+        note = soup.new_tag("p", attrs={"class": "book-media-note"})
+        note.string = (
+            "此处为嵌入网页或视频输出；静态 PDF 不包含该内容，请访问在线版查看。"
+        )
+        if block is not None:
+            block.replace_with(note)
+        else:
+            element.replace_with(note)
+        embedded_media += 1
+    if embedded_media:
+        print(f"[{volume['id']}] replaced {embedded_media} embedded media outputs")
 
     chapter_sections = {}
     for chapter in volume["chapters"]:
@@ -630,6 +651,23 @@ def print_html_to_pdf(html_path: Path, pdf_path: Path) -> list[str]:
                     "WARNING: overflowing elements before PDF export: "
                     + " | ".join(overflow[:8]),
                     file=sys.stderr,
+                )
+            page_overflow = page.evaluate(
+                """
+                () => {
+                  const cover = document.querySelector('#book-cover');
+                  const pageWidth = cover
+                    ? cover.getBoundingClientRect().width
+                    : document.documentElement.clientWidth;
+                  return document.documentElement.scrollWidth - pageWidth;
+                }
+                """
+            )
+            if page_overflow > 2:
+                raise RuntimeError(
+                    "Printable content is wider than the page "
+                    f"({page_overflow:.0f}px overflow); Chromium would shrink "
+                    "the whole PDF. Remove or resize the offending element."
                 )
             print("  printing PDF ...", flush=True)
             page.pdf(
