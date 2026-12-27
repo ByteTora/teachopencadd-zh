@@ -28,6 +28,7 @@
 }
 
 @page:first {
+  margin: 0;
   @top-left { content: none; }
   @bottom-left { content: none; }
   @bottom-right { content: none; }
@@ -95,95 +96,243 @@ a:visited {
    Front matter: cover and table of contents
    -------------------------------------------------------------------------- */
 
-.book-cover {
+/* Cover: full-bleed A4 "scientific plate" series.
+ *
+ * A book cover should read as one strong visual, not as a table of contents.
+ * The design borrows the quiet paper/typographic hierarchy of 西瓜书 and the
+ * large single-hero-art approach of the 动手学 series.  Every volume gets its
+ * own colour and illustration.  All dimensions use the 794 px = 210 mm A4
+ * screen grid so the typography stays consistent when printed.
+ */
+
+#book-cover {
   box-sizing: border-box;
-  min-height: 245mm;
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
+  width: 210mm;
+  height: 297mm;
+  margin: 0;
+  padding: 48px 50px 0;
+  overflow: hidden;
   break-after: page;
-  color: #18314a;
+  background: #f7f3e8;
+  color: #17272d;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.25;
+  text-align: left;
 }
 
-.book-cover-band {
+#book-cover * {
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+#book-cover p {
+  margin: 0;
+}
+
+#book-cover::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 255px;
+  right: -100px;
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  background: var(--cover-soft);
+}
+
+#book-cover .book-cover-top {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+}
+
+#book-cover .book-cover-brand {
+  display: flex;
   align-items: baseline;
-  border-bottom: 1.5pt solid #16a0a2;
-  padding-bottom: 3mm;
-  color: #076e81;
-  font: 700 10pt Arial, "PingFang SC", "Noto Sans CJK SC", sans-serif;
-  letter-spacing: 0.6px;
+  gap: 12px;
 }
 
-.book-cover-band .book-cover-edition {
-  color: #53708b;
-  font-weight: 600;
+#book-cover .book-cover-brand-en {
+  color: #17272d;
+  font: 700 16px Georgia, "Times New Roman", "Liberation Serif", serif;
+  letter-spacing: 0.13em;
 }
 
-.book-cover-kicker {
-  margin-top: 25mm;
-  color: #53708b;
-  font-size: 12pt;
-  letter-spacing: 1.6px;
+#book-cover .book-cover-brand-cn {
+  color: #5f6c6c;
+  font-size: 12px;
+  letter-spacing: 0.22em;
 }
 
-.book-cover-title {
-  margin: 2mm 0 2mm;
-  color: #102e50;
-  font-size: 44pt;
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: 2px;
+#book-cover .book-cover-series {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
 }
 
-.book-cover-volume {
-  margin: 0 0 3mm;
-  color: #076e81;
-  font-size: 22pt;
+#book-cover .book-cover-series-no {
+  color: var(--cover-accent);
+  font: italic 700 44px/1 Georgia, "Times New Roman", "Liberation Serif", serif;
+}
+
+#book-cover .book-cover-series-of {
+  color: #5f6c6c;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+
+#book-cover .book-cover-rule {
+  height: 1.5px;
+  margin-top: 15px;
+  background: #17272d;
+  opacity: 0.8;
+}
+
+#book-cover .book-cover-title-block {
+  margin-top: 38px;
+}
+
+#book-cover .book-cover-kicker {
+  color: var(--cover-accent);
+  font-size: 11.5px;
   font-weight: 700;
-  line-height: 1.35;
+  letter-spacing: 0.22em;
+  line-height: 1.25;
 }
 
-.book-cover-subtitle {
+#book-cover .book-cover-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 14px 0 0;
+  color: #17272d;
+  font-family: "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+#book-cover .book-cover-title-cn {
+  font-size: 67px;
+}
+
+#book-cover .book-cover-title-en {
+  color: #17272d;
+  font-family: Georgia, "Times New Roman", "Liberation Serif", serif;
+  font-size: 99px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+#book-cover .book-cover-tagline {
+  margin-top: 18px;
+  color: #40575b;
+  font-size: 15.5px;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+}
+
+#book-cover .book-cover-volume-block {
+  width: 68%;
+  margin-top: 27px;
+  padding-top: 16px;
+  border-top: 2px solid var(--cover-accent);
+}
+
+#book-cover .book-cover-volume-kicker {
+  margin-bottom: 6px;
+  color: var(--cover-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.25;
+}
+
+#book-cover .book-cover-volume-title {
   margin: 0;
-  color: #53708b;
-  font-size: 12pt;
+  color: #17272d;
+  font-family: "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+  font-size: 35px;
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
 }
 
-.book-cover-art {
-  flex: 1;
+#book-cover .book-cover-volume-en {
+  margin-top: 4px;
+  color: #5f6c6c;
+  font: italic 400 16px/1.25 Georgia, "Times New Roman", "Liberation Serif", serif;
+  letter-spacing: 0.02em;
+}
+
+#book-cover .book-cover-art {
+  flex: 1 1 auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 7mm 0 4mm;
+  min-height: 0;
+  padding-top: 10px;
 }
 
-.book-cover-art img {
+#book-cover .book-cover-art img {
   display: block;
   max-width: 100%;
-  max-height: 106mm;
+  max-height: var(--cover-art-height, 360px);
   object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
-.book-cover-meta {
-  border-top: 0.6pt solid #c7d7df;
-  padding-top: 4mm;
-  color: #53708b;
-  font-size: 9.5pt;
-  line-height: 1.85;
+#book-cover .book-cover-caption {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 2px;
+  color: #6a7878;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
 }
 
-.book-cover-meta strong {
-  color: #18314a;
+#book-cover .book-cover-caption-rule {
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  background: var(--cover-accent);
 }
 
-.book-cover-meta .book-cover-credit {
-  margin: 0 0 1mm;
+#book-cover .book-cover-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(23, 39, 45, 0.35);
+  color: #5c6b6b;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  line-height: 1.55;
 }
 
-.book-cover-meta .book-cover-links {
-  margin: 0;
-  font-size: 8.5pt;
+#book-cover .book-cover-foot-right {
+  text-align: right;
+}
+
+#book-cover .book-cover-foot-main {
+  color: #24383d;
+  font-weight: 600;
+}
+
+#book-cover .book-cover-footer-band {
+  height: 18px;
+  margin: 22px -50px 0;
+  background: var(--cover-accent);
 }
 
 .book-toc {

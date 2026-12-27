@@ -2,8 +2,8 @@
 # Every tutorial must appear exactly once across all volumes.
 
 book_title: 动手学CADD
-subtitle: 计算机辅助药物设计的开源教学平台
-tagline: TeachOpenCADD 中文版
+subtitle: 从分子到模型，边做边学
+tagline: 计算机辅助药物设计 · 开源教程系列
 online_url: https://bytetora.github.io/teachopencadd-zh/
 repository_url: https://github.com/ByteTora/teachopencadd-zh
 
@@ -11,6 +11,16 @@ volumes:
   - id: ligand-based
     title: 第 1 册 · 基于配体的化学信息学
     filename: 动手学CADD_第1册_基于配体的化学信息学.pdf
+    cover:
+      number: "01"
+      title: 基于配体的化学信息学
+      english: Ligand-based chemoinformatics
+      accent: "#2C4A7A"
+      soft: "#E8EDF4"
+      art: tools/pdf/cover-art/vol1-gefitinib.png
+      art_alt: Gefitinib 小分子化学结构
+      caption: 配体化学结构 · EGFR 抑制剂 Gefitinib
+      art_height: 430
     chapters:
       - T001
       - T002
@@ -25,6 +35,16 @@ volumes:
   - id: structural-biology
     title: 第 2 册 · 结构生物学
     filename: 动手学CADD_第2册_结构生物学.pdf
+    cover:
+      number: "02"
+      title: 结构生物学
+      english: Structural biology
+      accent: "#0C7169"
+      soft: "#E4F1EE"
+      art: tools/pdf/cover-art/vol2-pharmacophore.jpg
+      art_alt: 药效团特征与蛋白质结合模式示意图
+      caption: 药效团特征与结合模式 · T009
+      art_height: 470
     chapters:
       - T008
       - T009
@@ -41,6 +61,16 @@ volumes:
   - id: kinase-similarity
     title: 第 3 册 · 激酶相似性
     filename: 动手学CADD_第3册_激酶相似性.pdf
+    cover:
+      number: "03"
+      title: 激酶相似性
+      english: Kinase similarity
+      accent: "#9A3B4E"
+      soft: "#F5E8EA"
+      art: tools/pdf/cover-art/vol3-kinase-similarity.png
+      art_alt: 激酶序列相似性矩阵
+      caption: 激酶序列相似性矩阵 · T024 / T028
+      art_height: 460
     chapters:
       - T023
       - T024
@@ -51,6 +81,16 @@ volumes:
   - id: deep-learning
     title: 第 4 册 · 深度学习
     filename: 动手学CADD_第4册_深度学习.pdf
+    cover:
+      number: "04"
+      title: 深度学习
+      english: Deep learning
+      accent: "#A1520F"
+      soft: "#F7ECDD"
+      art: tools/pdf/cover-art/vol4-gnn.png
+      art_alt: 图神经网络消息传递示意图
+      caption: 图神经网络消息传递 · T035
+      art_height: 360
     chapters:
       - T033
       - T034

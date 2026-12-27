@@ -46,7 +46,13 @@ BUILD_ROOT = ROOT / "build" / "pdf"
 TUTORIAL_ROOT = ROOT / "teachopencadd" / "教程"
 MANIFEST_PATH = PDF_DIR / "books.yml"
 CSS_PATH = PDF_DIR / "book.css"
-COVER_IMAGE = ROOT / "docs" / "_static" / "images" / "TeachOpenCADD_topics.png"
+COVER_ART_MIME = {
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+    ".svg": "image/svg+xml",
+}
 
 CSS_HEADER_TOKEN = "__BOOK_HEADER__"
 BOOK_PREFIX_SEPARATOR = "--"
@@ -89,6 +95,34 @@ def load_manifest() -> dict:
         repeated = [value for value, count in Counter(values).items() if count > 1]
         if repeated:
             raise ValueError(f"Duplicate volume {field}: {repeated}")
+
+    for index, volume in enumerate(volumes, start=1):
+        cover = volume.get("cover")
+        if not isinstance(cover, dict):
+            raise ValueError(f"Manifest volume {volume['id']} is missing cover metadata")
+        for field in (
+            "number",
+            "title",
+            "english",
+            "accent",
+            "soft",
+            "art",
+            "art_alt",
+            "caption",
+            "art_height",
+        ):
+            if cover.get(field) in (None, ""):
+                raise ValueError(
+                    f"Manifest volume {volume['id']} cover is missing {field}"
+                )
+        if str(cover["number"]) != f"{index:02d}":
+            raise ValueError(
+                f"Manifest volume {volume['id']} cover number should be {index:02d}"
+            )
+        if not (ROOT / cover["art"]).is_file():
+            raise ValueError(
+                f"Manifest volume {volume['id']} cover art not found: {cover['art']}"
+            )
 
     duplicates = [tid for tid, count in Counter(seen).items() if count > 1]
     missing = sorted(set(tutorials) - set(seen))
@@ -261,13 +295,15 @@ def _prefix_chapter_ids(section, chapter: str) -> tuple[str, dict[str, str]]:
     return section["id"], id_map
 
 
-def _cover_image_data_uri() -> str:
-    return "data:image/png;base64," + base64.b64encode(COVER_IMAGE.read_bytes()).decode(
-        "ascii"
-    )
+def _image_data_uri(path: Path) -> str:
+    mime = COVER_ART_MIME.get(path.suffix.lower())
+    if mime is None:
+        raise RuntimeError(f"Unsupported cover image type: {path}")
+    return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
 
 
 def _build_cover(manifest: dict, volume: dict) -> str:
+    cover = volume["cover"]
     commit = os.environ.get("BOOK_COMMIT")
     if commit is None:
         try:
@@ -280,25 +316,66 @@ def _build_cover(manifest: dict, volume: dict) -> str:
         except (subprocess.CalledProcessError, FileNotFoundError):
             commit = ""
     build_date = os.environ.get("BOOK_DATE", date.today().isoformat())
-    date_suffix = f" · {build_date}" + (f" · {commit}" if commit else "")
+    build_fingerprint = f" · {build_date}" + (f" · {commit}" if commit else "")
+
+    number = str(cover["number"])
+    total = len(manifest["volumes"])
+    volume_label = f"第 {int(number)} 册"
+    book_title = manifest["book_title"]
+    title_cn = "动手学"
+    title_en = book_title[len(title_cn):] if book_title.startswith(title_cn) else book_title
+    title_html = f'<span class="book-cover-title-cn">{html.escape(title_cn)}</span>'
+    if title_en:
+        title_html += (
+            f'<span class="book-cover-title-en">{html.escape(title_en)}</span>'
+        )
+    accent = html.escape(str(cover["accent"]), quote=True)
+    soft = html.escape(str(cover["soft"]), quote=True)
+    art_height = int(cover["art_height"])
+    art = _image_data_uri(ROOT / cover["art"])
+
     return f"""
-    <section class="book-cover" id="book-cover" aria-label="封面">
-      <div class="book-cover-band">
-        <span>TeachOpenCADD</span>
-        <span class="book-cover-edition">中文版</span>
+    <section class="book-cover" id="book-cover" aria-label="封面"
+      style="--cover-accent: {accent}; --cover-soft: {soft}; --cover-art-height: {art_height}px;">
+      <header class="book-cover-top">
+        <div class="book-cover-brand">
+          <span class="book-cover-brand-en">TeachOpenCADD</span>
+          <span class="book-cover-brand-cn">中文版</span>
+        </div>
+        <div class="book-cover-series">
+          <span class="book-cover-series-no">{number}</span>
+          <span class="book-cover-series-of">/ {total:02d}</span>
+        </div>
+      </header>
+      <div class="book-cover-rule"></div>
+      <div class="book-cover-title-block">
+        <p class="book-cover-kicker">{html.escape(manifest.get('tagline', ''))}</p>
+        <div class="book-cover-title">{title_html}</div>
+        <p class="book-cover-tagline">{html.escape(manifest.get('subtitle', ''))}</p>
       </div>
-      <p class="book-cover-kicker">{html.escape(manifest.get('tagline', ''))}</p>
-      <p class="book-cover-title">{html.escape(manifest['book_title'])}</p>
-      <p class="book-cover-volume">{html.escape(volume['title'])}</p>
-      <p class="book-cover-subtitle">{html.escape(manifest.get('subtitle', ''))}</p>
+      <div class="book-cover-volume-block">
+        <p class="book-cover-volume-kicker">{volume_label}</p>
+        <div class="book-cover-volume-title">{html.escape(cover['title'])}</div>
+        <p class="book-cover-volume-en">{html.escape(cover['english'])}</p>
+      </div>
       <div class="book-cover-art">
-        <img alt="TeachOpenCADD 教程主题图" src="{_cover_image_data_uri()}">
+        <img alt="{html.escape(cover['art_alt'], quote=True)}" src="{art}">
       </div>
-      <div class="book-cover-meta">
-        <p class="book-cover-credit"><strong>原著：</strong>Volkamer Lab　·　<strong>中文翻译：</strong>ByteTora</p>
-        <p class="book-cover-credit"><strong>在线文档：</strong>{html.escape(manifest.get('online_url', ''))}</p>
-        <p class="book-cover-links">CC BY 4.0{html.escape(date_suffix)} · {html.escape(manifest.get('repository_url', ''))}</p>
-      </div>
+      <p class="book-cover-caption">
+        <span class="book-cover-caption-rule"></span>
+        {html.escape(cover['caption'])}
+      </p>
+      <footer class="book-cover-foot">
+        <div class="book-cover-foot-col">
+          <p class="book-cover-foot-main">原著 Volkamer Lab</p>
+          <p>中文翻译 · ByteTora</p>
+        </div>
+        <div class="book-cover-foot-col book-cover-foot-right">
+          <p class="book-cover-foot-main">bytetora.github.io/teachopencadd-zh</p>
+          <p>CC BY 4.0{build_fingerprint}</p>
+        </div>
+      </footer>
+      <div class="book-cover-footer-band"></div>
     </section>
     """
 

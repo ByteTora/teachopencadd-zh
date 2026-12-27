@@ -53,6 +53,18 @@ uv run --group docs --group pdf python tools/pdf/build.py --all
 可用分册 id：`ligand-based`、`structural-biology`、`kinase-similarity`、
 `deep-learning`。目录清单在 `books.yml`。
 
+## 封面
+
+封面是满版 A4 页（不套正文的页边距和页眉页脚），采用白纸感底色、单幅
+科学图版和大字号书名；每册有独立主色。设计参考了「西瓜书」的纸感与
+图版感，以及「动手学」系列用一幅主视觉统领封面的做法，但图版均为本
+项目自己的教程图片或数据生成图，不复制参考书的设计。
+
+`books.yml` 中每册的 `cover` 字段控制序号、册名、主色、图注和图版文件；
+图版放在 `tools/pdf/cover-art/`，其来源与许可见该目录的 `README.md`。
+标题使用 `Noto Serif CJK SC` / `Songti SC`，拉丁字母使用 Georgia（Linux
+上可用 `fonts-noto-cjk` 提供中文衬线字体）。
+
 ## 分册清单
 
 `books.yml` 是所有分册的唯一目录来源。每篇教程必须且只能出现在一个分册中；

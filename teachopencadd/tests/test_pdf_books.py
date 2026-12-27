@@ -50,8 +50,29 @@ def test_pdf_manifest_volume_ids_and_filenames_are_unique():
     assert all(filename.endswith(".pdf") for filename in filenames)
 
 
+def test_pdf_manifest_has_cover_art():
+    blocks = _volume_blocks()
+    numbers = []
+    accents = []
+    for block in blocks:
+        assert re.search(r"(?m)^    cover:$", block)
+        number = re.search(r'(?m)^      number: "(\d{2})"$', block)
+        art = re.search(r"(?m)^      art: (.+)$", block)
+        accent = re.search(r'(?m)^      accent: "(#[0-9A-Fa-f]{6})"$', block)
+        assert number and art and accent
+        numbers.append(number.group(1))
+        accents.append(accent.group(1))
+        art_path = REPO_ROOT / art.group(1).strip()
+        assert art_path.is_file(), art_path
+        assert art_path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".svg"}
+
+    assert numbers == ["01", "02", "03", "04"]
+    assert len(accents) == len(set(accents))
+
+
 def test_pdf_builder_has_expected_components():
     assert (PDF_TOOL_DIR / "build.py").is_file()
     css = (PDF_TOOL_DIR / "book.css").read_text(encoding="utf-8")
     assert "@page" in css
     assert "__BOOK_HEADER__" in css
+    assert "#book-cover" in css
