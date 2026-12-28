@@ -28,18 +28,20 @@
   <img src="docs/_static/images/pdf-books/covers.png" alt="《动手学CADD》四册 PDF 封面" width="740">
 </p>
 
+<p align="center">
+  <img src="docs/_static/images/pdf-books/interior.png" alt="PDF 内页示例：目录与页码、公式与图注、结构生物学图版、图神经网络图版" width="700">
+  <br>
+  <sub>内页示例：目录与页码 · 公式与图注 · 结构生物学图版 · 图神经网络图版</sub>
+</p>
+
+**PDF 下载**
+
 | 分册 | 主题 | 篇数 | 页数 | PDF |
 | :---: | --- | ---: | ---: | :---: |
 | 第 1 册 | 基于配体的化学信息学 | 10 | 179 | [查看 / 下载](pdf/动手学CADD_第1册_基于配体的化学信息学.pdf) |
 | 第 2 册 | 结构生物学 | 12 | 291 | [查看 / 下载](pdf/动手学CADD_第2册_结构生物学.pdf) |
 | 第 3 册 | 激酶相似性 | 6 | 92 | [查看 / 下载](pdf/动手学CADD_第3册_激酶相似性.pdf) |
 | 第 4 册 | 深度学习 | 6 | 131 | [查看 / 下载](pdf/动手学CADD_第4册_深度学习.pdf) |
-
-<p align="center">
-  <img src="docs/_static/images/pdf-books/interior.png" alt="PDF 内页示例：目录与页码、公式与图注、结构生物学图版、图神经网络图版" width="700">
-  <br>
-  <sub>内页示例：目录与页码 · 公式与图注 · 结构生物学图版 · 图神经网络图版</sub>
-</p>
 
 > 说明：PDF 为静态版，NGLView 交互式 3D 视图、视频和嵌入网页请到[在线文档](https://bytetora.github.io/teachopencadd-zh/)查看。全部文件位于 [`pdf/`](pdf/) 目录。
 
