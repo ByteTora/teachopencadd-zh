@@ -4,7 +4,7 @@
 使用开源工具包和数据的计算机辅助药物设计(CADD)教学平台
 
 ![TOC](https://img.shields.io/badge/Project-TeachOpenCADD-pink)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.1486226.svg)](https://doi.org/10.5281/zenodo.1486226)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.1486226-blue.svg)](https://doi.org/10.5281/zenodo.1486226)
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![CI](https://github.com/ByteTora/teachopencadd-zh/actions/workflows/ci.yml/badge.svg)](https://github.com/ByteTora/teachopencadd-zh/actions/workflows/ci.yml)
@@ -18,9 +18,11 @@
 
 
 
-## PDF 教材
+## 更新
 
-四册《动手学CADD》PDF 已整理完成，覆盖全部 34 篇教程，共 693 页。每册带独立封面、目录、页码和 PDF 书签；公式、代码、表格与 Notebook 保存输出均已保留，适合离线阅读、课堂使用或直接打印。
+### 2026 年 12 月更新：新增四册 PDF 教材
+
+新增《动手学CADD》四册 PDF 教材，覆盖全部 34 篇教程、共 693 页。每册均带独立封面、目录、页码和 PDF 书签，适合离线阅读、课堂使用或直接打印。
 
 <p align="center">
   <img src="docs/_static/images/pdf-books/covers.png" alt="《动手学CADD》四册 PDF 封面" width="740">
@@ -39,18 +41,7 @@
   <sub>内页示例：目录与页码 · 公式与图注 · 结构生物学图版 · 图神经网络图版</sub>
 </p>
 
-- 四册共 34 篇教程、693 页、897 条 PDF 书签，章节顺序与在线教程一致
-- A4 竖版印刷版式：封面、目录、章节自动分页、页眉页脚与页码
-- 目录页码与章节实际起始页一致；PDF 阅读器中的书签可逐级跳转
-- 静态 PDF 不包含 NGLView 交互式 3D 视图、视频和嵌入网页，这些内容请到[在线文档](https://bytetora.github.io/teachopencadd-zh/)查看
-- 完整 PDF 在 [`pdf/`](pdf/) 目录，生成流程与依赖见 [tools/pdf/README.md](tools/pdf/README.md)
-
-重新生成四册 PDF：
-
-```bash
-uv sync --group docs --group pdf
-uv run --group docs --group pdf python tools/pdf/build.py --all
-```
+> 说明：PDF 为静态版，NGLView 交互式 3D 视图、视频和嵌入网页请到[在线文档](https://bytetora.github.io/teachopencadd-zh/)查看。全部文件位于 [`pdf/`](pdf/) 目录。
 
 ## 概览
 
@@ -142,8 +133,8 @@ teachopencadd T001
 ## 动手学CADD KNIME 工作流
 
 <!-- markdown-link-check-disable-next-line -->
-[![DOI](https://doi.org/10.1021%2Facs.jcim.9b00662-blue.svg)](https://pubs.acs.org/doi/10.1021/acs.jcim.9b00662)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3626897.svg)](https://zenodo.org/badge/DOI/10.5281/zenodo.3626897)
+[![DOI](https://img.shields.io/badge/DOI-10.1021%2Facs.jcim.9b00662-blue.svg)](https://doi.org/10.1021/acs.jcim.9b00662)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.3626897-blue.svg)](https://doi.org/10.5281/zenodo.3626897)
 [![KNIME Hub](https://img.shields.io/badge/KNIME%20Hub-TeachOpenCADD--KNIME-yellow.svg)](https://hub.knime.com/volkamerlab/spaces/Public/latest/TeachOpenCADD/TeachOpenCADD)
 
 如果你更倾向于在图形界面中工作，talktorials T001-T008 也以 [KNIME 工作流](https://hub.knime.com/volkamerlab/space/TeachOpenCADD/TeachOpenCADD)的形式提供。关于这个版本的任何问题，应该在[这篇](https://forum.knime.com/t/teachopencadd-knime/17174)文章的“讨论区”中提出。你需要创建一个 KNIME 账户才能使用论坛。
