@@ -53,6 +53,9 @@ uv run --group docs --group pdf python tools/pdf/build.py --all
 可用分册 id：`ligand-based`、`structural-biology`、`kinase-similarity`、
 `deep-learning`。目录清单在 `books.yml`。
 
+发布到仓库的 PDF 成品在 [`pdf/`](../../pdf/README.md)（含各册页数与校验值）。
+修改版式或 Notebook 后，重新生成并把这些文件同步到 `pdf/`。
+
 ## 封面
 
 封面是满版 A4 页（不套正文的页边距和页眉页脚），采用白色底色、单幅

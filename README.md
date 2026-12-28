@@ -18,6 +18,40 @@
 
 
 
+## PDF 教材
+
+四册《动手学CADD》PDF 已整理完成，覆盖全部 34 篇教程，共 693 页。每册带独立封面、目录、页码和 PDF 书签；公式、代码、表格与 Notebook 保存输出均已保留，适合离线阅读、课堂使用或直接打印。
+
+<p align="center">
+  <img src="docs/_static/images/pdf-books/covers.png" alt="《动手学CADD》四册 PDF 封面" width="740">
+</p>
+
+| 分册 | 主题 | 篇数 | 页数 | PDF |
+| :---: | --- | ---: | ---: | :---: |
+| 第 1 册 | 基于配体的化学信息学 | 10 | 179 | [查看 / 下载](pdf/动手学CADD_第1册_基于配体的化学信息学.pdf) |
+| 第 2 册 | 结构生物学 | 12 | 291 | [查看 / 下载](pdf/动手学CADD_第2册_结构生物学.pdf) |
+| 第 3 册 | 激酶相似性 | 6 | 92 | [查看 / 下载](pdf/动手学CADD_第3册_激酶相似性.pdf) |
+| 第 4 册 | 深度学习 | 6 | 131 | [查看 / 下载](pdf/动手学CADD_第4册_深度学习.pdf) |
+
+<p align="center">
+  <img src="docs/_static/images/pdf-books/interior.png" alt="PDF 内页示例：目录与页码、公式与图注、结构生物学图版、图神经网络图版" width="700">
+  <br>
+  <sub>内页示例：目录与页码 · 公式与图注 · 结构生物学图版 · 图神经网络图版</sub>
+</p>
+
+- 四册共 34 篇教程、693 页、897 条 PDF 书签，章节顺序与在线教程一致
+- A4 竖版印刷版式：封面、目录、章节自动分页、页眉页脚与页码
+- 目录页码与章节实际起始页一致；PDF 阅读器中的书签可逐级跳转
+- 静态 PDF 不包含 NGLView 交互式 3D 视图、视频和嵌入网页，这些内容请到[在线文档](https://bytetora.github.io/teachopencadd-zh/)查看
+- 完整 PDF 在 [`pdf/`](pdf/) 目录，生成流程与依赖见 [tools/pdf/README.md](tools/pdf/README.md)
+
+重新生成四册 PDF：
+
+```bash
+uv sync --group docs --group pdf
+uv run --group docs --group pdf python tools/pdf/build.py --all
+```
+
 ## 概览
 
 <p align="center">
@@ -45,18 +79,6 @@
 如果您迫不及待地想要阅读项目内容，可以浏览 [teachopencadd/教程](teachopencadd/) 目录下的中文 Notebook，或访问[在线中文文档](https://bytetora.github.io/teachopencadd-zh/)。
 
 您可以选择在云端快速开始，或在本地进行完整开发。
-
-### 生成 PDF 分册
-
-除了在线文档，本仓库还提供把 Notebook 排版成印刷版 PDF 的脚本。目前按主题分为四册：
-基于配体的化学信息学、结构生物学、激酶相似性、深度学习。PDF 包含封面、目录、
-页码和 PDF 书签，使用 Chromium 从 HTML 打印生成，详细说明和依赖安装见
-[tools/pdf/README.md](tools/pdf/README.md)。
-
-```bash
-uv sync --group docs --group pdf
-uv run --group docs --group pdf python tools/pdf/build.py --volume kinase-similarity
-```
 
 ### 在 Google Colab 中在线运行
 
